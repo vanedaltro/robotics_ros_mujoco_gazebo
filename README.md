@@ -9,3 +9,7 @@ Uma série em português do Brasil sobre robótica clássica, com contas à mão
 3. [Cinemática direta: das juntas à ponta do braço](episodios/03-cinematica-direta/README.md)
 4. [Cinemática inversa: dois cotovelos para o mesmo alvo](episodios/04-cinematica-inversa/README.md)
 5. [Jacobiano: por que o braço esticado perde uma direção?](episodios/05-jacobiano/README.md)
+
+## Bloco 2 · Trajetórias, dinâmica e controle
+
+6. [Trajetórias: o caminho e o ritmo do movimento](episodios/06-trajetorias/README.md)
