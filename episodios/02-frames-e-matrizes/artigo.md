@@ -2,17 +2,17 @@
 
 O braço de dois elos do [episódio 1](../01-elos-e-juntas/artigo.md) continua o mesmo: 30 cm no ombro e 20 cm no cotovelo. A novidade é escrever, numa única matriz, **onde está a origem de cada frame e para onde apontam seus eixos**.
 
-![Três frames: base, cotovelo e ponta](assets/frames.svg)
+![A mesma ponta em dois grids: (20; 0) cm no cotovelo e (30; 20) cm na base](assets/mesmo-ponto.png)
 
 ## 1. Um ponto, dois sistemas de coordenadas
 
-O ponto a 20 cm do cotovelo ao longo do segundo elo pode ser escrito como (0,20; 0) no frame que acompanha o elo. Se o cotovelo estiver em (0,30; 0) na base e o elo estiver girado 90°, o mesmo ponto estará em (0,30; 0,20) na base. O ponto não mudou; mudou o referencial usado para descrevê-lo.
+O ponto a 20 cm do cotovelo ao longo do segundo elo pode ser escrito como (0,20; 0) no frame que acompanha o elo. Se o cotovelo estiver em (0,30; 0) na base e o elo estiver girado 90°, o mesmo ponto estará em (0,30; 0,20) na base. O ponto não mudou; mudou o referencial usado para descrevê-lo. Chamamos de **T(base, cotovelo)** a pose do cotovelo vista da base. Para converter coordenadas, a direção da operação é **cotovelo → base**: entram números medidos a partir do cotovelo, saem números medidos a partir da base.
 
 Usaremos vetores coluna. O ângulo positivo gira do eixo +x para +y, em sentido anti-horário visto do +z. Em código, ângulos em radianos e distâncias em metros.
 
 ## 2. Da rotação à matriz homogênea
 
-Os eixos de um frame girado de θ, vistos no frame de referência, são (cos θ, sen θ) e (−sen θ, cos θ). Colocá-los nas duas primeiras colunas dá a rotação. Acrescentar a origem (tₓ,tᵧ) na terceira coluna inclui a translação. O 1 em [x,y,1] faz a translação entrar na multiplicação.
+Os eixos de um frame girado de θ, vistos no frame de referência, são (cos θ, sen θ) e (−sen θ, cos θ). O eixo y girado é o eixo x girado rotacionado mais 90°: (a, b) vira (−b, a). Colocar os dois eixos nas duas primeiras colunas dá a rotação. Acrescentar a origem (tₓ,tᵧ) na terceira coluna inclui a translação. O 1 em [x,y,1] faz a translação entrar na multiplicação.
 
 ```text
              [ cos θ   −sen θ   tₓ ] [ x ]   [ x cos θ − y sen θ + tₓ ]

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="t d">
+<title id="t">Mesmo ponto, duas coordenadas</title><desc id="d">No frame do cotovelo, a ponta está 20 cm no eixo local x. No frame da base, a mesma ponta está em x igual a 30 cm e y igual a 20 cm. A matriz converte coordenadas do cotovelo para a base.</desc>
+<defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke="#2b4162" stroke-width="1" fill="none"/></pattern><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a9bfdc"/></marker></defs>
+<rect width="1200" height="650" fill="#0c1830"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#f5f8ff">
+<text x="53" y="50" font-size="22" font-weight="bold" fill="#7de4c1">ROBÓTICA DO ZERO  /  02</text>
+<text x="53" y="103" font-size="45" font-weight="bold">Mesmo ponto, duas coordenadas</text>
+<rect x="48" y="138" width="488" height="405" rx="26" fill="#152744"/><rect x="664" y="138" width="488" height="405" rx="26" fill="#152744"/>
+<text x="74" y="187" font-size="25" font-weight="bold">No frame do cotovelo</text><text x="689" y="187" font-size="25" font-weight="bold">No frame da base</text>
+<rect x="88" y="219" width="413" height="236" fill="url(#g)"/><rect x="700" y="219" width="413" height="236" fill="url(#g)"/>
+<path d="M104 407H479 M134 441V230 M715 407H1090 M745 441V230" fill="none" stroke="#a9bfdc" stroke-width="2.6" marker-end="url(#a)"/>
+<text x="466" y="390" font-size="20">+x</text><text x="146" y="251" font-size="20">+y</text><text x="1074" y="390" font-size="20">+x</text><text x="757" y="251" font-size="20">+y</text>
+<path d="M134 407H294 M985 407V247" fill="none" stroke="#7de4c1" stroke-width="9" stroke-linecap="round"/>
+<path d="M745 407H985" fill="none" stroke="#81b5ff" stroke-width="9" stroke-linecap="round"/>
+<path d="M745 247H985" fill="none" stroke="#a9bfdc" stroke-width="2" stroke-dasharray="7 7"/>
+<circle cx="134" cy="407" r="10" fill="#a9bfdc"/><circle cx="745" cy="407" r="10" fill="#a9bfdc"/><circle cx="985" cy="407" r="10" fill="#a9bfdc"/>
+<circle cx="294" cy="407" r="14" fill="#ffac69"/><circle cx="985" cy="247" r="14" fill="#ffac69"/>
+<text x="103" y="447" font-size="18">cotovelo</text><text x="714" y="447" font-size="18">base</text><text x="965" y="447" font-size="18">cotovelo</text>
+<text x="271" y="378" font-size="19" fill="#ffc591">ponta</text><text x="1008" y="251" font-size="19" fill="#ffc591">ponta</text>
+<text x="76" y="510" font-size="29" font-weight="bold" fill="#ffc591">(20 cm; 0 cm)</text><text x="690" y="510" font-size="29" font-weight="bold" fill="#ffc591">(30 cm; 20 cm)</text>
+<path d="M552 331H644" stroke="#a9bfdc" stroke-width="3" marker-end="url(#a)"/>
+<text text-anchor="middle" x="600" y="304" font-size="16" font-weight="bold" fill="#7de4c1">CONVERTE</text>
+<text x="53" y="595" font-size="24" fill="#7de4c1" font-weight="bold">T(base, cotovelo)</text><text x="303" y="595" font-size="23">lê números do cotovelo e devolve números da base.</text>
+</g></svg>
