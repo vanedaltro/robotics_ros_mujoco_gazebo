@@ -14,7 +14,15 @@ A origem fica no ombro, +x para a direita e +y para cima **no desenho visto de c
 
 ## 2. Calcule à mão, sem matriz ainda
 
-Um elo de comprimento L inclinado de θ forma um triângulo retângulo com os eixos. A projeção horizontal é L cos θ, a vertical é L sen θ. Somamos as projeções porque o segundo elo começa no cotovelo, onde acaba o primeiro.
+Comece com **um elo só**. Ele é a hipotenusa de comprimento L, e o ângulo θ fica entre o elo e a horizontal. Ao descer uma linha vertical da ponta até o eixo x, aparecem o cateto horizontal (Δx) e o vertical (Δy).
+
+![Triângulo retângulo com um elo de 20 cm a 30°, mostrando hipotenusa, catetos e fórmulas de seno e cosseno](assets/03-triangulo.png)
+
+Pela definição, `cos(θ) = Δx/L` e `sen(θ) = Δy/L`. Multiplique os dois lados por L: **Δx = L cos(θ)** e **Δy = L sen(θ)**. Um elo de **20 cm a 30°** avança **17,32 cm em x** e **10 cm em y**. No Python, o seno é `sin` e o ângulo entra em radianos.
+
+A figura usa um ângulo agudo para deixar os dois catetos visíveis. Na fórmula geral, os sinais do seno e cosseno indicam para que lado vai cada deslocamento.
+
+Agora some os deslocamentos dos dois elos. O segundo começa no cotovelo e aponta no ângulo absoluto q₁ + q₂:
 
 $$
 x = L_1\cos(q_1) + L_2\cos(q_1+q_2)

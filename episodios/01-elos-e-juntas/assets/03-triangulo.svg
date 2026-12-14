@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="title desc">
+<title id="title">Por que usamos seno e cosseno?</title><desc id="desc">Triângulo com elo de 20 centímetros como hipotenusa e ângulo de 30 graus na base. O cateto adjacente mede 17,32 centímetros e o oposto mede 10 centímetros. Cosseno é adjacente dividido pela hipotenusa; seno é oposto dividido pela hipotenusa.</desc>
+<rect width="1200" height="675" fill="#0c1830"/>
+<rect x="48" y="146" width="610" height="452" rx="24" fill="#152744"/><rect x="679" y="146" width="473" height="452" rx="24" fill="#152744"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#f5f8ff">
+ <text x="61" y="57" font-size="21" font-weight="bold" fill="#7de4c1">ROBÓTICA DO ZERO  /  UM ELO DE CADA VEZ</text>
+ <text x="61" y="112" font-size="43" font-weight="bold">Por que usamos seno e cosseno?</text>
+ <text x="78" y="195" font-size="20" font-weight="bold" fill="#c5d5ee">01 · VEJA O TRIÂNGULO</text>
+ <path d="M120 471 L466 471 L466 271 Z" fill="#1c3a52"/>
+ <path d="M120 471 L466 271" fill="none" stroke="#ffa763" stroke-width="9" stroke-linecap="round"/>
+ <path d="M120 471 H466" stroke="#69a8ff" stroke-width="7"/>
+ <path d="M466 471 V271" stroke="#7de4c1" stroke-width="7"/>
+ <path d="M442 471 V447 H466 M188 471 A68 68 0 0 0 179 437" fill="none" stroke="#eef5ff" stroke-width="3"/>
+ <circle cx="120" cy="471" r="9" fill="#ffa763"/><circle cx="466" cy="271" r="9" fill="#ffa763"/>
+ <text x="86" y="520" font-size="23">base</text><text x="481" y="266" font-size="23">ponta</text>
+ <text x="211" y="346" font-size="24" font-weight="bold" fill="#ffc392" transform="rotate(-30 211 346)">L · hipotenusa</text>
+ <text x="193" y="453" font-size="21">θ = 30°</text>
+ <text x="510" y="361" font-size="22" font-weight="bold" fill="#9af0d4">Δy</text><text x="510" y="391" font-size="19" fill="#b8eadc">cateto</text><text x="510" y="416" font-size="19" fill="#b8eadc">oposto</text>
+ <text text-anchor="middle" x="309" y="554" font-size="23" fill="#aaceff">Δx · cateto adjacente</text>
+ <text x="711" y="195" font-size="20" font-weight="bold" fill="#c5d5ee">02 · ESCREVA AS PROJEÇÕES</text>
+ <text x="711" y="256" font-size="24" fill="#aaceff">cos θ = Δx / L</text><text x="711" y="296" font-size="28" font-weight="bold" fill="#aaceff">Δx = L × cos θ</text>
+ <text x="711" y="360" font-size="24" fill="#9af0d4">sen θ = Δy / L</text><text x="711" y="400" font-size="28" font-weight="bold" fill="#9af0d4">Δy = L × sen θ</text>
+ <path d="M710 435H1120" stroke="#45627f" stroke-width="2"/>
+ <text x="711" y="472" font-size="21" font-weight="bold" fill="#ffc392">Elo de 20 cm a 30°</text>
+ <text x="711" y="512" font-size="24" fill="#aaceff">Δx = 20 × √3/2 ≈ 17,32 cm</text><text x="711" y="551" font-size="24" fill="#9af0d4">Δy = 20 × 1/2 = 10 cm</text>
+ <text x="61" y="640" font-size="20" fill="#c5d5ee">Com dois elos, some os deslocamentos em x e os deslocamentos em y.</text>
+</g></svg>
