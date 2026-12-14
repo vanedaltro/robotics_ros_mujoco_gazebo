@@ -1,0 +1,9 @@
+caso,x_m,y_m,solucoes
+ep3,0.2598076211353316,0.35,2
+quadrante_II,-0.21,0.19,2
+quadrante_III,-0.20,-0.28,2
+borda_externa,0.50,0,1
+borda_interna,0.10,0,1
+dentro_do_buraco,0.07,0,0
+fora_da_borda,0.51,0,0
+origem,0,0,0
