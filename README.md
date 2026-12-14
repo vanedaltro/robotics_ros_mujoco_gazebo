@@ -5,3 +5,4 @@ Uma série em português do Brasil sobre robótica clássica, com contas à mão
 ## Bloco 1 · Geometria
 
 1. [Elos, juntas e graus de liberdade: onde está a ponta do braço?](episodios/01-elos-e-juntas/README.md)
+2. [Frames, rotações e matrizes](episodios/02-frames-e-matrizes/README.md)

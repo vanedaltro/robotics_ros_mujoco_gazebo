@@ -1,0 +1,58 @@
+# Robótica do Zero #2: frames, rotações e matrizes
+
+O braço de dois elos do [episódio 1](../01-elos-e-juntas/artigo.md) continua o mesmo: 30 cm no ombro e 20 cm no cotovelo. A novidade é escrever, numa única matriz, **onde está a origem de cada frame e para onde apontam seus eixos**.
+
+![Três frames: base, cotovelo e ponta](assets/frames.svg)
+
+## 1. Um ponto, dois sistemas de coordenadas
+
+O ponto a 20 cm do cotovelo ao longo do segundo elo pode ser escrito como (0,20; 0) no frame que acompanha o elo. Se o cotovelo estiver em (0,30; 0) na base e o elo estiver girado 90°, o mesmo ponto estará em (0,30; 0,20) na base. O ponto não mudou; mudou o referencial usado para descrevê-lo.
+
+Usaremos vetores coluna. O ângulo positivo gira do eixo +x para +y, em sentido anti-horário visto do +z. Em código, ângulos em radianos e distâncias em metros.
+
+## 2. Da rotação à matriz homogênea
+
+Os eixos de um frame girado de θ, vistos no frame de referência, são (cos θ, sen θ) e (−sen θ, cos θ). Colocá-los nas duas primeiras colunas dá a rotação. Acrescentar a origem (tₓ,tᵧ) na terceira coluna inclui a translação. O 1 em [x,y,1] faz a translação entrar na multiplicação.
+
+```text
+             [ cos θ   −sen θ   tₓ ] [ x ]   [ x cos θ − y sen θ + tₓ ]
+T(θ,t) · p = [ sen θ    cos θ   tᵧ ] [ y ] = [ x sen θ + y cos θ + tᵧ ]
+             [   0        0      1 ] [ 1 ]   [            1            ]
+```
+
+Para transformar uma **direção** (um deslocamento entre dois pontos), use [dx,dy,0]: ela roda, mas não recebe translação.
+
+## 3. Faça a conta à mão
+
+Use a transformação de cada elo A(q,L)=R(q)·Dₓ(L). Isso quer dizer “o deslocamento de comprimento L segue o eixo que a junta já girou”. A coluna de translação é (L cos q, L sen q). Escrevemos T = A(q₁,L₁)·A(q₂,L₂). Para aplicar T ao ponto da ponta, o fator da direita age primeiro; na leitura de frames, a cadeia liga ponta → cotovelo → base.
+
+Para q₁=0°, q₂=90°, substitua cos 0°=1, sen 0°=0, cos 90°=0 e sen 90°=1:
+
+```text
+        A₁                    A₂                      T
+[ 1   0   0,30 ]     [ 0  −1   0    ]      [ 0  −1   0,30 ]
+[ 0   1   0    ]  ×  [ 1   0   0,20 ]   =  [ 1   0   0,20 ]
+[ 0   0   1    ]     [ 0   0   1    ]      [ 0   0   1    ]
+```
+
+A entrada x da última coluna é 1×0 + 0×0,20 + 0,30×1 = **0,30**. A entrada y é 0×0 + 1×0,20 + 0×1 = **0,20**. Multiplicar por [0,0,1] (origem do frame da ponta) seleciona essa coluna.
+
+Agora mude o ombro para +90° e o cotovelo para −90°. As rotações se cancelam. A₁ contribui (0; 0,30); a translação local de A₂, (0; −0,20), é girada +90° por A₁ e se torna (0,20; 0). A soma dá **(0,20; 0,30)**, com orientação final zero. Em geral, a translação composta é t₁+R₁t₂.
+
+## 4. Por que a ordem não pode mudar?
+
+Experimente com o ponto (1; 0). Primeiro desloque 2 em +x, depois gire 90°: (1;0) → (3;0) → **(0;3)**. Inverta: (1;0) → (0;1) → **(2;1)**. R·D e D·R são transformações distintas. Trace as duas setas no papel antes de rodar o código.
+
+![A ordem muda o resultado](assets/ordem.svg)
+
+## 5. O que muda em 3D?
+
+O bloco de rotação vira 3×3 e a translação tem três entradas: T = [[R, t], [0,0,0,1]], uma matriz 4×4 aplicada a [x,y,z,1]. A direção de um eixo e a ordem dos giros passam a importar também dentro de R: em geral, girar em x e depois em z difere de inverter esses giros. A regra de composição dos frames é a mesma.
+
+## 6. Do papel ao simulador
+
+O [laboratório](README.md) lê as mesmas cinco poses de referência do episódio 1. O Python usa multiplicação matricial explícita, e Go e Rust repetem a conta. A opção MuJoCo + Gymnasium compara com o site da ponta lido do simulador, não com outra chamada da mesma fórmula. O modelo Gazebo + ROS 2 é o mesmo do episódio 1: a leitura de juntas serve para inspecionar os ângulos; a ponta calculada por esse leitor não é medição independente de Gazebo.
+
+**Exercício:** use 30° no ombro e 60° no cotovelo. Antes de olhar o CSV, calcule a última coluna e explique por que a segunda contribuição para x é zero. Resultado: **(0,259808; 0,35) m**.
+
+Referência: [Modern Robotics: transformações homogêneas](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/).
