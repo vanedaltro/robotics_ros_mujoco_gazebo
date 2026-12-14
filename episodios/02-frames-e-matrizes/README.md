@@ -15,4 +15,4 @@ Os três exemplos leem o mesmo CSV do episódio 1. Para a comparação independe
 
 Tolerância das verificações: 10⁻¹² m contra o CSV e, na opção de simulação, também contra o site da ponta no MuJoCo.
 
-Validado em Linux com Python 3.12, MuJoCo 4.1.0 e Gymnasium 1.4.0: cinco poses e duas ordens de composição. Gazebo não executado neste episódio.
+Validado em Linux com Python 3.12, MuJoCo 4.1.0 e Gymnasium 1.4.0: cinco poses e duas ordens de composição. Os verificadores em Go 1.25.4 e Rust 1.92.0 também passaram nas cinco poses. Gazebo não executado neste episódio.
