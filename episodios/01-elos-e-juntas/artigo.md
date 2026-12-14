@@ -68,6 +68,12 @@ x, y = ponta(radians(0), radians(90))
 print(f"x={x:.2f} m, y={y:.2f} m")
 ```
 
+### Veja o braço se mover
+
+![Animação do braço 2R: os ângulos do ombro e cotovelo mudam junto com as coordenadas x e y da ponta](assets/braco-animado.gif)
+
+O GIF passa pelos mesmos exemplos que calculamos à mão e pausa neles. As linhas pontilhadas mostram as projeções da ponta nos eixos. É uma animação das equações de cinemática, não uma gravação de um simulador. Para refazer o GIF, veja [o script Python](assets/animar_braco.py).
+    
 ## 4. O que os simuladores realmente conferem?
 
 **MuJoCo + Gymnasium.** O MJCF descreve dois corpos em cadeia e um ponto chamado `ponta`. O ambiente prescreve os ângulos, roda `mj_forward` e lê a posição desse ponto diretamente do MuJoCo. O esperado vem da tabela, não da função usada para consultar o simulador. Obtivemos **5/5 poses** com erro máximo de **5,551 × 10⁻¹⁷ m**. Aqui estamos testando a geometria descrita, não a resposta de motores nem o aprendizado de uma policy.
