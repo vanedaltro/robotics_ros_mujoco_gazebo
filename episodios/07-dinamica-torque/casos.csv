@@ -1,0 +1,7 @@
+caso,q1_graus,q2_graus,dq1_rad_s,dq2_rad_s,ddq1_rad_s2,ddq2_rad_s2,carga_kg,tau1_Nm,tau2_Nm
+horizontal_sem,0,0,0,0,0,0,0,1.22625,0.1962
+horizontal_com,0,0,0,0,0,0,0.10,1.71675,0.39240
+vertical_com,90,0,0,0,0,0,0.10,0,0
+horizontal_esquerda,180,0,0,0,0,0,0.10,-1.71675,-0.39240
+inercia_vertical,90,0,0,0,1,0,0.10,0.0666706666666667,0.0186706666666667
+velocidade_acoplada,0,90,1,-1,0,0,0.10,1.33635,0.012

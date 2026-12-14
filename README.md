@@ -13,3 +13,4 @@ Uma série em português do Brasil sobre robótica clássica, com contas à mão
 ## Bloco 2 · Trajetórias, dinâmica e controle
 
 6. [Trajetórias: o caminho e o ritmo do movimento](episodios/06-trajetorias/README.md)
+7. [Dinâmica, gravidade e torque no braço robótico](episodios/07-dinamica-torque/README.md)
