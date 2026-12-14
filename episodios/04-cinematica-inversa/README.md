@@ -32,6 +32,8 @@ O modelo é posicionado nos ângulos encontrados e avaliado com mj_forward. O te
 ```sh
 python -m pip install pillow
 python assets/gerar_visuais.py
+python assets/animar_alcance.py
 ```
 
 As figuras usam as fontes DejaVu Sans. O GIF é um desenho da cinemática; os dois painéis mantêm ramos diferentes da mesma trajetória de alvo.
+O GIF de alcance usa o mesmo solucionador para conferir a contagem em cada quadro.

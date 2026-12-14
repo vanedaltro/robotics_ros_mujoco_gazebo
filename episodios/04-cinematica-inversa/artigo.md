@@ -14,6 +14,10 @@ A distância em linha reta da base até o alvo é **r = √(x² + y²)**. O bra�
 
 ![Triângulo com o ângulo interno beta no cotovelo e mapa do anel alcançável entre 10 e 50 cm da base](assets/triangulo-e-alcance.png)
 
+![GIF do triângulo mudando enquanto o alvo vai de 6 a 55 cm. A contagem passa de zero para uma, duas, uma e zero poses, e o mapa mostra a passagem pelo anel.](assets/triangulo-e-alcance.gif)
+
+No GIF, o alvo sai de **6 cm** da base, passa pelas duas bordas e vai até **55 cm**. A linha roxa tracejada mostra a segunda dobra quando ela existe. Conte as poses conforme o ponto anda: **0 → 1 (10 cm) → 2 → 1 (50 cm) → 0**. Nos dois limites o triângulo fica alinhado; fora do anel, os três lados nem fecham.
+
 ## 2. A lei dos cossenos encontra o cotovelo
 
 Faça um triângulo ligando base, cotovelo e ponta. Os lados são L₁, L₂ e r. Chame o ângulo **interno** no cotovelo de β. O ângulo da junta, q₂, parte do prolongamento do primeiro elo, então **β = 180° − |q₂|**. Essa é a razão do sinal: cos β = −cos q₂.
