@@ -33,6 +33,9 @@ As poses são configuradas pelo nome das juntas. O teste usa tolerância absolut
 ```sh
 python -m pip install pillow
 python assets/gerar_visuais.py
+python assets/gerar_dh_3d.py
 ```
 
 O script usa as fontes DejaVu Sans regular e bold. O GIF dura 8,4 s e mostra cinemática analítica, sem renderização de um simulador.
+
+O segundo gerador projeta os quatro passos do DH clássico em 3D e destaca as células da matriz em cada etapa.

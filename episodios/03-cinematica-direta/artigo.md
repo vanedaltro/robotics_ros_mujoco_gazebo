@@ -62,6 +62,25 @@ DH é uma convenção para montar frames e descrever uma transformação por elo
 
 Na convenção clássica, **Aᵢ = Rz(θᵢ) Tz(dᵢ) Tx(aᵢ) Rx(αᵢ)**. No nosso braço plano, d e α valem zero. As linhas da tabela, na ordem (θ, d, a, α), são **(θ₁, 0, 0,30 m, 0)** e **(θ₂, 0, 0,20 m, 0)**. Sobram as rotações z e as translações x que já fizemos na mão. Não misture DH clássico com DH modificado: a colocação dos frames e a ordem dos fatores mudam. [Referência: Peter Corke, Robot arm kinematics](https://petercorke.com/rvc3m/iii-robot-manipulators/7-robot-arm-kinematics/).
 
+### Exemplo 3D: do desenho para as células
+
+Na vista em perspectiva, **θ em azul** é o giro ao redor de z₀, **d em amarelo** é o deslocamento ao longo de z₀, **a em verde** é o avanço na direção de x₁ e **α em roxo** é a torção em torno de x₁. Esses quatro passos montam o frame 1 a partir do frame 0. É um exemplo geométrico separado do braço 2R plano: a sequência do GIF constrói o frame; não quer dizer que um robô real possa comandar os quatro parâmetros como juntas.
+
+![Denavit–Hartenberg clássico em perspectiva: θ, d, a e α junto aos eixos do elo; à direita, pontos coloridos ligam parâmetros às células da matriz](assets/dh-classico-3d.png)
+
+Na **última coluna**, entram x = a cos θ, y = a sen θ e z = d. No **bloco 3×3**, θ e α definem para onde apontam os eixos locais. Repare no quarto passo: quando só α muda, y₁ e z₁ giram em torno de x₁, mas a origem O₁ continua no mesmo lugar.
+
+![GIF com os quatro passos do DH clássico em 3D, destacando a cada passo as células da matriz que dependem do parâmetro em movimento](assets/dh-classico-3d.gif)
+
+Com **θ = 35°, d = 0,10 m, a = 0,30 m e α = 55°**, calcule x = 0,30 cos 35° ≈ **0,246 m**, y = 0,30 sen 35° ≈ **0,172 m** e z = **0,100 m**. Para preencher a linha 3 na mão, use o seno e o cosseno de α: **[0; 0,819; 0,574; 0,100]**. As três primeiras colunas da matriz abaixo são direções sem unidade; as três primeiras entradas da última coluna estão em metros.
+
+```text
+[ 0,819  −0,329   0,470   0,246 ]
+[ 0,574   0,470  −0,671   0,172 ]
+[ 0       0,819   0,574   0,100 ]
+[ 0       0       0       1     ]
+```
+
 Para enxergar uma torção 3D, use θ = 0°, d = 0,10 m, a = 0,30 m e α = 90°. A origem local fica em (0,30; 0; 0,10) m, mas +y local aponta para +z da base. Um ponto a 0,20 m nesse +y local aparece em **(0,30; 0; 0,30) m**. É um teste separado, não uma pose extra do braço plano.
 
 ## 4. A mesma conta em Python, Go e Rust
