@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 628" width="1200" height="628" role="img" aria-labelledby="titulo desc">
+<title id="titulo">Da projeção ao código</title><desc id="desc">A ponta é a soma das projeções dos dois elos, usando o ângulo absoluto q1 + q2 para o segundo elo. O caso q1 igual a zero e q2 igual a 90 resulta em 0,30 m no eixo x e 0,20 m no eixo y.</desc>
+<rect width="1200" height="628" fill="#0c1830"/><rect x="52" y="131" width="1096" height="112" rx="21" fill="#152744"/><rect x="52" y="262" width="1096" height="174" rx="21" fill="#152744"/><rect x="52" y="457" width="1096" height="115" rx="21" fill="#1c3c53"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#f5f8ff">
+<text x="65" y="55" font-size="21" font-weight="bold" fill="#7de4c1">CINEMÁTICA DIRETA   /   CONTA À MÃO</text><text x="65" y="105" font-size="38" font-weight="bold">Some as projeções dos dois elos</text>
+<text x="80" y="174" font-size="20" fill="#aaceff">01 · ÂNGULO NO MUNDO</text><text x="80" y="215" font-size="27">elo 1: q₁  ·  elo 2: q₁ + q₂</text>
+<text x="80" y="305" font-size="20" fill="#aaceff">02 · PROJEÇÕES EM X E Y</text><text x="80" y="352" font-size="30">x = L₁ cos(q₁) + L₂ cos(q₁ + q₂)</text><text x="80" y="402" font-size="30">y = L₁ sen(q₁) + L₂ sen(q₁ + q₂)</text>
+<text x="80" y="500" font-size="20" fill="#9af0d4">03 · SUBSTITUA (q₁, q₂) = (0°, 90°)</text><text x="80" y="545" font-size="26">x = 0,30 × 1 + 0,20 × 0 = 0,30 m     ·     y = 0,30 × 0 + 0,20 × 1 = 0,20 m</text>
+</g></svg>

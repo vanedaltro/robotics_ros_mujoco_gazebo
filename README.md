@@ -1,3 +1,7 @@
 # Robótica do Zero: do papel ao robô
 
-Trilha em português do Brasil, com contas à mão, código e experimentos em simulação.
+Uma série em português do Brasil sobre robótica clássica, com contas à mão, Python e simulação. Go e Rust conferem os mesmos casos de referência.
+
+## Bloco 1 · Geometria
+
+1. [Elos, juntas e graus de liberdade: onde está a ponta do braço?](episodios/01-elos-e-juntas/README.md)

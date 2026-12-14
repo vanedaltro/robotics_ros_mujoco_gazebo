@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="laboratorio">
+    <gravity>0 0 0</gravity>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <light name="luz" type="directional"><direction>-0.3 0.2 -1</direction></light>
+    <model name="braco_2r">
+      <link name="base">
+        <visual name="base"><geometry><cylinder><radius>0.045</radius><length>0.04</length></cylinder></geometry></visual>
+      </link>
+      <joint name="ancora" type="fixed"><parent>world</parent><child>base</child></joint>
+      <link name="elo1">
+        <inertial><pose>0.15 0 0 0 0 0</pose><mass>0.30</mass><inertia><ixx>0.0001</ixx><iyy>0.0023</iyy><izz>0.0023</izz></inertia></inertial>
+        <visual name="barra"><pose>0.15 0 0 0 0 0</pose><geometry><box><size>0.30 0.033 0.033</size></box></geometry><material><diffuse>0.25 0.55 0.95 1</diffuse></material></visual>
+      </link>
+      <joint name="ombro" type="revolute">
+        <parent>base</parent><child>elo1</child>
+        <axis><xyz>0 0 1</xyz><limit><lower>-3.14</lower><upper>3.14</upper></limit><dynamics><damping>0.05</damping></dynamics></axis>
+      </joint>
+      <link name="elo2">
+        <pose relative_to="elo1">0.30 0 0 0 0 0</pose>
+        <inertial><pose>0.10 0 0 0 0 0</pose><mass>0.20</mass><inertia><ixx>0.0001</ixx><iyy>0.00070</iyy><izz>0.00070</izz></inertia></inertial>
+        <visual name="barra"><pose>0.10 0 0 0 0 0</pose><geometry><box><size>0.20 0.026 0.026</size></box></geometry><material><diffuse>0.25 0.85 0.65 1</diffuse></material></visual>
+        <visual name="ponta"><pose>0.20 0 0 0 0 0</pose><geometry><sphere><radius>0.018</radius></sphere></geometry><material><diffuse>1 0.55 0.18 1</diffuse></material></visual>
+      </link>
+      <joint name="cotovelo" type="revolute">
+        <parent>elo1</parent><child>elo2</child>
+        <axis><xyz>0 0 1</xyz><limit><lower>-3.14</lower><upper>3.14</upper></limit><dynamics><damping>0.025</damping></dynamics></axis>
+      </joint>
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>ombro</joint_name><topic>/braco/ombro</topic><p_gain>2.0</p_gain><i_gain>0.0</i_gain><d_gain>0.10</d_gain><cmd_max>2.0</cmd_max><cmd_min>-2.0</cmd_min>
+      </plugin>
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>cotovelo</joint_name><topic>/braco/cotovelo</topic><p_gain>1.0</p_gain><i_gain>0.0</i_gain><d_gain>0.05</d_gain><cmd_max>1.0</cmd_max><cmd_min>-1.0</cmd_min>
+      </plugin>
+      <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+        <topic>/braco/juntas</topic><joint_name>ombro</joint_name><joint_name>cotovelo</joint_name>
+      </plugin>
+    </model>
+  </world>
+</sdf>

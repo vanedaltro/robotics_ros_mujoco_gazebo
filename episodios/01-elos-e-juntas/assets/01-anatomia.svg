@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 628" width="1200" height="628" role="img" aria-labelledby="titulo desc">
+<title id="titulo">Um braço, dois graus de liberdade</title><desc id="desc">Ombro na origem, elo azul de 30 cm na horizontal, cotovelo girado a 90 graus e elo verde de 20 cm na vertical. A ponta está em 30 cm, 20 cm.</desc>
+<rect width="1200" height="628" fill="#0c1830"/><rect x="42" y="130" width="1116" height="448" rx="30" fill="#152744"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#f5f8ff">
+<text x="61" y="55" font-size="21" font-weight="bold" fill="#7de4c1">ROBÓTICA DO ZERO   /   01</text>
+<text x="61" y="105" font-size="40" font-weight="bold">Um braço, dois graus de liberdade</text>
+<path d="M130 492H691m-10-8 10 8-10 8M151 512V191m-8 10 8-10 8 10" fill="none" stroke="#8398b8" stroke-width="3"/>
+<text x="701" y="499" font-size="20">+x</text><text x="165" y="200" font-size="20">+y</text>
+<path d="M151 492H451" stroke="#69a8ff" stroke-width="18" stroke-linecap="round"/><path d="M451 492V292" stroke="#7de4c1" stroke-width="18" stroke-linecap="round"/>
+<path d="M151 292H451" stroke="#a6b9d5" stroke-width="2" stroke-dasharray="7 7"/>
+<path d="M510 492 A59 59 0 0 0 451 433" fill="none" stroke="#ffa763" stroke-width="3"/>
+<circle cx="151" cy="492" r="16" fill="#ffa763"/><circle cx="451" cy="492" r="16" fill="#ffa763"/><circle cx="451" cy="292" r="13" fill="#ffa763"/>
+<text x="79" y="545" font-size="22">Ombro</text><text x="223" y="465" font-size="22" fill="#aaceff">Elo 1 · 30 cm</text>
+<text x="470" y="545" font-size="22">Cotovelo</text><text x="477" y="370" font-size="22" fill="#a8f2d9">Elo 2 · 20 cm</text><text x="515" y="460" font-size="20" fill="#ffbe8b">q₂ = 90°</text>
+<text x="471" y="274" font-size="23" font-weight="bold">Ponta</text>
+<path d="M751 166V540" stroke="#344963" stroke-width="2"/>
+<text x="790" y="220" font-size="26" font-weight="bold">Na mão:</text>
+<text x="790" y="272" font-size="24">30 cm para a direita</text><text x="790" y="313" font-size="24">+ 20 cm para cima</text>
+<rect x="785" y="365" width="315" height="78" rx="15" fill="#1c3c53"/>
+<text x="806" y="415" font-size="31" font-weight="bold" fill="#9af0d4">(30 cm, 20 cm)</text>
+<text x="790" y="501" font-size="19" fill="#c3d2e8">O zero de q₂ acompanha o elo 1.</text>
+</g></svg>

@@ -1,0 +1,17 @@
+<mujoco model="braco_2r">
+  <compiler angle="radian"/>
+  <option gravity="0 0 0" timestep="0.002"/>
+  <worldbody>
+    <body name="base">
+      <body name="elo1">
+        <joint name="ombro" type="hinge" axis="0 0 1"/>
+        <geom type="capsule" fromto="0 0 0 0.30 0 0" size=".016" mass=".30" contype="0" conaffinity="0"/>
+        <body name="elo2" pos=".30 0 0">
+          <joint name="cotovelo" type="hinge" axis="0 0 1"/>
+          <geom type="capsule" fromto="0 0 0 0.20 0 0" size=".012" mass=".20" contype="0" conaffinity="0"/>
+          <site name="ponta" pos=".20 0 0" size=".012" rgba="1 .5 .1 1"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>
