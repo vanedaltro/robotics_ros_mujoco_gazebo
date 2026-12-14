@@ -45,6 +45,12 @@ Experimente com o ponto (1; 0). Primeiro desloque 2 em +x, depois gire 90°: (1;
 
 ![A ordem muda o resultado](assets/ordem.svg)
 
+### Veja a matriz mudar
+
+![GIF do braço e da matriz, com x, y e z rotulados e a posição destacada na última coluna](assets/braco-matriz-xyz.gif)
+
+Na 3×3 do braço plano, a terceira coluna recebe x e y. No quadro 4×4 da animação, a quarta coluna recebe x, y e z; z é zero neste exemplo. O [quadro fixo](assets/onde-preencher-xyz.png) mostra onde preencher cada valor. Esta é uma animação das equações, não uma gravação do simulador. [Script gerador](assets/animar_matriz_xyz.py).
+
 ## 5. O que muda em 3D?
 
 O bloco de rotação vira 3×3 e a translação tem três entradas: T = [[R, t], [0,0,0,1]], uma matriz 4×4 aplicada a [x,y,z,1]. A direção de um eixo e a ordem dos giros passam a importar também dentro de R: em geral, girar em x e depois em z difere de inverter esses giros. A regra de composição dos frames é a mesma.
@@ -52,6 +58,17 @@ O bloco de rotação vira 3×3 e a translação tem três entradas: T = [[R, t],
 ## 6. Do papel ao simulador
 
 O [laboratório](README.md) lê as mesmas cinco poses de referência do episódio 1. O Python usa multiplicação matricial explícita, e Go e Rust repetem a conta. A opção MuJoCo + Gymnasium compara com o site da ponta lido do simulador, não com outra chamada da mesma fórmula. O modelo Gazebo + ROS 2 é o mesmo do episódio 1: a leitura de juntas serve para inspecionar os ângulos; a ponta calculada por esse leitor não é medição independente de Gazebo.
+
+### A mesma multiplicação em Python, Go e Rust
+
+| Implementação | Produto matricial |
+| --- | --- |
+| [Python + NumPy](matrizes_numpy.py) | `T = elo(q1, 0.30) @ elo(q2, 0.20)` |
+| [Python puro](matrizes.py) | `T = mm(elo(q1, .30), elo(q2, .20))` |
+| [Go](go/main.go) | `t := mult(elo(q1, 0.30), elo(q2, 0.20))`, usando `[3][3]float64` |
+| [Rust](rust/main.rs) | `let t = mult(elo(q1, 0.30), elo(q2, 0.20));`, usando `[[f64; 3]; 3]` |
+
+No NumPy, `@` faz o produto de matrizes; `*` multiplica elemento por elemento. Em Go e Rust, a função `mult` implementa a mesma regra de linha por coluna, sem dependências externas. Os quatro exemplos usam o mesmo CSV com cinco poses. A versão NumPy confere também as matrizes completas contra Python puro e as duas ordens do exemplo acima.
 
 **Exercício:** use 30° no ombro e 60° no cotovelo. Antes de olhar o CSV, calcule a última coluna e explique por que a segunda contribuição para x é zero. Resultado: **(0,259808; 0,35) m**.
 
