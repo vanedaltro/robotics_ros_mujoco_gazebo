@@ -12,6 +12,10 @@ Usaremos vetores coluna. O ângulo positivo gira do eixo +x para +y, em sentido 
 
 ## 2. Da rotação à matriz homogênea
 
+![O braço ao lado da matriz. A seta azul é a coluna do eixo x local, a roxa é a coluna do eixo y local e as projeções laranja são a coluna de posição](assets/robo-colunas.png)
+
+Leia a figura por colunas: **① x local** é (0; 1) na base, **② y local** é (−1; 0) na base, e **③ posição** é (0,30; 0,20) em metros. As duas primeiras colunas são direções, não comprimentos dos elos.
+
 Os eixos de um frame girado de θ, vistos no frame de referência, são (cos θ, sen θ) e (−sen θ, cos θ). O eixo y girado é o eixo x girado rotacionado mais 90°: (a, b) vira (−b, a). Colocar os dois eixos nas duas primeiras colunas dá a rotação. Acrescentar a origem (tₓ,tᵧ) na terceira coluna inclui a translação. O 1 em [x,y,1] faz a translação entrar na multiplicação.
 
 ```text
@@ -23,6 +27,8 @@ T(θ,t) · p = [ sen θ    cos θ   tᵧ ] [ y ] = [ x sen θ + y cos θ + tᵧ 
 Para transformar uma **direção** (um deslocamento entre dois pontos), use [dx,dy,0]: ela roda, mas não recebe translação.
 
 ## 3. Faça a conta à mão
+
+![Braço, juntas e matrizes lado a lado: A₁ é a transformação entre cotovelo e base, A₂ entre ponta e cotovelo, e o produto posiciona a ponta na base](assets/robo-composicao.png)
 
 Use a transformação de cada elo A(q,L)=R(q)·Dₓ(L). Isso quer dizer “o deslocamento de comprimento L segue o eixo que a junta já girou”. A coluna de translação é (L cos q, L sen q). Escrevemos T = A(q₁,L₁)·A(q₂,L₂). Para aplicar T ao ponto da ponta, o fator da direita age primeiro; na leitura de frames, a cadeia liga ponta → cotovelo → base.
 
