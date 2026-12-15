@@ -1,0 +1,18 @@
+<mujoco model="episodio 13: arm workload">
+  <compiler angle="radian"/>
+  <option timestep=".01" gravity="0 -9.81 0" integrator="Euler">
+    <flag eulerdamp="disable"/>
+  </option>
+  <worldbody>
+    <body name="elo">
+      <joint name="ombro" type="hinge" axis="0 0 1" damping=".02"/>
+      <!-- Barra fina: J no pivô = I no centro + m*(L/2)^2. -->
+      <inertial pos=".15 0 0" mass=".30" diaginertia=".0001 .00225 .00225"/>
+      <geom type="capsule" fromto="0 0 0 .30 0 0" size=".015" contype="0" conaffinity="0"/>
+      <site name="ponta" pos=".30 0 0"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="motor_ombro" joint="ombro" gear="1" ctrllimited="true" ctrlrange="-.60 .60"/>
+  </actuator>
+</mujoco>

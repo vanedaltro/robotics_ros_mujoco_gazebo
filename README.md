@@ -24,3 +24,4 @@ Uma série em português do Brasil sobre robótica clássica, com contas à mão
 ## Bloco 3 · Integração e robótica embarcada
 
 12. [ROS 2 e Gazebo: do sensor ao motor](episodios/12-ros2-gazebo/README.md)
+13. [ESP32: do simulador ao PWM e watchdog](episodios/13-esp32-pwm-watchdog/README.md)
