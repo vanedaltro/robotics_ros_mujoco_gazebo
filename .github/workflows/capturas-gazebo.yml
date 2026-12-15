@@ -1,0 +1,37 @@
+name: Capturas do Gazebo
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/capturas-gazebo.yml"
+      - "scripts/capturar-gazebo.py"
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    container: ros:jazzy-ros-base-noble
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Instalar Gazebo e suporte EGL em CPU
+        run: |
+          apt-get update -o Acquire::Retries=2
+          apt-get install -y --no-install-recommends -o Acquire::Retries=2 \
+            ros-jazzy-ros-gz-sim ros-jazzy-xacro libgl1-mesa-dri libegl-mesa0
+      - name: Renderizar os modelos dos episódios
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          gz sim --versions
+          python3 scripts/capturar-gazebo.py todos --saida capturas-gazebo
+      - name: Guardar PNGs renderizados
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: capturas-gazebo
+          path: capturas-gazebo/*.png
+          if-no-files-found: error
+          retention-days: 7
