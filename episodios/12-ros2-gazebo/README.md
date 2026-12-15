@@ -24,6 +24,8 @@ source /opt/ros/jazzy/setup.bash
 python3 scripts/verificar-gazebo.py 12
 ```
 
+O Controller Manager precisa receber `/robot_description` antes de carregar as interfaces. No roteiro manual, quem publica essa descrição é o `robot_state_publisher`.
+
 Ele checa o avanço de `/clock`, a publicação da junta e de esforço, e se o nó que continua rodando publica zero durante uma pausa do simulador e volta a comandar após a retomada. Não é teste de segurança de hardware.
 
 Use Ubuntu 24.04, com [ROS Jazzy instalado](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html). No Apple Silicon, confira se a VM oferece suporte gráfico caso use GUI; o servidor Gazebo roda sem GUI. Não use um venv que esconda o `rclpy` do sistema no terminal ROS. Execute os comandos sempre a partir desta pasta e carregue `source /opt/ros/jazzy/setup.bash` em cada terminal.
@@ -54,17 +56,17 @@ ros2 run ros_gz_bridge parameter_bridge \
 A notação com `[` é unidirecional, Gazebo → ROS. Não deixe duas fontes alimentarem `/clock`. Confirme que `ros2 topic echo /clock --once` mostra um valor. O plugin `gz_ros2_control` já transporta estados e esforços entre Gazebo e ROS: **não crie uma segunda bridge para as mesmas juntas**.
 
 ```sh
-# Terminal 3: criar a entidade e iniciar controladores, em ordem
+# Terminal 3: publicar a descrição antes de iniciar os controladores
+ros2 run robot_state_publisher robot_state_publisher /tmp/ep12-braco.urdf \
+  --ros-args -p use_sim_time:=true
+
+# Terminal 4: criar a entidade e iniciar os controladores, em ordem
 ros2 run ros_gz_sim create -world bancada -name braco -file /tmp/ep12-braco.urdf
 ros2 run controller_manager spawner joint_state_broadcaster -c /controller_manager
 ros2 run controller_manager spawner esforco -c /controller_manager
 ros2 control list_controllers -c /controller_manager
 ros2 topic echo /joint_states sensor_msgs/msg/JointState --once --qos-reliability best_effort
 ros2 topic info /esforco/commands -v
-
-# Terminal 4 (opcional): publicar a descrição e as transformações do braço
-ros2 run robot_state_publisher robot_state_publisher /tmp/ep12-braco.urdf \
-  --ros-args -p use_sim_time:=true
 
 # Terminal 5: nó de controle usando o relógio da simulação para avaliar timestamps
 /usr/bin/python3 ros_node.py --ros-args -p use_sim_time:=true
@@ -96,6 +98,18 @@ Os executáveis compartilham o [núcleo numérico portátil](c/nucleo.h); cada c
 
 Alimente os dois binários com `< fixture.csv`. O replay confere o controlador e o
 watchdog, não executa ROS 2, Gazebo nem hardware.
+
+## Captura do Gazebo
+
+![Modelo do braço de um elo na bancada, visto pela câmera do Gazebo](gazebo/captura.png)
+
+A imagem mostra, em repouso, a junta do ombro e o elo da bancada gerados do xacro do episódio. Ela não mostra o watchdog em ação. A câmera do **Gazebo Harmonic 8.15.0** gravou esta vista; ela não é um print da interface nem uma imagem do MuJoCo.
+
+Para reproduzir, com Jazzy e Harmonic ativos, execute na raiz do repositório:
+
+```sh
+python3 scripts/capturar-gazebo.py 12 --saida /tmp/capturas-gazebo
+```
 
 ## Captura do MuJoCo
 

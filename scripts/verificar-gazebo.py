@@ -17,10 +17,10 @@ import tempfile
 import time
 
 import rclpy
-from rclpy.qos import qos_profile_sensor_data
+from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
 from rosgraph_msgs.msg import Clock
 from sensor_msgs.msg import JointState
-from std_msgs.msg import Float64, Float64MultiArray
+from std_msgs.msg import Float64, Float64MultiArray, String
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -146,6 +146,12 @@ def watchdog(bench):
     bench.node.create_subscription(Float64MultiArray, "/esforco/commands", command,
                                    qos_profile_sensor_data)
     bench.wait(lambda: len(set(clocks)) >= 2, "relógio ROS não avançou")
+    # Jazzy recebe o URDF de /robot_description. Mantenha a última mensagem
+    # disponível quando o Controller Manager nascer dentro do Gazebo.
+    description = bench.node.create_publisher(
+        String, "/robot_description",
+        QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL))
+    description.publish(String(data=model.read_text(encoding="utf-8")))
     bench.run("ros2", "run", "ros_gz_sim", "create", "-world", "bancada",
               "-name", "braco", "-file", str(model))
     for controller in ("joint_state_broadcaster", "esforco"):

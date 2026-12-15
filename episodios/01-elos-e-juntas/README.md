@@ -6,6 +6,18 @@
 
 O mesmo braço de dois elos de 30 cm e 20 cm será usado no restante do Bloco 1. Este episódio usa poses, sem treinar políticas nem simular um controlador em MuJoCo.
 
+## Captura do Gazebo
+
+![Braço de dois elos visto pela câmera do Gazebo, na pose inicial](gazebo/captura.png)
+
+Os dois elos aparecem alinhados na pose inicial. A esfera laranja marca a ponta do braço. A câmera do **Gazebo Harmonic 8.15.0** gravou esta vista; ela não é um print da interface nem uma imagem do MuJoCo.
+
+Para reproduzir, com Jazzy e Harmonic ativos, execute na raiz do repositório:
+
+```sh
+python3 scripts/capturar-gazebo.py 01 --saida /tmp/capturas-gazebo
+```
+
 ## Captura do MuJoCo
 
 ![Braço reto e braço com cotovelo a 90 graus](assets/mujoco.png)

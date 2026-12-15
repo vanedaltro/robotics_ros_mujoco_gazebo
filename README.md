@@ -55,6 +55,8 @@ O script usa dados de referência e testes locais. Nos capítulos que fazem part
 
 ## Gazebo Harmonic e ROS 2 Jazzy
 
+Veja as capturas reais da câmera do Gazebo: [braço de dois elos no episódio 1](episodios/01-elos-e-juntas/README.md#captura-do-gazebo) e [bancada de uma junta no episódio 12](episodios/12-ros2-gazebo/README.md#captura-do-gazebo). São vistas estáticas dos modelos; os testes de integração são separados.
+
 Os episódios [1](episodios/01-elos-e-juntas/README.md#gazebo-harmonic--ros-2-jazzy) e [12](episodios/12-ros2-gazebo/README.md#integração-com-ros-2-jazzy-e-gazebo-harmonic) são os laboratórios de integração. O primeiro verifica comandos e leituras das juntas; o segundo verifica relógio simulado, estado da junta, comando de esforço e pausa/retomada.
 
 O Gazebo **8.16.0 (Harmonic)** validou os dois mundos SDF e a conversão do braço do episódio 12 de xacro/URDF para SDF. O ambiente de desenvolvimento bloqueou a descoberta de rede local. Para ver o resultado da execução integrada em Ubuntu, consulte o [teste no GitHub Actions](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/workflows/gazebo.yml). O teste é sem janela gráfica; não cobre um robô físico.
