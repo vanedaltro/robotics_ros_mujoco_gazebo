@@ -16,3 +16,4 @@ Uma série em português do Brasil sobre robótica clássica, com contas à mão
 7. [Dinâmica, gravidade e torque no braço robótico](episodios/07-dinamica-torque/README.md)
 8. [Encoders, ruído e velocidade](episodios/08-encoders-e-velocidade/README.md)
    - [Extra 8.5 · Kalman Filter e Extended Kalman Filter](episodios/08-5-kalman/README.md)
+9. [PID e anti-windup: quando o motor chega ao limite](episodios/09-pid-anti-windup/README.md)
