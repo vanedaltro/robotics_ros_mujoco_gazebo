@@ -24,6 +24,8 @@ Este Q vem de aceleração branca contínua, com densidade espectral s em rad²/
 
 ## 2. Extended Kalman Filter: quando a leitura não é uma reta
 
+![Diagrama lado a lado: H constante no KF e Jacobiana dependente da posição no EKF.](kf-e-ekf.svg)
+
 Se a leitura é um sinal/projeção, por exemplo y = sen(θ), a previsão do sensor é h(x⁻)=sen(θ⁻). A matriz H vira a **Jacobiana** de h no estado previsto: `[cos(θ⁻), 0]`. Para y = cos(θ), use `[−sen(θ⁻), 0]`. A dinâmica continua linear aqui. O EKF também pode linearizar uma dinâmica não linear: substitua F pela Jacobiana de f e avance o estado com f, não com F x.
 
 **À mão.** Com a mesma previsão θ⁻=0,30, um canal seno espera sen(0,30)≈0,2955. Se y=0,410, o resíduo é 0,1145 e H começa com cos(0,30)≈0,9553. Com R=0,01 **na unidade do canal ao quadrado**, S≈0,04733, Kθ≈0,826 e θ atualizado≈0,3945 rad. Perto de π/2, a derivada do seno vai a zero e o canal quase não informa o ângulo naquele instante; o cosseno complementa. Um EKF é local: um estado inicial muito errado pode levar a uma correção ruim.
