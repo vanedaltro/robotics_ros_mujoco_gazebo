@@ -14,3 +14,4 @@ Uma série em português do Brasil sobre robótica clássica, com contas à mão
 
 6. [Trajetórias: o caminho e o ritmo do movimento](episodios/06-trajetorias/README.md)
 7. [Dinâmica, gravidade e torque no braço robótico](episodios/07-dinamica-torque/README.md)
+8. [Encoders, ruído e velocidade](episodios/08-encoders-e-velocidade/README.md)

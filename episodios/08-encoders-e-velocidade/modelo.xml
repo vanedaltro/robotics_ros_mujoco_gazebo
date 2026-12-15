@@ -1,0 +1,17 @@
+<mujoco model="braco_2r_encoder">
+  <option gravity="0 0 -9.81"/>
+  <worldbody>
+    <body name="elo1">
+      <joint name="ombro" type="hinge" axis="0 0 1"/>
+      <geom type="capsule" fromto="0 0 0 .30 0 0" size=".015" mass=".30"/>
+      <body name="elo2" pos=".30 0 0">
+        <joint name="cotovelo" type="hinge" axis="0 0 1"/>
+        <geom type="capsule" fromto="0 0 0 .20 0 0" size=".012" mass=".20"/>
+      </body>
+    </body>
+  </worldbody>
+  <sensor>
+    <jointpos name="pos_ombro" joint="ombro"/>
+    <jointvel name="vel_ombro" joint="ombro"/>
+  </sensor>
+</mujoco>

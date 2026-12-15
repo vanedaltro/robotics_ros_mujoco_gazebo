@@ -1,0 +1,11 @@
+caso,t0_ms,c0,t1_ms,c1,delta,deg_s
+wrap_positivo,10,4095,20,2,3,26.3671875
+wrap_negativo,0,1,10,4094,-3,-26.3671875
+sem_wrap,20,2,30,6,4,35.15625
+perda_de_pacote,10,4095,30,6,7,30.76171875
+parado,0,300,10,300,0,0
+janela_40ms,0,4092,40,9,13,28.564453125
+meia_volta,0,0,10,2048,erro,erro
+tempo_repetido,10,200,10,201,erro,erro
+tempo_reverso,20,200,10,201,erro,erro
+contagem_invalida,0,0,10,4096,erro,erro
