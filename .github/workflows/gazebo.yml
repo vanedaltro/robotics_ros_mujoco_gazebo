@@ -1,0 +1,51 @@
+name: Gazebo e ROS 2
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/gazebo.yml"
+      - "scripts/verificar-gazebo.py"
+      - "episodios/01-elos-e-juntas/gazebo/**"
+      - "episodios/12-ros2-gazebo/gazebo/**"
+      - "episodios/12-ros2-gazebo/control.py"
+      - "episodios/12-ros2-gazebo/ros_node.py"
+permissions:
+  contents: read
+jobs:
+  integracao:
+    name: "Episódio ${{ matrix.episodio }} sem interface gráfica"
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base-noble
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        episodio: ["01", "12"]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Instalar Gazebo Harmonic e controladores
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            ros-jazzy-ros-gz-bridge ros-jazzy-ros-gz-sim \
+            ros-jazzy-gz-ros2-control ros-jazzy-joint-state-broadcaster \
+            ros-jazzy-effort-controllers ros-jazzy-xacro
+      - name: Executar teste de integração
+        env:
+          CAPITULO: ${{ matrix.episodio }}
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          gz sim --versions
+          python3 scripts/verificar-gazebo.py "$CAPITULO" --logs /tmp/gazebo-logs
+      - name: Mostrar logs se houver falha
+        if: failure()
+        run: |
+          for arquivo in /tmp/gazebo-logs/*.log; do
+            [ -f "$arquivo" ] || continue
+            echo "---- $arquivo"
+            tail -80 "$arquivo"
+          done
