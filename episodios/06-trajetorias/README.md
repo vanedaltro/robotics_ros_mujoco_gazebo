@@ -10,9 +10,13 @@ python3 testar.py
 go run go/main.go
 rustc --edition=2021 rust/main.rs -o /tmp/traj2r
 /tmp/traj2r
+cc -std=c17 -Wall -Wextra c/main.c -lm -o /tmp/robotica-c && /tmp/robotica-c
+c++ -std=c++20 -Wall -Wextra cpp/main.cpp -o /tmp/robotica-cpp && /tmp/robotica-cpp
 ```
 
-Python calcula referências em juntas, reta em XY via IK e duração mínima para o segmento de juntas. Go e Rust implementam e conferem os mesmos perfis cúbico e quíntico por meio de perfis.csv. O código Python usa a biblioteca padrão (Python 3.10+).
+Os exemplos em C e C++ usam o mesmo núcleo numérico em `c/core.h` e têm leitores de CSV próprios.
+
+Python calcula referências em juntas, reta em XY via IK e duração mínima para o segmento de juntas. Go, Rust, C e C++ implementam e conferem os mesmos perfis cúbico e quíntico por meio de perfis.csv. O código Python usa a biblioteca padrão (Python 3.10+).
 
 ## Checagem geométrica no MuJoCo
 

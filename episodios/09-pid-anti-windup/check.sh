@@ -10,5 +10,7 @@ rustc rust/main.rs -o "$tmp/rust-bin"
 "$tmp/rust-bin" > "$tmp/rust"
 cc -std=c99 -Wall -Wextra -Werror c/main.c -o "$tmp/c-bin" -lm
 "$tmp/c-bin" > "$tmp/c"
-for lang in go rust c; do diff -u "$tmp/python" "$tmp/$lang"; done
+c++ -std=c++20 -Wall -Wextra -Werror -pedantic cpp/main.cpp -o "$tmp/cpp-bin"
+"$tmp/cpp-bin" > "$tmp/cpp"
+for lang in go rust c cpp; do diff -u "$tmp/python" "$tmp/$lang"; done
 cat "$tmp/python"

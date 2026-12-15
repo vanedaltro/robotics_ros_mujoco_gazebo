@@ -21,3 +21,23 @@ O script usa `go` e `rustc` no PATH; para sobrescrever, use `GO=...`, `RUSTC=...
 Em Jazzy + Harmonic, configure a mesma geometria, inércia, massa, gravidade no plano e amortecimento. Exponha esforço com `gz_ros2_control`, e não um servo interno por posição. Limite o torque e faça a leitura do `JointState` com timestamps da simulação. Aplique cada candidato à mesma comparação entre controladores, use o mesmo relógio e injete a mesma mudança de velocidade (ou use um impulso físico calibrado). Registre atrasos entre aquisição e comando e contabilize prazos perdidos antes de falar em tempo real. Em uma bancada real, estime atraso, atrito e parada a partir da planta medida, com proteções independentes. O trecho de Gazebo é um roteiro, não um teste executado. Não há validação para uso em hardware.
 
 [Documentação oficial do gz_ros2_control](https://control.ros.org/jazzy/doc/gz_ros2_control/doc/index.html)
+
+### Núcleo portátil em C e C++20
+
+Além dos exemplos em Python, Go e Rust, compare a mesma lógica com [C](c/main.c)
+e [C++20](cpp/main.cpp). Na pasta do episódio, use os compiladores padrão:
+
+```sh
+cc -std=c11 -Wall -Wextra -Werror -pedantic c/main.c -lm -o /tmp/robotica-c
+c++ -std=c++20 -Wall -Wextra -Werror -pedantic cpp/main.cpp -o /tmp/robotica-cpp
+```
+
+Para executar as verificações portáteis sem abrir simuladores, rode:
+
+```sh
+PORTABLE_ONLY=1 ./check.sh
+```
+
+Os executáveis compartilham o [núcleo numérico portátil](c/nucleo.h); cada compilador compila esse código nativamente.
+
+Após compilar, execute `/tmp/robotica-c` ou `/tmp/robotica-cpp` sem argumentos.

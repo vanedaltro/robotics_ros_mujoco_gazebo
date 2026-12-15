@@ -35,3 +35,21 @@ O script de conferência executa cinco testes e compara as saídas de Python 3.1
     python3 gerar_figuras.py
 
 O render das figuras requer DejaVu Sans. O teste MuJoCo é sem interface gráfica. O ambiente Gymnasium usa a dinâmica analítica; não envolve treino. Para Gazebo + ROS 2, veja o roteiro de tópicos e simulação no [episódio 9](../09-pid-anti-windup/gazebo-ros2.md): mantenha uma única fonte de torque, ajuste o centro de massa e a inércia no SDF e use tempo simulado. Não executei essa integração nem testei hardware neste capítulo.
+
+### Núcleo portátil em C e C++20
+
+Além dos exemplos em Python, Go e Rust, compare a mesma lógica com [C](c/main.c)
+e [C++20](cpp/main.cpp). Na pasta do episódio, use os compiladores padrão:
+
+```sh
+cc -std=c11 -Wall -Wextra -Werror -pedantic c/main.c -lm -o /tmp/robotica-c
+c++ -std=c++20 -Wall -Wextra -Werror -pedantic cpp/main.cpp -o /tmp/robotica-cpp
+```
+
+Para executar as verificações portáteis sem abrir simuladores, rode:
+
+```sh
+PORTABLE_ONLY=1 ./check.sh
+```
+
+Após compilar, execute `/tmp/robotica-c` ou `/tmp/robotica-cpp` sem argumentos.

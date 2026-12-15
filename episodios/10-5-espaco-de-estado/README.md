@@ -29,3 +29,23 @@ A linha comparada pelo script inclui ângulo de cada braço no primeiro passo (g
 Em ROS 2 Jazzy com Gazebo Harmonic, modele um elo com as mesmas propriedades de massa, inércia, amortecimento, pivô e gravidade; nomeie a junta `ombro`. Use uma interface de **esforço** com limite ±0,60 N·m, não uma interface de posição com servo embutido. Passe a posição e a velocidade inicial da junta separadamente para os dois ensaios, aplique 0,44145 N·m e registre posição/velocidade com os timestamps de simulação a partir do primeiro passo. Confira os sinais da gravidade e do eixo antes de comparar as curvas. Para o modo encoder, descarte a velocidade observada, não a velocidade interna da planta. Use o passo efetivamente observado e a integração do motor escolhido: não espere igualdade numérica passo a passo com outro motor de física. [Documentação do gz_ros2_control](https://control.ros.org/jazzy/doc/gz_ros2_control/doc/index.html).
 
 Esse roteiro **não foi executado** no Gazebo. Nenhum teste em braço físico.
+
+### Núcleo portátil em C e C++20
+
+Além dos exemplos em Python, Go e Rust, compare a mesma lógica com [C](c/main.c)
+e [C++20](cpp/main.cpp). Na pasta do episódio, use os compiladores padrão:
+
+```sh
+cc -std=c11 -Wall -Wextra -Werror -pedantic c/main.c -lm -o /tmp/robotica-c
+c++ -std=c++20 -Wall -Wextra -Werror -pedantic cpp/main.cpp -o /tmp/robotica-cpp
+```
+
+Para executar as verificações portáteis sem abrir simuladores, rode:
+
+```sh
+PORTABLE_ONLY=1 ./check.sh
+```
+
+Os executáveis compartilham o [núcleo numérico portátil](c/nucleo.h); cada compilador compila esse código nativamente.
+
+Após compilar, execute `/tmp/robotica-c` ou `/tmp/robotica-cpp` sem argumentos.

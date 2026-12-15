@@ -6,13 +6,13 @@
 
 ## Laboratório no computador (validado)
 
-Requer Python 3.10+ para o replay, compilador C11, Go e Rust. O teste básico não instala bibliotecas.
+Requer Python 3.10+ para o replay, compiladores C11 e C++17, Go e Rust. O teste básico não instala bibliotecas.
 
 ```sh
 bash check.sh
 ```
 
-O C do replay e o firmware usam o mesmo `firmware/main/control.h`. Go e Rust são replays independentes; não são binários para ESP32. A validação compara CSV completo em quatro linguagens e testa os limites no Python. A visualização pode ser recriada com Pillow e fontes DejaVu no Linux:
+O C do replay e o firmware usam o mesmo `firmware/main/control.h`. Go, Rust e C++ são replays independentes; não são binários para ESP32. A validação compara CSV completo em cinco linguagens e testa os limites no Python. A visualização pode ser recriada com Pillow e fontes DejaVu no Linux:
 
 ```sh
 python3 -m venv .venv

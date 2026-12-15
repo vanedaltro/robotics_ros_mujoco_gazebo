@@ -55,3 +55,17 @@ Olhe o braço de cima para ver o plano XY e repita com zero e menos π/2. A bola
 - Gazebo/ROS 2: modelos, bridge e roteiro incluídos. Execução integrada ainda não verificada; não há benchmark ou comparação executada entre os dois simuladores.
 
 Referências: [Modern Robotics: graus de liberdade](https://modernrobotics.northwestern.edu/nu-gm-book-resource/2-2-degrees-of-freedom-of-a-robot/), [referência de MJCF](https://mujoco.readthedocs.io/en/stable/XMLreference.html), [API Gymnasium](https://gymnasium.farama.org/api/env/) e [ponte ros_gz_bridge](https://docs.ros.org/en/jazzy/p/ros_gz_bridge/).
+
+
+## Experimente em C e C++
+
+A partir da pasta deste episódio, compare projeção trigonométrica dos elos em cinco poses. As duas versões usam o mesmo cabeçalho com as equações (`geometria.h`) e os mesmos casos de referência; cada uma tem um programa executável próprio.
+
+```sh
+cc -std=c11 -Wall -Wextra -Werror -pedantic c/main.c -lm -o /tmp/robo-01-c
+/tmp/robo-01-c
+c++ -std=c++17 -Wall -Wextra -Werror -pedantic cpp/main.cpp -o /tmp/robo-01-cpp
+/tmp/robo-01-cpp
+```
+
+Estes exemplos não precisam de MuJoCo ou Gazebo. A simulação, quando disponível no episódio, é um teste separado.

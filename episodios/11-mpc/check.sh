@@ -19,6 +19,12 @@ PYTHON_CODE
 "$T/rust" > "$T/rs.out"
 diff -u "$T/ref" "$T/go.out"
 diff -u "$T/ref" "$T/rs.out"
-"$PY" lab_mujoco.py --repeat 2
-"$PY" lab_gymnasium.py
-echo 'Python, Go e Rust: plano inicial, replanejamento e contagens conferidos.'
+"${CC:-cc}" -std=c11 -Wall -Wextra -Werror -pedantic c/main.c -lm -o "$T/c-bin"
+"${CXX:-c++}" -std=c++20 -Wall -Wextra -Werror -pedantic cpp/main.cpp -o "$T/cpp-bin"
+"$T/c-bin" > "$T/c.out"
+"$T/cpp-bin" > "$T/cpp.out"
+diff -u "$T/ref" "$T/c.out"
+diff -u "$T/ref" "$T/cpp.out"
+if [ "${PORTABLE_ONLY:-0}" != 1 ]; then "$PY" lab_mujoco.py --repeat 2; fi
+if [ "${PORTABLE_ONLY:-0}" != 1 ]; then "$PY" lab_gymnasium.py; fi
+echo 'Python, Go, Rust, C e C++: plano inicial, replanejamento e contagens conferidos.'

@@ -2,7 +2,7 @@
 
 [Artigo, diagramas e GIF](artigo.md) · [Texto do post](post-linkedin.md)
 
-## Rode os mesmos dez casos em três linguagens
+## Rode os mesmos dez casos em cinco linguagens
 
 Na pasta do episódio:
 
@@ -11,7 +11,11 @@ python3 testar.py
 go run go/main.go
 rustc rust/main.rs -o /tmp/robotica-ep8
 /tmp/robotica-ep8
+cc -std=c17 -Wall -Wextra c/main.c -lm -o /tmp/robotica-c && /tmp/robotica-c
+c++ -std=c++20 -Wall -Wextra cpp/main.cpp -o /tmp/robotica-cpp && /tmp/robotica-cpp
 ```
+
+Os exemplos em C e C++ usam o mesmo núcleo numérico em `c/core.h` e têm leitores de CSV próprios.
 
 ## Laboratório com sensores simulados
 

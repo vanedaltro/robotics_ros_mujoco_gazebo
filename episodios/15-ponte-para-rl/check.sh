@@ -7,4 +7,5 @@ trap 'rm -rf "$build"' EXIT
 go build -o "$build/go" portavel/main.go
 rustc -D warnings portavel/main.rs -o "$build/rust"
 cc -std=c11 -Wall -Wextra -Werror portavel/main.c -lm -o "$build/c"
-"${PYTHON:-python}" replay.py "$build/go" "$build/rust" "$build/c"
+c++ -std=c++17 -Wall -Wextra -Werror -pedantic portavel/main.cpp -o "$build/cpp"
+"${PYTHON:-python}" replay.py "$build/go" "$build/rust" "$build/c" "$build/cpp"

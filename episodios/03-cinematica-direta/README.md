@@ -39,3 +39,17 @@ python assets/gerar_dh_3d.py
 O script usa as fontes DejaVu Sans regular e bold. O GIF dura 8,4 s e mostra cinemática analítica, sem renderização de um simulador.
 
 O segundo gerador projeta os quatro passos do DH clássico em 3D e destaca as células da matriz em cada etapa.
+
+
+## Experimente em C e C++
+
+A partir da pasta deste episódio, compare cinemática direta com matrizes 4×4 e um caso Denavit–Hartenberg com torção fora do plano. As duas versões usam o mesmo cabeçalho com as equações (`geometria.h`) e os mesmos casos de referência; cada uma tem um programa executável próprio.
+
+```sh
+cc -std=c11 -Wall -Wextra -Werror -pedantic c/main.c -lm -o /tmp/robo-03-c
+/tmp/robo-03-c
+c++ -std=c++17 -Wall -Wextra -Werror -pedantic cpp/main.cpp -o /tmp/robo-03-cpp
+/tmp/robo-03-cpp
+```
+
+Estes exemplos não precisam de MuJoCo ou Gazebo. A simulação, quando disponível no episódio, é um teste separado.

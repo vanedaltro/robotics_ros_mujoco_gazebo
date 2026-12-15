@@ -12,6 +12,10 @@ RUST=${RUSTC:-rustc}
 "$GO" run go/main.go < fixture.csv > "$T/go.out"
 "$RUST" --edition=2021 -O rust/main.rs -o "$T/rust"
 "$T/rust" < fixture.csv > "$T/rs.out"
-for out in py go rs; do diff -u expected.csv "$T/$out.out"; done
-"$PY" lab_mujoco.py --csv "$T/traco.csv"
-echo 'Python, Go e Rust: 10 linhas verificadas no replay.'
+"${CC:-cc}" -std=c11 -Wall -Wextra -Werror -pedantic c/main.c -lm -o "$T/c-bin"
+"${CXX:-c++}" -std=c++20 -Wall -Wextra -Werror -pedantic cpp/main.cpp -o "$T/cpp-bin"
+"$T/c-bin" < fixture.csv > "$T/c.out"
+"$T/cpp-bin" < fixture.csv > "$T/cpp.out"
+for out in py go rs c cpp; do diff -u expected.csv "$T/$out.out"; done
+if [ "${PORTABLE_ONLY:-0}" != 1 ]; then "$PY" lab_mujoco.py --csv "$T/traco.csv"; fi
+echo 'Python, Go, Rust, C e C++: 10 linhas verificadas no replay.'

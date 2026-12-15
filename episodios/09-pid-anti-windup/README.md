@@ -9,16 +9,17 @@ O braço parte de −30° e deve parar na horizontal. Dois controladores com os 
 
 ## Rodar
 
-Python, Go, Rust e C, sem bibliotecas externas para o modelo analítico:
+Python, Go, Rust, C e C++, sem bibliotecas externas para o modelo analítico:
 
     python3 pid.py
     python3 -m unittest -v
     go run go/main.go
     rustc rust/main.rs -o /tmp/pid-rust && /tmp/pid-rust
     cc -std=c99 -Wall -Wextra -Werror c/main.c -o /tmp/pid-c -lm && /tmp/pid-c
+    c++ -std=c++20 -Wall -Wextra cpp/main.cpp -o /tmp/pid-cpp && /tmp/pid-cpp
     sh check.sh
 
-O script roda cinco testes e compara as saídas das quatro linguagens. A saída tem, nesta ordem, modo, ultrapassagem em graus, tempo de acomodação em segundos, número de intervalos saturados e torque final em N·m:
+O script roda cinco testes e compara as saídas das cinco linguagens. A saída tem, nesta ordem, modo, ultrapassagem em graus, tempo de acomodação em segundos, número de intervalos saturados e torque final em N·m:
 
     pid 7.532136 1.12 14 0.441450
     anti-windup 3.161805 0.83 7 0.441450

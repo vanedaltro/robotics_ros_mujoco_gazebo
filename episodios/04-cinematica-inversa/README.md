@@ -37,3 +37,17 @@ python assets/animar_alcance.py
 
 As figuras usam as fontes DejaVu Sans. O GIF é um desenho da cinemática; os dois painéis mantêm ramos diferentes da mesma trajetória de alvo.
 O GIF de alcance usa o mesmo solucionador para conferir a contagem em cada quadro.
+
+
+## Experimente em C e C++
+
+A partir da pasta deste episódio, compare as duas soluções da cinemática inversa, os limites de alcance e a verificação pela cinemática direta. As duas versões usam o mesmo cabeçalho com as equações (`geometria.h`) e os mesmos casos de referência; cada uma tem um programa executável próprio.
+
+```sh
+cc -std=c11 -Wall -Wextra -Werror -pedantic c/main.c -lm -o /tmp/robo-04-c
+/tmp/robo-04-c
+c++ -std=c++17 -Wall -Wextra -Werror -pedantic cpp/main.cpp -o /tmp/robo-04-cpp
+/tmp/robo-04-cpp
+```
+
+Estes exemplos não precisam de MuJoCo ou Gazebo. A simulação, quando disponível no episódio, é um teste separado.

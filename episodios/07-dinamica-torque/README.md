@@ -10,9 +10,13 @@ python3 testar.py
 go run go/main.go
 rustc --edition=2021 rust/main.rs -o /tmp/din2r
 /tmp/din2r
+cc -std=c17 -Wall -Wextra c/main.c -lm -o /tmp/robotica-c && /tmp/robotica-c
+c++ -std=c++20 -Wall -Wextra cpp/main.cpp -o /tmp/robotica-cpp && /tmp/robotica-cpp
 ```
 
-Python (3.10+), Go e Rust conferem os mesmos seis casos de casos.csv. Python também avalia a trajetória quíntica do episódio anterior. Ângulos em radianos e torque em N·m nas funções; o CSV dá os ângulos iniciais em graus.
+Os exemplos em C e C++ usam o mesmo núcleo numérico em `c/core.h` e têm leitores de CSV próprios.
+
+Python (3.10+), Go, Rust, C e C++ conferem os mesmos seis casos de casos.csv. Python também avalia a trajetória quíntica do episódio anterior. Ângulos em radianos e torque em N·m nas funções; o CSV dá os ângulos iniciais em graus.
 
 ## Conferir com MuJoCo
 

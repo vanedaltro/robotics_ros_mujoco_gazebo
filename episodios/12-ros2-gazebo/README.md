@@ -68,3 +68,24 @@ O braço não tem apoio de chão, e pode cair no simulador antes de a malha inic
 **Limites importantes:** a entrada `Float64MultiArray` do controlador de esforço **não tem timestamp**. O watchdog deste exemplo só funciona enquanto **o processo Python continua executando e o comando chega ao consumidor**. Não há promessa de torque zero se o processo cair ou se o canal de comandos falhar. Em simulação, desative o controlador para parar experimentos (`ros2 control set_controller_state esforco inactive` com o manager padrão). Num braço físico, cortar torque pode causar queda; precisa de intertravamento, parada avaliada para a mecânica e watchdog independente junto ao acionamento. Não levar este código diretamente ao hardware.
 
 Referências: [gz_ros2_control](https://control.ros.org/jazzy/doc/gz_ros2_control/doc/index.html), [controlador de esforço](https://control.ros.org/jazzy/doc/ros2_controllers/effort_controllers/doc/userdoc.html), [bridge ROS/Gazebo](https://gazebosim.org/docs/harmonic/ros2_integration/).
+
+### Núcleo portátil em C e C++20
+
+Além dos exemplos em Python, Go e Rust, compare a mesma lógica com [C](c/main.c)
+e [C++20](cpp/main.cpp). Na pasta do episódio, use os compiladores padrão:
+
+```sh
+cc -std=c11 -Wall -Wextra -Werror -pedantic c/main.c -lm -o /tmp/robotica-c
+c++ -std=c++20 -Wall -Wextra -Werror -pedantic cpp/main.cpp -o /tmp/robotica-cpp
+```
+
+Para executar as verificações portáteis sem abrir simuladores, rode:
+
+```sh
+PORTABLE_ONLY=1 ./check.sh
+```
+
+Os executáveis compartilham o [núcleo numérico portátil](c/nucleo.h); cada compilador compila esse código nativamente.
+
+Alimente os dois binários com `< fixture.csv`. O replay confere o controlador e o
+watchdog, não executa ROS 2, Gazebo nem hardware.

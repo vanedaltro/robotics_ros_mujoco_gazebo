@@ -13,4 +13,4 @@ for pathname in argv[2:]:
             assert a[key]==b[key], (pathname,key,a,b)
         for key in ("rmse_deg","late_error_deg","sat_pct"):
             assert isclose(float(a[key]),float(b[key]),abs_tol=2e-8,rel_tol=0), (pathname,key,a,b)
-print("224 resultados no mesmo fixture: Python, C, Go e Rust conferem (tolerância 2e−8).")
+print(f"{len(expected)} resultados no mesmo fixture: {len(argv) - 2} saídas conferidas contra Python (tolerância 2e−8).")

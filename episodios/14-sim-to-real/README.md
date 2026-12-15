@@ -4,15 +4,15 @@
 
 ![Braços simulados comparando mundo ideal e cenário reservado perturbado.](figuras/sim-to-real.gif)
 
-## Teste rápido em quatro linguagens
+## Teste rápido em cinco linguagens
 
-Em um ambiente com Python 3.10+, Go, Rust e um compilador C11:
+Em um ambiente com Python 3.10+, Go, Rust e compiladores C11 e C++17:
 
 ```sh
 bash check.sh
 ```
 
-São seis testes unitários e **224 resultados pareados** (112 plantas × 2 controladores) em Python, C, Go e Rust. O verificador aceita diferença absoluta de até 2e-8 nas métricas impressas. Go, Rust e C reproduzem a física didática; não instalam Gymnasium nem controlam hardware. O CSV gerado pelo laboratório é a entrada comum, não uma interface de ingestão de dados externos.
+São seis testes unitários e **224 resultados pareados** (112 plantas × 2 controladores) em Python, C, C++, Go e Rust. O verificador aceita diferença absoluta de até 2e-8 nas métricas impressas. Go, Rust, C e C++ reproduzem a física didática; não instalam Gymnasium nem controlam hardware. O CSV gerado pelo laboratório é a entrada comum, não uma interface de ingestão de dados externos.
 
 ## Regenerar e cruzar com uma segunda simulação
 

@@ -1,6 +1,55 @@
 # Robótica do Zero: do papel ao robô
 
-Uma série em português do Brasil sobre robótica clássica, com contas à mão, Python e simulação. Go e Rust conferem os mesmos casos de referência.
+Uma série em português do Brasil sobre robótica clássica, com contas à mão, diagramas, animações e laboratórios. Começamos com o mesmo braço de dois elos e terminamos transformando um problema de controle em um ambiente de Reinforcement Learning.
+
+## O que você vai aprender
+
+```mermaid
+flowchart TD
+  subgraph G["Bloco 1 · Onde está a ponta?"]
+    E01["01 · Elos, juntas e trigonometria"] --> E02["02 · Frames e matrizes"]
+    E02 --> E03["03 · Cinemática direta e Denavit–Hartenberg"]
+    E03 --> E04["04 · Cinemática inversa e alcance"]
+    E04 --> E05["05 · Jacobiano e singularidades"]
+  end
+  subgraph C["Bloco 2 · Como fazer o braço se mover?"]
+    E06["06 · Trajetórias"] --> E07["07 · Dinâmica e torque"]
+    E07 --> E08["08 · Encoders, ruído e velocidade"]
+    E08 --> E09["09 · PID e anti-windup"]
+    E08 -.-> E085["Extra 08.5 · Kalman e EKF"]
+    E085 -.-> E09
+    E09 --> E10["10 · Feedforward de gravidade"]
+    E10 --> E105["Extra 10.5 · Espaço de estado"]
+    E105 --> E11["11 · MPC"]
+  end
+  subgraph I["Bloco 3 · Como integrar e validar?"]
+    E12["12 · ROS 2 e Gazebo"] --> E13["13 · ESP32, PWM e watchdog"]
+    E13 --> E14["14 · Sim-to-Real"]
+    E14 --> E15["15 · Gymnasium e ponte para RL"]
+  end
+  E05 --> E06
+  E11 --> E12
+```
+
+## Código nas cinco linguagens
+
+Os **15 episódios e os dois extras** têm exemplos executáveis em **Python, Go, Rust, C e C++**. Abra o README do episódio para ver o exercício, as entradas de teste e como rodar cada versão. Os exemplos comparam o cálculo ou a lógica central; nem toda versão é uma integração com simulador ou hardware.
+
+- **Python:** cálculos, testes e integração com MuJoCo/Gymnasium nos capítulos que os usam.
+- **Go e Rust:** cálculos e replays dos casos de referência.
+- **C e C++:** cálculos e replays nativos, sem bindings de Python. O firmware do episódio 13 é em C; o exemplo em C++ roda no computador, não no ESP32.
+- **ROS 2/Gazebo:** veja o roteiro do episódio 12. O replay offline não é um teste ao vivo de DDS ou dos nós ROS 2.
+
+Para rodar as verificações no Linux ou macOS, use Python 3, Go, Rust, compiladores compatíveis com C17 e C++20:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r episodios/15-ponte-para-rl/requirements.txt
+bash scripts/verificar-linguagens.sh
+```
+
+O script usa dados de referência e testes locais. Nos capítulos que fazem parte desse teste de simulação, ele roda MuJoCo/Gymnasium via Python. Não exige ESP32, ROS 2 ou Gazebo rodando e não treina uma política de RL.
 
 ## Bloco 1 · Geometria
 
