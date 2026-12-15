@@ -69,6 +69,18 @@ São médias dos RMSEs de três sementes (7, 19, 37). **Nesse ensaio**, a janela
 
 **O que foi verificado:** dez casos compartilhados em Python, Go e Rust, continuidade do ângulo em Python, verificador do ambiente Gymnasium e leituras do simulador MuJoCo. Não testei um encoder físico, ESP32 ou Gazebo/ROS 2 neste episódio. Para Gazebo ou para o ESP32, reutilize o CSV como contrato e só compare depois de alinhar unidades, zero e timestamps de aquisição.
 
+### Onde modelar as incertezas do sensor
+
+```text
+Ângulo ideal → viés + ruído → quantização circular → atraso ou perda → estimador
+```
+
+- **Viés** é um erro de zero: por exemplo, +0,5° em todas as leituras. **Ruído** varia de amostra para amostra. **Quantização** converte o ângulo em contagens inteiras. **Atraso** conserva a leitura, mas muda o instante de entrega; **perda** remove a leitura. Mantenha o timestamp da aquisição separado do timestamp de chegada.
+- **MuJoCo + Python.** Use `jointpos` como fonte ideal e aplique o modelo na observação, sem alterar o estado da física. No MuJoCo 4.1, o atributo XML `noise` guarda informação para o seu código e não injeta ruído sozinho. [Histórico oficial: remoção do ruído nativo](https://mujoco.readthedocs.io/en/4.1.0/changelog.html#version-3-1-4-april-10th-2024).
+- **Gazebo Harmonic + ROS 2.** Leve as posições de junta do sistema `JointStatePublisher` por uma bridge configurada para `sensor_msgs/msg/JointState`. Um nó Python aplica o mesmo encoder virtual e publica contagem e timestamp de aquisição em outro tópico. O controlador lê só esse segundo tópico; guarde o ideal apenas para medir erro. [Exemplo oficial da bridge para estados das juntas](https://gazebosim.org/docs/harmonic/ros2_interop/). Esse caminho foi documentado, não executado aqui.
+
+O laboratório injeta **ruído, quantização e perdas**. Viés e atraso aparecem como extensões propostas, não como resultados medidos.
+
 ## Extra sugerido: Kalman antes do PID, sem renumerar a série
 
 Eu faria um **8.5** curto: estado x = [posição, velocidade]ᵀ, medição de posição, previsão com o Δt real e correção quando chega uma amostra. Compare com a diferença simples e com a janela de quatro intervalos usando os **mesmos** dados. Em falha de leitura, o filtro só prevê e sua incerteza cresce quando o modelo inclui ruído de processo. Corrija o *wrap* antes do filtro linear ou trate o resíduo como circular. Kalman não resolve voltas ambíguas por si só; se o modelo ou o ruído estiverem mal ajustados, ele pode atrasar ou errar.
