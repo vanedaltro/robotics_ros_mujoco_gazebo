@@ -15,9 +15,16 @@ bash check.sh
 
 O replay em Python, Go e Rust recebe CSV **sem cabeçalho**, com cinco colunas: instante local monotônico (ms), tempo ROS (ms), timestamp da origem (ms, ou vazio para nenhum pacote), posição em radianos, velocidade em rad/s. O fixture inclui amostra fora de ordem, vencimento e regressão do relógio. O watchdog do replay e o do nó ROS compartilham a mesma semântica; as portas Go e Rust só reproduzem o contrato offline, não são nós DDS. `lab_mujoco.py` roda três variantes da interrupção; `gerar_figuras.py` recria as imagens em Linux com Pillow e fontes DejaVu.
 
-## Integração com ROS 2 Jazzy e Gazebo Harmonic (roteiro não executado de ponta a ponta nesta máquina)
+## Integração com ROS 2 Jazzy e Gazebo Harmonic
 
-O xacro foi expandido separadamente e as referências ao YAML e à junta conferem. O plug-in e os nós ROS não foram executados aqui.
+O xacro foi expandido, a referência ao YAML conferida, e o Gazebo validou tanto a bancada quanto o modelo convertido para SDF. O teste ao vivo tem resultado separado no [GitHub Actions](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/workflows/gazebo.yml). Para repetir o teste sem janela em uma instalação Jazzy/Harmonic, execute **na raiz do repositório**:
+
+```sh
+source /opt/ros/jazzy/setup.bash
+python3 scripts/verificar-gazebo.py 12
+```
+
+Ele checa o avanço de `/clock`, a publicação da junta e de esforço, e se o nó que continua rodando publica zero durante uma pausa do simulador e volta a comandar após a retomada. Não é teste de segurança de hardware.
 
 Use Ubuntu 24.04, com [ROS Jazzy instalado](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html). No Apple Silicon, confira se a VM oferece suporte gráfico caso use GUI; o servidor Gazebo roda sem GUI. Não use um venv que esconda o `rclpy` do sistema no terminal ROS. Execute os comandos sempre a partir desta pasta e carregue `source /opt/ros/jazzy/setup.bash` em cada terminal.
 

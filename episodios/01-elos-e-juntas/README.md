@@ -37,6 +37,16 @@ No Windows, o comando de ativação do ambiente é diferente. Os verificadores G
 
 ### Gazebo Harmonic + ROS 2 Jazzy
 
+O teste automatizado usa a ponte para mandar ângulos ao Gazebo e ler de volta as duas juntas. A ponta é calculada a partir dessas leituras, não medida separadamente. Com Jazzy + Harmonic ativos, execute **na raiz do repositório**:
+
+```sh
+source /opt/ros/jazzy/setup.bash
+python3 scripts/verificar-gazebo.py 01
+```
+
+Consulte o [resultado no GitHub Actions](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/workflows/gazebo.yml) para a validação ao vivo.
+
+
 Use [a instalação oficial do par Jazzy/Harmonic](https://gazebosim.org/docs/harmonic/ros_installation/) em Ubuntu 24.04, incluindo `ros_gz_bridge`. Em três terminais abertos neste diretório:
 
 ```bash
@@ -64,7 +74,7 @@ Olhe o braço de cima para ver o plano XY e repita com zero e menos π/2. A bola
 
 - MuJoCo 4.1.0 + Gymnasium 1.4.0: 5/5 posições conferidas a partir do site `ponta`, erro euclidiano máximo **5,551 × 10⁻¹⁷ m** frente à tabela. O verificador de API do Gymnasium também passou. É erro numérico de geometria, não precisão de posicionamento de um braço real.
 - Python 3.12, Go 1.25.4 e Rust 1.92.0: todos os verificadores passaram as 5 poses do mesmo CSV.
-- Gazebo/ROS 2: modelos, bridge e roteiro incluídos. Execução integrada ainda não verificada; não há benchmark ou comparação executada entre os dois simuladores.
+- Gazebo/ROS 2: modelos, bridge e roteiro incluídos. O SDF foi validado com `gz sdf -k`; o teste ao vivo tem resultado separado no GitHub Actions. Não é um benchmark entre simuladores.
 
 Referências: [Modern Robotics: graus de liberdade](https://modernrobotics.northwestern.edu/nu-gm-book-resource/2-2-degrees-of-freedom-of-a-robot/), [referência de MJCF](https://mujoco.readthedocs.io/en/stable/XMLreference.html), [API Gymnasium](https://gymnasium.farama.org/api/env/) e [ponte ros_gz_bridge](https://docs.ros.org/en/jazzy/p/ros_gz_bridge/).
 

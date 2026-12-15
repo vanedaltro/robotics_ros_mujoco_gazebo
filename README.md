@@ -53,6 +53,12 @@ Os READMEs dos 15 episódios e do extra 10.5 incluem imagens geradas pelo própr
 
 O script usa dados de referência e testes locais. Nos capítulos que fazem parte desse teste de simulação, ele roda MuJoCo/Gymnasium via Python. Não exige ESP32, ROS 2 ou Gazebo rodando e não treina uma política de RL.
 
+## Gazebo Harmonic e ROS 2 Jazzy
+
+Os episódios [1](episodios/01-elos-e-juntas/README.md#gazebo-harmonic--ros-2-jazzy) e [12](episodios/12-ros2-gazebo/README.md#integração-com-ros-2-jazzy-e-gazebo-harmonic) são os laboratórios de integração. O primeiro verifica comandos e leituras das juntas; o segundo verifica relógio simulado, estado da junta, comando de esforço e pausa/retomada.
+
+O Gazebo **8.16.0 (Harmonic)** validou os dois mundos SDF e a conversão do braço do episódio 12 de xacro/URDF para SDF. O ambiente de desenvolvimento bloqueou a descoberta de rede local. Para ver o resultado da execução integrada em Ubuntu, consulte o [teste no GitHub Actions](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/workflows/gazebo.yml). O teste é sem janela gráfica; não cobre um robô físico.
+
 ## Bloco 1 · Geometria
 
 1. [Elos, juntas e graus de liberdade: onde está a ponta do braço?](episodios/01-elos-e-juntas/README.md)
