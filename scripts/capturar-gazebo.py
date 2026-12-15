@@ -8,6 +8,7 @@ import argparse
 import os
 from pathlib import Path
 import shutil
+import signal
 import struct
 import subprocess
 import tempfile
@@ -83,7 +84,8 @@ def document(episode, temp):
           <static>true</static><pose>0.19 -0.32 0.79  0 1.16 1.52</pose>
           <link name="corpo">
             <sensor name="vista_readme" type="camera">
-              <always_on>true</always_on><update_rate>20</update_rate>
+              <always_on>true</always_on><update_rate>10</update_rate>
+              <topic>/captura_readme</topic>
               <camera>
                 <horizontal_fov>0.92</horizontal_fov>
                 <image><width>840</width><height>500</height><format>R8G8B8</format></image>
@@ -103,11 +105,21 @@ def capture(episode, output):
     with tempfile.TemporaryDirectory(prefix="captura-gazebo-") as path:
         sdf, frames = document(episode, Path(path))
         command("gz", "sdf", "-k", str(sdf), timeout=30)
-        command("gz", "sim", "-s", "-r", "--headless-rendering", "--iterations", "700",
-                str(sdf), timeout=90, env={
-                    **os.environ, "LIBGL_ALWAYS_SOFTWARE": os.environ.get("LIBGL_ALWAYS_SOFTWARE", "1"),
-                    "GZ_PARTITION": f"captura-gazebo-{os.getpid()}",
-                })
+        env = {**os.environ, "LIBGL_ALWAYS_SOFTWARE": os.environ.get("LIBGL_ALWAYS_SOFTWARE", "1"),
+               "GZ_PARTITION": f"captura-gazebo-{os.getpid()}-{episode}"}
+        # Gazebo só agenda alguns sensores quando há um consumidor. A saída
+        # é descartada; o PNG vem diretamente do recurso save da câmera.
+        sub = subprocess.Popen(["gz", "topic", "-e", "-t", "/captura_readme"],
+                               env=env, stdout=subprocess.DEVNULL, start_new_session=True)
+        try:
+            command("gz", "sim", "-s", "-r", "--headless-rendering", "--iterations", "2800",
+                    str(sdf), timeout=100, env=env)
+        finally:
+            try:
+                os.killpg(sub.pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+            sub.wait(timeout=5)
         pngs = sorted(frames.glob("*.png"))
         if not pngs:
             raise RuntimeError(f"Episódio {episode}: câmera não gravou imagens")
