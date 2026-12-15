@@ -19,3 +19,4 @@ Uma série em português do Brasil sobre robótica clássica, com contas à mão
 9. [PID e anti-windup: quando o motor chega ao limite](episodios/09-pid-anti-windup/README.md)
 10. [Feedforward para compensar a gravidade](episodios/10-feedforward-gravidade/README.md)
     - Extra 10.5: [Espaço de estado e o Jacobiano](episodios/10-5-espaco-de-estado/README.md)
+11. [MPC: controle preditivo no braço robótico](episodios/11-mpc/README.md)
