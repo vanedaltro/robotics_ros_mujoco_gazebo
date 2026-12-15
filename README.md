@@ -20,3 +20,7 @@ Uma série em português do Brasil sobre robótica clássica, com contas à mão
 10. [Feedforward para compensar a gravidade](episodios/10-feedforward-gravidade/README.md)
     - Extra 10.5: [Espaço de estado e o Jacobiano](episodios/10-5-espaco-de-estado/README.md)
 11. [MPC: controle preditivo no braço robótico](episodios/11-mpc/README.md)
+
+## Bloco 3 · Integração e robótica embarcada
+
+12. [ROS 2 e Gazebo: do sensor ao motor](episodios/12-ros2-gazebo/README.md)

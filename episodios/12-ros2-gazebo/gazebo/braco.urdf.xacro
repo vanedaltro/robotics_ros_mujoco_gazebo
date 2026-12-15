@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<robot name="bancada_simulada" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="controllers_file" default=""/>
+  <link name="world"/>
+  <link name="base">
+    <inertial><mass value="1"/><inertia ixx=".01" iyy=".01" izz=".01" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><geometry><sphere radius=".034"/></geometry></visual>
+  </link>
+  <joint name="base_fixa" type="fixed"><parent link="world"/><child link="base"/></joint>
+  <link name="elo">
+    <inertial>
+      <origin xyz=".15 0 0"/><mass value=".30"/>
+      <inertia ixx=".0001" iyy=".00225" izz=".00225" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz=".15 0 0"/><geometry><box size=".30 .024 .024"/></geometry>
+      <material name="agua"><color rgba=".15 .8 .68 1"/></material>
+    </visual>
+  </link>
+  <joint name="ombro" type="continuous">
+    <parent link="base"/><child link="elo"/><axis xyz="0 0 1"/>
+    <limit effort=".60" velocity="30"/><dynamics damping=".02" friction="0"/>
+  </joint>
+  <gazebo reference="base_fixa"><preserveFixedJoint>true</preserveFixedJoint></gazebo>
+  <ros2_control name="GazeboSimSystem" type="system">
+    <hardware><plugin>gz_ros2_control/GazeboSimSystem</plugin></hardware>
+    <joint name="ombro">
+      <command_interface name="effort"><param name="min">-.60</param><param name="max">.60</param></command_interface>
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+  <gazebo>
+    <plugin filename="libgz_ros2_control-system.so" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>$(arg controllers_file)</parameters>
+    </plugin>
+  </gazebo>
+</robot>

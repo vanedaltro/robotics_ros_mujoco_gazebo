@@ -1,0 +1,70 @@
+# Robótica do Zero #12 · ROS 2 e Gazebo: do sensor ao motor
+
+[Artigo](artigo.md) · [Post](post-linkedin.md) · [Traço do MuJoCo](traco.csv)
+
+![Interrupção de mensagens simulada: posição, modo do controlador e torque ao longo do tempo.](figuras/watchdog.gif)
+
+## Laboratório portátil (testado)
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+bash check.sh
+```
+
+O replay em Python, Go e Rust recebe CSV **sem cabeçalho**, com cinco colunas: instante local monotônico (ms), tempo ROS (ms), timestamp da origem (ms, ou vazio para nenhum pacote), posição em radianos, velocidade em rad/s. O fixture inclui amostra fora de ordem, vencimento e regressão do relógio. O watchdog do replay e o do nó ROS compartilham a mesma semântica; as portas Go e Rust só reproduzem o contrato offline, não são nós DDS. `lab_mujoco.py` roda três variantes da interrupção; `gerar_figuras.py` recria as imagens em Linux com Pillow e fontes DejaVu.
+
+## Integração com ROS 2 Jazzy e Gazebo Harmonic (roteiro não executado de ponta a ponta nesta máquina)
+
+O xacro foi expandido separadamente e as referências ao YAML e à junta conferem. O plug-in e os nós ROS não foram executados aqui.
+
+Use Ubuntu 24.04, com [ROS Jazzy instalado](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html). No Apple Silicon, confira se a VM oferece suporte gráfico caso use GUI; o servidor Gazebo roda sem GUI. Não use um venv que esconda o `rclpy` do sistema no terminal ROS. Execute os comandos sempre a partir desta pasta e carregue `source /opt/ros/jazzy/setup.bash` em cada terminal.
+
+```sh
+sudo apt install ros-jazzy-ros-gz ros-jazzy-gz-ros2-control \
+  ros-jazzy-ros2-controllers ros-jazzy-robot-state-publisher ros-jazzy-xacro
+
+ros2 run xacro xacro gazebo/braco.urdf.xacro \
+  controllers_file:="$(pwd)/gazebo/controllers.yaml" > /tmp/ep12-braco.urdf
+
+# Terminal 1: servidor de física, gravidade apontando para -Y
+gz sim -s -r gazebo/bancada.sdf
+```
+
+Em outro terminal, veja qual tópico Gazebo realmente publica:
+
+```sh
+gz topic -l
+# Terminal 2, se aparecer /world/bancada/clock:
+ros2 run ros_gz_bridge parameter_bridge \
+  '/world/bancada/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock' \
+  --ros-args -r /world/bancada/clock:=/clock
+# Se aparecer /clock em vez do tópico acima, use apenas:
+# ros2 run ros_gz_bridge parameter_bridge '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock'
+```
+
+A notação com `[` é unidirecional, Gazebo → ROS. Não deixe duas fontes alimentarem `/clock`. Confirme que `ros2 topic echo /clock --once` mostra um valor. O plugin `gz_ros2_control` já transporta estados e esforços entre Gazebo e ROS: **não crie uma segunda bridge para as mesmas juntas**.
+
+```sh
+# Terminal 3: criar a entidade e iniciar controladores, em ordem
+ros2 run ros_gz_sim create -world bancada -name braco -file /tmp/ep12-braco.urdf
+ros2 run controller_manager spawner joint_state_broadcaster -c /controller_manager
+ros2 run controller_manager spawner esforco -c /controller_manager
+ros2 control list_controllers -c /controller_manager
+ros2 topic echo /joint_states sensor_msgs/msg/JointState --once --qos-reliability best_effort
+ros2 topic info /esforco/commands -v
+
+# Terminal 4 (opcional): publicar a descrição e as transformações do braço
+ros2 run robot_state_publisher robot_state_publisher /tmp/ep12-braco.urdf \
+  --ros-args -p use_sim_time:=true
+
+# Terminal 5: nó de controle usando o relógio da simulação para avaliar timestamps
+/usr/bin/python3 ros_node.py --ros-args -p use_sim_time:=true
+```
+
+O braço não tem apoio de chão, e pode cair no simulador antes de a malha iniciar. Para comparar uma condição inicial fixa, encarregue-se de restabelecer a pose antes do ensaio; não trate a inicialização manual como o benchmark medido. Espere `joint_state_broadcaster` e `esforco` ativos e `ombro` com posição e velocidade finitas. Use `gz sim -g` em ambiente gráfico se quiser visualizar. Se rebobinar o relógio, reinicie o nó para limpar o estado de ordenação.
+
+**Limites importantes:** a entrada `Float64MultiArray` do controlador de esforço **não tem timestamp**. O watchdog deste exemplo só funciona enquanto **o processo Python continua executando e o comando chega ao consumidor**. Não há promessa de torque zero se o processo cair ou se o canal de comandos falhar. Em simulação, desative o controlador para parar experimentos (`ros2 control set_controller_state esforco inactive` com o manager padrão). Num braço físico, cortar torque pode causar queda; precisa de intertravamento, parada avaliada para a mecânica e watchdog independente junto ao acionamento. Não levar este código diretamente ao hardware.
+
+Referências: [gz_ros2_control](https://control.ros.org/jazzy/doc/gz_ros2_control/doc/index.html), [controlador de esforço](https://control.ros.org/jazzy/doc/ros2_controllers/effort_controllers/doc/userdoc.html), [bridge ROS/Gazebo](https://gazebosim.org/docs/harmonic/ros2_integration/).
