@@ -26,3 +26,4 @@ Uma série em português do Brasil sobre robótica clássica, com contas à mão
 12. [ROS 2 e Gazebo: do sensor ao motor](episodios/12-ros2-gazebo/README.md)
 13. [ESP32: do simulador ao PWM e watchdog](episodios/13-esp32-pwm-watchdog/README.md)
 14. [Sim-to-Real e randomização da dinâmica](episodios/14-sim-to-real/README.md)
+15. [Do PID ao Reinforcement Learning com Gymnasium](episodios/15-ponte-para-rl/README.md)
