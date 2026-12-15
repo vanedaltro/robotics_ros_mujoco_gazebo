@@ -6,6 +6,18 @@
 
 O mesmo braço de dois elos de 30 cm e 20 cm será usado no restante do Bloco 1. Este episódio usa poses, sem treinar políticas nem simular um controlador em MuJoCo.
 
+## Captura do MuJoCo
+
+![Braço reto e braço com cotovelo a 90 graus](assets/mujoco.png)
+
+À esquerda, q₁ = 0° e q₂ = 0°, com a ponta em (50, 0) cm. À direita, q₁ = 0° e q₂ = 90°, com a ponta em (30, 20) cm. A esfera laranja marca o site `ponta`.
+
+São poses renderizadas pelo MuJoCo após `mj_forward`, sem simular o movimento entre elas. Para gerar novamente as capturas dos episódios 1 a 5, execute da raiz com MuJoCo instalado:
+
+```bash
+MUJOCO_GL=egl python scripts/capturar-geometria-mujoco.py
+```
+
 ## Rode o laboratório
 
 A partir deste diretório, com Python 3.12:

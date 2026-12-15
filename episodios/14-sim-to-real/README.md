@@ -34,3 +34,17 @@ python gerar_figuras.py          # Pillow; fontes DejaVu no Linux
 - Nenhum teste em placa ou robô físico. O [episódio 13](../13-esp32-pwm-watchdog/) mostra a etapa do LED. Nenhum ensaio novo de ROS/Gazebo foi feito aqui.
 
 Este projeto é didático. Aplique critérios de bancada e proteção independente antes de atuar em qualquer mecanismo físico. O stress do simulador não é um procedimento para repetir em hardware.
+
+## Captura do MuJoCo
+
+![Braço no MuJoCo no caso reservado 0, após 140 passos com o controlador ajustado com randomização.](figuras/mujoco-captura.png)
+
+Braço no MuJoCo no caso reservado 0, após 140 passos com o controlador ajustado com randomização.
+
+Para gerar novamente, na pasta do episódio com as dependências do laboratório:
+
+```bash
+MUJOCO_GL=egl python capturar_mujoco.py
+```
+
+O comando acima usa EGL para renderização sem janela no Linux.

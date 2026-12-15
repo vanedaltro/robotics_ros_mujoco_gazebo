@@ -37,3 +37,12 @@ python assets/gerar_visuais.py
 ```
 
 O gerador usa DejaVu Sans. As curvas e o GIF são analíticos, sem gravação de hardware.
+
+## Captura do MuJoCo
+
+![Braço no plano vertical com carga de 100 g na ponta](captura-mujoco.png)
+
+O modelo inclui 100 g na ponta. A pose ilustra a alavanca sob gravidade; a imagem não mede torque.
+
+Para reproduzir, instale `mujoco` e `Pillow` e rode `python capturar_mujoco.py` nesta pasta. Em Linux sem janela, use `MUJOCO_GL=egl python capturar_mujoco.py`.
+

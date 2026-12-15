@@ -49,6 +49,8 @@ python -m pip install -r episodios/15-ponte-para-rl/requirements.txt
 bash scripts/verificar-linguagens.sh
 ```
 
+Os READMEs dos 15 episódios e do extra 10.5 incluem imagens geradas pelo próprio renderizador do MuJoCo, com a pose ou o instante da simulação indicado na legenda. Elas são diferentes dos diagramas e GIFs didáticos. O extra 8.5 usa medições sintéticas para Kalman/EKF e não tem captura de simulador.
+
 O script usa dados de referência e testes locais. Nos capítulos que fazem parte desse teste de simulação, ele roda MuJoCo/Gymnasium via Python. Não exige ESP32, ROS 2 ou Gazebo rodando e não treina uma política de RL.
 
 ## Bloco 1 · Geometria

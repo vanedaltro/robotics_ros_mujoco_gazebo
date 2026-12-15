@@ -39,3 +39,12 @@ python assets/gerar_visuais.py
 ```
 
 O gerador usa fontes DejaVu Sans, e o GIF é uma ilustração analítica, não uma gravação física.
+
+## Captura do MuJoCo
+
+![Braço de dois elos no ponto médio da trajetória retilínea](captura-mujoco.png)
+
+A pose é a referência de cinemática inversa no meio da reta em XY (t = 1 s), não um teste de seguimento de trajetória.
+
+Para reproduzir, instale `mujoco` e `Pillow` e rode `python capturar_mujoco.py` nesta pasta. Em Linux sem janela, use `MUJOCO_GL=egl python capturar_mujoco.py`.
+

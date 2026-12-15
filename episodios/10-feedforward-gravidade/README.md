@@ -53,3 +53,12 @@ PORTABLE_ONLY=1 ./check.sh
 ```
 
 Após compilar, execute `/tmp/robotica-c` ou `/tmp/robotica-cpp` sem argumentos.
+
+## Captura do MuJoCo
+
+![Braço com a pose final da compensação da gravidade](captura-mujoco.png)
+
+Final do cenário com carga de 40 g modelada no feedforward. O simulador representa a carga pela massa e inércia do elo; ela não é desenhada como uma peça separada.
+
+Para reproduzir, instale `mujoco` e `Pillow` e rode `python capturar_mujoco.py` nesta pasta. Em Linux sem janela, use `MUJOCO_GL=egl python capturar_mujoco.py`.
+

@@ -2,6 +2,18 @@
 
 [Artigo, diagramas e GIF](artigo.md) · [Rascunho do post](post-linkedin.md)
 
+## Captura do MuJoCo
+
+![Cinemática direta com o frame do site da ponta](assets/mujoco.png)
+
+À esquerda, juntas em (30°, 60°); à direita, em (0°, 90°). Ambas têm a mesma orientação no plano (90°), mas não a mesma posição. A câmera inclinada mostra os eixos do frame da ponta. O modelo continua planar: a torção DH fora do plano é um teste algébrico separado.
+
+São poses renderizadas pelo MuJoCo após `mj_forward`, sem simular o movimento entre elas. Para gerar novamente as capturas dos episódios 1 a 5, execute da raiz com MuJoCo instalado:
+
+```bash
+MUJOCO_GL=egl python scripts/capturar-geometria-mujoco.py
+```
+
 ## Rodar a partir deste diretório
 
 ```sh

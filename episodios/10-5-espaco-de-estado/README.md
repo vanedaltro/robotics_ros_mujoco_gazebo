@@ -49,3 +49,12 @@ PORTABLE_ONLY=1 ./check.sh
 Os executáveis compartilham o [núcleo numérico portátil](c/nucleo.h); cada compilador compila esse código nativamente.
 
 Após compilar, execute `/tmp/robotica-c` ou `/tmp/robotica-cpp` sem argumentos.
+
+## Captura do MuJoCo
+
+![Braço de um elo após 25 passos da dinâmica](captura-mujoco.png)
+
+Quadro da evolução de um dos estados do teste (q inicial = 0 rad, ω inicial = 0,6 rad/s, torque incremental zero). A barra é o modelo não linear do MuJoCo, não uma visualização da matriz A.
+
+Para reproduzir, instale `mujoco` e `Pillow` e rode `python capturar_mujoco.py` nesta pasta. Em Linux sem janela, use `MUJOCO_GL=egl python capturar_mujoco.py`.
+

@@ -89,3 +89,17 @@ Os executáveis compartilham o [núcleo numérico portátil](c/nucleo.h); cada c
 
 Alimente os dois binários com `< fixture.csv`. O replay confere o controlador e o
 watchdog, não executa ROS 2, Gazebo nem hardware.
+
+## Captura do MuJoCo
+
+![Braço do cenário do watchdog aos 270 ms, reconstruído do registro do laboratório no MuJoCo; esta imagem não é uma captura do Gazebo.](figuras/mujoco-captura.png)
+
+Braço do cenário do watchdog aos 270 ms, reconstruído do registro do laboratório no MuJoCo; esta imagem não é uma captura do Gazebo.
+
+Para gerar novamente, na pasta do episódio com as dependências do laboratório:
+
+```bash
+MUJOCO_GL=egl python capturar_mujoco.py
+```
+
+O comando acima usa EGL para renderização sem janela no Linux.

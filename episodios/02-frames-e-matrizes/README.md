@@ -25,6 +25,18 @@ Tolerância das verificações: 10⁻¹² m contra o CSV e, na opção de simula
 Validado em Linux com Python 3.12, MuJoCo 4.1.0 e Gymnasium 1.4.0: cinco poses e duas ordens de composição. Os verificadores em Go 1.25.4 e Rust 1.92.0 também passaram nas cinco poses. NumPy 2.5.5: cinco poses, matrizes completas e duas ordens verificadas. Gazebo não executado neste episódio.
 
 
+## Captura do MuJoCo
+
+![Frames da ponta em duas poses do braço](assets/mujoco.png)
+
+À esquerda, juntas em (0°, 90°); à direita, em (90°, 0°). Os eixos coloridos são o frame do site `ponta` no MuJoCo. A ponta e o frame mudam juntos quando mudam as juntas.
+
+São poses renderizadas pelo MuJoCo após `mj_forward`, sem simular o movimento entre elas. Para gerar novamente as capturas dos episódios 1 a 5, execute da raiz com MuJoCo instalado:
+
+```bash
+MUJOCO_GL=egl python scripts/capturar-geometria-mujoco.py
+```
+
 ## Experimente em C e C++
 
 A partir da pasta deste episódio, compare composição de matrizes, ordem das transformações e posição da ponta. As duas versões usam o mesmo cabeçalho com as equações (`geometria.h`) e os mesmos casos de referência; cada uma tem um programa executável próprio.

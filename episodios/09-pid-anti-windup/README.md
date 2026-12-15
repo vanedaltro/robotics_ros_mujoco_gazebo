@@ -34,3 +34,12 @@ A acomodação é a primeira amostra a partir da qual as amostras restantes fica
     python3 gerar_figuras.py
 
 Para gerar as figuras, o Pillow precisa encontrar DejaVu Sans (no Linux, geralmente o pacote fonts-dejavu-core). MuJoCo roda sem janela; as 1.600 transições em Gymnasium usam a dinâmica analítica, não o MuJoCo. Em ambos os casos o controlador lê o estado ideal, sem ruído. Não há validação em hardware.
+
+## Captura do MuJoCo
+
+![Braço de um elo com PID anti-windup em t = 0,40 s](captura-mujoco.png)
+
+Quadro do teste em malha fechada com anti-windup (t = 0,40 s), antes da acomodação. A saturação é medida pelo código, não pela imagem.
+
+Para reproduzir, instale `mujoco` e `Pillow` e rode `python capturar_mujoco.py` nesta pasta. Em Linux sem janela, use `MUJOCO_GL=egl python capturar_mujoco.py`.
+

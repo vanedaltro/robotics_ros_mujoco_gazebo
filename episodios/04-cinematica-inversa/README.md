@@ -2,6 +2,18 @@
 
 [Artigo com cálculo à mão, diagramas e GIF](artigo.md) · [Rascunho de post](post-linkedin.md)
 
+## Captura do MuJoCo
+
+![Duas poses de cinemática inversa com a mesma ponta](assets/mujoco.png)
+
+As duas soluções do alvo em (25,98; 35,00) cm têm cotovelos diferentes. O site laranja chegou à mesma coordenada nos dois quadros, verificada diretamente no MuJoCo.
+
+São poses renderizadas pelo MuJoCo após `mj_forward`, sem simular o movimento entre elas. Para gerar novamente as capturas dos episódios 1 a 5, execute da raiz com MuJoCo instalado:
+
+```bash
+MUJOCO_GL=egl python scripts/capturar-geometria-mujoco.py
+```
+
 ## Execute deste diretório
 
 ```sh

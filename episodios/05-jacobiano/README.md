@@ -2,6 +2,18 @@
 
 [Artigo, diagramas e GIF](artigo.md) · [Rascunho do post](post-linkedin.md)
 
+## Captura do MuJoCo
+
+![Braço esticado e braço dobrado no MuJoCo](assets/mujoco.png)
+
+À esquerda, (0°, 0°): o braço está esticado, e uma variação pequena dos ângulos não gera deslocamento radial em primeira ordem. À direita, (30°, 60°): a postura não é singular.
+
+São poses renderizadas pelo MuJoCo após `mj_forward`, sem simular o movimento entre elas. Para gerar novamente as capturas dos episódios 1 a 5, execute da raiz com MuJoCo instalado:
+
+```bash
+MUJOCO_GL=egl python scripts/capturar-geometria-mujoco.py
+```
+
 ## Execute a partir deste diretório
 
 ```sh

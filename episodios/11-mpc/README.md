@@ -41,3 +41,17 @@ PORTABLE_ONLY=1 ./check.sh
 Os executáveis compartilham o [núcleo numérico portátil](c/nucleo.h); cada compilador compila esse código nativamente.
 
 Após compilar, execute `/tmp/robotica-c` ou `/tmp/robotica-cpp` sem argumentos.
+
+## Captura do MuJoCo
+
+![Ombro do braço no MuJoCo após o impulso, com controle MPC (passo 45).](figuras/mujoco-captura.png)
+
+Ombro do braço no MuJoCo após o impulso, com controle MPC (passo 45).
+
+Para gerar novamente, na pasta do episódio com as dependências do laboratório:
+
+```bash
+MUJOCO_GL=egl python capturar_mujoco.py
+```
+
+O comando acima usa EGL para renderização sem janela no Linux.
