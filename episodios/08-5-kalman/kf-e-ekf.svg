@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="490" viewBox="0 0 1100 490" role="img" aria-labelledby="title desc">
+<title id="title">O mesmo estado com dois tipos de sensor</title><desc id="desc">No KF, o sensor mede o ângulo diretamente e H é constante. No EKF, o sensor mede seno e cosseno; a Jacobiana depende do ângulo previsto.</desc>
+<rect width="1100" height="490" rx="24" fill="#101c35"/><g font-family="sans-serif" fill="#f4f6ff">
+<text x="42" y="45" fill="#5eead4" font-size="19">ROBÓTICA DO ZERO / BLOCO 2 / EXTRA 8.5</text><text x="40" y="97" font-weight="bold" font-size="38">Mesmo braço, duas medições</text>
+<rect x="42" y="129" width="1016" height="67" rx="13" fill="#223653"/><text x="68" y="172" font-size="25">Estado previsto: x⁻ = [ θ⁻, ω⁻ ]ᵀ    →    modelo daquilo que o sensor vai medir</text>
+<rect x="42" y="222" width="496" height="194" rx="16" fill="#162746" stroke="#5eead4"/><rect x="562" y="222" width="496" height="194" rx="16" fill="#162746" stroke="#fcd38b"/>
+<text x="65" y="262" font-size="25" fill="#5eead4" font-weight="bold">KF · encoder de ângulo</text><text x="585" y="262" font-size="25" fill="#fcd38b" font-weight="bold">EKF · sensor de direção</text>
+<text x="65" y="305" font-size="23">Leitura prevista: θ⁻</text><text x="585" y="305" font-size="23">Leitura prevista: [ sen θ⁻, cos θ⁻ ]</text>
+<text x="65" y="349" font-size="23">H = [ 1, 0 ]  (constante)</text><text x="585" y="345" font-size="22">H: [ cos θ⁻, 0 ]  canal seno</text><text x="585" y="381" font-size="22">     [ −sen θ⁻, 0 ]  canal cosseno</text>
+<text x="42" y="458" font-size="21" fill="#b5c5df">Sem medida? Nos dois casos, só faça a previsão e propague a covariância.</text></g></svg>
