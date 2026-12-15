@@ -1,0 +1,57 @@
+{'nominal': PD(kp=4.0, kd=0.25, ff=0.9), 'randomizado': PD(kp=1, kd=0.18, ff=1.12)}
+{
+  "nominal": {
+    "nominal": {
+      "n": 24,
+      "rmse_deg": 6.0499066942580075,
+      "p90_deg": 6.786581585295814,
+      "late_error_deg": 0.6231187522136603,
+      "sat_pct": 16.704545454545453,
+      "success": 24
+    },
+    "randomizado": {
+      "n": 24,
+      "rmse_deg": 8.538563907251152,
+      "p90_deg": 9.097657674562011,
+      "late_error_deg": 3.081635028063391,
+      "sat_pct": 3.465909090909091,
+      "success": 24
+    }
+  },
+  "reservado": {
+    "nominal": {
+      "n": 64,
+      "rmse_deg": 15.882587879940672,
+      "p90_deg": 24.45221268372028,
+      "late_error_deg": 4.735084558027503,
+      "sat_pct": 71.25710227272727,
+      "success": 37
+    },
+    "randomizado": {
+      "n": 64,
+      "rmse_deg": 13.090206735994338,
+      "p90_deg": 21.528809158722297,
+      "late_error_deg": 4.906861983318233,
+      "sat_pct": 43.45880681818182,
+      "success": 37
+    }
+  },
+  "stress": {
+    "nominal": {
+      "n": 24,
+      "rmse_deg": 59.05035977778731,
+      "p90_deg": 62.17943642610812,
+      "late_error_deg": 46.05681630428557,
+      "sat_pct": 100,
+      "success": 0
+    },
+    "randomizado": {
+      "n": 24,
+      "rmse_deg": 59.05040222067667,
+      "p90_deg": 62.17943642610812,
+      "late_error_deg": 46.054278159551146,
+      "sat_pct": 99.96212121212122,
+      "success": 0
+    }
+  }
+}
