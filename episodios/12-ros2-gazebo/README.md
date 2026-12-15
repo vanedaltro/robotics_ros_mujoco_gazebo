@@ -26,6 +26,8 @@ python3 scripts/verificar-gazebo.py 12
 
 O Controller Manager precisa receber `/robot_description` antes de carregar as interfaces. No roteiro manual, quem publica essa descrição é o `robot_state_publisher`.
 
+Na [execução do GitHub Actions](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/runs/49602231659/job/152748392860), o teste confirmou a comunicação ponta a ponta: relógio, leitura do ombro, esforço de até 0,60 N·m, comando zero na pausa e retomada após a simulação voltar. Isso verifica o nó e as mensagens no simulador, não uma parada de segurança física.
+
 Ele checa o avanço de `/clock`, a publicação da junta e de esforço, e se o nó que continua rodando publica zero durante uma pausa do simulador e volta a comandar após a retomada. Não é teste de segurança de hardware.
 
 Use Ubuntu 24.04, com [ROS Jazzy instalado](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html). No Apple Silicon, confira se a VM oferece suporte gráfico caso use GUI; o servidor Gazebo roda sem GUI. Não use um venv que esconda o `rclpy` do sistema no terminal ROS. Execute os comandos sempre a partir desta pasta e carregue `source /opt/ros/jazzy/setup.bash` em cada terminal.

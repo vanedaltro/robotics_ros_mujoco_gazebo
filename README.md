@@ -59,7 +59,7 @@ Veja as capturas reais da câmera do Gazebo: [braço de dois elos no episódio 1
 
 Os episódios [1](episodios/01-elos-e-juntas/README.md#gazebo-harmonic--ros-2-jazzy) e [12](episodios/12-ros2-gazebo/README.md#integração-com-ros-2-jazzy-e-gazebo-harmonic) são os laboratórios de integração. O primeiro verifica comandos e leituras das juntas; o segundo verifica relógio simulado, estado da junta, comando de esforço e pausa/retomada.
 
-O Gazebo **8.16.0 (Harmonic)** validou os dois mundos SDF e a conversão do braço do episódio 12 de xacro/URDF para SDF. O ambiente de desenvolvimento bloqueou a descoberta de rede local. Para ver o resultado da execução integrada em Ubuntu, consulte o [teste no GitHub Actions](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/workflows/gazebo.yml). O teste é sem janela gráfica; não cobre um robô físico.
+O Gazebo **8.16.0 (Harmonic)** validou os dois mundos SDF e a conversão do braço do episódio 12 de xacro/URDF para SDF. O ambiente de desenvolvimento bloqueou a descoberta de rede local. Para ver o resultado da execução integrada em Ubuntu, consulte o [teste no GitHub Actions](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/workflows/gazebo.yml). Os dois episódios passaram no [teste de integração em Ubuntu](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/runs/49602231659): o episódio 1 verificou o comando e a leitura de juntas e o episódio 12 verificou a pausa e a retomada do comando. O teste é sem janela gráfica; não cobre um robô físico.
 
 ## Bloco 1 · Geometria
 
