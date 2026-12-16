@@ -1,0 +1,8 @@
+# Medições de referência no Gazebo 8.15.0 + ROS 2 Jazzy
+# Fonte: https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/runs/49898897040/job/153779926646
+# Comando via ROS 2 em radianos; tabela expressa os alvos em graus.
+q1_alvo_graus,q2_alvo_graus,q3_alvo_graus,x_m,y_m,z_m,erro_m
+0,0,0,0.5,0.0,0.1,0.000000
+90,0,90,-0.003193070647095285,0.303679451356907,0.2959913292524202,0.006309
+-45,30,-55,0.3161808883265286,-0.30685314942665637,0.17137370710045735,0.008863
+30,-20,40,0.40985117882488037,0.22964004918538788,0.06370694511397629,0.006403
