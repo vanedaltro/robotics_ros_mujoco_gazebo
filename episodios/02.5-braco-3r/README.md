@@ -60,6 +60,12 @@ Escreva `cᵢ = cos(qᵢ)`, `sᵢ = sin(qᵢ)`. `R` é rotação e `T` é transl
 [  0   0    0      1 ]
 ```
 
+### Antes de substituir os ângulos: a expressão simbólica
+
+![Braço 3R com eixos, elos, juntas e as três matrizes simbólicas coloridas, incluindo x, y e z da ponta](assets/braco-3r-matrizes-simbolicas.png)
+
+A linha 1 da quarta coluna dá **x**, a linha 2 dá **y** e a linha 3 dá **z**. Nas matrizes individuais, essas coordenadas são locais. Em **T₀₃ = A₁ A₂ A₃**, são medidas no mundo. A base usa **+z**; o ombro e o cotovelo usam **−y local**.
+
 ## 3. Faça a conta à mão: 90°, 0°, 90°
 
 Primeiro escreva a cadeia na ordem **🟣 base × 🟢 ombro × 🟠 cotovelo**. Mantendo os parênteses de cada junta, a expressão completa é:
