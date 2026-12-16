@@ -152,6 +152,10 @@ gz sim episodios/02.5-braco-3r/gazebo/world.sdf
 
 O modelo SDF usa o mesmo pedestal de 10 cm e elos de 30 cm e 20 cm. A ponte envia os três ângulos em radianos e recebe tanto o estado das juntas quanto a posição do link `ponta`. A comparação é com a posição medida na simulação, não outra avaliação da fórmula. O mundo usa gravidade zero e controladores de posição para isolar a cinemática; não representa torque, contato nem hardware real.
 
+![Captura real do Gazebo do braço 3R em sua posição inicial, com os dois elos horizontais.](assets/gazebo-3r.png)
+
+**Captura do Gazebo:** câmera nativa (Ogre2/EGL) na pose inicial (0°, 0°, 0°), gravada na [execução do CI](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/runs/49895602203). A captura estática não comprova o teste de movimento. A execução confirmou o envio inicial de comandos ROS 2 ao Gazebo, mas atingiu o limite de tempo antes de registrar as medições das quatro poses.
+
 [Acompanhe os testes e a captura na CI do Gazebo](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/workflows/gazebo-ep025.yml).
 
 **Exercício:** mantenha q₂ = 0° e q₃ = 90°, mas coloque q₁ = −90°. Qual coordenada muda de sinal? Confira no código: a ponta deve ir para `(0; −0,30; 0,30) m`.
