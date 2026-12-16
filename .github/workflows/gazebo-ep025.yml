@@ -1,0 +1,42 @@
+name: Braço 3R no Gazebo
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/gazebo-ep025.yml"
+      - "scripts/verificar-gazebo.py"
+      - "scripts/capturar-gazebo.py"
+      - "episodios/02.5-braco-3r/gazebo/**"
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    container: ros:jazzy-ros-base-noble
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Instalar ROS 2 Gazebo e EGL
+        run: |
+          apt-get update -o Acquire::Retries=2
+          apt-get install -y --no-install-recommends -o Acquire::Retries=2 ros-jazzy-ros-gz-bridge ros-jazzy-ros-gz-sim libgl1-mesa-dri libegl-mesa0
+      - name: Medir a ponta e renderizar o modelo
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          gz sim --versions
+          python3 scripts/capturar-gazebo.py 02.5 --saida capturas-gazebo
+          python3 scripts/verificar-gazebo.py 02.5 --logs gazebo-logs | tee gazebo-poses.txt
+      - name: Guardar captura e logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gazebo-ep025
+          path: |
+            capturas-gazebo/*.png
+            gazebo-poses.txt
+            gazebo-logs/*.log
+          if-no-files-found: warn

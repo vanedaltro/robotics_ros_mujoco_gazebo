@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<sdf version="1.9"><world name="laboratorio_3r">
+  <gravity>0 0 0</gravity>
+  <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+  <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+  <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+  <light name="luz" type="directional"><direction>-0.3 0.2 -1</direction></light>
+  <model name="braco_3r">
+    <link name="base"><inertial><mass>0.2</mass><inertia><ixx>0.002</ixx><iyy>0.002</iyy><izz>0.002</izz></inertia></inertial><visual name="pedestal"><pose>0 0 .045 0 0 0</pose><geometry><cylinder><radius>0.065</radius><length>0.09</length></cylinder></geometry><material><ambient>.46 .35 .67 1</ambient><diffuse>.46 .35 .67 1</diffuse></material></visual></link>
+    <joint name="ancora" type="fixed"><parent>world</parent><child>base</child></joint>
+    <link name="yaw"><pose>0 0 .10 0 0 0</pose><inertial><mass>0.2</mass><inertia><ixx>0.002</ixx><iyy>0.002</iyy><izz>0.002</izz></inertia></inertial><visual name="plataforma"><pose>0 0 0 0 0 0</pose><geometry><cylinder><radius>0.043</radius><length>0.03</length></cylinder></geometry><material><ambient>.74 .55 .98 1</ambient><diffuse>.74 .55 .98 1</diffuse></material></visual></link>
+    <joint name="base_z" type="revolute"><parent>base</parent><child>yaw</child><axis><xyz>0 0 1</xyz><limit><lower>-3.14</lower><upper>3.14</upper><effort>8</effort></limit><dynamics><damping>0.05</damping></dynamics></axis></joint>
+    <link name="ombro"><pose relative_to="yaw">0 0 0 0 0 0</pose><inertial><mass>0.2</mass><inertia><ixx>0.002</ixx><iyy>0.002</iyy><izz>0.002</izz></inertia></inertial><visual name="elo_1"><pose>.15 0 0 0 0 0</pose><geometry><box><size>0.3 0.038 0.038</size></box></geometry><material><ambient>.21 .76 .51 1</ambient><diffuse>.21 .76 .51 1</diffuse></material></visual></link>
+    <joint name="ombro_menos_y" type="revolute"><parent>yaw</parent><child>ombro</child><axis><xyz>0 -1 0</xyz><limit><lower>-3.14</lower><upper>3.14</upper><effort>8</effort></limit><dynamics><damping>0.05</damping></dynamics></axis></joint>
+    <link name="cotovelo"><pose relative_to="ombro">.30 0 0 0 0 0</pose><inertial><mass>0.2</mass><inertia><ixx>0.002</ixx><iyy>0.002</iyy><izz>0.002</izz></inertia></inertial><visual name="elo_2"><pose>.10 0 0 0 0 0</pose><geometry><box><size>0.2 0.032 0.032</size></box></geometry><material><ambient>.96 .57 .23 1</ambient><diffuse>.96 .57 .23 1</diffuse></material></visual></link>
+    <joint name="cotovelo_menos_y" type="revolute"><parent>ombro</parent><child>cotovelo</child><axis><xyz>0 -1 0</xyz><limit><lower>-3.14</lower><upper>3.14</upper><effort>8</effort></limit><dynamics><damping>0.05</damping></dynamics></axis></joint>
+    <link name="ponta"><pose relative_to="cotovelo">.20 0 0 0 0 0</pose><inertial><mass>0.2</mass><inertia><ixx>0.002</ixx><iyy>0.002</iyy><izz>0.002</izz></inertia></inertial><visual name="marcador"><pose>0 0 0 0 0 0</pose><geometry><sphere><radius>0.022</radius></sphere></geometry><material><ambient>.92 .96 1 1</ambient><diffuse>.92 .96 1 1</diffuse></material></visual></link>
+    <joint name="fixar_ponta" type="fixed"><parent>cotovelo</parent><child>ponta</child></joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>base_z</joint_name><topic>/braco3r/base_z</topic>
+      <p_gain>3</p_gain><i_gain>0</i_gain><d_gain>0.24</d_gain><cmd_max>4</cmd_max><cmd_min>-4</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>ombro_menos_y</joint_name><topic>/braco3r/ombro_menos_y</topic>
+      <p_gain>2</p_gain><i_gain>0</i_gain><d_gain>0.17</d_gain><cmd_max>4</cmd_max><cmd_min>-4</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cotovelo_menos_y</joint_name><topic>/braco3r/cotovelo_menos_y</topic>
+      <p_gain>2</p_gain><i_gain>0</i_gain><d_gain>0.17</d_gain><cmd_max>4</cmd_max><cmd_min>-4</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>/braco3r/juntas</topic><joint_name>base_z</joint_name><joint_name>ombro_menos_y</joint_name><joint_name>cotovelo_menos_y</joint_name>
+    </plugin>
+    <plugin filename="gz-sim-pose-publisher-system" name="gz::sim::systems::PosePublisher">
+      <publish_link_pose>true</publish_link_pose><publish_sensor_pose>false</publish_sensor_pose>
+      <publish_collision_pose>false</publish_collision_pose><publish_visual_pose>false</publish_visual_pose>
+      <publish_nested_model_pose>false</publish_nested_model_pose><publish_model_pose>false</publish_model_pose>
+      <use_pose_vector_msg>true</use_pose_vector_msg><update_frequency>30</update_frequency>
+    </plugin>
+  </model>
+</world></sdf>

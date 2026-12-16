@@ -23,7 +23,7 @@ def command(*args, **kw):
 
 def document(episode, temp):
     folder = next((ROOT / "episodios").glob(episode + "-*"))
-    if episode == "01":
+    if episode in ("01", "02.5"):
         world = xml.parse(folder / "gazebo/world.sdf").getroot()
         model = world.find("world/model")
     else:
@@ -79,9 +79,10 @@ def document(episode, temp):
     """))
     frames = temp / "frames"
     frames.mkdir()
+    view = "0.52 -0.73 0.55 0 0.55 1.97" if episode == "02.5" else "0.19 -0.32 0.79  0 1.16 1.52"
     w.append(xml.fromstring(f"""
         <model name="camera_readme">
-          <static>true</static><pose>0.19 -0.32 0.79  0 1.16 1.52</pose>
+          <static>true</static><pose>{view}</pose>
           <link name="corpo">
             <sensor name="vista_readme" type="camera">
               <always_on>true</always_on><update_rate>10</update_rate>
@@ -135,12 +136,12 @@ def capture(episode, output):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("episodio", choices=("01", "12", "todos"))
+    p.add_argument("episodio", choices=("01", "02.5", "12", "todos"))
     p.add_argument("--saida", type=Path, required=True)
     a = p.parse_args()
     output = a.saida.resolve()
     output.mkdir(parents=True, exist_ok=True)
-    for ep in ("01", "12") if a.episodio == "todos" else (a.episodio,):
+    for ep in ("01", "02.5", "12") if a.episodio == "todos" else (a.episodio,):
         capture(ep, output)
 
 

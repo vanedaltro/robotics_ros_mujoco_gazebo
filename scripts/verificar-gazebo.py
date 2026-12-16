@@ -3,6 +3,7 @@
 
 Execute com o Python da própria instalação ROS 2:
     python3 scripts/verificar-gazebo.py 01
+    python3 scripts/verificar-gazebo.py 02.5
     python3 scripts/verificar-gazebo.py 12
 """
 import argparse
@@ -20,6 +21,7 @@ import rclpy
 from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
 from rosgraph_msgs.msg import Clock
 from sensor_msgs.msg import JointState
+from tf2_msgs.msg import TFMessage
 from std_msgs.msg import Float64, Float64MultiArray, String
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -114,6 +116,55 @@ def kinematics(bench):
     print(f"EP01: juntas via bridge: {q1:.5f}, {q2:.5f} rad; ponta calculada: ({x:.5f}, {y:.5f}) m")
 
 
+def arm3r(bench):
+    import sys
+    sys.path.insert(0, str(bench.directory))
+    from braco_3r import fk, position
+
+    bench.run("gz", "sdf", "-k", "gazebo/world.sdf")
+    bench.start("gazebo", "gz", "sim", "-s", "-r", "gazebo/world.sdf")
+    bench.gz_topic(lambda x: x == "/braco3r/juntas", "sem estados das juntas 3R")
+    bench.start("bridge", "ros2", "run", "ros_gz_bridge", "parameter_bridge",
+                "--ros-args", "-p", f"config_file:={bench.directory / 'gazebo/bridge.yaml'}")
+    names = ("base_z", "ombro_menos_y", "cotovelo_menos_y")
+    angles, tips = deque(maxlen=3), deque(maxlen=3)
+
+    def state(msg):
+        measured = dict(zip(msg.name, msg.position))
+        if all(name in measured for name in names):
+            angles.append(tuple(measured[name] for name in names))
+
+    def tip(msg):
+        for tf in msg.transforms:
+            if tf.child_frame_id.rsplit("::", 1)[-1] == "ponta":
+                p = tf.transform.translation
+                tips.append((p.x, p.y, p.z))
+
+    bench.node.create_subscription(JointState, "/braco3r/juntas", state, qos_profile_sensor_data)
+    bench.node.create_subscription(TFMessage, "/braco3r/poses", tip, qos_profile_sensor_data)
+    pubs = [bench.node.create_publisher(Float64, "/braco3r/" + name, 10) for name in names]
+    for degrees in ((0, 0, 0), (90, 0, 90), (-45, 30, -55), (30, -20, 40)):
+        target = tuple(map(math.radians, degrees))
+        expected = position(fk(degrees))
+        angles.clear()
+        tips.clear()
+
+        def issue():
+            for pub, angle in zip(pubs, target):
+                pub.publish(Float64(data=angle))
+
+        def settled():
+            return len(angles) == len(tips) == 3 and all(
+                max(abs(a-b) for a,b in zip(q, target)) < .015 for q in angles
+            ) and all(math.dist(tip, expected) < .010 for tip in tips)
+
+        try:
+            bench.wait(settled, f"pose {degrees} não atingida", timeout=24, work=issue)
+        except TimeoutError as exc:
+            raise RuntimeError(f"{exc}; juntas {list(angles)}; ponta {list(tips)}; alvo {expected}") from exc
+        print(f"EP02.5: {degrees}: ponta medida {tips[-1]}, erro {math.dist(tips[-1], expected):.6f} m")
+
+ 
 def watchdog(bench):
     model = bench.logs / "braco.urdf"
     model.write_text(bench.run(
@@ -193,7 +244,7 @@ def watchdog(bench):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("episodio", choices=("01", "12"))
+    parser.add_argument("episodio", choices=("01", "02.5", "12"))
     parser.add_argument("--logs", type=Path, help="Pasta para preservar os logs dos processos.")
     args = parser.parse_args()
     os.environ.setdefault("GZ_PARTITION", f"robotica-teste-{os.getpid()}")
@@ -206,10 +257,10 @@ def main():
     rclpy.init(args=[])
     with ExitStack() as cleanup:
         cleanup.callback(rclpy.try_shutdown)
-        node = rclpy.create_node(f"verificar_ep{args.episodio}")
+        node = rclpy.create_node("verificar_ep" + args.episodio.replace(".", "_"))
         cleanup.callback(node.destroy_node)
         bench = Bench(cleanup, node, directory, logs)
-        {"01": kinematics, "12": watchdog}[args.episodio](bench)
+        {"01": kinematics, "02.5": arm3r, "12": watchdog}[args.episodio](bench)
 
 
 if __name__ == "__main__":
