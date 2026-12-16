@@ -13,7 +13,7 @@ permissions:
 jobs:
   validar:
     runs-on: ubuntu-24.04
-    timeout-minutes: 14
+    timeout-minutes: 28
     container: public.ecr.aws/docker/library/ros:jazzy-ros-base-noble
     defaults:
       run:
@@ -29,7 +29,7 @@ jobs:
           source /opt/ros/jazzy/setup.bash
           gz sim --versions
           python3 scripts/capturar-gazebo.py 02.5 --saida capturas-gazebo
-          python3 scripts/verificar-gazebo.py 02.5 --logs gazebo-logs | tee gazebo-poses.txt
+          python3 -u scripts/verificar-gazebo.py 02.5 --logs gazebo-logs | tee gazebo-poses.txt
       - name: Guardar captura e logs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

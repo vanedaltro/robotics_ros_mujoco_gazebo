@@ -136,7 +136,7 @@ def arm3r(bench):
 
     def tip(msg):
         for tf in msg.transforms:
-            if tf.child_frame_id.rsplit("::", 1)[-1] == "ponta":
+            if tf.child_frame_id.replace("::", "/").rsplit("/", 1)[-1] == "ponta":
                 p = tf.transform.translation
                 tips.append((p.x, p.y, p.z))
 
@@ -162,9 +162,9 @@ def arm3r(bench):
             bench.wait(settled, f"pose {degrees} não atingida", timeout=24, work=issue)
         except TimeoutError as exc:
             raise RuntimeError(f"{exc}; juntas {list(angles)}; ponta {list(tips)}; alvo {expected}") from exc
-        print(f"EP02.5: {degrees}: ponta medida {tips[-1]}, erro {math.dist(tips[-1], expected):.6f} m")
+        print(f"EP02.5: {degrees}: ponta medida {tips[-1]}, erro {math.dist(tips[-1], expected):.6f} m", flush=True)
 
- 
+
 def watchdog(bench):
     model = bench.logs / "braco.urdf"
     model.write_text(bench.run(
