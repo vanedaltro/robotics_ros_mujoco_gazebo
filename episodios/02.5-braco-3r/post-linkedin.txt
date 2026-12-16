@@ -1,0 +1,11 @@
+Como um braço que se dobra num plano consegue alcançar um ponto em 3D?
+
+No episódio 2.5 de Robótica do Zero, colocamos o braço de dois elos sobre uma base giratória. A base escolhe para onde o braço aponta; ombro e cotovelo escolhem até onde e até que altura a ponta chega.
+
+Na animação, cada junta tem a mesma cor da sua matriz: 🟣 base, 🟢 ombro, 🟠 cotovelo. Dá para acompanhar os ângulos mudando, ver cada fator entrar na multiplicação e ler x, y e z na última coluna do produto.
+
+A conta à mão termina em (0; 30; 30) cm. O detalhe mais interessante: girar a base muda x e y, mas não a altura.
+
+Código e laboratório em Python, Go, Rust, C e C++: https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/tree/main/episodios/02.5-braco-3r
+
+#Robotica #Cinematica #AlgebraLinear #MuJoCo #Engenharia

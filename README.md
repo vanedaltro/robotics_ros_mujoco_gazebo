@@ -8,7 +8,8 @@ Uma série em português do Brasil sobre robótica clássica, com contas à mão
 flowchart TD
   subgraph G["Bloco 1 · Onde está a ponta?"]
     E01["01 · Elos, juntas e trigonometria"] --> E02["02 · Frames e matrizes"]
-    E02 --> E03["03 · Cinemática direta e Denavit–Hartenberg"]
+    E02 --> E025["Extra 02.5 · Braço 3D com três juntas"]
+    E025 --> E03["03 · Cinemática direta e Denavit–Hartenberg"]
     E03 --> E04["04 · Cinemática inversa e alcance"]
     E04 --> E05["05 · Jacobiano e singularidades"]
   end
@@ -33,7 +34,7 @@ flowchart TD
 
 ## Código nas cinco linguagens
 
-Os **15 episódios e os dois extras** têm exemplos executáveis em **Python, Go, Rust, C e C++**. Abra o README do episódio para ver o exercício, as entradas de teste e como rodar cada versão. Os exemplos comparam o cálculo ou a lógica central; nem toda versão é uma integração com simulador ou hardware.
+Os **15 episódios e os três extras** têm exemplos executáveis em **Python, Go, Rust, C e C++**. Abra o README do episódio para ver o exercício, as entradas de teste e como rodar cada versão. Os exemplos comparam o cálculo ou a lógica central; nem toda versão é uma integração com simulador ou hardware.
 
 - **Python:** cálculos, testes e integração com MuJoCo/Gymnasium nos capítulos que os usam.
 - **Go e Rust:** cálculos e replays dos casos de referência.
@@ -49,7 +50,7 @@ python -m pip install -r episodios/15-ponte-para-rl/requirements.txt
 bash scripts/verificar-linguagens.sh
 ```
 
-Os READMEs dos 15 episódios e do extra 10.5 incluem imagens geradas pelo próprio renderizador do MuJoCo, com a pose ou o instante da simulação indicado na legenda. Elas são diferentes dos diagramas e GIFs didáticos. O extra 8.5 usa medições sintéticas para Kalman/EKF e não tem captura de simulador.
+Os READMEs dos 15 episódios e dos extras 2.5 e 10.5 incluem imagens geradas pelo próprio renderizador do MuJoCo, com a pose ou o instante da simulação indicado na legenda. Elas são diferentes dos diagramas e GIFs didáticos. O extra 8.5 usa medições sintéticas para Kalman/EKF e não tem captura de simulador.
 
 O script usa dados de referência e testes locais. Nos capítulos que fazem parte desse teste de simulação, ele roda MuJoCo/Gymnasium via Python. Não exige ESP32, ROS 2 ou Gazebo rodando e não treina uma política de RL.
 
@@ -65,6 +66,7 @@ O Gazebo **8.16.0 (Harmonic)** validou os dois mundos SDF e a conversão do bra�
 
 1. [Elos, juntas e graus de liberdade: onde está a ponta do braço?](episodios/01-elos-e-juntas/README.md)
 2. [Frames, rotações e matrizes](episodios/02-frames-e-matrizes/README.md)
+   - [Extra 2.5: um braço 3D com três juntas](episodios/02.5-braco-3r/README.md)
 3. [Cinemática direta: das juntas à ponta do braço](episodios/03-cinematica-direta/README.md)
 4. [Cinemática inversa: dois cotovelos para o mesmo alvo](episodios/04-cinematica-inversa/README.md)
 5. [Jacobiano: por que o braço esticado perde uma direção?](episodios/05-jacobiano/README.md)

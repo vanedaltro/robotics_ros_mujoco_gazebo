@@ -1,0 +1,21 @@
+<mujoco model="braco 3R">
+  <compiler angle="radian"/>
+  <option gravity="0 0 -9.81"/>
+  <worldbody>
+    <light directional="true" pos="0 0 2" dir="0 0 -1" diffuse=".85 .85 .85" ambient=".28 .28 .28"/>
+    <geom type="cylinder" size=".067 .035" pos="0 0 .035" rgba=".35 .4 .52 1"/>
+    <body name="yaw" pos="0 0 .10">
+      <joint name="base_z" type="hinge" axis="0 0 1"/>
+      <geom type="cylinder" size=".038 .025" rgba=".75 .67 1 1"/>
+      <body name="shoulder">
+        <joint name="ombro_menos_y" type="hinge" axis="0 -1 0"/>
+        <geom type="capsule" size=".016" fromto="0 0 0 .30 0 0" rgba=".34 .91 .78 1"/>
+        <body name="elbow" pos=".30 0 0">
+          <joint name="cotovelo_menos_y" type="hinge" axis="0 -1 0"/>
+          <geom type="capsule" size=".012" fromto="0 0 0 .20 0 0" rgba="1 .81 .47 1"/>
+          <site name="ponta" pos=".20 0 0" size=".024" rgba=".96 .97 1 1"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>
