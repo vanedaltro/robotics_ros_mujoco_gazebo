@@ -14,7 +14,6 @@ jobs:
   validar:
     runs-on: ubuntu-24.04
     timeout-minutes: 14
-    container: ros:jazzy-ros-base-noble
     defaults:
       run:
         shell: bash
@@ -22,8 +21,12 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Instalar ROS 2 Gazebo e EGL
         run: |
-          apt-get update -o Acquire::Retries=2
-          apt-get install -y --no-install-recommends -o Acquire::Retries=2 ros-jazzy-ros-gz-bridge ros-jazzy-ros-gz-sim libgl1-mesa-dri libegl-mesa0
+          curl -fsSL --retry 3 https://api.github.com/repos/ros-infrastructure/ros-apt-source/releases/latest -o /tmp/ros-apt-release.json
+          version="$(jq -er .tag_name /tmp/ros-apt-release.json)"
+          curl -fsSL --retry 3 "https://github.com/ros-infrastructure/ros-apt-source/releases/download/${version}/ros2-apt-source_${version}.noble_all.deb" -o /tmp/ros2-apt-source.deb
+          sudo dpkg -i /tmp/ros2-apt-source.deb
+          sudo apt-get update -o Acquire::Retries=2
+          sudo apt-get install -y --no-install-recommends -o Acquire::Retries=2 ros-jazzy-ros-base ros-jazzy-ros-gz-bridge ros-jazzy-ros-gz-sim libgl1-mesa-dri libegl-mesa0
       - name: Medir a ponta e renderizar o modelo
         run: |
           source /opt/ros/jazzy/setup.bash
