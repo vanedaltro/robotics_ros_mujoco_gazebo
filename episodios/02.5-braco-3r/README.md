@@ -113,7 +113,7 @@ O valor r é a projeção horizontal **com sinal**; não é necessariamente uma 
 
 ## 4. Laboratório
 
-Execute os exemplos no diretório deste episódio. Os cinco programas aplicam a mesma convenção; o arquivo de testes compara com a conta geométrica e a pose de referência. A simulação usa o mesmo braço, mas mede os resultados pela cadeia de corpos e juntas do MuJoCo. O laboratório foi validado com 32 poses: as cinco linguagens e o MuJoCo produziram as mesmas matrizes dentro de uma tolerância absoluta de 10⁻¹⁰. O wrapper passou no verificador do Gymnasium e reproduziu as 32 posições. Este extra não foi executado no Gazebo. Este episódio trata de cinemática direta, não de torque, colisão, controle ou hardware.
+Execute os exemplos no diretório deste episódio. Os cinco programas aplicam a mesma convenção; o arquivo de testes compara com a conta geométrica e a pose de referência. A simulação usa o mesmo braço, mas mede os resultados pela cadeia de corpos e juntas do MuJoCo. O laboratório foi validado com 32 poses: as cinco linguagens e o MuJoCo produziram as mesmas matrizes dentro de uma tolerância absoluta de 10⁻¹⁰. O wrapper passou no verificador do Gymnasium e reproduziu as 32 posições. Este episódio trata de cinemática direta, não de torque, colisão, controle ou hardware.
 
 ```bash
 python3 braco_3r.py 90 0 90
@@ -130,6 +130,23 @@ python gym_braco.py
 **Captura do MuJoCo:** pose (90°, 0°, 90°), reproduzível com `python render_mujoco.py` (requer Pillow e um backend gráfico compatível).
 
 O renderizador `animar.py` usa a matemática de `braco_3r.py`, Pillow, fontes DejaVu Sans e FFmpeg para gerar PNG, GIF e MP4. A imagem é uma projeção 3D calculada a partir das juntas, não uma captura do simulador.
+
+### Gazebo Harmonic + ROS 2 Jazzy
+
+No Ubuntu 24.04 com ROS 2 Jazzy e os pacotes `ros-jazzy-ros-gz-sim` e `ros-jazzy-ros-gz-bridge`, rode a partir da raiz do repositório:
+
+```bash
+source /opt/ros/jazzy/setup.bash
+python3 scripts/verificar-gazebo.py 02.5
+# Captura com câmera do Gazebo (requer suporte EGL)
+python3 scripts/capturar-gazebo.py 02.5 --saida capturas-gazebo
+# Exploração visual (requer interface gráfica)
+gz sim episodios/02.5-braco-3r/gazebo/world.sdf
+```
+
+O modelo SDF usa o mesmo pedestal de 10 cm e elos de 30 cm e 20 cm. A ponte envia os três ângulos em radianos e recebe tanto o estado das juntas quanto a posição do link `ponta`. A comparação é com a posição medida na simulação, não outra avaliação da fórmula. O mundo usa gravidade zero e controladores de posição para isolar a cinemática; não representa torque, contato nem hardware real.
+
+[Acompanhe os testes e a captura na CI do Gazebo](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/workflows/gazebo-ep025.yml).
 
 **Exercício:** mantenha q₂ = 0° e q₃ = 90°, mas coloque q₁ = −90°. Qual coordenada muda de sinal? Confira no código: a ponta deve ir para `(0; −0,30; 0,30) m`.
 
