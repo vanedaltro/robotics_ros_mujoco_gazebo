@@ -62,6 +62,20 @@ Escreva `cᵢ = cos(qᵢ)`, `sᵢ = sin(qᵢ)`. `R` é rotação e `T` é transl
 
 ## 3. Faça a conta à mão: 90°, 0°, 90°
 
+Primeiro escreva a cadeia na ordem **🟣 base × 🟢 ombro × 🟠 cotovelo**. Mantendo os parênteses de cada junta, a expressão completa é:
+
+```text
+T₀₃ = A₁ × A₂ × A₃
+    = [Tz(h) × Rz(q₁)] × [Ry(−q₂) × Tx(L₁)] × [Ry(−q₃) × Tx(L₂)]
+    = (A₁ × A₂) × A₃
+```
+
+![As três matrizes 4×4 coloridas na ordem base, ombro, cotovelo. A segunda linha mostra a matriz intermediária vezes a do cotovelo e destaca linha 2 vezes coluna 4: y igual a 0,30 m.](assets/produto-das-matrizes-3r.png)
+
+No desenho, a segunda linha de A₁A₂ é `[1, 0, 0, 0,30]` e a quarta coluna de A₃ é `[0; 0; 0,20; 1]ᵀ`. Multiplique as posições correspondentes e some: `1×0 + 0×0 + 0×0,20 + 0,30×1 = 0,30 m`. Esse número vai na célula (2, 4), a coordenada y da ponta. Em NumPy, a expressão é `T03 = (A1 @ A2) @ A3`; `*` faria outra operação.
+
+Os parênteses só escolhem qual produto calcular primeiro: `(A₁A₂)A₃ = A₁(A₂A₃)`. A ordem dos fatores não muda. Ao transformar um **ponto**, você lê da direita para a esquerda: A₃ age primeiro, depois A₂, depois A₁.
+
 O ombro mantém o primeiro elo horizontal. O cotovelo levanta o segundo até a vertical. Como a base girou 90°, os 30 cm horizontais agora apontam para +y do chão. Some 10 cm da base e 20 cm do segundo elo: **ponta em (0; 30; 30) cm**.
 
 ```text
