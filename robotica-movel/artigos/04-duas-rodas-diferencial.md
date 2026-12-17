@@ -6,20 +6,23 @@ O motor da esquerda gira a 2 rad/s e o da direita a 4 rad/s. O robô vira para q
 
 ## 1. A média faz avançar. A diferença faz virar.
 
-O robô tem duas rodas motrizes, uma de cada lado. A origem da base está no meio do eixo. Visto de cima, +x local é para a frente, +y local é para a esquerda, e girar para a esquerda dá guinada positiva. Chamamos de $r$ o raio da roda e de $b$ a **bitola**, medida de uma linha de rolamento até a outra, não a largura externa do chassi.
+O robô tem duas rodas motrizes, uma de cada lado. A origem da base está no meio do eixo. Visto de cima, +x local é para a frente, +y local é para a esquerda, e girar para a esquerda dá guinada positiva. Chamamos de r o raio da roda e de b a **bitola**, medida de uma linha de rolamento até a outra, não a largura externa do chassi.
 
 ![Vista lateral animada: roda motriz, chassi e rodízio anterior; o carrinho percorre 30 cm em 3 s](assets/ep04-vista-lateral.gif)
 
 Na reta ideal, as duas rodas recebem +2 rad/s: com raio de 5 cm, o carrinho avança a 10 cm/s e percorre 30 cm em 3 s. De lado, uma roda motriz esconde a outra porque ambas estão no mesmo eixo. O rodízio da frente sustenta a base e não recebe comando. A bitola de 30 cm é medida de um lado ao outro, na vista de cima; os 30 cm da animação são distância percorrida.
 
-Num piso ideal, sem patinagem, uma roda que gira a $\omega$ rad/s avança a $r\omega$ m/s. Com a base andando a $v$ e girando a $w$, a roda esquerda, que fica do lado de dentro de uma curva à esquerda, anda a $v-wb/2$. A direita anda a $v+wb/2$. Some as duas para descobrir $v$, subtraia direita menos esquerda para descobrir $w$:
+Num piso ideal, sem patinagem, uma roda que gira a ω rad/s avança a r · ω m/s. Com a base andando a v e girando a w, a roda esquerda, que fica do lado de dentro de uma curva à esquerda, anda a v − w·b/2. A direita anda a v + w·b/2. Some as duas para descobrir v, subtraia direita menos esquerda para descobrir w:
 
-$$
-\begin{bmatrix}v \\ w\end{bmatrix}
-=
-\begin{bmatrix}r/2&r/2 \\ -r/b&r/b\end{bmatrix}
-\begin{bmatrix}\omega_E \\ \omega_D\end{bmatrix}
-$$
+| Linha da matriz | Coluna da roda esquerda (ωE) | Coluna da roda direita (ωD) |
+| --- | ---: | ---: |
+| Avanço (v) | r/2 | r/2 |
+| Guinada (w) | −r/b | +r/b |
+
+Para multiplicar, use o vetor das rodas na ordem (ωE, ωD). Multiplique cada coeficiente pela velocidade da sua coluna e some:
+
+- **Avanço:** v = (r/2) · ωE + (r/2) · ωD.
+- **Guinada:** w = (−r/b) · ωE + (r/b) · ωD.
 
 A primeira linha tira a média; a segunda mede quanto uma roda ganha da outra. No código, a ordem é **esquerda, direita** e a convenção é giro positivo de roda = avanço. Em hardware, se um encoder vier com sinal invertido por causa da montagem, corrija isso antes de preencher o vetor.
 
@@ -33,20 +36,20 @@ A primeira linha tira a média; a segunda mede quanto uma roda ganha da outra. N
 
 ## 2. Faça a curva de 90° à mão
 
-Com $r=0.05$ m, $b=0.30$ m e rodas a +2 e +4 rad/s, as velocidades lineares são 0,10 m/s e 0,20 m/s. Logo:
+Com r = 0,05 m, b = 0,30 m e rodas a +2 e +4 rad/s, as velocidades lineares são 0,10 m/s e 0,20 m/s. Logo:
 
-1. A velocidade do centro é $(0.10+0.20)/2=0.15$ m/s.
-2. A guinada é $(0.20-0.10)/0.30=1/3$ rad/s.
-3. O raio do arco do centro é $R=v/w=0.45$ m. Os raios das rodas esquerda e direita são $0.45-0.15=0.30$ m e $0.45+0.15=0.60$ m.
-4. Para girar $\pi/2$ rad, precisamos de $(\pi/2)/(1/3)=3\pi/2\approx4.712$ s. Partindo da origem e olhando para +x, o centro da curva está em (0; 0,45). Após um quarto de volta, o robô chega a **(0,45; 0,45) m**, mirando +y.
+1. A velocidade do centro é (0,10 + 0,20)/2 = 0,15 m/s.
+2. A guinada é (0,20 − 0,10)/0,30 = 1/3 rad/s.
+3. O raio do arco do centro é R = v/w = 0,45 m. Os raios das rodas esquerda e direita são 0,45 − 0,15 = 0,30 m e 0,45 + 0,15 = 0,60 m.
+4. Para girar π/2 rad, precisamos de (π/2)/(1/3) = 3π/2 ≈ 4,712 s. Partindo da origem e olhando para +x, o centro da curva está em (0; 0,45). Após um quarto de volta, o robô chega a **(0,45; 0,45) m**, mirando +y.
 
-O mundo vê as velocidades pelas projeções $\dot x=v\cos\theta$, $\dot y=v\sin\theta$ e $\dot\theta=w$. A roda convencional **não desliza de lado no modelo ideal**. O robô pode chegar a outro ponto lateral do mapa fazendo uma curva; não pode, porém, deslocar-se lateralmente em relação ao próprio chassi no mesmo instante. Essa é uma restrição não holonômica. [Lynch e Park, Modern Robotics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-3-1-modeling-of-nonholonomic-wheeled-mobile-robots/).
+O mundo vê as velocidades pelas projeções ẋ = v·cos(θ), ẏ = v·sen(θ) e θ̇ = w. A roda convencional **não desliza de lado no modelo ideal**. O robô pode chegar a outro ponto lateral do mapa fazendo uma curva; não pode, porém, deslocar-se lateralmente em relação ao próprio chassi no mesmo instante. Essa é uma restrição não holonômica. [Lynch e Park, Modern Robotics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-3-1-modeling-of-nonholonomic-wheeled-mobile-robots/).
 
-**E o braço?** Se a montagem estiver centrada e a ponta travada em (0,30; 0; 0,30) m no frame da base, no fim da curva o avanço de 30 cm aponta para +y do mundo. A ponta prevista é (0,45; 0,75; 0,30) m. A operação é $T_{mundo,base}\,T_{base,montagem}\,T_{montagem,ponta}$. É uma transformação de coordenadas, não uma simulação de um braço montado no carrinho.
+**E o braço?** Se a montagem estiver centrada e a ponta travada em (0,30; 0; 0,30) m no frame da base, no fim da curva o avanço de 30 cm aponta para +y do mundo. A ponta prevista é (0,45; 0,75; 0,30) m. A operação é T(mundo←base) · T(base←montagem) · T(montagem←ponta). É uma transformação de coordenadas, não uma simulação de um braço montado no carrinho.
 
 ## 3. Controle: da trajetória de volta para as rodas
 
-Se o controlador de trajetória pede $v$ e $w$, invertemos a conta: $\omega_E=(v-bw/2)/r$ e $\omega_D=(v+bw/2)/r$. Ao pedir $v=0.15$ m/s e $w=1/3$ rad/s, voltam 2 e 4 rad/s. Em um robô físico, uma malha por roda compara esses alvos com o encoder e aciona o motor. O PI com anti-windup do episódio anterior é uma opção para essa malha interna; aqui os experimentos usam o atuador de velocidade do simulador, não um novo PI de trajetória.
+Se o controlador de trajetória pede v e w, invertemos a conta: ωE = (v − b·w/2)/r e ωD = (v + b·w/2)/r. Ao pedir v = 0,15 m/s e w = 1/3 rad/s, voltam 2 e 4 rad/s. Em um robô físico, uma malha por roda compara esses alvos com o encoder e aciona o motor. O PI com anti-windup do episódio anterior é uma opção para essa malha interna; aqui os experimentos usam o atuador de velocidade do simulador, não um novo PI de trajetória.
 
 ```mermaid
 flowchart LR
@@ -60,7 +63,7 @@ flowchart LR
 ## 4. Laboratório: três trajetórias, três perguntas
 
 1. **Comando ideal:** onde o robô deveria chegar se as rodas seguissem exatamente os alvos e rolassem sem patinar?
-2. **Odometria das rodas:** integre os incrementos de ângulo realmente medidos. Por amostra, $\Delta s_E=r\Delta\phi_E$, $\Delta s_D=r\Delta\phi_D$, $\Delta\theta=(\Delta s_D-\Delta s_E)/b$. A odometria usa as rodas observadas, não os comandos. Ainda pressupõe rolamento ideal.
+2. **Odometria das rodas:** integre os incrementos de ângulo realmente medidos. Por amostra, ΔsE = r·ΔφE, ΔsD = r·ΔφD, Δθ = (ΔsD − ΔsE)/b. A odometria usa as rodas observadas, não os comandos. Ainda pressupõe rolamento ideal.
 3. **Pose mundial:** leia a posição e a orientação que o simulador calcula para o chassi, sem reconstruir a trajetória pelos encoders. É a referência independente **dentro do simulador**, não uma medição de um robô físico.
 
 ![Comparação em MuJoCo: posição na reta, guinada no giro e trajetórias no arco](assets/ep04-mujoco-odometria.png)
