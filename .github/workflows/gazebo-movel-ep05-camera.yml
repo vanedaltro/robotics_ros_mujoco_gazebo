@@ -1,0 +1,41 @@
+name: Gazebo móvel episódio 5 câmera
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'robotica-movel/05-ackermann-gazebo/**'
+      - 'robotica-movel/simuladores/ackermann.sdf'
+      - '.github/workflows/gazebo-movel-ep05-camera.yml'
+permissions:
+  contents: read
+jobs:
+  renderizar-curva:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    container: public.ecr.aws/docker/library/ros:jazzy-ros-base-noble
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Instalar Gazebo Harmonic, EGL em CPU e FFmpeg
+        shell: bash
+        run: |
+          apt-get update -o Acquire::Retries=2
+          apt-get install -y --no-install-recommends -o Acquire::Retries=2 \
+            build-essential cmake python3 ffmpeg libgl1-mesa-dri libegl-mesa0 \
+            ros-jazzy-ros-gz-sim ros-jazzy-gz-sim-vendor ros-jazzy-gz-plugin-vendor
+      - name: Renderizar a curva no Gazebo
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          python3 robotica-movel/05-ackermann-gazebo/capturar.py --saida "$GITHUB_WORKSPACE/video-ep05"
+      - name: Guardar animações, captura e telemetria
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gazebo-ep05-camera
+          path: |
+            video-ep05/*.mp4
+            video-ep05/*.gif
+            video-ep05/*.png
+            video-ep05/*.csv
+            video-ep05/*.log
+          if-no-files-found: error
