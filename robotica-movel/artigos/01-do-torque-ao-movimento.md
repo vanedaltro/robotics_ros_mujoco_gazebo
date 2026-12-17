@@ -107,7 +107,7 @@ print(f'{x=:.3f} m, {v=:.3f} m/s')  # x=0.500 m, v=1.000 m/s
 
 ## 7. Experimento para levar aos simuladores
 
-O [laboratório nas cinco linguagens](../01-forcas-e-movimento/) reproduz os quatro casos da tabela. O teste MuJoCo também conferiu os quatro, usando uma junta prismática para isolar o mesmo modelo reduzido. Isso valida a equação de movimento nesse experimento, não o contato de pneus. O cenário reduzido equivalente do Gazebo está no laboratório, com execução ainda não confirmada.
+O [laboratório nas cinco linguagens](../01-forcas-e-movimento/) reproduz os quatro casos da tabela. O teste MuJoCo também conferiu os quatro, usando uma junta prismática para isolar o mesmo modelo reduzido. Isso valida a equação de movimento nesse experimento, não o contato de pneus. No [Gazebo Harmonic](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/runs/49941783543/job/153931434831), verificamos outra previsão do mesmo modelo: com força de 2 N e arrasto de 1 N·s/m, a velocidade se aproxima de `F/b = 2 m/s`. A pose do mundo aferiu **1,9958 m/s** depois que o sistema se aproximou do regime, diferença de cerca de 0,21%. Esse teste não reproduz a tabela de 1 segundo nem mede aderência dos pneus.
 
 1. Rode os casos analíticos com o carrinho partindo do repouso.
 2. Compare posição e velocidade com o mesmo torque, raio, tempo e massa efetiva; registre passo de integração, inércia, contato e modo de acionamento. Um motor comandado por velocidade faz outro experimento.
