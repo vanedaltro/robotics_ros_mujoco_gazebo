@@ -46,4 +46,6 @@ Não. Quando o carrinho vira, `x_dot=v cos(θ)` e `y_dot=v sin(θ)`. Podemos man
 
 Compare degrau em malha aberta, P, P com feedforward e PI com anti-windup. Use a mesma referência e o mesmo limite de torque; altere a carga ou injete uma perturbação. Reporte tempo de acomodação, erro em regime e tempo em saturação. Não tire conclusão de sim-to-real só por reproduzir o modelo linear em dois programas.
 
+O [laboratório nas cinco linguagens](../mecanica-controle/) deu a mesma saída para todos os casos. No teste numérico de saturação (3 m/s por 2 s e depois 1 m/s, limite de torque ±0,10 N·m), o PI sem proteção ficou 4,00 s no limite e levou 10,88 s para se acomodar após a troca de referência. Com anti-windup, os números foram 2,00 s e 8,23 s. São resultados do modelo reduzido e desse ajuste; não são um ganho garantido em qualquer robô.
+
 [Roteiro da série](../README.md)
