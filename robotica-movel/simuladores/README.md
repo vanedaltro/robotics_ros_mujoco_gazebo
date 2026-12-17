@@ -25,7 +25,9 @@ gz topic -t /cmd_vel -m gz.msgs.Twist -p 'linear: {x: 0.15} angular: {z: 0.33333
 gz topic -e -t /world/diferencial/pose/info
 ```
 
-Localize `base_diferencial` na pose publicada pelo mundo. Não use a odometria do controlador como verdade de referência. Envie `linear: {x: 0} angular: {z: 0}` em `/cmd_vel` ao terminar. Para comparação quantitativa, sincronize início e fim com o relógio da simulação e reinicie o mundo por caso. SDF validado como XML; execução Gazebo ainda não verificada.
+Localize `base_diferencial` na pose publicada pelo mundo. Não use a odometria do controlador como verdade de referência. Envie `linear: {x: 0} angular: {z: 0}` em `/cmd_vel` ao terminar. Para comparação quantitativa, sincronize início e fim com o relógio da simulação e reinicie o mundo por caso. Validação headless no [Gazebo Harmonic em CI](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/runs/49941229603/job/153929497652): em reta, x passou de 0,1351 m para 0,4492 m em 2,089 s simulados, com y praticamente zero. Velocidade medida: 0,1503 m/s para referência de 0,1500 m/s. O teste automático não valida curva ou giro em Gazebo.
+
+Reproduza o teste em reta com `bash gazebo_smoke.sh` neste diretório.
 
 ## Outros modelos MuJoCo
 
