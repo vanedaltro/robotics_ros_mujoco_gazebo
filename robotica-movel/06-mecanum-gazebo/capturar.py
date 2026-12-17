@@ -180,7 +180,9 @@ def capture(out, modo):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--saida", type=Path, required=True)
-    out = p.parse_args().saida.resolve()
+    p.add_argument("--caso", choices=("todos", *CASES), default="todos")
+    a = p.parse_args()
+    out = a.saida.resolve()
     out.mkdir(parents=True, exist_ok=True)
     build(out)
     for modo in CASES if a.caso == "todos" else (a.caso,):

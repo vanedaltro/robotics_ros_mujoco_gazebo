@@ -76,7 +76,15 @@ Comparamos a pose medida pelo simulador com o modelo ideal, a partir da pose ap�
 
 ## 5. Gazebo Harmonic
 
-O [laboratório Gazebo](../06-mecanum-gazebo/) usa os mesmos comandos, com roletes passivos e pose medida no mundo. A execução do teste automatizado está sendo verificada; os resultados acima são do MuJoCo.
+O [laboratório Gazebo](../06-mecanum-gazebo/) usa os mesmos comandos por 2 s, com juntas físicas para os roletes e pose medida no mundo. Os três ensaios passaram no [teste automatizado](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/runs/50109638821), com 2.001 amostras por comando.
+
+| Ensaio, 2 s | Ideal | Gazebo Harmonic |
+| --- | --- | --- |
+| Reta | +40,00 cm em x | +43,78 cm em x |
+| Lateral | +40,00 cm em y | +34,85 cm em y; −1,82 cm em x; −0,19° de giro |
+| Giro | +34,38° | +38,21°; deslocamento menor que 0,01 cm |
+
+Os simuladores concordaram no sentido do movimento, não na distância exata. O teste verifica o eixo dominante, a velocidade das rodas e a altura do chassi. As geometrias de contato diferem entre simuladores; o teste não isola o efeito de cada diferença nem valida hardware.
 
 **Conclusão:** um teste em reta não basta para validar a montagem Mecanum. O material reproduzível compara a matriz ideal, o movimento lateral com sinal e a pose medida no mundo. No próximo episódio, passamos para o robô com duas pernas e uma roda em cada ponta.
 

@@ -48,6 +48,16 @@ São critérios de comportamento qualitativo, não certificação de precisão.
 O JSON preserva posição, yaw e respectivos erros absolutos. Dados medidos
 são resultados de simulação, não um teste em hardware.
 
+## Resultado medido no CI
+
+| Ensaio | Δx (cm) | Δy (cm) | Δyaw (°) | Resultado |
+|---|---:|---:|---:|---|
+| Frente | +43,78 | 0,00 | 0,00 | Passou |
+| Lateral | −1,82 | +34,85 | −0,19 | Passou |
+| Giro | −0,0024 | +0,0001 | +38,21 | Passou |
+
+[Execução no GitHub Actions e telemetria](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/runs/50109638821).
+
 ## Capturar vídeo
 
 Com FFmpeg e suporte Ogre2/EGL (por exemplo Mesa no CI):

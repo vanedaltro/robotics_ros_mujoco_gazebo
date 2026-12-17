@@ -52,4 +52,4 @@ O verificador compila C17, C++20, Go e Rust (edição 2021) e executa os cinco p
 
 - [Artigo com derivação e animação](../artigos/06-omnidirecional-mecanum.md).
 - [Ensaio físico no MuJoCo, vídeo animado e CSV](MUJOCO.md).
-- [Ensaio de contato no Gazebo Harmonic](../06-mecanum-gazebo/).
+- [Ensaio de contato no Gazebo Harmonic](../06-mecanum-gazebo/): reto, lateral e giro passaram no CI; compare os deslocamentos com a matriz ideal.
