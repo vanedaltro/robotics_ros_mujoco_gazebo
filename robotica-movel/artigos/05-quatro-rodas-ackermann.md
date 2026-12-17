@@ -70,6 +70,10 @@ O [laboratório no GitHub](../05-ackermann/) inclui uma referência comum em Pyt
 
 ![Captura real do renderizador MuJoCo: carro Ackermann com quatro rodas durante a curva](../assets/ep05-mujoco.png)
 
+![Gravação real do MuJoCo: reta, esquerda e direita, com posição e rumo medidos durante a simulação](../assets/ep05-mujoco-real.gif)
+
+A gravação mostra os três ensaios do motor de física. Os valores abaixo dos quadros medem o eixo traseiro; não são números da animação cinemática da abertura.
+
 | Comando, 3 s a 0,20 m/s | Ideal: x / y | MuJoCo: x / y | Ideal / MuJoCo: rumo |
 | --- | --- | --- | --- |
 | Reta | 60,00 / 0,00 cm | 58,08 / 0,00 cm | 0,00° / 0,00° |
