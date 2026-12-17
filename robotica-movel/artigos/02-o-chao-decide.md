@@ -38,6 +38,8 @@ Se apenas a traseira traciona e o coeficiente é 0,5, a capacidade ideal da tras
 
 Mantemos velocidade inicial, raio, massa, torque e janela de medição iguais. Mudamos apenas a aderência do piso ou a posição do braço. Medimos deslocamento, `r·ω − v_x` e normais quando disponíveis. A primeira corrida é de controle, com torque baixo; a segunda busca o início do deslizamento. Não comparamos valores de parâmetros de atrito entre motores de simulação como se fossem medições do mesmo pneu real.
 
+O [código nas cinco linguagens](../mecanica-controle/) verificou a troca de carga de 10/20 N para 20/10 N e o limite estático traseiro de 10 N para 5 N. Este resultado é do cálculo estático, não uma medição de patinagem.
+
 **Conclusão:** não basta saber girar a roda. É o contato que transmite a força ao chão. No episódio seguinte, guardamos posição e velocidade em um vetor de estado e passamos a usar a medida para corrigir o torque.
 
 [Roteiro da série](../README.md)
