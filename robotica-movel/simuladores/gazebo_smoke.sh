@@ -23,21 +23,26 @@ assert m, msg
 pos=re.search(r"position\s*\{([^}]*)\}", msg[m.end():])
 assert pos, msg
 p=dict(re.findall(r"([xyz]):\s*([-+\d.eE]+)",pos[1]))
-print(p.get("x","0"),p.get("y","0"),p.get("z","0"))
+stamp=re.search(r"stamp\s*\{([^}]*)\}", msg)
+assert stamp, msg
+ts=dict(re.findall(r"(sec|nsec):\s*(\d+)",stamp[1]))
+time=int(ts.get("sec",0))+int(ts.get("nsec",0))/1e9
+print(time,p.get("x","0"),p.get("y","0"),p.get("z","0"))
 '
 }
+gz topic -t /cmd_vel -m gz.msgs.Twist -p 'linear: {x: 0.15}'
+sleep 1
 read_pose > "$work/before"
-for _ in $(seq 1 15); do
-  gz topic -t /cmd_vel -m gz.msgs.Twist -p 'linear: {x: 0.15}'
-  sleep .2
-done
+sleep 2
 read_pose > "$work/after"
 gz topic -t /cmd_vel -m gz.msgs.Twist -p 'linear: {x: 0.0}'
 python3 - "$work/before" "$work/after" <<'PY'
 import sys
 a,b=[list(map(float,open(p).read().split())) for p in sys.argv[1:]]
-dx,dy,dz=[v-u for u,v in zip(a,b)]
-print(f"Pose mundial antes={a} depois={b}; dx={dx:.3f} m dy={dy:.3f} m")
-assert .12 < dx < 1.1, (a,b)
-assert abs(dy) < .10 and abs(dz) < .025, (a,b)
+dt,dx,dy,dz=[v-u for u,v in zip(a,b)]
+assert dt > .5, (a,b)
+speed=dx/dt
+print(f"Pose mundial antes={a[1:]} depois={b[1:]}; dt simulado={dt:.3f} s; vx={speed:.4f} m/s")
+assert .10 < speed < .20, (a,b)
+assert abs(dy)/dt < .02 and abs(dz) < .025, (a,b)
 PY
