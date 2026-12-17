@@ -65,6 +65,14 @@ Leia célula por célula: $A_{12}=1$ copia $v$ para $\dot x$; $A_{22}=-0.5$ diz 
 
 **Uma leitura com números.** Se $x=0{,}20$ m, $v=0{,}50$ m/s e $u=0{,}05$ N·m, A contribui com $-0{,}25$ m/s² para a aceleração e B com $+0{,}50$ m/s². A aceleração líquida é $+0{,}25$ m/s², mas a régua ainda marca $0{,}20$ m naquele instante. Se a saída escolhida fosse a aceleração longitudinal desse modelo, $C=[0\;\;-0.5]$ e $D=10$, pois $\dot v=-0.5v+10u$. O símbolo $y$ aqui é **a saída do modelo**, não a coordenada lateral da pista.
 
+### A mesma malha, com e sem abrir o bloco da planta
+
+![Comparação animada: à esquerda, realimentação clássica; à direita, matrizes do mesmo carrinho](assets/ep03-feedback-vs-estados.gif)
+
+O **diagrama clássico** mostra todo o caminho: meta → controlador P → motor → carrinho → sensor → comparador. A vista de **espaço de estados** abre a planta e sua equação de saída. No mesmo passo do GIF, o motor aplica $u=0.060$ N·m: **B** contribui com $+0.60$ m/s², **A** com $-0.20$ m/s² de arrasto. Em 0,25 s, o carrinho vai de 0,40 a 0,50 m/s. **C = [0  1]** seleciona a velocidade; **D = 0** diz que o torque não aparece diretamente na leitura. A velocidade medida volta ao comparador e o P calcula o próximo comando. O ganho do controlador **não** é a matriz B, e D **não** é a seta de feedback.
+
+[Script para reproduzir a animação lado a lado](../03-espaco-de-estados/animar_feedback_estados.py).
+
 ## 2. Faça duas iterações à mão
 
 Fixe $u=0.10\,\mathrm{N\,m}$ e faça duas atualizações com Euler explícito e $\Delta t=0.1\,\mathrm{s}$. Calcule ambas as taxas com o estado **antigo**:
