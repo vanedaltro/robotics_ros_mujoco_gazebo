@@ -73,6 +73,8 @@ T_mundo_ponta = T_mundo_base · T_base_montagem · A1 · A2 · A3
 
 Se o braço está travado e a ponta começa 30 cm à frente da origem da base, após 1 s ela fica a 80 cm da origem do mundo no exemplo leve e a 55 cm no pesado. As matrizes das juntas são idênticas: o termo que mudou foi `x` na matriz da base.
 
+![Quatro passos: torque de 0,10 N·m, 2 N equivalentes, aceleração de 1 m/s² e x de 0,50 m na matriz](assets/torque-ate-matriz.png)
+
 ## 5. O primeiro modelo de estado já está aqui
 
 Escolha `s = [x, v]ᵀ` e `u = τ_total`. A primeira taxa é `x_dot = v`; a segunda é `v_dot = −(b/m_ef)·v + u/(r·m_ef)`. Logo:
