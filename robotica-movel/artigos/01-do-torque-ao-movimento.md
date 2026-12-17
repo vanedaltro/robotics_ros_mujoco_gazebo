@@ -43,6 +43,8 @@ Repare na diferença: `τ_total/r` é a força **equivalente** do motor neste mo
 
 Use `r = 0,05` m, torque de 0,05 N·m em cada roda e partida do repouso. A força motora equivalente é `0,10 / 0,05 = 2` N.
 
+Para chegar à massa efetiva de 2 kg no código, usamos 1,20 kg de massa total e 0,001 kg·m² de inércia por roda. A parcela de rotação é `2 × 0,001 / 0,05² = 0,80 kg`. No carrinho pesado, só a massa total muda para 3,20 kg.
+
 Sem perdas, com massa efetiva de 2 kg, `a = 2 / 2 = 1` m/s². Após um segundo, a velocidade é 1 m/s e a posição é `½ · 1 · 1² = 0,50` m. Com 4 kg, os mesmos 2 N produzem 0,50 m/s² e apenas 0,25 m no mesmo intervalo.
 
 | Massa efetiva | Perda viscosa | Velocidade em 1 s | Deslocamento em 1 s |
@@ -84,7 +86,24 @@ Se o sensor mede só posição: C = [1 0], D = 0.
 
 Agora a distinção fica concreta: trocar a massa muda `B`, a sensibilidade ao torque, e muda `A` se `b ≠ 0`. Não muda o formato de `T`. Vamos usar essa diferença para projetar controle em malha fechada, quando medimos a velocidade e corrigimos o torque em vez de deixá-lo fixo.
 
-## 6. Experimento para levar aos simuladores
+## 6. Do papel ao código
+
+Em Python, o caso sem perdas é quase a conta anotada no papel:
+
+```python
+r = 0.05          # m
+m_ef = 2.0        # kg
+tau_total = 0.10  # N·m
+t = 1.0           # s
+a = tau_total / (r * m_ef)
+v = a * t
+x = 0.5 * a * t**2
+print(f'{x=:.3f} m, {v=:.3f} m/s')  # x=0.500 m, v=1.000 m/s
+```
+
+**Exercício:** deixe tudo igual e dobre o tempo para 2 s. Sem perdas, a velocidade dobra, mas a distância quadruplica: o carrinho de 2 kg chega a 2 m. Agora acrescente o arrasto e confira por que essa regra para a distância deixa de valer.
+
+## 7. Experimento para levar aos simuladores
 
 O [laboratório nas cinco linguagens](../01-forcas-e-movimento/) reproduz os quatro casos da tabela. O teste MuJoCo também conferiu os quatro, usando uma junta prismática para isolar o mesmo modelo reduzido. Isso valida a equação de movimento nesse experimento, não o contato de pneus. O cenário reduzido equivalente do Gazebo está no laboratório, com execução ainda não confirmada.
 
