@@ -13,7 +13,9 @@ def body(r,k,a,b,c,d):
     return (r*(a+b+c+d)/4,r*(-a+b+c-d)/4,r*(-a+b-c+d)/(4*k))
 if __name__=='__main__':
     v,w=differential(.05,.30,2,4)
-    rows=[step(0,0,0,v,w,3*math.pi/2),(ackermann(0,.60,math.pi/6),.60/math.tan(math.pi/6),ackermann(.2,.60,math.pi/6))]
+    rows=[step(0,0,0,v,w,3*math.pi/2),
+          step(0,0,0,*differential(.05,.30,2,2),3),
+          step(0,0,0,*differential(.05,.30,-3,3),math.pi/2),(ackermann(0,.60,math.pi/6),.60/math.tan(math.pi/6),ackermann(.2,.60,math.pi/6))]
     for x,y,w in [(1,0,0),(0,1,0),(0,0,1),(.2,-.3,.4)]:
         rates=wheels(.05,.25,x,y,w)
         rows += [rates,body(.05,.25,*rates)]

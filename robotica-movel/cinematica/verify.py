@@ -1,7 +1,7 @@
 import math, subprocess, tempfile
 from pathlib import Path
 root=Path(__file__).resolve().parent
-expected=[[.45,.45,math.pi/2],[0,.6*math.sqrt(3),.2/(.6*math.sqrt(3))],
+expected=[[.45,.45,math.pi/2],[.30,0,0],[0,0,math.pi/2],[0,.6*math.sqrt(3),.2/(.6*math.sqrt(3))],
           [20,20,20,20],[1,0,0],[-20,20,20,-20],[0,1,0],
           [-5,5,-5,5],[0,0,1],[8,0,-4,12],[.2,-.3,.4]]
 with tempfile.TemporaryDirectory() as td:

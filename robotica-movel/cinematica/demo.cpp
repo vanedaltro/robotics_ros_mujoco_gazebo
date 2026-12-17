@@ -19,6 +19,9 @@ Row body(double r, double k, double a, double b, double c, double d) {
 }
 void emit(Row row,int n){ double a[]={row.a,row.b,row.c,row.d}; for(int i=0;i<n;i++) printf("%.15g ",a[i]); puts(""); }
 int main(void){double pi=acos(-1); Row v=d(.05,.30,2,4); emit(step(0,0,0,v.a,v.b,3*pi/2),3);
+Row straight=d(.05,.30,2,2), spin=d(.05,.30,-3,3);
+emit(step(0,0,0,straight.a,straight.b,3),3);
+emit(step(0,0,0,spin.a,spin.b,pi/2),3);
 printf("%.15g %.15g %.15g\n",ack(0,.60,pi/6),.60/tan(pi/6),ack(.2,.60,pi/6));
 double cases[][3]={{1,0,0},{0,1,0},{0,0,1},{.2,-.3,.4}};
 for(int i=0;i<4;i++){Row z=wheels(.05,.25,cases[i][0],cases[i][1],cases[i][2]);emit(z,4);emit(body(.05,.25,z.a,z.b,z.c,z.d),3);} return 0;}
