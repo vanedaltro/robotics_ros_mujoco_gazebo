@@ -1,0 +1,5 @@
+MuJoCo 4.2.0; r comando = 0.05 m; dt=0.001 s
+frente: alvo (0.40000, 0.00000, 0.00000); mundo (0.43394, -0.00000, 0.00000) [m,m,rad]; erro planar=0.03394 m; erro yaw=+0.00000 rad; erro instantâneo máximo nas rodas=0.07390 rad/s
+lateral: alvo (0.00000, 0.40000, 0.00000); mundo (-0.00000, 0.37127, 0.00000) [m,m,rad]; erro planar=0.02873 m; erro yaw=+0.00000 rad; erro instantâneo máximo nas rodas=0.06275 rad/s
+giro: alvo (0.00000, 0.00000, 0.60000); mundo (0.00000, 0.00000, 0.63862) [m,m,rad]; erro planar=0.00000 m; erro yaw=+0.03862 rad; erro instantâneo máximo nas rodas=0.06052 rad/s
+603 amostras. Passaram os testes qualitativos do modelo original; não são testes de exatidão.

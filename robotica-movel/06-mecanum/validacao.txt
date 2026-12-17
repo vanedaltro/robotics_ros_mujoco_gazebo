@@ -1,0 +1,5 @@
+Python: 21 cenários e 8 entradas inválidas OK
+C: 21 cenários e 8 entradas inválidas OK
+C++: 21 cenários e 8 entradas inválidas OK
+Go: 21 cenários e 8 entradas inválidas OK
+Rust: 21 cenários e 8 entradas inválidas OK
