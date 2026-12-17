@@ -56,7 +56,7 @@ São esquemas animados, não capturas de simulação.
 
 ## Laboratórios disponíveis
 
-- [Forças e movimento](01-forcas-e-movimento/): quatro casos iguais em Python, C, C++, Rust e Go; MuJoCo validado para o sistema reduzido com junta prismática. Gazebo reduzido preparado, sem execução confirmada.
+- [Forças e movimento](01-forcas-e-movimento/): quatro casos iguais em Python, C, C++, Rust e Go; MuJoCo validado para o sistema reduzido com junta prismática. No [Gazebo reduzido](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/runs/49941783543/job/153931434831), velocidade de 1,9958 m/s em regime para 2,0000 m/s previstos; não testa a resposta de 1 s.
 - [Cinemática das três bases com rodas](cinematica/): dez casos de referência executados em cada uma das cinco linguagens. Esses testes são matemáticos, não medições de contato.
 
 - [Mecânica e controle](mecanica-controle/): carga nos eixos, Euler e comparação de controladores, com paridade nas cinco linguagens.
