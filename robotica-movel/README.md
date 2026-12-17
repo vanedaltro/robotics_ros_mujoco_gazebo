@@ -48,9 +48,18 @@ Usamos +x para frente, +y para a esquerda e +z para cima no referencial da base.
 - [Modern Robotics: Mecanum e cinemática omnidirecional](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-2-omnidirectional-wheeled-mobile-robots-part-1-of-2/)
 - [MIT Underactuated Robotics: pêndulo invertido e controle](https://underactuated.csail.mit.edu/acrobot.html)
 
+## Ilustrações em movimento
+
+![Quatro bases em movimento: diferencial, Ackermann, Mecanum e bípede sobre rodas](artigos/assets/quatro-bases.gif)
+
+São esquemas animados, não capturas de simulação.
+
 ## Laboratórios disponíveis
 
 - [Forças e movimento](01-forcas-e-movimento/): quatro casos iguais em Python, C, C++, Rust e Go; MuJoCo validado para o sistema reduzido com junta prismática. Gazebo reduzido preparado, sem execução confirmada.
 - [Cinemática das três bases com rodas](cinematica/): dez casos de referência executados em cada uma das cinco linguagens. Esses testes são matemáticos, não medições de contato.
+
+- [Mecânica e controle](mecanica-controle/): carga nos eixos, Euler e comparação de controladores, com paridade nas cinco linguagens.
+- [Equilíbrio e perna 2R](equilibrio/): três casos por linguagem; a inclinação pode estabilizar sem a base parar.
 
 Os textos acima podem ser lidos na ordem. Resultados de simulação física, limitações e tolerâncias ficam no laboratório correspondente.
