@@ -29,7 +29,7 @@ jobs:
           bash robotica-movel/05-ackermann-gazebo/executar.sh "$GITHUB_WORKSPACE/saida-ep05"
       - name: Guardar telemetria e logs
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540549e92b4886f43607fa02
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: gazebo-ep05
           path: |
