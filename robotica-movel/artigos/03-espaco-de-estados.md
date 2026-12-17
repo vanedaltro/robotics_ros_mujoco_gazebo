@@ -1,5 +1,7 @@
 # Robótica Móvel do Zero 03: espaço de estados e o motor que chegou ao limite
 
+A **engenharia de controle** projeta maneiras de fazer um sistema seguir uma meta, como manter a velocidade de um carrinho mesmo quando a carga muda. No **controle clássico**, é comum estudar a relação entre o comando e a saída medida e ajustar, por exemplo, um PID a partir do erro. No **controle moderno**, uma abordagem comum é descrever o que acontece dentro do sistema em **espaço de estados**: guardamos posição e velocidade num vetor e usamos as matrizes **A, B, C e D** para relacionar estado, comando e medições. Isso permite, por exemplo, usar posição e velocidade juntas para estacionar. As duas abordagens podem conviver: neste episódio, usamos as matrizes para descrever o carrinho e um PI clássico para controlar sua velocidade.
+
 Imagine dois carrinhos em pistas paralelas, alinhados na mesma marca: $x=0$. Um está parado; o outro já passa a 1 m/s. Se desligarmos os dois motores nesse instante, qual deles vai sair da marca?
 
 Neste episódio vamos da física às matrizes A, B, C e D, fazemos duas contas à mão e fechamos a malha com um PI. Depois pedimos 3 m/s de um motor que só consegue sustentar 2 m/s para descobrir o que acontece quando o torque chega ao limite.
