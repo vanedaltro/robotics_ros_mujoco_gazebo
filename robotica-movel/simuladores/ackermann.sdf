@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+<world name="ackermann">
+<physics name="1ms" type="ignored"><max_step_size>0.001</max_step_size><real_time_factor>1</real_time_factor></physics>
+<plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+<plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+<plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+<model name="piso"><static>true</static><link name="chao"><collision name="c"><geometry><plane><normal>0 0 1</normal><size>10 10</size></plane></geometry></collision><visual name="v"><geometry><plane><normal>0 0 1</normal><size>10 10</size></plane></geometry></visual></link></model>
+<model name="base_ackermann"><pose>0 0 .051 0 0 0</pose>
+<link name="chassi">
+<inertial><pose>.3 0 .04 0 0 0</pose><mass>1.5</mass><inertia><ixx>.007</ixx><iyy>.052</iyy><izz>.058</izz></inertia></inertial>
+<collision name="c"><pose>.3 0 .04 0 0 0</pose><geometry><box><size>.64 .22 .05</size></box></geometry></collision>
+<visual name="v"><pose>.3 0 .04 0 0 0</pose><geometry><box><size>.64 .22 .05</size></box></geometry></visual></link>
+<link name="manga_esq"><pose>.6 .15 0 0 0 0</pose><inertial><mass>.025</mass><inertia><ixx>1e-5</ixx><iyy>1e-5</iyy><izz>1e-5</izz></inertia></inertial></link>
+<joint name="esterco_esq" type="revolute"><parent>chassi</parent><child>manga_esq</child><axis><xyz>0 0 1</xyz><limit><lower>-.7</lower><upper>.7</upper></limit></axis></joint>
+<link name="dianteira_esq"><pose>.6 .15 0 1.57079632679 0 0</pose>
+<inertial><mass>.08</mass><inertia><ixx>.00006</ixx><iyy>.00006</iyy><izz>.0001</izz></inertia></inertial>
+<collision name="c"><geometry><cylinder><radius>.05</radius><length>.032</length></cylinder></geometry></collision>
+<visual name="v"><geometry><cylinder><radius>.05</radius><length>.032</length></cylinder></geometry></visual></link>
+<joint name="giro_dianteira_esq" type="revolute"><parent>manga_esq</parent><child>dianteira_esq</child><axis><xyz expressed_in="__model__">0 1 0</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+
+<link name="traseira_esq"><pose>0 .15 0 1.57079632679 0 0</pose>
+<inertial><mass>.08</mass><inertia><ixx>.00006</ixx><iyy>.00006</iyy><izz>.0001</izz></inertia></inertial>
+<collision name="c"><geometry><cylinder><radius>.05</radius><length>.032</length></cylinder></geometry></collision>
+<visual name="v"><geometry><cylinder><radius>.05</radius><length>.032</length></cylinder></geometry></visual></link>
+<joint name="giro_traseira_esq" type="revolute"><parent>chassi</parent><child>traseira_esq</child><axis><xyz expressed_in="__model__">0 1 0</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="manga_dir"><pose>.6 -.15 0 0 0 0</pose><inertial><mass>.025</mass><inertia><ixx>1e-5</ixx><iyy>1e-5</iyy><izz>1e-5</izz></inertia></inertial></link>
+<joint name="esterco_dir" type="revolute"><parent>chassi</parent><child>manga_dir</child><axis><xyz>0 0 1</xyz><limit><lower>-.7</lower><upper>.7</upper></limit></axis></joint>
+<link name="dianteira_dir"><pose>.6 -.15 0 1.57079632679 0 0</pose>
+<inertial><mass>.08</mass><inertia><ixx>.00006</ixx><iyy>.00006</iyy><izz>.0001</izz></inertia></inertial>
+<collision name="c"><geometry><cylinder><radius>.05</radius><length>.032</length></cylinder></geometry></collision>
+<visual name="v"><geometry><cylinder><radius>.05</radius><length>.032</length></cylinder></geometry></visual></link>
+<joint name="giro_dianteira_dir" type="revolute"><parent>manga_dir</parent><child>dianteira_dir</child><axis><xyz expressed_in="__model__">0 1 0</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+
+<link name="traseira_dir"><pose>0 -.15 0 1.57079632679 0 0</pose>
+<inertial><mass>.08</mass><inertia><ixx>.00006</ixx><iyy>.00006</iyy><izz>.0001</izz></inertia></inertial>
+<collision name="c"><geometry><cylinder><radius>.05</radius><length>.032</length></cylinder></geometry></collision>
+<visual name="v"><geometry><cylinder><radius>.05</radius><length>.032</length></cylinder></geometry></visual></link>
+<joint name="giro_traseira_dir" type="revolute"><parent>chassi</parent><child>traseira_dir</child><axis><xyz expressed_in="__model__">0 1 0</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<plugin filename="gz-sim-ackermann-steering-system" name="gz::sim::systems::AckermannSteering"><left_joint>giro_traseira_esq</left_joint><right_joint>giro_traseira_dir</right_joint><left_steering_joint>esterco_esq</left_steering_joint><right_steering_joint>esterco_dir</right_steering_joint><wheel_separation>.30</wheel_separation><kingpin_width>.30</kingpin_width><wheel_base>.60</wheel_base><wheel_radius>.05</wheel_radius><steering_limit>.60</steering_limit><topic>/cmd_vel</topic></plugin>
+</model></world></sdf>
