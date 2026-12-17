@@ -25,4 +25,8 @@ Se a montagem é centrada e a ponta do braço travado está a (0,30;0;0,30) m no
 
 Use uma malha interna PI para velocidade por roda, observando saturação e anti-windup. Acima dela, um seguidor de trajetória gera v e w e usa a matriz inversa para pedir velocidades às rodas. Em baixa velocidade, compare a previsão integrada com a pose de mundo do simulador. Separe aceleração inicial, erro de rastreio do motor e derrapagem antes de atribuir a diferença à matriz.
 
+![Captura da pose inicial renderizada no MuJoCo](../simuladores/assets/mujoco-diferencial.png)
+
+Compare os três ensaios da base diferencial com o caso ideal. [Resultados e como executar](../simuladores/mujoco.md).
+
 [Roteiro](../README.md) · [Cinemática diferencial e Ackermann de Lynch e Park](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-3-1-modeling-of-nonholonomic-wheeled-mobile-robots/)
