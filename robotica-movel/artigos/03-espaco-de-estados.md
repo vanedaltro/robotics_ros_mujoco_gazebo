@@ -1,5 +1,23 @@
 # Robótica Móvel do Zero 03: espaço de estados e o motor que chegou ao limite
 
+## Comece pelo feedback: como o carrinho sabe que está devagar?
+
+Imagine que a meta é **1,00 m/s**, mas o carrinho está a **0,40 m/s**. Em **malha aberta**, o motor recebe um comando sem usar a velocidade medida para corrigi-lo. Em **malha fechada**, a leitura volta: o controlador compara o que se quer com o que aconteceu e ajusta o comando. É isso que chamamos de **feedback** ou **realimentação**.
+
+![Diagrama de blocos: a meta entra no comparador; o controlador manda um comando ao atuador; o carrinho se move; o sensor retorna a medida à entrada negativa](assets/ep03-feedback-diagrama.png)
+
+- **Referência:** a velocidade desejada, 1,00 m/s.
+- **Comparador (Σ):** subtrai a velocidade medida da referência. Na primeira amostra, o erro é 1,00 − 0,40 = **0,60 m/s**.
+- **Controlador:** neste exemplo, um P de ganho 0,10 pede **0,060 N·m**. No laboratório mais adiante, passamos a um PI.
+- **Atuador:** o driver aciona o motor, que aplica o torque. O carrinho é a **planta**, isto é, o sistema físico que responde ao torque.
+- **Sensor:** mede a resposta. Aqui tratamos a medição como ideal; num carrinho real, um encoder mede rotação e podemos estimar a velocidade da base se a roda não estiver patinando. A leitura retorna ao sinal **−**: uma velocidade maior reduz o erro se a meta continuar igual.
+
+![GIF: um pulso azul acompanha o comando e um pulso verde acompanha a leitura do sensor em dois ciclos da malha](assets/ep03-feedback-animado.gif)
+
+Com o modelo do carrinho e um passo didático de 0,25 s, a primeira ação leva a velocidade de 0,40 a **0,50 m/s**. No ciclo seguinte, o erro cai para 0,50 m/s e o torque pedido para **0,050 N·m**. As setas mostram o percurso da informação, não o tempo físico de propagação. O [script da animação](../03-espaco-de-estados/animar_feedback.py) reproduz a figura e o GIF.
+
+Para explorar o mapa da área: [introdução da Acrome Robotics](https://acrome.net/post/what-is-control-engineering) e [vídeo Control System Overview | Control Theory Map](https://www.youtube.com/watch?v=x1DYSBOKM0c).
+
 A **engenharia de controle** projeta maneiras de fazer um sistema seguir uma meta, como manter a velocidade de um carrinho mesmo quando a carga muda. No **controle clássico**, é comum estudar a relação entre o comando e a saída medida e ajustar, por exemplo, um PID a partir do erro. No **controle moderno**, uma abordagem comum é descrever o que acontece dentro do sistema em **espaço de estados**: guardamos posição e velocidade num vetor e usamos as matrizes **A, B, C e D** para relacionar estado, comando e medições. Isso permite, por exemplo, usar posição e velocidade juntas para estacionar. As duas abordagens podem conviver: neste episódio, usamos as matrizes para descrever o carrinho e um PI clássico para controlar sua velocidade.
 
 Imagine dois carrinhos em pistas paralelas, alinhados na mesma marca: $x=0$. Um está parado; o outro já passa a 1 m/s. Se desligarmos os dois motores nesse instante, qual deles vai sair da marca?
