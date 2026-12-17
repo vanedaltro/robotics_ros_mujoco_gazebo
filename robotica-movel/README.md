@@ -62,6 +62,8 @@ São esquemas animados, não capturas de simulação.
 - [Mecânica e controle](mecanica-controle/): carga nos eixos, Euler e comparação de controladores, com paridade nas cinco linguagens.
 - [Equilíbrio e perna 2R](equilibrio/): três casos por linguagem; a inclinação pode estabilizar sem a base parar.
 
-- [Quatro modelos verificados no MuJoCo, com capturas](simuladores/mujoco.md). Gazebo está em validação separada; as capturas são do MuJoCo.
+- [Quatro modelos verificados no MuJoCo, com capturas](simuladores/mujoco.md). As capturas são do MuJoCo.
+
+- [Gazebo Harmonic, base diferencial](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/runs/49941229603/job/153929497652): pose independente publicada pelo mundo; 0,1503 m/s medidos para 0,150 m/s comandados em linha reta. Os outros cenários de Gazebo ainda não constam como validados.
 
 Os textos acima podem ser lidos na ordem. Resultados de simulação física, limitações e tolerâncias ficam no laboratório correspondente.
