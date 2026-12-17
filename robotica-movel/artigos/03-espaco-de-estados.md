@@ -1,10 +1,12 @@
 # Robótica Móvel do Zero 03: espaço de estados e o motor que chegou ao limite
 
-Imagine dois carrinhos lado a lado. Um está parado; o outro passa a 1 m/s. A matriz de pose dos dois pode ser idêntica naquele instante. Depois de 0,1 s, a história é outra. Saber **onde** estão não basta para prever **como vão se mover**. Por isso, além da posição, guardamos a velocidade no estado.
+Imagine dois carrinhos em pistas paralelas, alinhados na mesma marca: $x=0$. Um está parado; o outro já passa a 1 m/s. Se desligarmos os dois motores nesse instante, qual deles vai sair da marca?
 
-Neste episódio vamos do diagrama de forças às matrizes A, B, C e D, fazemos duas contas à mão e fechamos a malha com um PI. O experimento: pedir 3 m/s de um motor que só consegue sustentar 2 m/s e depois baixar a meta para 1 m/s.
+Neste episódio vamos da física às matrizes A, B, C e D, fazemos duas contas à mão e fechamos a malha com um PI. Depois pedimos 3 m/s de um motor que só consegue sustentar 2 m/s para descobrir o que acontece quando o torque chega ao limite.
 
-![Entrada, estado e saída: onde entram as matrizes A, B, C e D](assets/ep03-matrizes.png)
+![Dois carrinhos alinhados em x = 0; com torque zero, A fica parado e B continua andando, enquanto os valores de x e v mudam](assets/ep03-dois-carrinhos.gif)
+
+*Na animação, as pistas têm a mesma origem longitudinal, embora estejam lado a lado. O carrinho A começa com estado $[0,0]^T$ e o B com $[0,1]^T$. Com torque zero, A fica parado. B desacelera por causa do arrasto, mas em 1 s já andou 0,79 m. É uma ilustração da equação, não uma filmagem ou um teste de contato.*
 
 ## 1. Da física às matrizes
 
@@ -30,7 +32,18 @@ C=\begin{bmatrix}1&0\end{bmatrix}\qquad
 D=0
 $$
 
+![Entrada, estado e saída: onde entram as matrizes A, B, C e D](assets/ep03-matrizes.png)
+
+| Matriz | A pergunta que ela responde | No carrinho |
+| --- | --- | --- |
+| **A** (2×2) | O que o próprio estado faz com as suas taxas? | A velocidade faz a posição mudar; o arrasto reduz a velocidade. |
+| **B** (2×1) | O que o comando do motor faz com essas taxas? | Torque altera a aceleração, sem mudar a posição na hora. |
+| **C** (1×2) | Que parte do estado chega à saída? | Uma régua virtual lê a posição; para ler velocidade, trocamos a linha de C. |
+| **D** (1×1) | O comando aparece diretamente na saída? | Para posição ou velocidade, não. Na saída aceleração do modelo idealizado, sim. |
+
 Leia célula por célula: $A_{12}=1$ copia $v$ para $\dot x$; $A_{22}=-0.5$ diz que a perda se opõe à velocidade; $B_{21}=10$ transforma torque em aceleração. Para controlar a velocidade no nosso teste, a medida é $y=v$, então trocamos **C** para $[0\;1]$. A dinâmica A/B continua igual.
+
+**Uma leitura com números.** Se $x=0{,}20$ m, $v=0{,}50$ m/s e $u=0{,}05$ N·m, A contribui com $-0{,}25$ m/s² para a aceleração e B com $+0{,}50$ m/s². A aceleração líquida é $+0{,}25$ m/s², mas a régua ainda marca $0{,}20$ m naquele instante. Se a saída escolhida fosse a aceleração longitudinal desse modelo, $C=[0\;\;-0.5]$ e $D=10$, pois $\dot v=-0.5v+10u$. O símbolo $y$ aqui é **a saída do modelo**, não a coordenada lateral da pista.
 
 ## 2. Faça duas iterações à mão
 
@@ -103,10 +116,25 @@ O teste MuJoCo aplica força equivalente na junta de um eixo. Na troca de meta, 
 
 Em linha reta, fizemos um modelo linear reduzido. Ao virar, aparecem $\dot x=v\cos\theta$ e $\dot y=v\sin\theta$. Linearizar perto de uma condição pode ajudar a projetar um controlador local, mas não torna a mesma aproximação válida em toda curva ou piso. O modelo de estados também serve para projetar realimentação de estado, observadores e controladores como [LQR](https://underactuated.mit.edu/lqr.html). Neste episódio usamos **PI**, sem treinar uma política de RL.
 
+## 6. O que é controle moderno?
+
+A abordagem de **espaço de estados**, comum no controle moderno, descreve o que acontece por dentro da planta: quais variáveis guardam a dinâmica, quais comandos atuam nelas e quais sensores permitem observá-las. A partir disso, podemos projetar um controlador que use **várias partes do estado juntas**. Quando não medimos tudo diretamente, podemos estimar estados a partir de um modelo e de medições, quando elas dão informação suficiente. Um [observador](https://ctms.engin.umich.edu/CTMS/index.php?example=Introduction&section=ControlStateSpace) é um exemplo.
+
+Pense no mesmo carrinho, agora **estacionando numa marca**. Se ele está 20 cm à frente e continua andando para a frente, só olhar a distância perde uma informação importante. Uma lei simples de realimentação de estado usa posição **e** velocidade:
+
+$
+u=-k_x(x-x_{\mathrm{alvo}})-k_v v
+$
+
+O primeiro termo puxa para a marca; o segundo freia o movimento. Para $k_x=0{,}10$ N·m/m, $k_v=0{,}05$ N·m/(m/s), erro de posição de $+0{,}20$ m e velocidade de $+0{,}50$ m/s, o pedido é $-0{,}020-0{,}025=-0{,}045$ N·m. É um exemplo à mão, separado do benchmark de PI. Perto dessa marca, sem saturar e com velocidade-alvo zero, podemos escrever o modelo em malha fechada como $\dot s_e=(A-BK)s_e$, em que $s_e=[x-x_{\mathrm{alvo}},v]^T$ e $K=[k_x\;\;k_v]$. Isso mostra onde o ganho do controlador entra na matriz da dinâmica.
+
+**E o PI?** O laboratório usa o PI clássico para seguir uma referência de velocidade, e usa espaço de estados para descrever a bancada. Os dois convivem. Controle clássico também pode usar modelos; é comum trabalhar com função de transferência e resposta em frequência. Espaço de estados fica particularmente útil quando há várias entradas e saídas, como rodas esquerda/direita e velocidade/guinada. Não significa usar IA, nem que um PI é uma escolha pior.
+
 ## Rode e altere o experimento
 
 - [Cálculo em Python, C, C++, Rust e Go](../mecanica-controle/).
 - [Bancada, comandos e resultados](../03-espaco-de-estados/).
+- [Script que gera o GIF de abertura](../03-espaco-de-estados/animar_dois_carrinhos.py).
 - [Versão Gazebo Harmonic](../03-controle-gazebo/): veja o estado da execução na documentação do laboratório.
 - Exercício: repita com meta inicial de 1,5 m/s. O fato de a meta ser sustentável em regime não implica que o motor nunca vai saturar durante a partida. Compare o tempo cortado e o gráfico da integral.
 
