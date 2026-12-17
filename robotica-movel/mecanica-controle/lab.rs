@@ -1,6 +1,7 @@
 fn main(){
  for i in 1..=2 {let nf=30.0*(0.2*i as f64)/0.6;let nt=30.0-nf;println!("normal,{i},{nf:.6},{nt:.6},{:.6}",0.5*nt);}
  for f in [4,8] {println!("tracao,{f},{}",(f<=6) as u8);}
+ for mu in [0.50, 0.25] {let limite=mu*12.;println!("mesmo_pedido,{mu:.2},4,{limite:.6},{}",(4.<=limite) as u8);}
  let (mut x,mut v)=(0.0_f64,0.0_f64);
  for n in 1..=2 { x+=0.1*v;v+=0.1*(1.0-0.5*v);println!("euler,{n},{x:.6},{v:.6}");}
  for mode in 0..5 {

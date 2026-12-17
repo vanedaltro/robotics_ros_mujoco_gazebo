@@ -6,6 +6,8 @@ int main(void){
  double nf=30*(.2*i)/.6, nt=30-nf;
  printf("normal,%d,%.6f,%.6f,%.6f\n",i,nf,nt,.5*nt);}
  printf("tracao,4,%d\ntracao,8,%d\n",4<=.5*12,8<=.5*12);
+ for(int i=0;i<2;i++){double mu=i==0?.50:.25, limite=mu*12;
+ printf("mesmo_pedido,%.2f,4,%.6f,%d\n",mu,limite,4<=limite);}
  double x=0,v=0;
  for(int n=1;n<=2;n++){x+=.1*v;v+=.1*(1-.5*v);printf("euler,%d,%.6f,%.6f\n",n,x,v);}
  for(int mode=0;mode<5;mode++){
