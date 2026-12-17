@@ -23,4 +23,6 @@ A primeira expressão dá a pose de uma roda. A segunda soma dinâmica, torques 
 
 Use a mesma condição inicial, duração, perturbação, limites e critério de falha para os dois controladores. Anote pico de inclinação, recuperação, deslocamento da base, esforço de controle e queda. Marque se o teste foi com altura travada ou ativa. **Ainda sem RL:** primeiro queremos uma referência que diga se alguma política futura realmente melhorou algo.
 
+No [modelo analítico reduzido](../equilibrio/), o PD corrigiu a inclinação, mas a base ainda andava a cerca de 0,179 m/s após 2 s. É um exemplo de por que medir apenas o ângulo não basta. A cinemática 2R e os três casos deram resultados equivalentes nas cinco linguagens. Esse teste não é a execução física do bípede nem uma comparação com LQR.
+
 [Roteiro](../README.md) · [MIT Underactuated Robotics: pêndulos e controle local](https://underactuated.csail.mit.edu/acrobot.html)
