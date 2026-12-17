@@ -62,4 +62,6 @@ São esquemas animados, não capturas de simulação.
 - [Mecânica e controle](mecanica-controle/): carga nos eixos, Euler e comparação de controladores, com paridade nas cinco linguagens.
 - [Equilíbrio e perna 2R](equilibrio/): três casos por linguagem; a inclinação pode estabilizar sem a base parar.
 
+- [Quatro modelos verificados no MuJoCo, com capturas](simuladores/mujoco.md). Gazebo está em validação separada; as capturas são do MuJoCo.
+
 Os textos acima podem ser lidos na ordem. Resultados de simulação física, limitações e tolerâncias ficam no laboratório correspondente.
