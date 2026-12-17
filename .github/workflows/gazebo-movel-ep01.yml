@@ -1,0 +1,21 @@
+name: Gazebo móvel episódio 1
+on:
+  push:
+    branches: [robotica-movel-ep1-gazebo]
+  pull_request:
+    paths: ['robotica-movel/01-forcas-e-movimento/**', '.github/workflows/gazebo-movel-ep01.yml']
+jobs:
+  forca:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    container: public.ecr.aws/docker/library/ros:jazzy-ros-base-noble
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ros-jazzy-ros-gz-sim
+      - name: Medir velocidade pela pose mundial
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          bash robotica-movel/01-forcas-e-movimento/gazebo_smoke.sh
