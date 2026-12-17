@@ -1,47 +1,84 @@
 # Robótica Móvel do Zero 02: quando o chão decide o movimento
 
-Uma roda pode girar rápido e o robô quase não sair do lugar. No primeiro episódio assumimos rolamento sem escorregamento; agora vamos descobrir em que condições vale fazer essa suposição.
+No episódio anterior, usamos **v = r·ω** para transformar o giro da roda em avanço. Essa conta assume que o pneu rola sem escorregar. Desta vez, aplicamos o mesmo torque ao mesmo robô em dois pisos. No piso liso, as rodas giraram mais rápido e o carrinho avançou **3,00 cm**. No piso aderente, avançou **25,67 cm**.
 
-## Desenhe o corpo livre antes de abrir o simulador
+## 1. Antes de abrir o simulador: desenhe as forças
+
+Imagine o carrinho de lado. A força da gravidade, **P = m·g**, aponta para baixo e passa pelo centro de massa. O chão empurra para cima nos contatos: são as **forças normais**. Em piso plano e sem aceleração vertical, a soma delas é igual ao peso. As rodas motrizes só recebem uma parte desse apoio; o rodízio dianteiro sustenta o resto.
+
+O motor aplica **torque** na roda. Na arrancada, o pneu tenta empurrar o piso para trás, e o piso empurra o pneu para a frente. Essa força do chão no pneu é a tração. Em piso muito liso, o pneu pode girar mais sem empurrar o chassi na mesma proporção. A inércia da roda também entra na conta: parte do torque acelera a própria roda. Por isso, dividir torque por raio só dá uma força *equivalente*; não mede a força de contato.
+
+![Vista lateral do robô com peso, forças normais e tração; exemplo com limites de 6 N e 3 N](assets/ep02-corpo-livre-e-aderencia.png)
+
+## 2. A conta à mão: os mesmos 4 N, dois pisos
+
+Em reta, o modelo de atrito estático limita a força tangencial de cada contato a **|F| ≤ μₛ·N**. Com o mesmo coeficiente nas duas rodas, podemos somar os limites. Para este exemplo, imagine duas rodas com cargas iguais sustentando, juntas, **12 N** e uma demanda de tração de **4 N**, igualmente dividida:
+
+| Piso | Coeficiente μₛ | Limite combinado | O pedido de 4 N cabe? |
+| --- | ---: | ---: | --- |
+| Mais aderente | 0,50 | 0,50 × 12 = 6 N | Sim |
+| Mais liso | 0,25 | 0,25 × 12 = 3 N | Não |
+
+O limite não diz quanta força o pneu está fazendo: no primeiro piso, ele só precisa transmitir os 4 N pedidos. O modelo estático também não prevê a velocidade depois que escorrega. Se as rodas tiverem cargas diferentes ou o robô estiver em curva, é preciso verificar os contatos separadamente, incluindo a força lateral.
+
+## 3. Como saber se a roda está patinando?
+
+Compare **dois sensores independentes**, e não dois números obtidos da mesma leitura:
+
+1. **Quanto a roda gira:** meça a variação do ângulo e calcule `r·Δθ/Δt`, a velocidade na sua borda.
+2. **Quanto ela avança:** use duas poses mundiais consecutivas para medir o avanço do **centro da mesma roda**, projetado na direção longitudinal do chassi. No simulador, as poses vêm do próprio mundo; no robô, uma câmera ou outra referência independente pode ajudar.
+
+Em reta e com rolamento ideal, os dois valores coincidem. Compare por roda: em curva, as rodas interna e externa percorrem distâncias diferentes. Um pequeno resíduo não basta para declarar patinagem; em hardware, ruído, raio efetivo e sincronização de sensores também importam.
+
+![Animação didática: duas rodas na mesma velocidade, uma rola e outra gira bem mais do que avança](assets/ep02-rolamento-e-patinagem.gif)
+
+## 4. Seu braço mudou de posição? Refaça a conta dos apoios
+
+Agora, um exemplo estático separado: peso de **30 N**, dois apoios separados por **0,60 m**. Tome momentos em torno do apoio traseiro. O peso tem braço de alavanca `x_CM`; a normal dianteira tem braço de `0,60 m`. A reação traseira passa pelo pivô e não contribui para o torque nessa conta.
 
 ```text
-                      ↓ peso mg (centro de massa)
-                ┌───────────────────┐
-                │       chassi      │
-                └───────────────────┘
-               roda                roda
-             ↑ N_trás           ↑ N_frente
-     ──────────┴───────────────────┴──────── chão
-        → F de tração nos contatos motrizes
+N_frente × 0,60 = 30 × x_CM
+N_trás = 30 − N_frente
+
+x_CM = 0,20 m  →  N_frente = 10 N  |  N_trás = 20 N
+x_CM = 0,40 m  →  N_frente = 20 N  |  N_trás = 10 N
 ```
 
-**Peso** é uma força em newtons. **Massa** mede quanto o robô resiste a mudar de velocidade. **Inércia rotacional** mede quanto uma peça resiste a mudar sua rotação. **Normal** é a força perpendicular ao piso. A soma das normais num piso plano, sem aceleração vertical, é o peso; a parte suportada pelas rodas motrizes não precisa ser todo o peso.
+Se apenas a traseira traciona e μₛ = 0,50, seu limite cai de **10 N para 5 N**. A matriz de pose que vimos antes ajuda a localizar o braço; com as massas dos elos, encontramos o centro de massa total. O balanço de forças e torques então explica quanto apoio sobra nas rodas motrizes. Uma arrancada também pode transferir carga, algo que esta conta estática não modela.
 
-![Como a posição do centro de massa redistribui a força normal entre os eixos](assets/forcas-no-chao.png)
+## 5. Laboratório: o que o MuJoCo mediu
 
-## Um cálculo que cabe no papel
+Usamos o mesmo chassi diferencial com rodízio, sem braço. Esperamos **0,5 s** para assentar a base e aplicamos **0,10 N·m por roda por 1 s**. Mudamos somente o atrito tangencial dos pares pneu–piso; os contatos do rodízio ficaram iguais. As velocidades abaixo são médias de **0,20 a 1,00 s**; a distância é o deslocamento ao fim de **1 s**. A guinada ficou abaixo de **1°** nos dois ensaios.
 
-Imagine que as rodas motrizes juntas sustentam 12 N. Se o coeficiente de atrito estático é 0,5, no modelo simples o limite combinado de força tangencial é 6 N, supondo o mesmo coeficiente em ambos os contatos. Uma exigência de 4 N cabe; uma de 8 N não cabe sem escorregar. Se há força lateral ao mesmo tempo, ela também usa parte do limite de aderência. No simulador, o modelo de atrito pode representar essa combinação de outro modo.
+| Piso no simulador | Avanço | Borda da roda | Centro da roda | Diferença absoluta média |
+| --- | ---: | ---: | ---: | ---: |
+| Aderente (μ = 0,80) | 25,67 cm | 0,3160 m/s | 0,2960 m/s | 0,0200 m/s |
+| Liso (μ = 0,05) | 3,00 cm | 0,6413 m/s | 0,0330 m/s | 0,6083 m/s |
 
-Use dois sinais diferentes:
+As duas rodas deram o mesmo resultado na precisão mostrada. No piso liso, a velocidade periférica da roda quase dobrou, mas o robô percorreu cerca de **8,6 vezes menos distância**. O ensaio com MuJoCo **4.1.0 e 4.2.0** reproduziu os números na precisão mostrada. Os coeficientes acima pertencem ao ensaio simulado e não são os valores do exemplo de 12 N, nem medições de pneus reais.
 
-- **Roda:** velocidade periférica calculada de seu encoder, `r·ω`.
-- **Chassi:** velocidade longitudinal medida no mundo e projetada no eixo local +x.
+![Velocidade medida na borda e no centro da roda em cada piso no MuJoCo](assets/ep02-mujoco-medicoes.png)
 
-Em linha reta, concordam no ideal. Compare cada roda com a velocidade longitudinal do **seu próprio** contato se o chassi estiver girando. O nosso laboratório primeiro mantém a reta justamente para não misturar deslizamento com geometria de curva.
+**Gazebo Harmonic:** existe um [laboratório separado](../02-patinagem-gazebo/). O plugin C++ compila, mas a execução local parou na inicialização do transporte do Gazebo. Portanto, os valores da tabela são exclusivamente do MuJoCo.
 
-## Por que o braço muda o resultado?
+## 6. Do papel ao código
 
-O braço levantado ou estendido muda o centro de massa. Num exemplo estático com dois apoios, entre-eixos de 0,60 m e peso de 30 N, se o centro de massa está a 0,20 m do apoio traseiro, o equilíbrio de torque em torno dele dá `N_frente × 0,60 = 30 × 0,20`. Assim a frente sustenta 10 N e a traseira 20 N. Se o braço deslocar o centro de massa para 0,40 m, os valores se invertem.
+A parte da conta à mão pode ser escrita assim em Python:
 
-Se apenas a traseira traciona e o coeficiente é 0,5, a capacidade ideal da traseira passa de 10 N para 5 N. A matriz diz onde o braço está; o balanço de forças e torques explica por que a mesma base agora perde aderência mais cedo. A conta é estática; uma arrancada também pode transferir carga.
+```python
+normal_motrizes_n = 12.0
+pedido_n = 4.0
+for mu in (0.50, 0.25):
+    limite_n = mu * normal_motrizes_n
+    print(limite_n, pedido_n <= limite_n)
+# 6.0 True
+# 3.0 False
+```
 
-## Laboratório
+- [Laboratório 02: instruções, CSV e como reproduzir](../02-aderencia-patinagem/).
+- [Python, C, C++, Rust e Go: carga, limite de aderência e verificação dos casos](../mecanica-controle/).
+- [Ensaio MuJoCo de patinagem](../simuladores/mujoco_patinagem.py) e [documentação oficial do contato no MuJoCo](https://mujoco.readthedocs.io/en/stable/modeling.html#contact-parameters).
 
-Mantemos velocidade inicial, raio, massa, torque e janela de medição iguais. Mudamos apenas a aderência do piso ou a posição do braço. Medimos deslocamento, `r·ω − v_x` e normais quando disponíveis. A primeira corrida é de controle, com torque baixo; a segunda busca o início do deslizamento. Não comparamos valores de parâmetros de atrito entre motores de simulação como se fossem medições do mesmo pneu real.
-
-O [código nas cinco linguagens](../mecanica-controle/) verificou a troca de carga de 10/20 N para 20/10 N e o limite estático traseiro de 10 N para 5 N. Este resultado é do cálculo estático, não uma medição de patinagem.
-
-**Conclusão:** não basta saber girar a roda. É o contato que transmite a força ao chão. No episódio seguinte, guardamos posição e velocidade em um vetor de estado e passamos a usar a medida para corrigir o torque.
+**Conclusão:** a rotação do encoder pode crescer enquanto o avanço cai. Se a odometria usar só as rodas no piso liso, vai imaginar um deslocamento que não aconteceu. Para detectar a diferença, precisamos medir o chassi também. No episódio seguinte, esses sinais entram no modelo em espaço de estados e no controle do torque.
 
 [Roteiro da série](../README.md)

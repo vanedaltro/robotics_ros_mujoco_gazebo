@@ -17,7 +17,7 @@ flowchart LR
 | Episódio | Conta à mão | Experimento |
 | --- | --- | --- |
 | 01 · [Do torque ao movimento](artigos/01-do-torque-ao-movimento.md) | Unidades, `F = ma`, torque, raio da roda e perda viscosa | Mesmo torque, massas diferentes; comparar modelo e simulação |
-| 02 · [Quando o chão decide o movimento](artigos/02-o-chao-decide.md) | Diagrama de corpo livre, peso, normal, atrito, centro de massa e inércia | Alterar atrito e carga; distinguir rolar de patinar |
+| 02 · [Quando o chão decide o movimento](artigos/02-o-chao-decide.md) | Diagrama de corpo livre, peso, normal, atrito, centro de massa e inércia | [Mesma entrada, dois pisos; patinagem medida no MuJoCo](02-aderencia-patinagem/) |
 | 03 · [Espaço de estados sem mistério](artigos/03-espaco-de-estados.md) | Estado, entrada e saída; derivar A/B/C/D, discretizar e linearizar perto de uma condição | Degrau em malha aberta, PI/PID com saturação e realimentação de estado |
 | 04 · [Duas rodas diferenciais](artigos/04-duas-rodas-diferencial.md) | Rodas → velocidade da base → pose → matriz do braço | Reta, giro no lugar e arco de 90°; comparar odometria com pose medida pelo simulador |
 | 05 · [Quatro rodas com direção Ackermann](artigos/05-quatro-rodas-ackermann.md) | Modelo bicicleta, raio de curva e ângulos interno/externo | Reta e curva; comparar pose ideal e medida em simulação |

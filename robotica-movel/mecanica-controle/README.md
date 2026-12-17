@@ -6,7 +6,7 @@ Dois laboratórios analíticos pequenos, sem dependências. O primeiro verifica 
 
 Trecho plano, carro parado, dois apoios, peso de 30 N, distância entre eixos de 0,60 m. Tomando momentos em torno do apoio traseiro: **N_frente = peso · x_CM / entre-eixos**, **N_trás = peso − N_frente**. Para x_CM de 0,20 m, as normais dianteira/traseira valem 10/20 N. Com x_CM de 0,40 m, valem 20/10 N. Se só o eixo traseiro traciona e μ=0,5, seu limite cai de 10 N para 5 N.
 
-Num caso separado, a normal combinada das rodas motrizes é 12 N: 4 N de tração cabem no limite de 6 N; 8 N não cabem. O teste não prevê velocidade de patinagem ou força depois de perder aderência. Ele também não calcula transferência dinâmica de carga.
+Num caso separado, a normal combinada das rodas motrizes é 12 N: 4 N de tração cabem no limite de 6 N; 8 N não cabem. O teste não prevê velocidade de patinagem ou força depois de perder aderência. Ele também não calcula transferência dinâmica de carga. Um par adicional mantém a demanda em 4 N: com μ=0,50 o limite é 6 N; com μ=0,25 o limite é 3 N. A linha `mesmo_pedido` lista μ, demanda, limite e 1/0 para dentro/fora do limite. Para observar a patinagem, rode o [laboratório de contato do episódio 02](../02-aderencia-patinagem/).
 
 ## 03 · Espaço de estados e limite de torque
 
