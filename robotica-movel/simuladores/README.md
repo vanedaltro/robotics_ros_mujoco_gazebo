@@ -27,8 +27,16 @@ gz topic -e -t /world/diferencial/pose/info
 
 Localize `base_diferencial` na pose publicada pelo mundo. Não use a odometria do controlador como verdade de referência. Envie `linear: {x: 0} angular: {z: 0}` em `/cmd_vel` ao terminar. Para comparação quantitativa, sincronize início e fim com o relógio da simulação e reinicie o mundo por caso. SDF validado como XML; execução Gazebo ainda não verificada.
 
-## Próximos modelos
+## Outros modelos MuJoCo
 
-- Ackermann: dianteiras esterçam com ângulos diferentes, traseiras rolam; conferir raio pela pose mundial.
-- Mecanum: quatro rodas com roletes inclinados espelhados; conferir movimento longitudinal, lateral e giro sem impor a velocidade do chassi.
-- Duas rodas com pernas: uma roda na ponta de cada perna articulada; medir inclinação do tronco e estabilidade com controlador clássico antes de RL.
+Execute com o mesmo ambiente Python do primeiro teste, a partir desta pasta.
+
+| Modelo | Script | Resultados locais |
+| --- | --- | --- |
+| Ackermann | `python mujoco_ackermann.py` | Reta de 3 s: 0,5801 m vs alvo ideal de 0,600 m. Esterço de 30°: (0,5491; 0,1510) m e 31,22° vs (0,5672; 0,1684) m e 33,08°. |
+| Mecanum | `python mujoco_mecanum.py` | Em 2 s: 0,326 m longitudinal, 0,294 m lateral e 15,18° de giro praticamente sem translação, em três casos independentes. |
+| Bípede com rodas | `python mujoco_bipede_rodas.py` | A partir de 5° de inclinação, termina em −0,03° com controle após 3 s; sem controle, 81,52°, com pico de 90,70°. |
+
+O Ackermann esterça as duas dianteiras com ângulos diferentes e usa transmissão equivalente a um diferencial nas rodas traseiras. O Mecanum tem doze roletes passivos por roda, aproximação geométrica simplificada, e obtém todos os movimentos por contato. No bípede com rodas, as pernas são articuladas, mas se mantêm na mesma configuração nominal: a base tem movimento longitudinal, altura e pitch; não são abordados roll, yaw, marcha ou saltos. O teste de equilíbrio é local, não demonstra robustez nem transferência para hardware.
+
+A versão Gazebo destes três modelos ainda não está disponível. Não há RL no laboratório.
