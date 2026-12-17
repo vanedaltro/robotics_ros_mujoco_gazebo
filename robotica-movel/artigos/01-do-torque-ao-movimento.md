@@ -52,6 +52,8 @@ Sem perdas, com massa efetiva de 2 kg, `a = 2 / 2 = 1` m/s². Após um segundo, 
 | 2 kg | 1 N·s/m | 0,787 m/s | 0,426 m |
 | 4 kg | 1 N·s/m | 0,442 m/s | 0,230 m |
 
+![O carrinho de 2 kg alcança 50 cm e o de 4 kg alcança 25 cm em um segundo](assets/mesmo-torque-distancias.gif)
+
 A tabela é **referência analítica**, não resultado de hardware. Para `b > 0` e partida do repouso, `v(t) = (F/b) · (1 − exp(−bt/m_ef))` e `x(t) = (F/b) · [t − (m_ef/b) · (1 − exp(−bt/m_ef))]`, com `F = τ_total/r`. Um teste útil é fazer `b = 0` e conferir o resultado simples antes de acrescentar perdas.
 
 ## 4. Onde entra a matriz que já conhecemos?
