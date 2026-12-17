@@ -25,4 +25,8 @@ Com r=0,05 m, para pedir apenas 0,20 m/s à esquerda use (−4,+4,+4,−4) rad/s
 
 Um teste cinemático pode aplicar o movimento ao chassi para conferir a matriz. Esse teste **não valida roletes, tração ou derrapagem**. Para testar contato, precisamos de roletes explícitos ou de um modelo de atrito direcional orientado pela geometria, e de medir a pose independente, principalmente a deriva longitudinal durante um comando lateral. Separe esses resultados e não use a odometria do próprio comando como verdade.
 
+![Captura da pose inicial renderizada no MuJoCo](../simuladores/assets/mujoco-mecanum.png)
+
+Confira os três movimentos com roletes passivos e contato. [Resultados e como executar](../simuladores/mujoco.md).
+
 [Roteiro](../README.md) · [Robôs móveis omnidirecionais de Lynch e Park](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-2-omnidirectional-wheeled-mobile-robots-part-1-of-2/)
