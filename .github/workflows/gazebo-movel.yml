@@ -1,0 +1,22 @@
+name: Gazebo base diferencial
+on:
+  push:
+    branches: [robotica-movel-simuladores]
+  pull_request:
+    paths: ['robotica-movel/simuladores/**', '.github/workflows/gazebo-movel.yml']
+jobs:
+  diferencial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    container: public.ecr.aws/docker/library/ros:jazzy-ros-base-noble
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Instalar Gazebo Harmonic
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ros-jazzy-ros-gz-sim
+      - name: Medir pose mundial
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          bash robotica-movel/simuladores/gazebo_smoke.sh
