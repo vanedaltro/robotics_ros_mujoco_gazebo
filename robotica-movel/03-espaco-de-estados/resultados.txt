@@ -1,0 +1,4 @@
+MuJoCo 4.2.0 | PI: Kp=0.1, Ki=0.05 | torque total ±0.10 N·m
+Acomodação: tempo após troca em t=2 s, amostras de 10 ms, faixa ±0,02 m/s até t=20 s.
+sem anti-windup: v_na_troca=1.264241 | integral_na_troca=0.226740 | saturado_s=4.010000 | pico_apos_troca=1.749168 | acomodacao_apos_troca_s=10.890000 | v_final=1.000564 | x_final=23.003881
+com anti-windup: v_na_troca=1.264241 | integral_na_troca=0.000000 | saturado_s=2.000000 | pico_apos_troca=1.255300 | acomodacao_apos_troca_s=8.240000 | v_final=0.999849 | x_final=18.470495
