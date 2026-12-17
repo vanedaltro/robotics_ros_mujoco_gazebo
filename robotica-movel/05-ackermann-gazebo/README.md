@@ -41,3 +41,12 @@ janela (depois do assentamento). As tolerâncias de verificação são 2° nos
 ângulos dianteiros, 0,35 rad/s nas velocidades médias das rodas traseiras,
 10 cm e 12° na pose registrada. São tolerâncias de um laboratório de física,
 não precisão de um protótipo real. O JSON guarda resíduos, não só passa/falha.
+
+
+## Resultados no GitHub Actions
+
+Reta: 59,58 cm (ideal 60 cm); curva esquerda: (55,76; 16,45) cm e 32,10° (ideal 56,72 cm; 16,84 cm e 33,08°). [Log e medições](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/runs/50097957298/job/154461583853).
+
+![Movimento capturado pela câmera real do Gazebo](../assets/ep05-gazebo-real.gif)
+
+A [captura headless](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/runs/50097957591) usa a mesma curva com câmera Ogre2. Foram verificados 71 quadros. O aviso de limite posicional no controle de velocidade não invalida essas medições de pose, mas impede tratar o controlador didático como verificação dos fins de curso.

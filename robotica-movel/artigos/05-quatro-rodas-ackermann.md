@@ -82,7 +82,13 @@ A gravação mostra os três ensaios do motor de física. Os valores abaixo dos 
 
 O maior resíduo de posição no MuJoCo foi **2,47 cm**. O teste usou quatro pneus em contato, rodas dianteiras passivas, atuadores traseiros, assentamento de 0,5 s e passo físico de 1 ms. À esquerda, a direção medida foi **33,88° e 26,64°**. Pequenas diferenças em rodas, servos e contato se acumulam; esse experimento não isola uma causa única.
 
-No Gazebo, o laboratório headless comanda os mesmos ângulos e velocidades de roda e mede a pose pelo centro do eixo traseiro. A compilação passou; a execução local não produziu telemetria por uma limitação de rede do ambiente. Veja o [roteiro da verificação](../05-ackermann-gazebo/) para reproduzir o teste.
+### Gazebo Harmonic: teste reproduzido no GitHub Actions
+
+![Gravação real do Gazebo: as rodas dianteiras amarelas esterçam e o carro descreve a curva à esquerda](../assets/ep05-gazebo-real.gif)
+
+O [teste de movimento no Gazebo](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/runs/50097957298/job/154461583853) passou em reta e curva à esquerda, com 3.001 amostras por caso. Na reta, medimos **59,58 cm** contra **60,00 cm** previstos. Na curva, medimos **(55,76; 16,45) cm e 32,10°**, contra **(56,72; 16,84) cm e 33,08°** ideais. A diferença final foi de **1,04 cm** e **0,98°**.
+
+O vídeo vem de uma [câmera do próprio Gazebo](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/runs/50097957591), em uma execução separada do mesmo ensaio. Neste teste, o laboratório envia referências diretamente às juntas; o resultado não valida o plugin padrão de direção, a ponte ROS 2 nem os limites mecânicos do hardware. O erro menor neste ensaio não demonstra que o Gazebo seja mais fiel ao robô real. [Código e roteiro do Gazebo](../05-ackermann-gazebo/).
 
 **Conclusão:** a geometria já prevê qual roda deve virar mais, quais velocidades pedir e onde esperar o eixo traseiro após 3 segundos. O simulador mostra o que o modelo ideal não captura. Não há validação de hardware. No próximo episódio, o Mecanum muda a pergunta: como mover o chassi de lado sem primeiro virar?
 
