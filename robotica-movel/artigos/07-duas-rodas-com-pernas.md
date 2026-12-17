@@ -25,4 +25,8 @@ Use a mesma condição inicial, duração, perturbação, limites e critério de
 
 No [modelo analítico reduzido](../equilibrio/), o PD corrigiu a inclinação, mas a base ainda andava a cerca de 0,179 m/s após 2 s. É um exemplo de por que medir apenas o ângulo não basta. A cinemática 2R e os três casos deram resultados equivalentes nas cinco linguagens. Esse teste não é a execução física do bípede nem uma comparação com LQR.
 
+![Captura da pose inicial renderizada no MuJoCo](../simuladores/assets/mujoco-bipede_rodas.png)
+
+A pose é do bípede planar. As pernas ficaram na altura nominal durante o ensaio. [Resultados e como executar](../simuladores/mujoco.md).
+
 [Roteiro](../README.md) · [MIT Underactuated Robotics: pêndulos e controle local](https://underactuated.csail.mit.edu/acrobot.html)
