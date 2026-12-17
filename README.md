@@ -2,6 +2,10 @@
 
 Uma série em português do Brasil sobre robótica clássica, com contas à mão, diagramas, animações e laboratórios. Começamos com o mesmo braço de dois elos e terminamos transformando um problema de controle em um ambiente de Reinforcement Learning.
 
+## Continuação: Robótica Móvel do Zero
+
+[Veja a nova trilha e os laboratórios de robótica móvel](robotica-movel/README.md): forças, contato, espaço de estados, diferencial, Ackermann, Mecanum e equilíbrio em duas rodas com pernas, antes de RL.
+
 ## O que você vai aprender
 
 ```mermaid
