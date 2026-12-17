@@ -1,0 +1,265 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+<world name="mecanum">
+<physics name="1ms" type="ignored"><max_step_size>0.001</max_step_size><real_time_factor>1</real_time_factor></physics>
+<plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+<plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+<plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+<model name="piso"><static>true</static><link name="chao"><collision name="c"><geometry><plane><normal>0 0 1</normal><size>10 10</size></plane></geometry></collision><visual name="v"><geometry><plane><normal>0 0 1</normal><size>10 10</size></plane></geometry></visual></link></model>
+<model name="base_mecanum"><pose>0 0 .056 0 0 0</pose><link name="chassi">
+<inertial><pose>0 0 .04 0 0 0</pose><mass>1.5</mass><inertia><ixx>.0075</ixx><iyy>.015</iyy><izz>.022</izz></inertia></inertial>
+<collision name="c"><pose>0 0 .04 0 0 0</pose><geometry><box><size>.34 .24 .05</size></box></geometry></collision>
+<visual name="v"><pose>0 0 .04 0 0 0</pose><geometry><box><size>.34 .24 .05</size></box></geometry></visual></link>
+<link name="roda_0"><pose>0.16 0.15 0 0 0 0</pose><inertial><mass>.07</mass><inertia><ixx>.00004</ixx><iyy>.00006</iyy><izz>.00004</izz></inertia></inertial><visual name="cubo"><pose>0 0 0 1.57079632679 0 0</pose><geometry><cylinder><radius>.041</radius><length>.026</length></cylinder></geometry></visual></link>
+<joint name="eixo_0" type="revolute"><parent>chassi</parent><child>roda_0</child><axis><xyz>0 1 0</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController"><joint_name>eixo_0</joint_name><topic>/roda_0</topic></plugin>
+<link name="rolete_0_0"><pose relative_to="roda_0">0.046 0 0 0 0.7853981633974484 1.5707963267948966</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_0_0" type="revolute"><parent>roda_0</parent><child>rolete_0_0</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_0_1"><pose relative_to="roda_0">0.03983716857408418 0 0.022999999999999996 0 0.9117382909684877 2.0344439357957027</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_0_1" type="revolute"><parent>roda_0</parent><child>rolete_0_1</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_0_2"><pose relative_to="roda_0">0.023000000000000003 0 0.039837168574084175 0 1.2094292028881888 2.2845207057396624</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_0_2" type="revolute"><parent>roda_0</parent><child>rolete_0_2</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_0_3"><pose relative_to="roda_0">2.8166876380389123e-18 0 0.046 0 1.5707963267948966 2.356194490192345</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_0_3" type="revolute"><parent>roda_0</parent><child>rolete_0_3</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_0_4"><pose relative_to="roda_0">-0.02299999999999999 0 0.03983716857408418 0 1.9321634507016041 2.2845207057396624</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_0_4" type="revolute"><parent>roda_0</parent><child>rolete_0_4</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_0_5"><pose relative_to="roda_0">-0.03983716857408418 0 0.022999999999999996 0 2.2298543626213054 2.0344439357957027</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_0_5" type="revolute"><parent>roda_0</parent><child>rolete_0_5</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_0_6"><pose relative_to="roda_0">-0.046 0 5.6333752760778246e-18 0 2.356194490192345 1.5707963267948968</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_0_6" type="revolute"><parent>roda_0</parent><child>rolete_0_6</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_0_7"><pose relative_to="roda_0">-0.03983716857408418 0 -0.022999999999999986 0 2.229854362621306 1.1071487177940906</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_0_7" type="revolute"><parent>roda_0</parent><child>rolete_0_7</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_0_8"><pose relative_to="roda_0">-0.02300000000000002 0 -0.03983716857408416 0 1.9321634507016048 0.8570719478501312</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_0_8" type="revolute"><parent>roda_0</parent><child>rolete_0_8</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_0_9"><pose relative_to="roda_0">-8.450062914116737e-18 0 -0.046 0 1.5707963267948968 0.7853981633974483</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_0_9" type="revolute"><parent>roda_0</parent><child>rolete_0_9</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_0_10"><pose relative_to="roda_0">0.023000000000000003 0 -0.039837168574084175 0 1.2094292028881888 0.857071947850131</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_0_10" type="revolute"><parent>roda_0</parent><child>rolete_0_10</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_0_11"><pose relative_to="roda_0">0.03983716857408416 0 -0.02300000000000002 0 0.911738290968488 1.1071487177940902</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_0_11" type="revolute"><parent>roda_0</parent><child>rolete_0_11</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="roda_1"><pose>0.16 -0.15 0 0 0 0</pose><inertial><mass>.07</mass><inertia><ixx>.00004</ixx><iyy>.00006</iyy><izz>.00004</izz></inertia></inertial><visual name="cubo"><pose>0 0 0 1.57079632679 0 0</pose><geometry><cylinder><radius>.041</radius><length>.026</length></cylinder></geometry></visual></link>
+<joint name="eixo_1" type="revolute"><parent>chassi</parent><child>roda_1</child><axis><xyz>0 1 0</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController"><joint_name>eixo_1</joint_name><topic>/roda_1</topic></plugin>
+<link name="rolete_1_0"><pose relative_to="roda_1">0.046 0 0 0 0.7853981633974484 -1.5707963267948966</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_1_0" type="revolute"><parent>roda_1</parent><child>rolete_1_0</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_1_1"><pose relative_to="roda_1">0.03983716857408418 0 0.022999999999999996 0 0.9117382909684877 -2.0344439357957027</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_1_1" type="revolute"><parent>roda_1</parent><child>rolete_1_1</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_1_2"><pose relative_to="roda_1">0.023000000000000003 0 0.039837168574084175 0 1.2094292028881888 -2.2845207057396624</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_1_2" type="revolute"><parent>roda_1</parent><child>rolete_1_2</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_1_3"><pose relative_to="roda_1">2.8166876380389123e-18 0 0.046 0 1.5707963267948966 -2.356194490192345</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_1_3" type="revolute"><parent>roda_1</parent><child>rolete_1_3</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_1_4"><pose relative_to="roda_1">-0.02299999999999999 0 0.03983716857408418 0 1.9321634507016041 -2.2845207057396624</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_1_4" type="revolute"><parent>roda_1</parent><child>rolete_1_4</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_1_5"><pose relative_to="roda_1">-0.03983716857408418 0 0.022999999999999996 0 2.2298543626213054 -2.0344439357957027</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_1_5" type="revolute"><parent>roda_1</parent><child>rolete_1_5</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_1_6"><pose relative_to="roda_1">-0.046 0 5.6333752760778246e-18 0 2.356194490192345 -1.5707963267948968</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_1_6" type="revolute"><parent>roda_1</parent><child>rolete_1_6</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_1_7"><pose relative_to="roda_1">-0.03983716857408418 0 -0.022999999999999986 0 2.229854362621306 -1.1071487177940906</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_1_7" type="revolute"><parent>roda_1</parent><child>rolete_1_7</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_1_8"><pose relative_to="roda_1">-0.02300000000000002 0 -0.03983716857408416 0 1.9321634507016048 -0.8570719478501312</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_1_8" type="revolute"><parent>roda_1</parent><child>rolete_1_8</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_1_9"><pose relative_to="roda_1">-8.450062914116737e-18 0 -0.046 0 1.5707963267948968 -0.7853981633974483</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_1_9" type="revolute"><parent>roda_1</parent><child>rolete_1_9</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_1_10"><pose relative_to="roda_1">0.023000000000000003 0 -0.039837168574084175 0 1.2094292028881888 -0.857071947850131</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_1_10" type="revolute"><parent>roda_1</parent><child>rolete_1_10</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_1_11"><pose relative_to="roda_1">0.03983716857408416 0 -0.02300000000000002 0 0.911738290968488 -1.1071487177940902</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_1_11" type="revolute"><parent>roda_1</parent><child>rolete_1_11</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="roda_2"><pose>-0.16 0.15 0 0 0 0</pose><inertial><mass>.07</mass><inertia><ixx>.00004</ixx><iyy>.00006</iyy><izz>.00004</izz></inertia></inertial><visual name="cubo"><pose>0 0 0 1.57079632679 0 0</pose><geometry><cylinder><radius>.041</radius><length>.026</length></cylinder></geometry></visual></link>
+<joint name="eixo_2" type="revolute"><parent>chassi</parent><child>roda_2</child><axis><xyz>0 1 0</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController"><joint_name>eixo_2</joint_name><topic>/roda_2</topic></plugin>
+<link name="rolete_2_0"><pose relative_to="roda_2">0.046 0 0 0 0.7853981633974484 -1.5707963267948966</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_2_0" type="revolute"><parent>roda_2</parent><child>rolete_2_0</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_2_1"><pose relative_to="roda_2">0.03983716857408418 0 0.022999999999999996 0 0.9117382909684877 -2.0344439357957027</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_2_1" type="revolute"><parent>roda_2</parent><child>rolete_2_1</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_2_2"><pose relative_to="roda_2">0.023000000000000003 0 0.039837168574084175 0 1.2094292028881888 -2.2845207057396624</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_2_2" type="revolute"><parent>roda_2</parent><child>rolete_2_2</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_2_3"><pose relative_to="roda_2">2.8166876380389123e-18 0 0.046 0 1.5707963267948966 -2.356194490192345</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_2_3" type="revolute"><parent>roda_2</parent><child>rolete_2_3</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_2_4"><pose relative_to="roda_2">-0.02299999999999999 0 0.03983716857408418 0 1.9321634507016041 -2.2845207057396624</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_2_4" type="revolute"><parent>roda_2</parent><child>rolete_2_4</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_2_5"><pose relative_to="roda_2">-0.03983716857408418 0 0.022999999999999996 0 2.2298543626213054 -2.0344439357957027</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_2_5" type="revolute"><parent>roda_2</parent><child>rolete_2_5</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_2_6"><pose relative_to="roda_2">-0.046 0 5.6333752760778246e-18 0 2.356194490192345 -1.5707963267948968</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_2_6" type="revolute"><parent>roda_2</parent><child>rolete_2_6</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_2_7"><pose relative_to="roda_2">-0.03983716857408418 0 -0.022999999999999986 0 2.229854362621306 -1.1071487177940906</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_2_7" type="revolute"><parent>roda_2</parent><child>rolete_2_7</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_2_8"><pose relative_to="roda_2">-0.02300000000000002 0 -0.03983716857408416 0 1.9321634507016048 -0.8570719478501312</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_2_8" type="revolute"><parent>roda_2</parent><child>rolete_2_8</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_2_9"><pose relative_to="roda_2">-8.450062914116737e-18 0 -0.046 0 1.5707963267948968 -0.7853981633974483</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_2_9" type="revolute"><parent>roda_2</parent><child>rolete_2_9</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_2_10"><pose relative_to="roda_2">0.023000000000000003 0 -0.039837168574084175 0 1.2094292028881888 -0.857071947850131</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_2_10" type="revolute"><parent>roda_2</parent><child>rolete_2_10</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_2_11"><pose relative_to="roda_2">0.03983716857408416 0 -0.02300000000000002 0 0.911738290968488 -1.1071487177940902</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_2_11" type="revolute"><parent>roda_2</parent><child>rolete_2_11</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="roda_3"><pose>-0.16 -0.15 0 0 0 0</pose><inertial><mass>.07</mass><inertia><ixx>.00004</ixx><iyy>.00006</iyy><izz>.00004</izz></inertia></inertial><visual name="cubo"><pose>0 0 0 1.57079632679 0 0</pose><geometry><cylinder><radius>.041</radius><length>.026</length></cylinder></geometry></visual></link>
+<joint name="eixo_3" type="revolute"><parent>chassi</parent><child>roda_3</child><axis><xyz>0 1 0</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController"><joint_name>eixo_3</joint_name><topic>/roda_3</topic></plugin>
+<link name="rolete_3_0"><pose relative_to="roda_3">0.046 0 0 0 0.7853981633974484 1.5707963267948966</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_3_0" type="revolute"><parent>roda_3</parent><child>rolete_3_0</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_3_1"><pose relative_to="roda_3">0.03983716857408418 0 0.022999999999999996 0 0.9117382909684877 2.0344439357957027</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_3_1" type="revolute"><parent>roda_3</parent><child>rolete_3_1</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_3_2"><pose relative_to="roda_3">0.023000000000000003 0 0.039837168574084175 0 1.2094292028881888 2.2845207057396624</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_3_2" type="revolute"><parent>roda_3</parent><child>rolete_3_2</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_3_3"><pose relative_to="roda_3">2.8166876380389123e-18 0 0.046 0 1.5707963267948966 2.356194490192345</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_3_3" type="revolute"><parent>roda_3</parent><child>rolete_3_3</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_3_4"><pose relative_to="roda_3">-0.02299999999999999 0 0.03983716857408418 0 1.9321634507016041 2.2845207057396624</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_3_4" type="revolute"><parent>roda_3</parent><child>rolete_3_4</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_3_5"><pose relative_to="roda_3">-0.03983716857408418 0 0.022999999999999996 0 2.2298543626213054 2.0344439357957027</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_3_5" type="revolute"><parent>roda_3</parent><child>rolete_3_5</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_3_6"><pose relative_to="roda_3">-0.046 0 5.6333752760778246e-18 0 2.356194490192345 1.5707963267948968</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_3_6" type="revolute"><parent>roda_3</parent><child>rolete_3_6</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_3_7"><pose relative_to="roda_3">-0.03983716857408418 0 -0.022999999999999986 0 2.229854362621306 1.1071487177940906</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_3_7" type="revolute"><parent>roda_3</parent><child>rolete_3_7</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_3_8"><pose relative_to="roda_3">-0.02300000000000002 0 -0.03983716857408416 0 1.9321634507016048 0.8570719478501312</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_3_8" type="revolute"><parent>roda_3</parent><child>rolete_3_8</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_3_9"><pose relative_to="roda_3">-8.450062914116737e-18 0 -0.046 0 1.5707963267948968 0.7853981633974483</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_3_9" type="revolute"><parent>roda_3</parent><child>rolete_3_9</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_3_10"><pose relative_to="roda_3">0.023000000000000003 0 -0.039837168574084175 0 1.2094292028881888 0.857071947850131</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_3_10" type="revolute"><parent>roda_3</parent><child>rolete_3_10</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+<link name="rolete_3_11"><pose relative_to="roda_3">0.03983716857408416 0 -0.02300000000000002 0 0.911738290968488 1.1071487177940902</pose>
+<inertial><mass>.005</mass><inertia><ixx>.00004</ixx><iyy>.00004</iyy><izz>.00004</izz></inertia></inertial>
+<collision name="contato"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></collision>
+<visual name="visual"><geometry><capsule><radius>.008</radius><length>.032</length></capsule></geometry></visual></link>
+<joint name="pin_3_11" type="revolute"><parent>roda_3</parent><child>rolete_3_11</child><axis><xyz>0 0 1</xyz><dynamics><damping>.00002</damping></dynamics><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+</model></world></sdf>
