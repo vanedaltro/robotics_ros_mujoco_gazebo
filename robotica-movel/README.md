@@ -1,0 +1,51 @@
+# Robótica Móvel do Zero: das matrizes ao movimento
+
+Continuação de [Robótica do Zero](../README.md). O braço 3R da série anterior tinha uma base fixa. Agora a própria base anda, gira, desliza lateralmente ou se equilibra. Antes de treinar qualquer política de RL, vamos prever esses movimentos à mão, controlá-los e conferir o que acontece na simulação.
+
+## Roteiro
+
+```mermaid
+flowchart LR
+  F["01 · Física: do torque ao movimento"] --> M["02 · Mecânica: contato e inércia"]
+  M --> S["03 · Espaço de estados: modelo e controle"]
+  S --> D["04 · Duas rodas: diferencial"]
+  D --> A["05 · Quatro rodas: Ackermann"]
+  A --> O["06 · Quatro rodas: Mecanum"]
+  O --> B["07 · Duas rodas com pernas: equilíbrio"]
+```
+
+| Episódio | Conta à mão | Experimento |
+| --- | --- | --- |
+| 01 · [Do torque ao movimento](artigos/01-do-torque-ao-movimento.md) | Unidades, `F = ma`, torque, raio da roda e perda viscosa | Mesmo torque, massas diferentes; comparar modelo e simulação |
+| 02 · Quando o chão decide o movimento | Diagrama de corpo livre, peso, normal, atrito, centro de massa e inércia | Alterar atrito e carga; distinguir rolar de patinar |
+| 03 · Espaço de estados sem mistério | Estado, entrada e saída; derivar A/B/C/D, discretizar e linearizar perto de uma condição | Degrau em malha aberta, PI/PID com saturação e realimentação de estado |
+| 04 · Duas rodas diferenciais | Rodas → velocidade da base → pose → matriz do braço | Reta, giro no lugar e arco de 90°; comparar odometria com pose medida pelo simulador |
+| 05 · Quatro rodas com direção Ackermann | Modelo bicicleta, raio de curva e ângulos interno/externo | Comparar giro com e sem deslocamento, e controle de seguimento de trajetória |
+| 06 · Quatro rodas omnidirecionais | Mecanum em X, matriz roda↔chassi, posto e pseudoinversa | Avanço, movimento lateral e giro; testar saturação, assimetria e deriva |
+| 07 · Duas rodas com pernas | Pêndulo invertido, cinemática das pernas e linearização em torno do equilíbrio | Comparar PD e LQR com empurrão, saturação e mudança de altura; dois contatos primeiro |
+
+Nas referências visuais há também um hexápode. Ele é outro tipo de robô: o episódio 07 usa **duas pernas articuladas, cada uma com uma roda na ponta**, começando sem saltos e com ambos os contatos no chão.
+
+## As três matrizes que vamos distinguir
+
+- **Transformação homogênea:** diz onde está a base ou a ferramenta. `T_mundo_ponta = T_mundo_base · T_base_montagem · A1 · A2 · A3`.
+- **Matriz cinemática ou Jacobiano:** converte velocidades das rodas/juntas em velocidades da base, do pé ou da ferramenta, conforme o modelo.
+- **Espaço de estados:** diz como o estado evolui sob uma entrada. `s_dot = f(s,u)`; no modelo linear, `s_dot = A s + B u` e `y = C s + D u`. Os fatores `A1…A3` da cadeia do braço não são a matriz `A` do modelo de controle.
+
+Usamos +x para frente, +y para a esquerda e +z para cima no referencial da base. Ângulo positivo de guinada gira de +x para +y. Internamente, metros, segundos e radianos.
+
+## Como vamos verificar cada laboratório
+
+1. Derivar um caso simples à mão, com hipóteses e unidades explícitas.
+2. Rodar os mesmos vetores de teste em Python, C, C++, Rust e Go.
+3. Usar MuJoCo e Gazebo para experimentos com dinâmica e registrar versão, parâmetros e tolerância. Comparar com a pose independente do simulador, não com odometria em malha aberta calculada do próprio comando.
+4. Separar no relatório **referência analítica**, **resultado de simulação** e **validação física**. Animação didática não conta como execução do simulador.
+5. Preparar artigo, post, diagramas e animação com o código da aula. Só introduzir RL depois de ter controladores de referência e métricas de comparação.
+
+### Referências
+
+- [Modern Robotics, capítulo 13: robôs móveis e manipulação móvel](https://modernrobotics.northwestern.edu/chapters/chapter13/)
+- [Modern Robotics: Mecanum e cinemática omnidirecional](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-2-omnidirectional-wheeled-mobile-robots-part-1-of-2/)
+- [MIT Underactuated Robotics: pêndulo invertido e controle](https://underactuated.csail.mit.edu/acrobot.html)
+
+**Status:** roteiro da subsérie. A execução e os resultados serão registrados no laboratório de cada episódio, à medida que forem verificados.
