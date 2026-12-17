@@ -17,9 +17,11 @@ Uma roda pode girar rápido e o robô quase não sair do lugar. No primeiro epis
 
 **Peso** é uma força em newtons. **Massa** mede quanto o robô resiste a mudar de velocidade. **Inércia rotacional** mede quanto uma peça resiste a mudar sua rotação. **Normal** é a força perpendicular ao piso. A soma das normais num piso plano, sem aceleração vertical, é o peso; a parte suportada pelas rodas motrizes não precisa ser todo o peso.
 
+![Como a posição do centro de massa redistribui a força normal entre os eixos](assets/forcas-no-chao.png)
+
 ## Um cálculo que cabe no papel
 
-Imagine que as rodas motrizes juntos sustentam 12 N. Se o coeficiente de atrito estático é 0,5, no modelo simples o limite combinado de força tangencial é 6 N, supondo o mesmo coeficiente em ambos os contatos. Uma exigência de 4 N cabe; uma de 8 N não cabe sem escorregar. Se há força lateral ao mesmo tempo, ela também usa parte do limite de aderência. No simulador, o modelo de atrito pode representar essa combinação de outro modo.
+Imagine que as rodas motrizes juntas sustentam 12 N. Se o coeficiente de atrito estático é 0,5, no modelo simples o limite combinado de força tangencial é 6 N, supondo o mesmo coeficiente em ambos os contatos. Uma exigência de 4 N cabe; uma de 8 N não cabe sem escorregar. Se há força lateral ao mesmo tempo, ela também usa parte do limite de aderência. No simulador, o modelo de atrito pode representar essa combinação de outro modo.
 
 Use dois sinais diferentes:
 
