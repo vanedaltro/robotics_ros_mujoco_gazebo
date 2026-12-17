@@ -23,4 +23,8 @@ Para uma curva à esquerda de raio R>0 e bitola b, a roda interna está a R−b/
 
 Separe PID de velocidade e comando de esterço. No caminho curvo, um seguidor gera a curvatura desejada, depois `δ=atan(L·curvatura)`. Limite o ângulo e a taxa de esterço, senão o simulador recebe um comando que o mecanismo não consegue seguir. Teste v=0, reta e arco, usando pose de mundo independente. Em alta velocidade ou com derrapagem, precisamos de dinâmica de pneus; o modelo bicicleta cinemático não prevê forças laterais.
 
+![Captura da pose inicial renderizada no MuJoCo](../simuladores/assets/mujoco-ackermann.png)
+
+Compare o raio ideal com a posição e a guinada medidos. [Resultados e como executar](../simuladores/mujoco.md).
+
 [Roteiro](../README.md) · [Cinemática diferencial e Ackermann de Lynch e Park](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-3-1-modeling-of-nonholonomic-wheeled-mobile-robots/)
