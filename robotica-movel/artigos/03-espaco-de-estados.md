@@ -73,6 +73,16 @@ O **diagrama clássico** mostra todo o caminho: meta → controlador P → motor
 
 [Script para reproduzir a animação lado a lado](../03-espaco-de-estados/animar_feedback_estados.py).
 
+#### Onde entram a referência e a realimentação?
+
+![Malha fechada com referência no sinal mais, planta A/B/C/D e medida retornando no sinal menos. Abaixo, um robô com os mesmos sinais no controlador, driver, motores e encoders](assets/ep03-malha-fechada-robo.gif)
+
+As equações da planta recebem **o torque** $u$, não a referência $r$. A referência de 1,00 m/s chega pelo sinal **+** do comparador; a velocidade medida chega pelo **−**. O controlador calcula o erro e manda um comando ao driver. Só então o motor aplica o torque: $B$ descreve sua contribuição às taxas do estado e $A$, a dinâmica do próprio estado. Escolhemos a saída velocidade com $C=[0\;1]$; $D=0$ quer dizer que o torque não aparece diretamente na leitura. A realimentação é a **seta externa verde**, não a matriz D.
+
+No desenho do robô, **azul** indica meta e comando; **laranja**, a atuação dos motores; **verde**, os pulsos de rotação dos encoders e o retorno da estimativa de velocidade. O controlador estima a velocidade da base a partir das rodas quando não há patinagem. Na bancada do episódio, o simulador fornece diretamente a velocidade da junta linear. O carrinho da figura é uma ilustração de como os blocos se conectam em hardware, não um protótipo testado.
+
+[Script desta animação](../03-espaco-de-estados/animar_malha_robo.py).
+
 ## 2. Faça duas iterações à mão
 
 Fixe $u=0.10\,\mathrm{N\,m}$ e faça duas atualizações com Euler explícito e $\Delta t=0.1\,\mathrm{s}$. Calcule ambas as taxas com o estado **antigo**:
