@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<sdf version="1.9"><world name="laboratorio">
+  <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+  <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+  <gravity>0 0 0</gravity><physics name="passo" type="ignored"><max_step_size>0.0005</max_step_size></physics>
+  <model name="carro"><link name="massa"><inertial><mass>2</mass>
+    <inertia><ixx>0.013</ixx><iyy>0.019</iyy><izz>0.026</izz></inertia>
+  </inertial><visual name="carro"><geometry><box><size>0.2 0.16 0.08</size></box></geometry></visual>
+  </link><joint name="x" type="prismatic"><parent>world</parent><child>massa</child>
+  <axis><xyz>1 0 0</xyz><dynamics><damping>1</damping></dynamics></axis></joint>
+  <plugin filename="libControle.so" name="Controle"/>
+  </model>
+</world></sdf>

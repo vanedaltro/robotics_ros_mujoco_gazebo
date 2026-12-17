@@ -1,0 +1,33 @@
+name: Gazebo móvel episódio 3
+on:
+  push:
+    branches: [robotica-movel-ep03]
+  pull_request:
+    paths: ['robotica-movel/03-controle-gazebo/**', '.github/workflows/gazebo-movel-ep03.yml']
+permissions:
+  contents: read
+jobs:
+  controle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    container: public.ecr.aws/docker/library/ros:jazzy-ros-base-noble
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: |
+          apt-get update
+          apt-get install -y --no-install-recommends build-essential cmake ros-jazzy-ros-gz-sim ros-jazzy-gz-sim-vendor ros-jazzy-gz-plugin-vendor
+      - name: Executar os dois modos na bancada
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          bash robotica-movel/03-controle-gazebo/executar.sh /tmp/controle-gazebo
+      - name: Preservar medições e logs mesmo se a comparação falhar
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gazebo-controle-ep03
+          path: |
+            /tmp/controle-gazebo/*.csv
+            /tmp/controle-gazebo/*.log
+            /tmp/controle-gazebo/*.json
+          if-no-files-found: ignore
