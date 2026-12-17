@@ -10,6 +10,10 @@ Dois carrinhos recebem o mesmo comando de torque, mas um chega mais longe que o 
 
 Imagine uma porta. Se a linha do empurrão passa pela dobradiça, `d_perp = 0` e o torque é zero, mesmo com uma força de 2 N. Se os mesmos 2 N atuam perpendicularmente a 10 cm do eixo, `|τ| = 2 × 0,10 = 0,20 N·m`. O sentido do giro depende de onde e para onde você empurra.
 
+![Força resultante e torque em torno de um pivô, com as fórmulas ilustradas](assets/forca-versus-torque.png)
+
+![Animação: mantendo 2 N, o torque vai de zero a 0,20 N·m quando a distância perpendicular aumenta para 10 cm](assets/forca-versus-torque.gif)
+
 ## Conheça o carrinho
 
 Cada roda motriz tem seu próprio motor. O rodízio dianteiro é passivo: apoia o chassi, mas não recebe torque do motor. A origem da base fica entre as rodas: **+x** aponta para a frente, **+y** para a esquerda e **+z** para cima. As rodas giram em torno do eixo transversal, paralelo a y.
