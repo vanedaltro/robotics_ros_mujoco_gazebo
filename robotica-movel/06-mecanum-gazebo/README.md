@@ -58,6 +58,12 @@ são resultados de simulação, não um teste em hardware.
 
 [Execução no GitHub Actions e telemetria](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/runs/50109638821).
 
+![Câmera do Gazebo: reta, deslocamento lateral e giro, lado a lado](ep06-gazebo-replay.gif)
+
+Na câmera, a guia azul indica +x e a verde, +y. [Execução da câmera e arquivos originais](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/runs/50112046341).
+
+[Captura original do ensaio lateral](ep06-gazebo-lateral.png).
+
 ## Capturar vídeo
 
 Com FFmpeg e suporte Ogre2/EGL (por exemplo Mesa no CI):

@@ -86,6 +86,10 @@ O [laboratório Gazebo](../06-mecanum-gazebo/) usa os mesmos comandos por 2 s, c
 
 Os simuladores concordaram no sentido do movimento, não na distância exata. O teste verifica o eixo dominante, a velocidade das rodas e a altura do chassi. As geometrias de contato diferem entre simuladores; o teste não isola o efeito de cada diferença nem valida hardware.
 
+![Câmera do Gazebo: reta, deslocamento lateral e giro, lado a lado](../06-mecanum-gazebo/ep06-gazebo-replay.gif)
+
+Na câmera, a guia azul indica +x e a verde, +y. [Execução da câmera e arquivos originais](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/runs/50112046341).
+
 **Conclusão:** um teste em reta não basta para validar a montagem Mecanum. O material reproduzível compara a matriz ideal, o movimento lateral com sinal e a pose medida no mundo. No próximo episódio, passamos para o robô com duas pernas e uma roda em cada ponta.
 
 [Código e instruções do laboratório](../06-mecanum/) · [Lynch e Park: cinemática de bases omnidirecionais](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-2-omnidirectional-wheeled-mobile-robots-part-1-of-2/)
