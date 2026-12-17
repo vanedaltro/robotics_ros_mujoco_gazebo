@@ -8,6 +8,8 @@ referência → controlador → torque limitado → carrinho → posição/veloc
                  └────────────── sensor ────────────────┘
 ```
 
+![Entrada, estado e saída mostram onde entram as matrizes A, B, C e D](assets/espaco-de-estados.png)
+
 ## Derivando A, B, C e D
 
 Pegue o caso em linha reta do primeiro episódio. Use `s=[x,v]ᵀ`, entrada `u=τ_total` e saída medida `y=x`:
