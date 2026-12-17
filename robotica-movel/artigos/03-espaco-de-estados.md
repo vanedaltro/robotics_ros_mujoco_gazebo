@@ -83,6 +83,17 @@ No desenho do robô, **azul** indica meta e comando; **laranja**, a atuação do
 
 [Script desta animação](../03-espaco-de-estados/animar_malha_robo.py).
 
+#### Por dentro da planta: A, B, C e D como blocos separados
+
+![Diagrama animado com B e A entrando no somador de taxas, integrador, C na saída e ramo D zero](assets/ep03-blocos-abcd.gif)
+
+1. **B** recebe o torque $u$ e entrega $Bu$ ao somador de taxas. **A** recebe o estado atual $s$ e devolve $As$ ao mesmo somador. O somador tem dois sinais de **+**: o sinal negativo do arrasto já está dentro de A.
+2. O **integrador** recebe $\dot s=As+Bu$ e devolve $s=[x,v]^T$, a partir de um estado inicial $s(0)$. A integração acumula taxas no tempo; não é outra matriz do modelo.
+3. **C** seleciona a velocidade do estado. A saída soma $Cs$ com $Du$. No carrinho, **D = 0**: o caminho pontilhado até a saída existe na forma geral, mas não transmite torque diretamente à leitura.
+4. A seta **verde de fora** leva a velocidade medida ao sinal negativo do comparador. A seta **roxa de dentro** só calcula a dinâmica: ela não passa por nenhum sensor. Assumimos atuador ideal nesse recorte: o torque pedido pelo P é o que entra em B.
+
+[Versão estática para conferir as setas](assets/ep03-blocos-abcd.png) · [Script da animação](../03-espaco-de-estados/animar_blocos_abcd.py).
+
 ## 2. Faça duas iterações à mão
 
 Fixe $u=0.10\,\mathrm{N\,m}$ e faça duas atualizações com Euler explícito e $\Delta t=0.1\,\mathrm{s}$. Calcule ambas as taxas com o estado **antigo**:
