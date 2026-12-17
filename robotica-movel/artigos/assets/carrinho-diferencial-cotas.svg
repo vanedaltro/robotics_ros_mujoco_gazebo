@@ -18,8 +18,7 @@
 <text x="77" y="245" font-size="19" font-weight="700" fill="#69478c">Montagem conceitual 3R</text>
 <text x="77" y="287" font-size="16" fill="#69478c">Braço não incluído no modelo</text>
 <path d="M532.0,608.9 L570 655 L609 655" stroke="#486577" fill="none" stroke-width="3"/><text x="412" y="682" font-size="17">Esfera passiva: aproximação do rodízio</text>
-<line x1="27.840000000000032" y1="474.64" x2="139.84" y2="523.92" stroke="#20777d" stroke-width="4" marker-end="url(#arrow)"/><line x1="27.840000000000032" y1="474.64" x2="-58.39999999999998" y2="518.32" stroke="#20777d" stroke-width="4" marker-end="url(#arrow)"/><line x1="27.840000000000032" y1="474.64" x2="27.840000000000032" y2="330.64" stroke="#20777d" stroke-width="4" marker-end="url(#arrow)"/>
-<text x="143" y="390" font-size="19" fill="#20777d" font-weight="700">+x</text><text x="70" y="440" font-size="19" fill="#20777d" font-weight="700">+y</text><text x="63" y="271" font-size="19" fill="#20777d" font-weight="700">+z</text>
+<g stroke="#20777d" stroke-width="3" marker-end="url(#arrow)" fill="none"><path d="M145 592L199 616"/><path d="M145 592L100 614"/><path d="M145 592V534"/></g><g fill="#20777d" font-size="18" font-weight="700"><text x="207" y="627">+x</text><text x="74" y="633">+y</text><text x="131" y="525">+z</text></g>
 <!-- Planta, escala 11 px/cm -->
 <rect x="973" y="337.5" width="242" height="231" rx="11" fill="#ffd65a" stroke="#bc871d" stroke-width="3"/>
 <rect x="1039" y="270.4" width="110" height="35.2" rx="8" fill="#263950"/>
