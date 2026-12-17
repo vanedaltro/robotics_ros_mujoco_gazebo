@@ -1,30 +1,85 @@
-# Robótica Móvel do Zero 05: por que o carro não gira no lugar?
+# Robótica Móvel do Zero 05: quatro rodas, dois ângulos e uma curva
 
-No carrinho diferencial, podemos girar as rodas em sentidos opostos e girar no lugar. Neste carro, as rodas traseiras apontam para a frente e as dianteiras esterçam. Se o carro estiver parado, virar o volante muda a orientação das rodas, não a do chassi.
+No episódio anterior, o carrinho de duas rodas virava mudando a velocidade de cada lado. Ele conseguia até girar no próprio lugar. Agora imagine um carrinho de quatro rodas com direção na frente. Se as duas rodas dianteiras virassem para a esquerda exatamente 30°, elas tenderiam a seguir arcos incompatíveis. Qual delas precisa virar mais?
 
-## A bicicleta escondida no carro
+![Animação: à esquerda o carro segue reto, à direita a direção de 30° produz uma curva](../assets/ep05-reta-e-curva.gif)
 
-Coloque uma roda virtual no meio de cada eixo. Defina L como entre-eixos, δ como esterço virtual, e v como velocidade no centro do eixo traseiro. Em piso plano, baixa velocidade e sem deslizar lateralmente:
+## 1. Antes da matriz: encontre o triângulo
 
-```text
-x_dot = v cos(θ)
-y_dot = v sin(θ)
-θ_dot = v tan(δ)/L
-R = L/tan(δ)       (raio assinado; δ=0 é movimento reto)
+Vamos desenhar o carro de cima. O eixo +x aponta para a frente do robô, +y para a esquerda e +z para cima. A pose é medida no **centro do eixo traseiro**, indicado pelo ponto azul. A distância entre eixos é L = 0,60 m, a bitola b = 0,30 m é medida entre os centros das rodas de um mesmo eixo, e cada pneu tem raio r = 0,05 m.
+
+![Geometria Ackermann: o centro de giro, a bitola e o entre-eixos determinam o ângulo de cada roda](../assets/ep05-geometria.png)
+
+Na curva ideal sem derrapagem lateral, todas as rodas descrevem círculos em torno do mesmo **centro instantâneo de giro**. Cada pneu aponta na tangente do seu círculo. Se prolongarmos a direção perpendicular ao plano de rolamento de cada roda, as linhas se encontram nesse centro. Como as rodas traseiras não esterçam, ele fica sobre o prolongamento do eixo traseiro.
+
+Dá para entender em dois passos:
+
+1. Substitua as duas rodas dianteiras por uma roda virtual no meio do eixo dianteiro. O triângulo retângulo tem catetos L (entre-eixos) e R (do centro do eixo traseiro ao centro de giro). O ângulo da direção virtual é δ, então **tan(δ) = L/R**.
+2. Recoloque as rodas reais. A interna fica b/2 mais perto do centro de giro e a externa, b/2 mais longe. Para uma curva à esquerda, **tan(δE) = L/(R − b/2)** e **tan(δD) = L/(R + b/2)**. Numa curva à direita os lados se invertem, e os ângulos têm sinal negativo.
+
+**Conta à mão:** se δ = 30°, R = 0,60 / tan(30°) ≈ 1,039 m. A roda esquerda usa R − 0,15 ≈ 0,889 m: arctan(0,60/0,889) ≈ **34,01°**. A direita usa R + 0,15 ≈ 1,189 m: arctan(0,60/1,189) ≈ **26,77°**. Os 30° são do modelo bicicleta, não de um dos pneus.
+
+O mesmo raciocínio explica a diferença de velocidade. Em uma curva, as rodas dão a volta em torno do centro de giro com a **mesma taxa angular do chassi**. Mas distância por segundo é taxa de giro × raio do arco. A 0,20 m/s no centro do eixo traseiro, os arcos traseiros pedem cerca de 0,171 e 0,229 m/s, ou **3,42 e 4,58 rad/s** ao dividir pelo raio do pneu. As dianteiras seguem arcos maiores, com raios calculados por Pitágoras; no MuJoCo do laboratório elas são passivas e giram pelo contato.
+
+## 2. Da direção à pose, na mão e no código
+
+A curvatura é κ = tan(δ)/L, em 1/m. O estado é s = (x, y, θ), a entrada é u = (v, δ) e as equações são:
+
+- ẋ = v cos(θ)
+- ẏ = v sen(θ)
+- θ̇ = v tan(δ)/L = vκ
+
+A 0,20 m/s, com δ = 30°, θ̇ ≈ 0,19245 rad/s. Após 3 s desde a origem: θ ≈ 0,57735 rad = **33,08°**. O mesmo círculo dá x = R sen(θ) ≈ **56,72 cm** e y = R [1 − cos(θ)] ≈ **16,84 cm**. Se δ = 0, a curvatura é zero: o movimento é reto, x = 60 cm. Se v = 0, o modelo permite apontar as rodas, mas o chassi não muda de rumo. Isso diferencia o carro Ackermann da base diferencial, que pode ter v = 0 com θ̇ diferente de zero.
+
+Uma forma estável de calcular os ângulos das rodas sem dividir pela curvatura, inclusive em reta:
+
+```python
+from math import atan2, radians, tan
+
+L, b = 0.60, 0.30
+v, delta = 0.20, radians(30)
+kappa = tan(delta) / L
+delta_e = atan2(L * kappa, 1 - b * kappa / 2)
+delta_d = atan2(L * kappa, 1 + b * kappa / 2)
+taxa_giro = v * kappa
 ```
 
-Por exemplo: L=0,60 m, δ=30°, v=0,20 m/s. O raio é 1,039 m e a guinada é 0,192 rad/s, cerca de 11,0°/s. A posição do braço vem da mesma composição de matrizes do episódio anterior. O que mudou foi a regra que gera θ.
+Use radianos nas funções trigonométricas do código. O modelo didático pressupõe rolamento ideal e geometria válida; não é um controlador de direção para veículo real nem um modelo de escorregamento.
 
-## As duas rodas não viram igual
+## 3. Onde entram A, B, C, D?
 
-Para uma curva à esquerda de raio R>0 e bitola b, a roda interna está a R−b/2 do centro instantâneo de rotação e a externa a R+b/2, quando medimos ao longo do eixo traseiro. Use `atan(L/(R−b/2))` para a interna e `atan(L/(R+b/2))` para a externa. Com b=0,30 m e o raio acima, obtemos cerca de 34,0° dentro e 26,8° fora. Em curva à direita, trocam os lados e o sinal do esterço. O modelo bicicleta com um δ virtual evita ajustar as duas rodas na equação de pose, mas o desenho 3D e o simulador podem representar as duas.
+No capítulo 3 vimos um modelo linear do motor. Aqui o sistema é **não linear**, porque tem senos, cossenos e tangente. Para usar matrizes constantes, escolhemos uma condição nominal e aproximamos pequenos desvios. Usaremos uma reta a v₀ = 0,20 m/s com θ₀ = δ₀ = 0. Trabalhamos com desvios da trajetória nominal, que já anda para a frente.
 
-## Controle e teste
+![Mapa A e B: cada linha é uma taxa, cada coluna é um desvio de estado ou de comando](../assets/ep05-matrizes.png)
 
-Separe PID de velocidade e comando de esterço. No caminho curvo, um seguidor gera a curvatura desejada, depois `δ=atan(L·curvatura)`. Limite o ângulo e a taxa de esterço, senão o simulador recebe um comando que o mecanismo não consegue seguir. Teste v=0, reta e arco, usando pose de mundo independente. Em alta velocidade ou com derrapagem, precisamos de dinâmica de pneus; o modelo bicicleta cinemático não prevê forças laterais.
+| Taxa de desvio | A: Δx | A: Δy | A: Δθ | B: Δv | B: Δδ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Δẋ | 0 | 0 | 0 | 1 | 0 |
+| Δẏ | 0 | 0 | 0,20 | 0 | 0 |
+| Δθ̇ | 0 | 0 | 0 | 0 | 0,3333 |
 
-![Captura da pose inicial renderizada no MuJoCo](../simuladores/assets/mujoco-ackermann.png)
+- **A descreve a influência do estado.** A derivada de v sen(θ) em relação a θ é v cos(θ). Em reta, dá v₀ = 0,20: um erro pequeno de rumo se acumula lateralmente.
+- **B descreve a influência das entradas.** Derivando v tan(δ)/L em relação a δ, em reta obtemos v₀/L = 0,3333. Aumentar a direção muda a taxa de giro se o veículo já estiver andando.
+- **C e D descrevem a saída escolhida.** Se observarmos a pose ideal completa, C é a identidade 3×3 e D é zero 3×2. Isso não quer dizer que os encoders meçam x, y e θ diretamente. Usar somente encoders é outro modelo de saída e exige estimar a pose por odometria.
 
-Compare o raio ideal com a posição e a guinada medidos. [Resultados e como executar](../simuladores/mujoco.md).
+Como usar no controle: referência de velocidade → erro medido → controlador PI → comando do motor → rodas → encoder → medição de volta. Em paralelo, o controlador de trajetória usa erro lateral e de rumo para pedir direção. Em simulação, impor v e δ ideais pula a dinâmica desses atuadores: A e B acima descrevem a **cinemática**, não a corrente do motor, folgas ou limites. A matriz de pose planar do episódio anterior continua útil para trocar de referencial; ela não é a matriz A do controle.
 
-[Roteiro](../README.md) · [Cinemática diferencial e Ackermann de Lynch e Park](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-3-1-modeling-of-nonholonomic-wheeled-mobile-robots/)
+## 4. Laboratório: da conta ao chão simulado
+
+O [laboratório no GitHub](../05-ackermann/) inclui uma referência comum em Python, C, C++, Rust e Go, modelos de simulação e o código da própria animação. Compare sempre o mesmo ponto do carro: usar o centro do chassi para uma medição e o centro do eixo traseiro para a outra produz uma diferença até com rolamento perfeito.
+
+![Captura real do renderizador MuJoCo: carro Ackermann com quatro rodas durante a curva](../assets/ep05-mujoco.png)
+
+| Comando, 3 s a 0,20 m/s | Ideal: x / y | MuJoCo: x / y | Ideal / MuJoCo: rumo |
+| --- | --- | --- | --- |
+| Reta | 60,00 / 0,00 cm | 58,08 / 0,00 cm | 0,00° / 0,00° |
+| Esquerda, δ = +30° | 56,72 / 16,84 cm | 54,81 / 15,28 cm | 33,08° / 31,45° |
+| Direita, δ = −30° | 56,72 / −16,84 cm | 54,81 / −15,28 cm | −33,08° / −31,45° |
+
+O maior resíduo de posição no MuJoCo foi **2,47 cm**. O teste usou quatro pneus em contato, rodas dianteiras passivas, atuadores traseiros, assentamento de 0,5 s e passo físico de 1 ms. À esquerda, a direção medida foi **33,88° e 26,64°**. Pequenas diferenças em rodas, servos e contato se acumulam; esse experimento não isola uma causa única.
+
+No Gazebo, o laboratório headless comanda os mesmos ângulos e velocidades de roda e mede a pose pelo centro do eixo traseiro. A compilação passou; a execução local não produziu telemetria por uma limitação de rede do ambiente. Veja o [roteiro da verificação](../05-ackermann-gazebo/) para reproduzir o teste.
+
+**Conclusão:** a geometria já prevê qual roda deve virar mais, quais velocidades pedir e onde esperar o eixo traseiro após 3 segundos. O simulador mostra o que o modelo ideal não captura. Não há validação de hardware. No próximo episódio, o Mecanum muda a pergunta: como mover o chassi de lado sem primeiro virar?
+
+Referências: [LaValle, modelo cinemático do carro](https://msl.cs.uiuc.edu/~lavalle/planning/ch13.pdf#page=6) e [Gazebo Sim, AckermannSteering](https://gazebosim.org/api/sim/8/classgz_1_1sim_1_1systems_1_1AckermannSteering.html).

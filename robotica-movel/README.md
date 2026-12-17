@@ -20,7 +20,7 @@ flowchart LR
 | 02 · [Quando o chão decide o movimento](artigos/02-o-chao-decide.md) | Diagrama de corpo livre, peso, normal, atrito, centro de massa e inércia | Alterar atrito e carga; distinguir rolar de patinar |
 | 03 · [Espaço de estados sem mistério](artigos/03-espaco-de-estados.md) | Estado, entrada e saída; derivar A/B/C/D, discretizar e linearizar perto de uma condição | Degrau em malha aberta, PI/PID com saturação e realimentação de estado |
 | 04 · [Duas rodas diferenciais](artigos/04-duas-rodas-diferencial.md) | Rodas → velocidade da base → pose → matriz do braço | Reta, giro no lugar e arco de 90°; comparar odometria com pose medida pelo simulador |
-| 05 · [Quatro rodas com direção Ackermann](artigos/05-quatro-rodas-ackermann.md) | Modelo bicicleta, raio de curva e ângulos interno/externo | Comparar giro com e sem deslocamento, e controle de seguimento de trajetória |
+| 05 · [Quatro rodas com direção Ackermann](artigos/05-quatro-rodas-ackermann.md) | Modelo bicicleta, raio de curva e ângulos interno/externo | Reta e curva; comparar pose ideal e medida em simulação |
 | 06 · [Quatro rodas omnidirecionais](artigos/06-omnidirecional-mecanum.md) | Mecanum em X, matriz roda↔chassi, posto e pseudoinversa | Avanço, movimento lateral e giro; testar saturação, assimetria e deriva |
 | 07 · [Duas rodas com pernas](artigos/07-duas-rodas-com-pernas.md) | Pêndulo invertido, cinemática das pernas e linearização em torno do equilíbrio | Comparar PD e LQR com empurrão, saturação e mudança de altura; dois contatos primeiro |
 
@@ -55,6 +55,8 @@ Usamos +x para frente, +y para a esquerda e +z para cima no referencial da base.
 São esquemas animados, não capturas de simulação.
 
 ## Laboratórios disponíveis
+ 
+- [Direção Ackermann](05-ackermann/): 90 verificações em cinco linguagens; reta e curvas no MuJoCo e roteiro headless do Gazebo.
 
 - [Forças e movimento](01-forcas-e-movimento/): quatro casos iguais em Python, C, C++, Rust e Go; MuJoCo validado para o sistema reduzido com junta prismática. No [Gazebo reduzido](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/runs/49941783543/job/153931434831), velocidade de 1,9958 m/s em regime para 2,0000 m/s previstos; não testa a resposta de 1 s.
 - [Cinemática das três bases com rodas](cinematica/): dez casos de referência executados em cada uma das cinco linguagens. Esses testes são matemáticos, não medições de contato.

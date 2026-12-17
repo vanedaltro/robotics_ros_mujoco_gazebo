@@ -1,0 +1,5 @@
+Python: 12 trajetórias e 6 entradas inválidas OK
+C: 12 trajetórias e 6 entradas inválidas OK
+C++: 12 trajetórias e 6 entradas inválidas OK
+Go: 12 trajetórias e 6 entradas inválidas OK
+Rust: 12 trajetórias e 6 entradas inválidas OK

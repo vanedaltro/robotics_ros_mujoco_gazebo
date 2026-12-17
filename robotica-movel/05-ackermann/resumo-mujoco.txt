@@ -1,0 +1,4 @@
+reta: ideal (0.60000, 0.00000) m, 0.000°; MuJoCo (0.58081, -0.00000) m, 0.000°; erro planar 1.92 cm; esterço E/D 0.000°/0.000°
+esquerda: ideal (0.56722, 0.16845) m, 33.080°; MuJoCo (0.54809, 0.15281) m, 31.452°; erro planar 2.47 cm; esterço E/D 33.881°/26.644°
+direita: ideal (0.56722, -0.16845) m, -33.080°; MuJoCo (0.54809, -0.15281) m, -31.452°; erro planar 2.47 cm; esterço E/D -26.644°/-33.881°
+MuJoCo 4.2.0: 903 amostras, 3 casos aprovados.
