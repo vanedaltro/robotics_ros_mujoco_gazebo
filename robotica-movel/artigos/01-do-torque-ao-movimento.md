@@ -2,6 +2,24 @@
 
 Dois carrinhos recebem o mesmo comando de torque, mas um chega mais longe que o outro. Como explicamos a diferença? Para responder, vamos sair da geometria do nosso braço 3R e calcular, à mão, o que faz uma base começar a andar.
 
+## Antes da conta: força e torque
+
+**Força** é um empurrão ou puxão, com intensidade e direção. Mede-se em newtons (N). A soma de todas as forças é a força resultante. Pela segunda lei de Newton, `F_resultante = m·a`: se a força resultante sobre um carrinho de 2 kg for 2 N para a frente, a aceleração será 1 m/s² nessa direção.
+
+**Torque** mede o efeito de giro de uma força em torno de um eixo. A unidade é newton-metro (N·m). O módulo é `|τ| = F·d_perp = r·F·sen(θ)`. O raio `r` liga o eixo ao ponto de aplicação, `θ` é o ângulo entre esse raio e a força, e `d_perp` é a menor distância do eixo à linha de ação da força.
+
+Imagine uma porta. Se a linha do empurrão passa pela dobradiça, `d_perp = 0` e o torque é zero, mesmo com uma força de 2 N. Se os mesmos 2 N atuam perpendicularmente a 10 cm do eixo, `|τ| = 2 × 0,10 = 0,20 N·m`. O sentido do giro depende de onde e para onde você empurra.
+
+## Conheça o carrinho
+
+Cada roda motriz tem seu próprio motor. O rodízio dianteiro é passivo: apoia o chassi, mas não recebe torque do motor. A origem da base fica entre as rodas: **+x** aponta para a frente, **+y** para a esquerda e **+z** para cima. As rodas giram em torno do eixo transversal, paralelo a y.
+
+![Base diferencial em perspectiva e vista superior, com motores, eixos, bitola e dimensões](assets/carrinho-diferencial-cotas.svg)
+
+Na base diferencial de referência do MuJoCo, o chassi mede **22 × 21 × 4,4 cm**, cada roda tem **raio de 5 cm e largura de 3,2 cm**, e a **bitola é de 30 cm** entre os centros das rodas. O rodízio é aproximado por uma esfera de raio 1,2 cm, com centro 9,5 cm à frente e 4 cm abaixo do eixo. No movimento reto ideal, o raio entra em `v = r·ω`; a bitola só entra na conta do giro quando usarmos velocidades diferentes nas duas rodas.
+
+O braço 3R é uma montagem ilustrativa. Neste episódio, os testes de MuJoCo e Gazebo isolam o movimento longitudinal com uma junta prismática. Eles não simulam o braço nem o contato dos pneus. O modelo com rodas e contato fica no [laboratório de base diferencial](../simuladores/mujoco.md).
+
 ## 1. Pose, velocidade e aceleração
 
 Marque com fita a posição do centro do eixo no chão. Em linha reta, `x` é a distância percorrida, `v` diz quão rápido essa posição muda, e `a` diz quão rápido muda a velocidade. Com o carrinho andando a velocidade constante, `a = 0`, mesmo enquanto `x` continua mudando.
@@ -13,7 +31,7 @@ força motora equivalente (N)
         ↓ descontar perdas e dividir pela massa efetiva
 aceleração (m/s²)
         ↓ acumular ao longo do tempo
-velocidade (m/s) → posição `m` → matriz de pose
+velocidade (m/s) → posição (m) → matriz de pose
 ```
 
 A matriz de pose responde *onde o carrinho está*. As equações de movimento respondem *como ele chegou lá*.
@@ -111,7 +129,7 @@ O [laboratório nas cinco linguagens](../01-forcas-e-movimento/) reproduz os qua
 
 1. Rode os casos analíticos com o carrinho partindo do repouso.
 2. Compare posição e velocidade com o mesmo torque, raio, tempo e massa efetiva; registre passo de integração, inércia, contato e modo de acionamento. Um motor comandado por velocidade faz outro experimento.
-3. Use a pose no mundo fornecida pelo simulador para medir deslocamento. Depois altere uma variável de cada vez: carga, perda ou aderência. Se aparecer patinagem, acompanhe a diferença entre (r\omega) e `v`.
+3. Use a pose no mundo fornecida pelo simulador para medir deslocamento. Depois altere uma variável de cada vez: carga, perda ou aderência. Se aparecer patinagem, acompanhe a diferença entre `r·ω` e `v`.
 
 O próximo episódio entra em **mecânica de verdade**: forças no chão, atrito, centro de massa e por que adicionar o braço muda mais do que a posição da ponta.
 
