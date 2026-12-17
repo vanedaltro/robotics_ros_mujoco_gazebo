@@ -8,6 +8,10 @@ O motor da esquerda gira a 2 rad/s e o da direita a 4 rad/s. O robô vira para q
 
 O robô tem duas rodas motrizes, uma de cada lado. A origem da base está no meio do eixo. Visto de cima, +x local é para a frente, +y local é para a esquerda, e girar para a esquerda dá guinada positiva. Chamamos de $r$ o raio da roda e de $b$ a **bitola**, medida de uma linha de rolamento até a outra, não a largura externa do chassi.
 
+![Vista lateral animada: roda motriz, chassi e rodízio anterior; o carrinho percorre 30 cm em 3 s](assets/ep04-vista-lateral.gif)
+
+Na reta ideal, as duas rodas recebem +2 rad/s: com raio de 5 cm, o carrinho avança a 10 cm/s e percorre 30 cm em 3 s. De lado, uma roda motriz esconde a outra porque ambas estão no mesmo eixo. O rodízio da frente sustenta a base e não recebe comando. A bitola de 30 cm é medida de um lado ao outro, na vista de cima; os 30 cm da animação são distância percorrida.
+
 Num piso ideal, sem patinagem, uma roda que gira a $\omega$ rad/s avança a $r\omega$ m/s. Com a base andando a $v$ e girando a $w$, a roda esquerda, que fica do lado de dentro de uma curva à esquerda, anda a $v-wb/2$. A direita anda a $v+wb/2$. Some as duas para descobrir $v$, subtraia direita menos esquerda para descobrir $w$:
 
 $$
