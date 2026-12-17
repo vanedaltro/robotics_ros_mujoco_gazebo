@@ -1,0 +1,19 @@
+MuJoCo 4.2.0 | raio=0.05 m | bitola=0.30 m | dt=0.001 s
+reta | t=3.000 s | Δjunta esquerda=5.7951 rad; direita=5.7951 rad
+  comando  : x=+0.30000 m y=+0.00000 m θ=+0.0000°
+  odometria: x=+0.28975 m y=+0.00000 m θ=+0.0000°
+  mundo    : x=+0.27664 m y=+0.00000 m θ=+0.0000°
+  odometria − comando: distância=0.01025 m; Δθ=+0.0000°
+  mundo − odometria: distância=0.01311 m; Δθ=-0.0000°
+giro | t=1.571 s | Δjunta esquerda=-4.5477 rad; direita=4.5744 rad
+  comando  : x=+0.00000 m y=+0.00000 m θ=+90.0117°
+  odometria: x=+0.00028 m y=+0.00057 m θ=+87.1095°
+  mundo    : x=-0.00186 m y=+0.00586 m θ=+81.1937°
+  odometria − comando: distância=0.00064 m; Δθ=-2.9021°
+  mundo − odometria: distância=0.00571 m; Δθ=-5.9159°
+curva | t=4.712 s | Δjunta esquerda=9.2131 rad; direita=18.4318 rad
+  comando  : x=+0.45000 m y=+0.44994 m θ=+89.9926°
+  odometria: x=+0.44949 m y=+0.43524 m θ=+88.0325°
+  mundo    : x=+0.44098 m y=+0.40852 m θ=+85.1668°
+  odometria − comando: distância=0.01471 m; Δθ=-1.9600°
+  mundo − odometria: distância=0.02805 m; Δθ=-2.8658°

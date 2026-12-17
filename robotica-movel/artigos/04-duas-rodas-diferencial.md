@@ -1,32 +1,79 @@
 # Robótica Móvel do Zero 04: duas rodas, um arco e uma matriz
 
-Dois motores ligados à mesma base. Um gira mais rápido. Como descobrimos onde ficará a ponta do braço, sem mexer nas juntas?
+O motor da esquerda gira a 2 rad/s e o da direita a 4 rad/s. O robô vira para que lado? E por que a posição que ele calcula pelos encoders não bate exatamente com a posição que o simulador vê? Vamos fazer a conta à mão e depois comparar as três trajetórias: **comando**, **odometria** e **pose no mundo**.
 
-## Da roda ao movimento
+![Dois motores sobre o mesmo eixo: onde o raio da roda, a bitola e o sinal de cada roda entram nas equações](assets/ep04-matriz-rodas.png)
 
-Visto de cima, +x local é para a frente e +y para a esquerda. Use r para o raio da roda, b para a distância entre as linhas de rolamento e ωE/ωD positivos ao rolar para a frente. A velocidade linear de cada roda é r vezes sua velocidade angular. A média dá a translação do ponto médio do eixo; a diferença, dividida por b, dá a guinada:
+## 1. A média faz avançar. A diferença faz virar.
 
-```text
-[v] = r/2 × [ 1      1   ] [ωE]
-[w]          [−2/b   2/b ] [ωD]
+O robô tem duas rodas motrizes, uma de cada lado. A origem da base está no meio do eixo. Visto de cima, +x local é para a frente, +y local é para a esquerda, e girar para a esquerda dá guinada positiva. Chamamos de $r$ o raio da roda e de $b$ a **bitola**, medida de uma linha de rolamento até a outra, não a largura externa do chassi.
 
-x_dot = v cos(θ),   y_dot = v sin(θ),   θ_dot = w.
+Num piso ideal, sem patinagem, uma roda que gira a $\omega$ rad/s avança a $r\omega$ m/s. Com a base andando a $v$ e girando a $w$, a roda esquerda, que fica do lado de dentro de uma curva à esquerda, anda a $v-wb/2$. A direita anda a $v+wb/2$. Some as duas para descobrir $v$, subtraia direita menos esquerda para descobrir $w$:
+
+$$
+\begin{bmatrix}v \\ w\end{bmatrix}
+=
+\begin{bmatrix}r/2&r/2 \\ -r/b&r/b\end{bmatrix}
+\begin{bmatrix}\omega_E \\ \omega_D\end{bmatrix}
+$$
+
+A primeira linha tira a média; a segunda mede quanto uma roda ganha da outra. No código, a ordem é **esquerda, direita** e a convenção é giro positivo de roda = avanço. Em hardware, se um encoder vier com sinal invertido por causa da montagem, corrija isso antes de preencher o vetor.
+
+![Animação do modelo ideal comparando reta, giro no lugar e curva de 90 graus](assets/ep04-reta-giro-curva.gif)
+
+| Movimento | Rodas E / D (rad/s) | v (m/s) | w (rad/s) | Resultado ideal |
+| --- | ---: | ---: | ---: | --- |
+| Reta | +2 / +2 | 0,10 | 0 | 0,30 m em 3 s |
+| Giro no lugar | −3 / +3 | 0 | +1 | 90° em π/2 s |
+| Curva à esquerda | +2 / +4 | 0,15 | +1/3 | (0,45; 0,45) m e 90° em 3π/2 s |
+
+## 2. Faça a curva de 90° à mão
+
+Com $r=0.05$ m, $b=0.30$ m e rodas a +2 e +4 rad/s, as velocidades lineares são 0,10 m/s e 0,20 m/s. Logo:
+
+1. A velocidade do centro é $(0.10+0.20)/2=0.15$ m/s.
+2. A guinada é $(0.20-0.10)/0.30=1/3$ rad/s.
+3. O raio do arco do centro é $R=v/w=0.45$ m. Os raios das rodas esquerda e direita são $0.45-0.15=0.30$ m e $0.45+0.15=0.60$ m.
+4. Para girar $\pi/2$ rad, precisamos de $(\pi/2)/(1/3)=3\pi/2\approx4.712$ s. Partindo da origem e olhando para +x, o centro da curva está em (0; 0,45). Após um quarto de volta, o robô chega a **(0,45; 0,45) m**, mirando +y.
+
+O mundo vê as velocidades pelas projeções $\dot x=v\cos\theta$, $\dot y=v\sin\theta$ e $\dot\theta=w$. A roda convencional **não desliza de lado no modelo ideal**. O robô pode chegar a outro ponto lateral do mapa fazendo uma curva; não pode, porém, deslocar-se lateralmente em relação ao próprio chassi no mesmo instante. Essa é uma restrição não holonômica. [Lynch e Park, Modern Robotics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-3-1-modeling-of-nonholonomic-wheeled-mobile-robots/).
+
+**E o braço?** Se a montagem estiver centrada e a ponta travada em (0,30; 0; 0,30) m no frame da base, no fim da curva o avanço de 30 cm aponta para +y do mundo. A ponta prevista é (0,45; 0,75; 0,30) m. A operação é $T_{mundo,base}\,T_{base,montagem}\,T_{montagem,ponta}$. É uma transformação de coordenadas, não uma simulação de um braço montado no carrinho.
+
+## 3. Controle: da trajetória de volta para as rodas
+
+Se o controlador de trajetória pede $v$ e $w$, invertemos a conta: $\omega_E=(v-bw/2)/r$ e $\omega_D=(v+bw/2)/r$. Ao pedir $v=0.15$ m/s e $w=1/3$ rad/s, voltam 2 e 4 rad/s. Em um robô físico, uma malha por roda compara esses alvos com o encoder e aciona o motor. O PI com anti-windup do episódio anterior é uma opção para essa malha interna; aqui os experimentos usam o atuador de velocidade do simulador, não um novo PI de trajetória.
+
+```mermaid
+flowchart LR
+    A["v e w desejados"] --> B["Matriz inversa"] --> C["Alvo de cada roda"]
+    C --> D["Atuador de velocidade"] --> E["Rodas reais ou simuladas"]
+    E --> F["Leituras angulares"] --> G["Odometria"]
+    F -. "feedback em um controlador por roda" .-> D
+    E --> H["Pose no mundo, medida independentemente"]
 ```
 
-Aqui a matriz muda o tipo de informação: entra velocidade de roda, sai velocidade do chassi. Em seguida integramos no tempo. A restrição de rolamento ideal é velocidade lateral local nula. Isso não impede ir para outro ponto lateral no mapa, só impede fazer esse movimento instantaneamente sem mudar a orientação primeiro.
+## 4. Laboratório: três trajetórias, três perguntas
 
-## Caso manual: curva de 90°
+1. **Comando ideal:** onde o robô deveria chegar se as rodas seguissem exatamente os alvos e rolassem sem patinar?
+2. **Odometria das rodas:** integre os incrementos de ângulo realmente medidos. Por amostra, $\Delta s_E=r\Delta\phi_E$, $\Delta s_D=r\Delta\phi_D$, $\Delta\theta=(\Delta s_D-\Delta s_E)/b$. A odometria usa as rodas observadas, não os comandos. Ainda pressupõe rolamento ideal.
+3. **Pose mundial:** leia a posição e a orientação que o simulador calcula para o chassi, sem reconstruir a trajetória pelos encoders. É a referência independente **dentro do simulador**, não uma medição de um robô físico.
 
-Com r=0,05 m, b=0,30 m e rodas a +2/+4 rad/s, temos v=0,15 m/s e w=1/3 rad/s. O raio é v/w=0,45 m. Se a base começar no (0,0) voltada para +x e mantiver os comandos por 3π/2 s, gira +90° e chega a (0,45; 0,45) m. As duas rodas percorrem arcos de raios diferentes. Comece também com duas verificações simples: rodas iguais produzem reta; rodas opostas de igual módulo produzem giro no lugar.
+![Comparação em MuJoCo: posição na reta, guinada no giro e trajetórias no arco](assets/ep04-mujoco-odometria.png)
 
-Se a montagem é centrada e a ponta do braço travado está a (0,30;0;0,30) m no frame da base, o giro transforma o avanço local de 30 cm em +30 cm no eixo y do mundo. A ponta chega a (0,45;0,75;0,30) m. Para calcular a curva completa, usamos a matriz de pose em cada instante.
+| Ensaio em MuJoCo | Comando ideal amostrado | Via rodas medidas | Pose no mundo |
+| --- | ---: | ---: | ---: |
+| Reta: avanço | 30,00 cm | 28,98 cm | 27,66 cm |
+| Giro: guinada | 90,01° | 87,11° | 81,19° |
+| Curva: posição final | (45,00; 44,99) cm | (44,95; 43,52) cm | (44,10; 40,85) cm |
+| Curva: guinada final | 89,99° | 88,03° | 85,17° |
 
-## Controle e teste
+Na curva, comando e odometria ficaram a **1,47 cm** um do outro. A partida explica parte da diferença, mas o erro de rastreio das rodas continuou ao longo do ensaio. Odômetro e pose mundial terminaram separados por mais **2,81 cm** e **2,87°**. Esse segundo desvio mostra onde a hipótese de rolamento ideal já não descreve exatamente o contato do modelo. Ele **não isola** patinagem: envolve também a geometria efetiva do contato e a influência do rodízio. São duas distâncias entre pares de pontos, não parcelas escalares para somar.
 
-Use uma malha interna PI para velocidade por roda, observando saturação e anti-windup. Acima dela, um seguidor de trajetória gera v e w e usa a matriz inversa para pedir velocidades às rodas. Em baixa velocidade, compare a previsão integrada com a pose de mundo do simulador. Separe aceleração inicial, erro de rastreio do motor e derrapagem antes de atribuir a diferença à matriz.
+A pose é relativa ao início de cada trecho após 0,5 s de assentamento. A física roda a 1 ms; as durações são arredondadas para passos inteiros. Isso explica por que o alvo amostrado no giro é 90,01° e no arco é 89,99°, embora o gabarito contínuo seja 90°. O ensaio anterior usava pose absoluta no mundo; para comparar estes três estimadores, zere os referenciais no mesmo ponto.
 
-![Captura da pose inicial renderizada no MuJoCo](../simuladores/assets/mujoco-diferencial.png)
+![Captura do modelo diferencial no fim da curva no MuJoCo. O braço não faz parte do ensaio](assets/ep04-mujoco-curva.png)
 
-Compare os três ensaios da base diferencial com o caso ideal. [Resultados e como executar](../simuladores/mujoco.md).
+**Conclusão:** antes de ajustar o controlador, descubra **onde** a diferença apareceu. Se está entre comando e ângulo medido, investigue o rastreio da roda. Se aparece entre odometria e posição independente, revise as hipóteses do modelo e do contato antes de atribuir a uma causa específica. Na próxima aula, quatro rodas com direção Ackermann mudam a geometria da curva.
 
-[Roteiro](../README.md) · [Cinemática diferencial e Ackermann de Lynch e Park](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-3-1-modeling-of-nonholonomic-wheeled-mobile-robots/)
+[Código e reprodução](../04-base-diferencial/) · [Bancada Gazebo](../04-diferencial-gazebo/) · [Roteiro](../README.md)

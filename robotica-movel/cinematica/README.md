@@ -5,6 +5,6 @@ Use metros, segundos e radianos. No chassi, +x aponta para a frente, +y para a e
 - **Ackermann:** o modelo bicicleta usa o ângulo da roda virtual dianteira δ e a distância entre eixos L. A guinada é v·tan(δ)/L no centro do eixo traseiro. Com L=0,60 m e δ=30°, o raio é 1,039 m. Mesmo esterçado, o chassi não gira se v=0.
 - **Mecanum em X:** velocidades na ordem dianteira esquerda, dianteira direita, traseira esquerda, traseira direita. k é a soma da meia distância longitudinal e da meia bitola. A matriz roda←chassi é 1/r vezes as linhas (1,−1,−k), (1,+1,+k), (1,+1,−k), (1,−1,+k). A operação inversa usa a pseudoinversa para recuperar (vx, vy, ω); a quarta leitura pode ser redundante e uma inversa cinemática não corrige escorregamento. Inverta os sinais necessários se a montagem ou a convenção do encoder mudar.
 
-`python3 verify.py` compila e executa os exemplos em Python, C17, C++20, Go e Rust 2021 e compara as saídas com 10 linhas analíticas de referência. Requer os compiladores correspondentes no PATH.
+`python3 verify.py` compila e executa os exemplos em Python, C17, C++20, Go e Rust 2021 e compara as saídas com 12 linhas analíticas de referência. Requer os compiladores correspondentes no PATH.
 
 A cinemática descreve poses sem modelar torque, atrito, contato real, controlador ou motores. As referências aqui não são resultados medidos em MuJoCo ou Gazebo.

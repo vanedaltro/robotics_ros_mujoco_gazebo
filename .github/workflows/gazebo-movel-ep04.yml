@@ -1,0 +1,39 @@
+name: Gazebo móvel episódio 4
+on:
+  workflow_dispatch:
+  push:
+    branches: [robotica-movel-ep04]
+  pull_request:
+    paths:
+      - 'robotica-movel/04-diferencial-gazebo/**'
+      - 'robotica-movel/simuladores/diferencial.sdf'
+      - '.github/workflows/gazebo-movel-ep04.yml'
+permissions:
+  contents: read
+jobs:
+  comparar-rodas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    container: public.ecr.aws/docker/library/ros:jazzy-ros-base-noble
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Instalar Gazebo Harmonic e cabeçalhos
+        shell: bash
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends build-essential cmake python3 \
+            ros-jazzy-ros-gz-sim ros-jazzy-gz-sim-vendor ros-jazzy-gz-plugin-vendor
+      - name: Medir pose mundial e conferir encoders
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          bash robotica-movel/04-diferencial-gazebo/executar.sh "$GITHUB_WORKSPACE/saida-ep04"
+      - name: Guardar telemetria e logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gazebo-ep04
+          path: |
+            saida-ep04/*.log
+            saida-ep04/*.csv
+            saida-ep04/*.json
