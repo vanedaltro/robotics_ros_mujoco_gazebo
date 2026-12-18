@@ -88,7 +88,18 @@ A segunda base saiu no máximo 2,37 cm do início. Nos dois ensaios, o torque n�
 ![Render do MuJoCo: PD à esquerda, feedback de estado à direita](../07-equilibrio-rodas/ep07-mujoco-pd-estado.gif)
 ## 6. Gazebo Harmonic: uma segunda bancada
 
-O [laboratório do Gazebo](../07-equilibrio-gazebo/) usa um SDF com duas pernas rígidas na postura nominal, juntas reais de roda e contato com o piso. Ele testa ausência de realimentação, PD angular e LQR projetado para um modelo próprio de torque. Registra pose independente, inclinação, velocidade e saturação. Não compare diretamente os ganhos nem os números com o MuJoCo: aqui as pernas são fixas e a inclinação inicial é de 0,05 rad. Consulte o resultado do job no GitHub; a validação do XML e os testes do verificador não substituem rodar a física.
+O [laboratório do Gazebo](../07-equilibrio-gazebo/) usa um SDF com duas pernas rígidas na postura nominal, juntas reais de roda e contato com o piso. Ele testa ausência de realimentação, PD angular e LQR projetado para um modelo próprio de torque. Registra pose independente, inclinação, velocidade e saturação. Não compare diretamente os ganhos nem os números com o MuJoCo: aqui as pernas são fixas e a inclinação inicial é de 0,05 rad. Foram 5.000 amostras por caso. O PD da primeira tentativa não estabilizou: com 0,027 N·m por roda no começo, a inclinação ainda acelerava para a frente. Ajustamos o PD para τ = 3θ + 0,30ω por roda e repetimos o teste com o mesmo limite de ±0,70 N·m por roda. O LQR não mudou.
+
+| Gazebo Harmonic após 5 s | Posição x | Velocidade média nos últimos 100 ms | Inclinação final |
+| --- | ---: | ---: | ---: |
+| PD só de inclinação | +25,43 cm | +5,41 cm/s | +0,0040° |
+| LQR projetado para torque | −0,038 cm | +0,107 cm/s | −0,0086° |
+
+O LQR se afastou no máximo 3,20 cm da origem antes de voltar. Nenhum dos dois controladores saturou nesta segunda rodada. Sem controle, o pico de inclinação foi 92,44°. Esses resultados não demonstram robustez fora do cenário testado.
+
+![Câmera real do Gazebo: PD avança além da linha amarela; LQR volta para perto dela](../07-equilibrio-gazebo/gazebo-ep07-pd-lqr.gif)
+
+[Execução da física e telemetria](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/runs/50218936132) · [Execução da câmera e MP4](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/runs/50218936128).
 
 ## 7. Conclusão
 

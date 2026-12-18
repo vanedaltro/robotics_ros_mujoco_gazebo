@@ -91,3 +91,21 @@ O script ativa o sensor do próprio Gazebo, guarda os quadros originais,
 confere o movimento e monta o vídeo e GIF comparativos. A faixa amarela
 marca x = 0 e as marcas seguintes estão a 10 cm. O enquadramento é fixo:
 se uma base sair da imagem, o CSV continua sendo a referência.
+
+
+## Resultados verificados do reteste
+
+| Gazebo Harmonic após 5 s | Posição x | Velocidade média nos últimos 100 ms | Inclinação final |
+| --- | ---: | ---: | ---: |
+| PD só de inclinação | +25,43 cm | +5,41 cm/s | +0,0040° |
+| LQR projetado para torque | −0,038 cm | +0,107 cm/s | −0,0086° |
+
+Pico de deslocamento no LQR: 3,20 cm. Nenhum controlador saturou após o ajuste
+do PD. Simulação sem controle: pico de 92,44°. Foram 5.000 passos físicos por caso;
+a câmera registrou 76 quadros distintos por controlador em uma execução separada.
+
+![Captura da bancada Gazebo comparando o PD com o LQR](gazebo-ep07-pd-lqr.png)
+
+![Gravação da câmera do Gazebo, com a linha amarela marcando a origem](gazebo-ep07-pd-lqr.gif)
+
+[Execução da física](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/runs/50218936132) · [Execução da câmera e MP4](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/runs/50218936128).
