@@ -1,0 +1,73 @@
+# Episódio 7 no Gazebo: ficou em pé, mas parou?
+
+Bancada sagital para comparar três respostas ao mesmo desvio de **0,05 rad
+(2,86°)**, a partir de repouso: sem comando, PD que vê só inclinação e
+velocidade angular, e LQR que também vê posição e velocidade da base. A referência
+é voltar ao ponto de partida e ficar em pé, sem velocidade. Não é um empurrão
+simulado; o modelo começa inclinado.
+
+## O que foi aproximado
+
+- Duas rodas físicas de raio 5 cm com eixo +y e superfícies em contato.
+  Cada perna tem dois elos de 12 cm, mantidos retos na mesma postura; nesta
+  bancada os elos são geometria rígida agregada ao tronco (não têm motores).
+- As guias deixam livres o avanço x, a altura z e a inclinação θ; não há dinâmica
+  lateral, esterço ou rolagem. Os dois motores aplicam o **mesmo torque**,
+  entre −0,7 e +0,7 N·m **por roda**. Não há limitador artificial de velocidade
+  nem comando direto de aceleração.
+- A realimentação lê a pose de referência do simulador e estima velocidades
+  por diferenças entre amostras a 1 ms. Não é uma IMU nem um estimador para
+  equipamento físico. A simulação não testa ROS 2, sensores ou marcha.
+
+## Da dinâmica ideal aos ganhos
+
+Se x é a posição do eixo, θ a inclinação à frente, H = ∑mᵢzᵢ o primeiro
+momento de massa do corpo e J sua inércia no eixo, a linearização ideal
+próxima da vertical com rolamento puro dá:
+
+```text
+[ M  H ] [ ẍ ]   [     2τ/r      ]
+[ H  J ] [ θ̈ ] = [ H·g·θ − 2τ ]
+```
+
+O termo −2τ é a reação dos motores no corpo. M inclui a massa total mais a
+inércia de rotação das rodas refletida em x. O projeto ideal não reproduz
+deformações, escorregamento, perdas, nem a guia vertical. Os ganhos em
+`RodarLab.cc` saem de `ganhos.py`: PD com polos de ângulo escolhidos por
+frequência natural 6 rad/s e amortecimento 0,9; LQR discreto a 1 ms,
+Q = diag(4, 1, 45, 2) e R = 5. O ganho é para **torque**, não o LQR
+em m/s² do laboratório analítico.
+
+```bash
+# Opcional para refazer o projeto dos ganhos:
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install numpy scipy
+python3 ganhos.py
+```
+
+## Reproduzir o ensaio físico
+
+No Ubuntu 24.04 com Gazebo Harmonic (gz-sim8, gz-plugin2), instale os headers
+de desenvolvimento, CMake, um compilador C++17 e Python 3. A configuração
+Jazzy usada no workflow é uma forma de obter o Gazebo; nenhum nó ROS 2 é
+usado por este ensaio.
+
+```bash
+# A partir da raiz do repositório:
+source /opt/ros/jazzy/setup.bash  # se instalado pelo caminho da CI
+bash robotica-movel/07-equilibrio-gazebo/executar.sh /tmp/ep07-gazebo
+```
+
+Cada caso reinicia o mundo por 5 s simulados. Primeiro examine `resumo.json`:
+o PD ficar em pé pode não bastar; a coluna de deslocamento final deve ser
+interpretada junto da inclinação, velocidade média dos últimos 100 ms,
+excursão máxima e número de comandos recortados. Os CSVs registram x, y, z,
+inclinação, velocidades, rotação relativa de cada roda e torque antes/depois
+do recorte. A diferença final entre odometria das rodas e posição mundial é
+diagnóstico do pressuposto de rolamento, não medida direta da força no contato.
+
+Os testes Python validam o formato, os eixos e os critérios com amostras
+sintéticas; **não são resultados do Gazebo**. Os resultados físicos só vêm
+dos CSVs gerados pelo Gazebo Harmonic. Nenhum resultado deste laboratório
+valida hardware nem garante estabilidade para outra configuração de pernas.

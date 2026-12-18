@@ -1,32 +1,96 @@
-# Robótica Móvel do Zero 07: duas pernas com rodas e um corpo que precisa se equilibrar
+# Robótica Móvel do Zero 07: ficou em pé. Mas parou?
 
-Agora não há rodinha de apoio. Cada perna tem uma roda na ponta. Se o robô inclina para a frente, precisa deslocar as rodas para manter o apoio sob o corpo. A pose da base sozinha já não descreve o problema.
+Equilibre um cabo de vassoura na palma da mão. Para impedir que ele tombe, você move a mão na direção da queda. Quando o cabo volta à vertical, sua mão pode estar em outro lugar e ainda em movimento. Um robô com duas pernas e uma roda em cada ponta tem o mesmo dilema: corrigir a inclinação é um objetivo; voltar ao ponto de partida é outro.
 
-## A sequência mais fácil para aprender
+![Animação do modelo reduzido: PD continua andando, LQR volta](../07-equilibrio-rodas/assets/ep07-em-pe-ou-parado.gif)
 
-1. **Trave as pernas numa altura.** Comece com movimento no plano sagital, dois contatos no chão e sem curvas. Use posição, velocidade, inclinação do tronco e velocidade angular como estados reduzidos.
-2. **Derive o pêndulo invertido.** Como intuição, sem motor e com pivô fixo, para pequena inclinação φ medida a partir da vertical, `φ_ddot ≈ (mgℓ/I)φ`. O sinal positivo faz um desvio pequeno crescer. O robô real não tem pivô fixo: as rodas andam, o torque reage sobre o tronco e as equações são acopladas.
-3. **Controle e compare.** Teste PD de inclinação, depois LQR da linearização local com os quatro estados. Aplique o mesmo empurrão, limite de torque e critério de queda. Um PD que mantém o ângulo não necessariamente mantém posição; o LQR permite penalizar os dois.
-4. **Destrave as pernas.** A posição do centro de cada roda vem da cadeia de matrizes daquela perna. Meça o efeito da altura no centro de massa, na inércia e no equilíbrio. Compare o mesmo controlador em duas alturas; depois avalie mudar os ganhos conforme a altura. Mudar os ganhos é uma hipótese a testar, não garantia de estabilidade global.
+O que vamos comparar: a mesma inclinação inicial, o mesmo limite de comando e cinco segundos para observar **ângulo, posição e velocidade**. Não é um teste de empurrão, salto ou recuperação de uma queda. A primeira conta é de um modelo matemático; depois vamos ao contato roda–chão em simulação.
 
-## A matriz ainda aparece, mas agora há contato
+## 1. Do braço 2R à perna 2R
+
+Olhe o robô de lado. As duas pernas são simétricas e, nesta vista, se sobrepõem. Comece no quadril, com +x para a frente e +z para cima. O primeiro ângulo, q₁, é medido de +x em direção a +z. O segundo, q₂, é relativo à coxa, e não ao chão. Cada elo tem 12 cm.
+
+![Perna 2R: quadril, joelho e eixo da roda, com dimensões e fórmulas](../07-equilibrio-rodas/assets/ep07-perna-2r.png)
+
+Usando vetores coluna e coordenadas homogêneas no plano x–z:
 
 ```text
-T_mundo_roda = T_mundo_tronco · T_tronco_quadril · A_quadril · A_joelho · T_fixação_roda
-
-M(q) q_ddot + h(q,q_dot) = B(q) τ + J_contato(q)ᵀ λ
+T_quadril→eixo = R(q₁) · Tx(L₁) · R(q₂) · Tx(L₂)
+                [c −s  0]              [1  0  L]
+R(q)          = [s  c  0]     Tx(L)   = [0  1  0]
+                [0  0  1]              [0  0  1]
 ```
 
-A primeira expressão dá a pose de uma roda. A segunda soma dinâmica, torques atuados e forças do chão. O Jacobiano do contato transforma velocidades das juntas em velocidades do ponto de contato; sua transposta leva as forças de contato para as coordenadas das juntas. Quando uma roda perde contato, mudam as restrições e o modelo linear de equilíbrio deixa de descrever bem aquele trecho.
+A última coluna da matriz resultante dá o eixo no frame do quadril: **x = L₁ cos(q₁) + L₂ cos(q₁+q₂)** e **z = L₁ sen(q₁) + L₂ sen(q₁+q₂)**. O produto escrito da esquerda para a direita encadeia os frames; ao aplicar a matriz a um ponto coluna, o fator da direita atua primeiro.
 
-## A comparação que merece virar gráfico
+- **Perna esticada:** (q₁, q₂) = (−90°, 0°) → x = 0 e z = −24,00 cm.
+- **Perna dobrada:** (−60°, −60°) → x = 12 × 0,5 + 12 × (−0,5) = 0; z = −12√3 ≈ −20,78 cm.
 
-Use a mesma condição inicial, duração, perturbação, limites e critério de falha para os dois controladores. Anote pico de inclinação, recuperação, deslocamento da base, esforço de controle e queda. Marque se o teste foi com altura travada ou ativa. **Ainda sem RL:** primeiro queremos uma referência que diga se alguma política futura realmente melhorou algo.
+A perna encurtou 3,22 cm na vertical. Isso **não** prova que o centro de massa do robô subiu ou desceu no mesmo valor: para saber isso, precisamos das massas e das poses dos elos e do tronco. O comprimento efetivo ℓ na seção a seguir é um parâmetro escolhido para o modelo didático, não a soma das duas barras.
 
-No [modelo analítico reduzido](../equilibrio/), o PD corrigiu a inclinação, mas a base ainda andava a cerca de 0,179 m/s após 2 s. É um exemplo de por que medir apenas o ângulo não basta. A cinemática 2R e os três casos deram resultados equivalentes nas cinco linguagens. Esse teste não é a execução física do bípede nem uma comparação com LQR.
+## 2. Da geometria para a dinâmica
 
-![Captura da pose inicial renderizada no MuJoCo](../simuladores/assets/mujoco-bipede_rodas.png)
+A posição do eixo vem da cinemática. A dinâmica responde outra pergunta: o que muda na próxima fração de segundo quando acelero essa base? Modele o robô como um pêndulo invertido com ponto de massa a distância efetiva ℓ. Tome θ = 0 na vertical e θ > 0 quando o topo inclina para a frente. O comando u é a **aceleração longitudinal ideal da base**, não a força nem o torque do motor.
 
-A pose é do bípede planar. As pernas ficaram na altura nominal durante o ensaio. [Resultados e como executar](../simuladores/mujoco.md).
+O peso faz o pêndulo continuar tombando; acelerar a base para frente se opõe a isso. A equação do modelo com base comandada é ℓ·θ̈ = g·sen(θ) − u·cos(θ). Perto da vertical, sen(θ) ≈ θ e cos(θ) ≈ 1. Daí **θ̈ ≈ (g/ℓ)θ − u/ℓ**.
 
-[Roteiro](../README.md) · [MIT Underactuated Robotics: pêndulos e controle local](https://underactuated.csail.mit.edu/acrobot.html)
+Escolha s = [x, v, θ, ω]ᵀ, com ω = θ̇, ℓ = 0,50 m e g = 9,81 m/s²:
+
+```text
+        estados →  x   v   θ      ω        entrada → u
+   ẋ               0   1   0      0                  0
+   v̇           A = 0   0   0      0              B = 1
+   θ̇               0   0   0      1                  0
+   ω̇               0   0  19,62   0                 −2
+```
+
+Assim, ṡ = A·s + B·u. A mostra o que o estado faz por conta própria; B mostra o efeito do comando. Se o experimento observa todo o estado, C = I₄ e D = 0₄×₁. Se mede só posição e inclinação, C contém apenas essas duas linhas da identidade. Medir x e θ não significa medir v e ω sem ruído; no mundo real, sensores, encoders e um estimador entram nessa parte. O laboratório discretiza A e B com comando constante em cada janela de 10 ms, não com Euler.
+
+## 3. Feedback: qual erro você está tentando zerar?
+
+```mermaid
+flowchart LR
+  R["Referência: posição e inclinação zero"] --> E["Desvio do estado"]
+  E --> C["PD: θ e ω / LQR: x, v, θ e ω"]
+  C --> S["Limite do comando"]
+  S --> P["Planta: modelo ou robô simulado"]
+  P --> M["Medição de posição, velocidade e inclinação"]
+  M --> E
+```
+
+- **PD angular:** u = 18θ + 3ω, limitado a ±2 m/s². Corrige inclinação e taxa de inclinação. Não tem como distinguir um robô parado de um robô que está em pé e indo embora.
+- **LQR:** u = −K·s antes do mesmo limite. Escolhemos os pesos Q = diag(4, 1, 45, 2) e R = 0,2. Q penaliza o desvio do estado; R penaliza usar o comando. A solução de Riccati discreta dá K ≈ [−4,1483; −5,8409; −45,0618; −10,1110]. Esses ganhos valem para **este** modelo, unidades e passo. O recorte simula um limite; não transforma o LQR em solução ótima do problema com restrições.
+- **Primeiro passo à mão:** s₀ = [0, 0, 0,05, 0]. Sem controle, θ̈ ≈ 0,981 rad/s². O PD pede 0,90 m/s², e θ̈ passa para −0,819 rad/s². O LQR pede 2,253 m/s²; o limite entrega 2,00 e θ̈ ≈ −3,019 rad/s². É a inclinação **acelerando de volta**, não um salto instantâneo de ângulo.
+
+## 4. O que saiu do código após 5 segundos?
+
+| Modelo reduzido | Posição x | Velocidade v | Inclinação θ |
+| --- | ---: | ---: | ---: |
+| PD só de inclinação | +86,37 cm | +17,43 cm/s | ≈ 0° |
+| LQR com estado completo | −0,061 cm | +0,054 cm/s | +0,0017° |
+
+No LQR, a excursão máxima foi de 7,62 cm. Só dois comandos atingiram o limite. O caso sem controle cruzou 15° em 0,53 s; encerramos ali porque já não queremos interpretar a aproximação linear como medida de queda. Aqui não se conclui que todo LQR vença todo PID: comparamos uma malha que acompanha apenas a inclinação e outra que inclui a posição no objetivo.
+
+![Curvas de inclinação e posição, com o resultado final lado a lado](../07-equilibrio-rodas/assets/ep07-em-pe-conclusao.png)
+
+## 5. MuJoCo: o resultado com rodas e chão
+
+No MuJoCo, não impomos u em m/s². Aplicamos **torque igual a cada roda**, em N·m, e medimos posição e inclinação pelo estado da simulação. As duas pernas têm juntas articuladas mantidas na postura nominal por servos. O ensaio é sagital: não cobre guinada, inclinação lateral, salto ou mudança ativa de altura. Ambos os controladores partem da mesma inclinação inicial de +5°, com as rodas posicionadas para o contato inicial. O feedback de estado do MuJoCo usa ganhos ajustados para torque, **não** o K do LQR acima.
+
+| MuJoCo 4.2.0 após 5 s | Posição x | Velocidade v | Inclinação θ |
+| --- | ---: | ---: | ---: |
+| PD só de inclinação | +57,42 cm | +15,71 cm/s | +0,148° |
+| Feedback de estado ajustado para torque | magnitude <0,01 cm | magnitude <0,01 cm/s | aproximadamente 0° |
+
+A segunda base saiu no máximo 2,37 cm do início. Nos dois ensaios, o torque não saturou e as duas rodas conservaram contato. Os números não precisam coincidir com o modelo reduzido: ali comandamos aceleração ideal, aqui comandamos rodas e temos massas, inércia, juntas e contato. Nenhum desses ensaios é validação de hardware.
+
+![Render do MuJoCo: PD à esquerda, feedback de estado à direita](../07-equilibrio-rodas/ep07-mujoco-pd-estado.gif)
+## 6. Gazebo Harmonic: uma segunda bancada
+
+O [laboratório do Gazebo](../07-equilibrio-gazebo/) usa um SDF com duas pernas rígidas na postura nominal, juntas reais de roda e contato com o piso. Ele testa ausência de realimentação, PD angular e LQR projetado para um modelo próprio de torque. Registra pose independente, inclinação, velocidade e saturação. Não compare diretamente os ganhos nem os números com o MuJoCo: aqui as pernas são fixas e a inclinação inicial é de 0,05 rad. Consulte o resultado do job no GitHub; a validação do XML e os testes do verificador não substituem rodar a física.
+
+## 7. Conclusão
+
+Cinemática diz **onde está o eixo**; espaço de estados diz **como o movimento evolui**; realimentação decide **o que corrigir**. Se a meta é ficar no ponto, registre também posição e velocidade. A inclinação quase zerada nos dois ensaios não conta a história inteira. No próximo capítulo, poderemos trocar a pose perfeita do simulador por encoders e IMU com ruído e escorregamento.
+
+[Laboratório reproduzível](../07-equilibrio-rodas/) · [MIT Underactuated Robotics: Cart-Pole](https://underactuated.csail.mit.edu/acrobot.html#cart_pole) · [MIT: Linear Quadratic Regulators](https://underactuated.csail.mit.edu/lqr.html)
