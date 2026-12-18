@@ -47,6 +47,7 @@ Escolha s = [x, v, θ, ω]ᵀ, com ω = θ̇, ℓ = 0,50 m e g = 9,81 m/s²:
 Assim, ṡ = A·s + B·u. A mostra o que o estado faz por conta própria; B mostra o efeito do comando. Se o experimento observa todo o estado, C = I₄ e D = 0₄×₁. Se mede só posição e inclinação, C contém apenas essas duas linhas da identidade. Medir x e θ não significa medir v e ω sem ruído; no mundo real, sensores, encoders e um estimador entram nessa parte. O laboratório discretiza A e B com comando constante em cada janela de 10 ms, não com Euler.
 
 ## 3. Feedback: qual erro você está tentando zerar?
+![Diagrama de blocos com referência, feedback e matrizes A, B, C e D](../07-equilibrio-rodas/assets/ep07-abc-d.svg)
 
 ```mermaid
 flowchart LR
