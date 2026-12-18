@@ -33,6 +33,6 @@ def projetar():
 
 if __name__ == "__main__":
     A, B, kp, kd, K, eigs = projetar()
-    print(f"A = {A}\nB = {B.ravel()}\nPD: kp={kp:.11f} kd={kd:.11f}\nLQR: K = {K}")
+    print(f"A = {A}\nB = {B.ravel()}\nPD nominal sem escorregamento (primeira rodada): kp={kp:.11f} kd={kd:.11f}\nLQR: K = {K}")
     print(f"Autovalores discretos da malha fechada: {eigs}")
     assert max(abs(eigs)) < 1.

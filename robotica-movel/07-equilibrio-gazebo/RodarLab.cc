@@ -54,7 +54,8 @@ public:
   void PreUpdate(const UpdateInfo &info, EntityComponentManager &ecm) override {
     if (info.paused || !csv) return;
     if (mode == "pd") {
-      requested = .5393720518 * theta + .02996736826 * omega;
+      // PD angular escolhido para a segunda rodada; veja a calibração no README.
+      requested = 3.0 * theta + .30 * omega;
     } else if (mode == "lqr") {
       // u = -K*s. Ganhos de projeto: ver ganhos.py.
       requested = .79405234 * x + 1.02601915 * v + 4.74355754 * theta +

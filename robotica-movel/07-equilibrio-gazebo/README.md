@@ -32,11 +32,18 @@ próxima da vertical com rolamento puro dá:
 
 O termo −2τ é a reação dos motores no corpo. M inclui a massa total mais a
 inércia de rotação das rodas refletida em x. O projeto ideal não reproduz
-deformações, escorregamento, perdas, nem a guia vertical. Os ganhos em
-`RodarLab.cc` saem de `ganhos.py`: PD com polos de ângulo escolhidos por
-frequência natural 6 rad/s e amortecimento 0,9; LQR discreto a 1 ms,
-Q = diag(4, 1, 45, 2) e R = 5. O ganho é para **torque**, não o LQR
-em m/s² do laboratório analítico.
+deformações, escorregamento, perdas, nem a guia vertical. O LQR em
+`RodarLab.cc` sai de `ganhos.py`: discretização a 1 ms, Q = diag(4, 1, 45, 2)
+e R = 5. O ganho é para **torque**, não o LQR em m/s² do laboratório analítico.
+
+**Calibração do PD.** O primeiro ensaio físico usou o PD nominal de
+`ganhos.py` (kp ≈ 0,539; kd ≈ 0,030). O primeiro passo sem realimentação deu
+θ̈ ≈ +8,50 rad/s², enquanto o mesmo início com 0,027 N·m por roda ainda deu
+θ̈ ≈ +2,03 rad/s². O ganho nominal não conseguiu conter a inclinação: o PD
+terminou a 81,20°, e o teste rejeitou o ensaio. A segunda rodada usa
+**τ = 3θ + 0,30θ̇**, os mesmos ganhos angulares do laboratório MuJoCo, sem
+acrescentar posição ou velocidade à realimentação. A checagem do resultado
+continua a mesma. Veja a [primeira execução e seus CSVs](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/runs/50218531033).
 
 ```bash
 # Opcional para refazer o projeto dos ganhos:
