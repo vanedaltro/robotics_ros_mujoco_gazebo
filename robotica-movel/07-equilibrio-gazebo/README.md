@@ -71,3 +71,16 @@ Os testes Python validam o formato, os eixos e os critérios com amostras
 sintéticas; **não são resultados do Gazebo**. Os resultados físicos só vêm
 dos CSVs gerados pelo Gazebo Harmonic. Nenhum resultado deste laboratório
 valida hardware nem garante estabilidade para outra configuração de pernas.
+
+## Câmera lateral
+
+Com EGL, OGRE2 e FFmpeg disponíveis, execute também:
+
+```bash
+python3 robotica-movel/07-equilibrio-gazebo/capturar.py --saida /tmp/camera-ep07
+```
+
+O script ativa o sensor do próprio Gazebo, guarda os quadros originais,
+confere o movimento e monta o vídeo e GIF comparativos. A faixa amarela
+marca x = 0 e as marcas seguintes estão a 10 cm. O enquadramento é fixo:
+se uma base sair da imagem, o CSV continua sendo a referência.
