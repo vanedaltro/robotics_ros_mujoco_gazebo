@@ -1,0 +1,36 @@
+name: Gazebo móvel episódio 7
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'robotica-movel/07-equilibrio-gazebo/**'
+      - '.github/workflows/gazebo-movel-ep07.yml'
+permissions:
+  contents: read
+jobs:
+  comparar-controles:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    container: public.ecr.aws/docker/library/ros:jazzy-ros-base-noble
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Instalar Gazebo Harmonic e cabeçalhos
+        shell: bash
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends build-essential cmake python3 \
+            ros-jazzy-ros-gz-sim ros-jazzy-gz-sim-vendor ros-jazzy-gz-plugin-vendor
+      - name: Comparar livre, PD e LQR
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          bash robotica-movel/07-equilibrio-gazebo/executar.sh "$GITHUB_WORKSPACE/saida-ep07"
+      - name: Guardar telemetria de cada rodada
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gazebo-ep07
+          path: |
+            saida-ep07/*.log
+            saida-ep07/*.csv
+            saida-ep07/*.json
