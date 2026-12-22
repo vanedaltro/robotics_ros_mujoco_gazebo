@@ -11,6 +11,7 @@ import torch
 from matplotlib.animation import FuncAnimation
 from stable_baselines3 import PPO
 
+from .arena import Cascade, LinearMPC, NonlinearMPC, ResidualPolicy
 from .body_env import BodyEnv, Classic, draw_body, draw_plan
 from .body_terrain import BodyTerrainEnv, Leveling, crossing, draw_terrain, surface
 from .diagram import INK, RED
@@ -22,13 +23,21 @@ from .terrain_env import fill, with_terrain
 KEYS = "t ahead left heading height roll pitch common turn servos opposite length x y yaw".split()
 
 
+KINDS = {"clássico": Classic, "nivela": Leveling, "pid": Cascade, "mpc": LinearMPC, "nmpc": NonlinearMPC}
+
+
 def controller(name):
-    """"clássico escala", "nivela escala" ou um arquivo da pasta politicas. Devolve env -> ação ou função de ação."""
-    if name.startswith(("clássico", "nivela")):
-        kind = Classic if name.startswith("clássico") else Leveling
-        return lambda env: kind(env, float(name.split()[1]))
+    """Um nome de KINDS seguido dos ajustes, como "clássico 0.05", ou um arquivo da pasta politicas.
+
+    Devolve uma função que recebe o ambiente e entrega o controle.
+    """
+    kind, *settings = name.split()
+    if kind in KINDS:
+        return lambda env: KINDS[kind](env, *map(float, settings))
     torch.set_num_threads(1)
     model = PPO.load(FOLDER / name, device="cpu")
+    if name.startswith("corpo_residual"):
+        return lambda env: ResidualPolicy(model, env)
     return lambda env: model
 
 

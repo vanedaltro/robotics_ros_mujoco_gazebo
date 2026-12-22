@@ -8,7 +8,7 @@ import gymnasium as gym
 import mujoco as mj
 import numpy as np
 
-from .legs import HIGH, LONG, SAFE, SHORT, Legs, Schedule, leg_xml, length_for, servo, servo_for, shin_for
+from .legs import EFFORT, HIGH, LONG, SAFE, SHORT, Legs, Schedule, leg_xml, length_for, posture, servo, servo_for, shin_for
 from .rl_env import FALL, FRAMES, LIMIT, NOISE, PUSH_TIME, TICKS, Robot, draw
 from .sensor_bench import kd, kp, period, radius, step, theta_eq, wrap
 from .terrain_env import SIDE_NOISE, ground_speed
@@ -16,6 +16,7 @@ from .terrain_env import SIDE_NOISE, ground_speed
 TURN = 0.4 * LIMIT  # maior torque diferencial
 MIDDLE, HALF = (SAFE + HIGH) / 2, (HIGH - SAFE) / 2
 SLEW = servo["servo_rate_limit_rad_s"] * period
+SMOOTH = 0.1  # s, suavização do pedido aos servos. Sem ela o ruído do treino sacode o corpo
 MAX_SPEED, MAX_TURN = 0.25, 1.5  # m/s e rad/s
 LOST = 0.40  # distância em m até a pose pedida que encerra o episódio
 OFFSET = 0.15  # no treino, o pedido começa até esta distância do robô, para ele aprender a voltar
@@ -117,6 +118,8 @@ class BodyEnv(gym.Env):
     As duas primeiras formam o torque de cada roda e as outras o ângulo de cada servo.
     """
 
+    LEVEL = 0.06, radians(3)  # peso do corpo de lado e o ângulo que já custa metade dele
+
     def __init__(self, amount=1.0, duration=8.0):
         self.amount, self.duration = amount, duration
         self.action_space = gym.spaces.Box(-1, 1, (4,), np.float32)
@@ -127,6 +130,8 @@ class BodyEnv(gym.Env):
         self.model = mj.MjModel.from_xml_string(xml)
         self.data = mj.MjData(self.model)
         self.legs = Legs(self.model)
+        self.design = Legs(mj.MjModel.from_xml_string(leg_xml()))  # robô do projeto, sem o sorteio
+        self.design_posture = posture(self.design, 0.0)
         self.wheel_dof = [self.model.joint(f"wheel_{side}").dofadr[0] for side in ("left", "right")]
         names = ("body_mass", "body_inertia", "body_ipos", "geom_friction", "dof_damping",
                  "actuator_gainprm", "actuator_biasprm")
@@ -215,11 +220,12 @@ class BodyEnv(gym.Env):
     def _reading(self):
         _, _, _, speed, rate, length = self.target()
         pitch, pitch_rate, roll, roll_rate, _, yaw_rate = self.read
+        left, right = (self.command - MIDDLE) / HALF
         level = (length - (SHORT + LONG) / 2) / ((LONG - SHORT) / 2)
         return np.r_[
             (pitch - theta_eq) / radians(6), pitch_rate / 2, roll / radians(6), roll_rate / 2,
             self.speed / 0.3, yaw_rate / 2, self.error / [0.2, 0.2, radians(20)],
-            speed / MAX_SPEED, rate / MAX_TURN, level, self.action,
+            speed / MAX_SPEED, rate / MAX_TURN, level, self.action[:2], (left + right) / 2, (left - right) / 2,
         ]
 
     def _observation(self):
@@ -233,7 +239,7 @@ class BodyEnv(gym.Env):
         self.queue.append(np.array([common - turn, common + turn]))
         self.applied = self.queue.popleft()
         wanted = np.clip(MIDDLE + HALF * (action[2] + action[3] * np.array([1, -1])), SAFE, HIGH)
-        self.command = self.command + np.clip(wanted - self.command, -SLEW, SLEW)
+        self.command = self.command + np.clip((wanted - self.command) * period / SMOOTH, -SLEW, SLEW)
         self.data.ctrl[:2] = self.robot.motor * self.applied
         self.data.ctrl[2:] = self.command + self.robot.trim
 
@@ -264,7 +270,8 @@ class BodyEnv(gym.Env):
     def _reward(self, gap, change, fell):
         """Mesma regra dos cadernos 15 e 16: as penalidades somam menos que 1.
 
-        A parte da posição que cresce até LOST puxa a rede de volta mesmo quando ela já está longe.
+        Posição e altura têm uma parte que continua crescendo longe do alvo. Sem ela a rede se acomoda:
+        afasta-se do ponto ou escolhe uma altura média e ignora o pedido.
         """
         far = hypot(*gap[:2])
         _, _, _, speed, rate, length = self.target()
@@ -272,12 +279,12 @@ class BodyEnv(gym.Env):
         soft = lambda error, scale: error**2 / (error**2 + scale**2)
         terms = {
             "vivo": 1.0,
-            "posição": -0.15 * soft(far, 0.02) - 0.25 * min(far / LOST, 1),
+            "posição": -0.15 * soft(far, 0.02) - 0.20 * min(far / LOST, 1),
             "rumo": -0.12 * soft(gap[2], radians(6)),
-            "altura": -0.10 * soft(height, 0.002),
+            "altura": -0.05 * soft(height, 0.002) - 0.10 * min(abs(height) / 0.012, 1),
             "velocidade": -0.08 * min(((self.speed - speed) / 0.3) ** 2, 1),
             "giro": -0.05 * min(((self.truth[5] - rate) / 2) ** 2, 1),
-            "nível": -0.06 * soft(self.truth[2], radians(3)),
+            "nível": -self.LEVEL[0] * soft(self.truth[2], self.LEVEL[1]),
             "energia": -0.03 * float(np.mean((self.applied / LIMIT) ** 2)),
             "oscilação": -0.12 * float(np.mean(np.minimum(change**2, 1))),
             "queda": -50.0 * fell,
@@ -286,17 +293,29 @@ class BodyEnv(gym.Env):
 
 
 class Classic:
-    """Referência: LQR programado pela altura, PD de rumo e servo no ângulo da tabela."""
+    """Referência: LQR programado pela altura, PD de rumo e servo no ângulo da tabela.
 
-    def __init__(self, env, distance=0.10):
-        self.schedule = Schedule(env.legs, distance)
+    Os ganhos vêm do robô do projeto. O controle não conhece a massa nem o centro de massa sorteados.
+    """
+
+    def __init__(self, env, distance=0.10, effort=EFFORT):
+        self.schedule = Schedule(env.design, distance, effort)
 
     def __call__(self, env):
-        _, _, _, speed, rate, length = env.target()
-        ahead, left, heading = env.error
+        length = env.target()[5]
+        return [self.common(env) / LIMIT, self.steer(env) / TURN, (float(servo_for(length)) - MIDDLE) / HALF, 0.0]
+
+    def state(self, env, equilibrium):
+        """Posição, velocidade, pitch e taxa em relação ao pedido, na direção em que o robô aponta."""
+        ahead, _, heading = env.error
+        return np.array([-ahead, env.speed - env.target()[3] * cos(heading), env.read[0] - equilibrium, env.read[1]])
+
+    def common(self, env):
         gain, equilibrium = self.schedule(float(np.mean(length_for(env.command))))
-        state = [-ahead, env.speed - speed * cos(heading), env.read[0] - equilibrium, env.read[1]]
-        common = float(np.clip(-gain @ state, -LIMIT, LIMIT))
-        steer = atan2(left, 0.08) * min(1.0, abs(speed) / 0.05) * np.sign(speed)
-        turn = kp * (heading + float(np.clip(steer, -0.35, 0.35))) + kd * (rate - env.read[5])
-        return [common / LIMIT, turn / TURN, (float(servo_for(length)) - MIDDLE) / HALF, 0.0]
+        return float(np.clip(-gain @ self.state(env, equilibrium), -LIMIT, LIMIT))
+
+    def steer(self, env):
+        _, _, _, speed, rate, _ = env.target()
+        _, left, heading = env.error
+        aim = atan2(left, 0.08) * min(1.0, abs(speed) / 0.05) * np.sign(speed)
+        return kp * (heading + float(np.clip(aim, -0.35, 0.35))) + kd * (rate - env.read[5])

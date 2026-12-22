@@ -48,6 +48,20 @@ class SingleNetworkEnv(unittest.TestCase):
         np.testing.assert_allclose(rows[-1], [0, 0, 0, 0, 0, 0.085], atol=1e-9)
         self.assertLess(np.hypot(*np.diff(rows[:, :2], axis=0).T).max(), 0.21 * TICKS * period)
 
+    def test_terrain_charges_more_for_a_tilted_body(self):
+        """Regressão: com o peso do piso plano a rede atravessava o piso inclinado sem usar as pernas."""
+        cost = lambda env, degrees: env.LEVEL[0] * degrees**2 / (degrees**2 + np.degrees(env.LEVEL[1]) ** 2)
+        self.assertGreater(cost(self.terrain, 3) - cost(self.terrain, 0.5), 2 * (cost(self.env, 3) - cost(self.env, 0.5)))
+
+    def test_classic_does_not_know_the_drawn_robot(self):
+        """Regressão: o clássico projetava os ganhos com a massa e o centro de massa sorteados."""
+        gains = []
+        for robot in (Body(), Body(mass=1.2, com_x=0.004)):
+            self.env.reset(seed=0, options=dict(robot=robot))
+            schedule = Classic(self.env).schedule
+            gains.append(np.r_[schedule.gains.ravel(), schedule.equilibria])
+        np.testing.assert_array_equal(*gains)
+
     def test_same_seed_repeats(self):
         runs = []
         for _ in range(2):
@@ -78,7 +92,7 @@ class SingleNetworkEnv(unittest.TestCase):
     def test_classic_walks_turns_and_changes_height(self):
         run = episode(self.env, Classic, 0, robot=Body(), plan=TOUR)
         self.assertFalse(run["fell"])
-        self.assertLess(abs(run["height"]).max(), 0.002)
+        self.assertLess(abs(run["height"]).max(), 0.0025)  # inclui o atraso da suavização
         self.assertLess(np.degrees(abs(run["heading"][-1])), 1)
         self.assertLess(np.hypot(run["ahead"], run["left"])[-1], 0.03)
 

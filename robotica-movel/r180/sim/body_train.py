@@ -1,4 +1,4 @@
-"""Treina a rede única dos cadernos 18 e 19: python -m sim.body_train corpo 0
+"""Treina as redes dos cadernos 18 a 20: python -m sim.body_train corpo 0
 
 O modo corpo_terreno continua a rede corpo da mesma semente, agora nos terrenos.
 O segundo argumento é a semente, o terceiro o número de decisões e o quarto o de processos.
@@ -12,6 +12,7 @@ from stable_baselines3 import PPO
 from stable_baselines3.common.monitor import Monitor
 from stable_baselines3.common.vec_env import VecNormalize
 
+from .arena import ResidualEnv
 from .body_env import BodyEnv
 from .body_terrain import BodyTerrainEnv
 from .group_env import GroupVecEnv
@@ -20,10 +21,11 @@ from .rl_train import FOLDER, learn, stage_file
 STEPS = 3_000_000
 WORKERS = 3  # com 8 robôs cada. Mudar este número muda o tamanho da coleta
 GAMMA = 0.99
-NOISE = (-1.0, -1.0, -3.0, -3.0)  # log do desvio inicial de exploração. Ruído maior nos servos derruba o robô
+NOISE = (-1.0, -1.0, -1.5, -1.5)  # log do desvio inicial de exploração, um por saída
 STAGES = (0, 200_000, 500_000)  # decisões em que a semente 0 é guardada para os vídeos do treino
 MODES = {  # os ambientes que cada processo simula
     "corpo": [BodyEnv] * 8,
+    "corpo_residual": [ResidualEnv] * 8,  # caderno 20: a rede corrige o clássico
     "corpo_terreno": [BodyEnv] * 3 + [BodyTerrainEnv] * 5,
 }
 
@@ -54,6 +56,7 @@ def train(mode, seed, steps, workers):
     model = new_model(env, seed)
     if mode == "corpo_terreno":
         model.policy.load_state_dict(PPO.load(FOLDER / f"corpo_{seed}", device="cpu").policy.state_dict())
+        model.policy.log_std.data[:] = torch.tensor(NOISE)  # volta a explorar
     stages = {at: stage_file(mode, at) for at in STAGES} if (mode, seed) == ("corpo", 0) else {}
     return learn(model, env, steps, stages)
 

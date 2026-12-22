@@ -43,6 +43,8 @@ def crossing(first=0.081, second=0.081):
 class BodyTerrainEnv(BodyEnv):
     """Mesmas observações e ações do caderno 18, então a rede de lá roda aqui sem mudança."""
 
+    LEVEL = 0.095, radians(1)  # com o valor do caderno 18 a rede não aprendia a nivelar o corpo
+
     def _load(self, xml):
         super()._load(with_terrain(leg_xml()))
 
