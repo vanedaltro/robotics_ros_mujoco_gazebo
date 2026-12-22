@@ -40,6 +40,10 @@ flowchart TD
   E11 --> E12
 ```
 
+## Faltou base?
+
+A pasta [Teoria de apoio](teoria/README.md) tem seis cadernos com conta à mão, gráficos e animações: orientação em 3D, força e torque, estabilidade, odometria, seguir um caminho e aderência.
+
 ## Código nas cinco linguagens
 
 Os **15 episódios e os três extras** têm exemplos executáveis em **Python, Go, Rust, C e C++**. Abra o README do episódio para ver o exercício, as entradas de teste e como rodar cada versão. Os exemplos comparam o cálculo ou a lógica central; nem toda versão é uma integração com simulador ou hardware.

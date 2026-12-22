@@ -19,9 +19,9 @@ O intervalo de previsões é o **horizonte**. Ele avança a cada medição, por 
 
 ## 2. Faça o primeiro plano à mão
 
-Use o elo de 30 cm e 300 g. A horizontal é 0°, o alvo é +1,5°, o limite didático é ±2° e o motor aceita ±0,60 N·m. Na horizontal, sustentar o elo custa 0,44145 N·m. Defina \(u\) como torque **adicional**, então o motor recebe \(\tau = 0{,}44145+u\).
+Use o elo de 30 cm e 300 g. A horizontal é 0°, o alvo é +1,5°, o limite didático é ±2° e o motor aceita ±0,60 N·m. Na horizontal, sustentar o elo custa 0,44145 N·m. Defina $u$ como torque **adicional**, então o motor recebe $\tau = 0{,}44145+u$.
 
-Com \(I=0{,}009\) kg·m², \(b=0{,}02\) N·m·s/rad e \(h=0{,}04\) s, use a versão amostrada do extra 10.5, perto da horizontal:
+Com $I=0{,}009$ kg·m², $b=0{,}02$ N·m·s/rad e $h=0{,}04$ s, use a versão amostrada do extra 10.5, perto da horizontal:
 
 $$
 \omega_{k+1} = \omega_k + \frac{h}{I}(u_k-b\omega_k),\quad
@@ -37,21 +37,21 @@ $$
 
 Os numerinhos dão peso ao erro de posição, à ação do motor e à velocidade no fim do horizonte. Não são uma medida de energia. Começando em repouso, testamos 16 pares de comandos, escolhidos entre −0,15, 0, +0,15 e +0,18 N·m; **5 pares passam** nos dois limites. Veja três contas:
 
-- \(u_0=+0{,}18\) pede **0,62145 N·m** ao motor, portanto é rejeitado antes de prever.
-- \(u_0=+0{,}15\) leva a \(\omega_1=0{,}6667\) rad/s e \(q_1=0{,}026667\) rad ≈ **1,528°**. Se o próximo comando for \(u_1=0\), a junta continua com velocidade pela inércia: \(q_2 ≈ \mathbf{2{,}920°}\), fora do limite.
-- Se \(u_1=-0{,}15\), \(\omega_2 ≈ -0{,}05926\) rad/s e \(q_2 ≈ \mathbf{1{,}392°}\). O custo é **0,120870**, menor entre os planos viáveis. Frear aqui significa mandar menos que o torque de sustentação, não inverter o sinal do motor.
+- $u_0=+0{,}18$ pede **0,62145 N·m** ao motor, portanto é rejeitado antes de prever.
+- $u_0=+0{,}15$ leva a $\omega_1=0{,}6667$ rad/s e $q_1=0{,}026667$ rad ≈ **1,528°**. Se o próximo comando for $u_1=0$, a junta continua com velocidade pela inércia: $q_2 ≈ \mathbf{2{,}920°}$, fora do limite.
+- Se $u_1=-0{,}15$, $\omega_2 ≈ -0{,}05926$ rad/s e $q_2 ≈ \mathbf{1{,}392°}$. O custo é **0,120870**, menor entre os planos viáveis. Frear aqui significa mandar menos que o torque de sustentação, não inverter o sinal do motor.
 
 ![Tabela dos planos previstos: acelerar e frear, manter, ou exceder os limites.](figuras/conta-a-mao.png)
 
-**Primeiro comando de verdade: 0,59145 N·m por 40 ms.** O segundo ainda não foi enviado. Agora introduzimos uma perturbação didática: na próxima leitura, o ângulo é o previsto, mas a velocidade medida é **0,10 rad/s**, em vez de 0,6667. Refazendo a mesma conta, o melhor plano passa a \(u=(0,0)\), com previsões **1,706°** e **1,927°**. O próximo comando vai ser **0,44145 N·m**, não os 0,29145 N·m do freio previsto. É o feedback mudando o plano.
+**Primeiro comando de verdade: 0,59145 N·m por 40 ms.** O segundo ainda não foi enviado. Agora introduzimos uma perturbação didática: na próxima leitura, o ângulo é o previsto, mas a velocidade medida é **0,10 rad/s**, em vez de 0,6667. Refazendo a mesma conta, o melhor plano passa a $u=(0,0)$, com previsões **1,737°** e **1,927°**. O próximo comando vai ser **0,44145 N·m**, não os 0,29145 N·m do freio previsto. É o feedback mudando o plano.
 
 ![Animação do braço e dos comandos: calcula, aplica o primeiro e replana ao receber a leitura perturbada.](figuras/replanejar.gif)
 
 ## 3. Do papel ao código
 
-O experimento usa um relógio diferente do exemplo à mão: **10 ms** por amostra e **150 ms** de horizonte. Para evitar testar \(6^{15}\) combinações, mantemos cada comando candidato por 5 passos dentro da previsão: **3 blocos de 50 ms**, \(6^3=216\) sequências. É *move blocking*. No laço real, o comando ainda é reavaliado a cada **10 ms**, não a cada bloco.
+O experimento usa um relógio diferente do exemplo à mão: **10 ms** por amostra e **150 ms** de horizonte. Para evitar testar $6^{15}$ combinações, mantemos cada comando candidato por 5 passos dentro da previsão: **3 blocos de 50 ms**, $6^3=216$ sequências. É *move blocking*. No laço real, o comando ainda é reavaliado a cada **10 ms**, não a cada bloco.
 
-O preditor linear conserva a mesma compensação constante no entorno da horizontal. As três entradas, repetidas na malha de previsão, são desvios de torque escolhidos entre −0,30, −0,15, −0,075, 0, +0,075 e +0,15 N·m. Todas respeitam o limite do motor após somar 0,44145. Vetorizamos as previsões de posição e rejeitamos as sequências que passam de ±2° em qualquer amostra prevista. O escore usa radianos: soma de erros quadráticos de ângulo, mais \(0{,}003\sum u^2\) e \(0{,}025\omega_\mathrm{final}^2\). É uma escolha de pesos deste laboratório, não a função de custo da conta de papel.
+O preditor linear conserva a mesma compensação constante no entorno da horizontal. As três entradas, repetidas na malha de previsão, são desvios de torque escolhidos entre −0,30, −0,15, −0,075, 0, +0,075 e +0,15 N·m. Todas respeitam o limite do motor após somar 0,44145. Vetorizamos as previsões de posição e rejeitamos as sequências que passam de ±2° em qualquer amostra prevista. O escore usa radianos: soma de erros quadráticos de ângulo, mais $0{,}003\sum u^2$ e $0{,}025\omega_\mathrm{final}^2$. É uma escolha de pesos deste laboratório, não a função de custo da conta de papel.
 
 ```python
 from mpc import MPC
@@ -66,7 +66,7 @@ torque_total, sem_plano = mpc.step(q_lido_rad, omega_lida_rad_s)
 
 ## 4. PID e MPC no mesmo braço
 
-Os dois recebem as mesmas leituras e a mesma compensação constante. Começam em −1°, miram +1,5°, usam o mesmo limite de ±0,60 N·m e rodam por 1 s no mesmo modelo não linear do MuJoCo. O PID tem anti-windup, \(K_p=2\), \(K_i=10\), \(K_d=0{,}25\) e derivada na velocidade medida. O ensaio injeta, quando indicado, uma alteração instantânea de velocidade em 300 ms. Não é contato físico nem simulação de um motor específico.
+Os dois recebem as mesmas leituras e a mesma compensação constante. Começam em −1°, miram +1,5°, usam o mesmo limite de ±0,60 N·m e rodam por 1 s no mesmo modelo não linear do MuJoCo. O PID tem anti-windup, $K_p=2$, $K_i=10$, $K_d=0{,}25$ e derivada na velocidade medida. O ensaio injeta, quando indicado, uma alteração instantânea de velocidade em 300 ms. Não é contato físico nem simulação de um motor específico.
 
 | Cenário | Erro angular RMS PID → MPC | Amostras fora de ±2° PID → MPC | Vezes sem plano no MPC |
 |---|---:|---:|---:|
@@ -80,7 +80,7 @@ No impulso positivo, o pico ficou em **3,118° no PID** contra **2,198° no MPC*
 
 **Quanto custou calcular?** Em CPU Linux em nuvem, 20 repetições de cada cenário renderam 6.000 decisões por controlador. O p95 por cenário ficou entre **0,034 e 0,037 ms** no MPC e entre **0,00052 e 0,00067 ms** no PID. Nenhuma chamada medida de decisão ultrapassou 10 ms. O cronômetro inclui o cálculo do comando e a contingência, **não** leitura de sensor, comunicação, escalonamento nem avanço do simulador. Isso não certifica 100 Hz em ROS 2 ou no ESP32.
 
-**Validação.** O script compara o erro angular do MuJoCo 4.1.0 com as equações não lineares e encontrou no máximo \(7{,}46\times 10^{-16}\) rad nos cenários fixos. Go e Rust reproduzem a escolha do plano, o replanejamento e as contagens de violações e de contingências usando a planta analítica; não há benchmark de velocidade entre linguagens.
+**Validação.** O script compara o erro angular do MuJoCo 4.1.0 com as equações não lineares e encontrou no máximo $7{,}46\times 10^{-16}$ rad nos cenários fixos. Go e Rust reproduzem a escolha do plano, o replanejamento e as contagens de violações e de contingências usando a planta analítica; não há benchmark de velocidade entre linguagens.
 
 ## 5. Quando faz sentido usar?
 

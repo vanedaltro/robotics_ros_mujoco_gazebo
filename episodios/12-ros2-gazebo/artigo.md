@@ -20,7 +20,7 @@ O caminho fica assim: **Gazebo → joint_state_broadcaster → `/joint_states` �
 
 ## 2. Onde entra a matemática dos episódios anteriores?
 
-Retomamos o elo de **30 cm**, **300 g**, girando em torno de +Z no plano XY, com a gravidade apontando para −Y. Aqui 0 rad é horizontal. O estado é \(x=[q,\omega]^\top\), como no episódio 10.5. O objetivo por enquanto é regular o braço a 0 rad: começamos com **PD + feedforward**, antes de ligar o MPC à arquitetura distribuída.
+Retomamos o elo de **30 cm**, **300 g**, girando em torno de +Z no plano XY, com a gravidade apontando para −Y. Aqui 0 rad é horizontal. O estado é $x=[q,\omega]^\top$, como no episódio 10.5. O objetivo por enquanto é regular o braço a 0 rad: começamos com **PD + feedforward**, antes de ligar o MPC à arquitetura distribuída.
 
 $$
   \tau_{\mathrm{total}}
@@ -28,13 +28,13 @@ $$
       (0{,}44145\cos(q)-2q-0{,}25\omega).
 $$
 
-O termo gravitacional vem de \(m g L/2\). Com \(q=0{,}10\) rad e \(\omega=0{,}20\) rad/s:
+O termo gravitacional vem de $m g L/2$. Com $q=0{,}10$ rad e $\omega=0{,}20$ rad/s:
 
 1. Sustentar contra a gravidade pede aproximadamente **+0,439245 N·m**.
 2. O termo proporcional pede **−0,200000 N·m** e o derivativo **−0,050000 N·m**.
 3. A soma dá **+0,189245 N·m**, dentro do limite. O nó publica **`[0.189245]`** (arredondado aqui para visualização).
 
-O ROS não altera essas equações. Ele altera **de onde vem a leitura, quando ela chega e onde o comando precisa ser aplicado**. Substituir a função PD por um controlador MPC preserva a assinatura da interface, mas exige medir novamente o orçamento de tempo e o comportamento na falta de amostras. O Jacobiano volta a entrar quando, em vez de controlar só \(q\), você quer expressar o objetivo na ponta.
+O ROS não altera essas equações. Ele altera **de onde vem a leitura, quando ela chega e onde o comando precisa ser aplicado**. Substituir a função PD por um controlador MPC preserva a assinatura da interface, mas exige medir novamente o orçamento de tempo e o comportamento na falta de amostras. O Jacobiano volta a entrar quando, em vez de controlar só $q$, você quer expressar o objetivo na ponta.
 
 ## 3. Dois relógios e uma regra simples
 

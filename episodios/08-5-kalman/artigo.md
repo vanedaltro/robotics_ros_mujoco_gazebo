@@ -4,6 +4,28 @@ O [episódio 8](../08-encoders-e-velocidade/artigo.md) mostrou por que 4095 → 
 
 ![Diagrama animado: a previsão segue nas faixas sem leitura](prever-e-corrigir.svg)
 
+## Antes das matrizes: duas opiniões e uma média
+
+Sua previsão diz 10°, com variância 4. O sensor diz 12°, com variância 1. Em quem confiar? Nos dois, na proporção da certeza de cada um:
+
+```text
+K = 4 / (4 + 1) = 0,8              quanto ouvir o sensor
+nova estimativa = 10 + 0,8 × (12 − 10) = 11,6°
+nova variância  = (1 − 0,8) × 4 = 0,8
+```
+
+A resposta fica mais perto de quem erra menos, e a variância final é menor que as duas. O filtro repete isso a cada leitura, com vetores:
+
+| Símbolo | O que é |
+|---|---|
+| x, P | a estimativa e a incerteza dela |
+| F, Q | como o estado avança, e a incerteza que o avanço acrescenta |
+| z, H, R | a leitura, o que ela enxerga do estado, e a incerteza dela |
+| r, S | a surpresa (leitura menos previsão) e o tamanho esperado dela |
+| K | quanto da surpresa vira correção |
+
+O [T08](../../robotica-movel/r180/teoria/T08-kalman.ipynb) constrói o filtro passo a passo, com gráficos.
+
 ## 1. Kalman linear: posição e velocidade a partir de posição
 
 O vetor de estado é `x = [θ, ω]ᵀ`. Em Δt segundos, suponha velocidade aproximadamente constante: `θ⁻ = θ + Δt·ω`, `ω⁻ = ω`. Isso é `x⁻ = F x`, com F = [[1, Δt], [0, 1]]. H = [1, 0] seleciona a primeira coordenada. P contém incertezas de θ e ω e sua covariância. Recalcule F e Q com o tempo **real** de aquisição:

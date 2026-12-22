@@ -63,7 +63,7 @@ flowchart LR
 ## 4. Laboratório: três trajetórias, três perguntas
 
 1. **Comando ideal:** onde o robô deveria chegar se as rodas seguissem exatamente os alvos e rolassem sem patinar?
-2. **Odometria das rodas:** integre os incrementos de ângulo realmente medidos. Por amostra, ΔsE = r·ΔφE, ΔsD = r·ΔφD, Δθ = (ΔsD − ΔsE)/b. A odometria usa as rodas observadas, não os comandos. Ainda pressupõe rolamento ideal.
+2. **Odometria das rodas:** integre os incrementos de ângulo realmente medidos. Por amostra, ΔsE = r·ΔφE, ΔsD = r·ΔφD, Δθ = (ΔsD − ΔsE)/b. O centro anda Δs = (ΔsE + ΔsD)/2 na direção do **meio** do passo: Δx = Δs·cos(θ + Δθ/2) e Δy = Δs·sen(θ + Δθ/2). O caderno [Odometria](../../teoria/04-odometria-e-incerteza.ipynb) compara essa escolha com outras e mostra como a incerteza cresce. A odometria usa as rodas observadas, não os comandos. Ainda pressupõe rolamento ideal.
 3. **Pose mundial:** leia a posição e a orientação que o simulador calcula para o chassi, sem reconstruir a trajetória pelos encoders. É a referência independente **dentro do simulador**, não uma medição de um robô físico.
 
 ![Comparação em MuJoCo: posição na reta, guinada no giro e trajetórias no arco](assets/ep04-mujoco-odometria.png)

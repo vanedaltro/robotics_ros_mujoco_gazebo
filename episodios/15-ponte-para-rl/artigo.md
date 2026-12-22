@@ -18,7 +18,7 @@ A cada **10 ms**, o Gymnasium devolve a observação `[q, ω, q_alvo, permanênc
 
 Imagine uma ação de **+0,50**. Ela pede **+0,30 N·m**. Depois do passo, o sensor simulado informa q = 0,10 rad e ω = 0,40 rad/s. O alvo é q* = 0,20 rad.
 
-- Erro: e = q − q* = −0,10 rad.
+- Erro: e = q* − q = +0,10 rad, a mesma convenção do episódio 9.
 - Posição: e² = 0,0100.
 - Velocidade: 0,03ω² = 0,0048.
 - Ação normalizada: 0,04a² = 0,0100.
@@ -32,6 +32,20 @@ obs, reward, terminated, truncated, info = env.step([0.50])
 if terminated or truncated:
     obs, info = env.reset()
 ```
+
+### Do passo ao ensaio inteiro
+
+Uma recompensa julga um passo. A política precisa pensar no ensaio, então somamos as recompensas dando menos peso às distantes. É o **retorno**:
+
+```text
+G = r₀ + γ·r₁ + γ²·r₂ + ...
+```
+
+Com γ = 0,9 e as recompensas −0,02, −0,01 e +2: G = −0,02 − 0,009 + 1,62 = **1,591**. O bônus do fim quase paga a espera. Com γ = 0,5, G cai para 0,475: a política fica com pressa e dá menos valor ao fim.
+
+As peças desse problema têm nome, **processo de decisão de Markov** (MDP): estado, ação, regra que leva ao próximo estado, recompensa e γ. "De Markov" quer dizer que o estado atual basta para prever o próximo. Aqui a carga escondida quebra essa hipótese, e por isso falamos em observação parcial.
+
+O **valor** de um estado é o retorno médio esperado a partir dele. Dá para estimá-lo sem esperar o fim: valor ≈ r + γ × (valor do próximo estado). Esse lado direito é o **alvo TD**, de *temporal difference*. **PPO** e **SAC** são dois algoritmos que ajustam a política com essas estimativas; o [T12](../../robotica-movel/r180/teoria/T12-ppo.ipynb) explica o PPO.
 
 **`terminated`** indica que o braço cumpriu a tarefa ou saiu da faixa. **`truncated`** significa que o coletor encerrou o episódio depois de 200 passos, sem vitória nem falha. Se a tarefa termina exatamente no passo 200, este laboratório registra a terminação. Em um alvo TD, o corte artificial da coleta não é, por si só, motivo para zerar a estimativa do valor do estado seguinte. [Gymnasium: limites de tempo](https://gymnasium.farama.org/tutorials/gymnasium_basics/handling_time_limits/).
 

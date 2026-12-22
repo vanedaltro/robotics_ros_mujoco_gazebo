@@ -41,7 +41,7 @@ Esse “quase” importa: **Δp ≈ J Δq** descreve deslocamentos pequenos. Par
 
 ## 3. O que some na singularidade?
 
-Para calcular o determinante, faça J₁₁J₂₂ − J₁₂J₂₁. Os termos em L₂² se cancelam. Sobra L₁ L₂ [sen(q₁ + q₂) cos q₁ − cos(q₁ + q₂) sen q₁] = **L₁ L₂ sen(q₂)**. Ele zera quando q₂ = 0° (estendido) ou 180° (dobrado). A matriz perde posto: suas duas colunas passam a apontar na mesma linha, eventualmente em sentidos opostos. Por exemplo, no braço estendido com q₁ = 0°:
+Para calcular o determinante, faça J₁₁J₂₂ − J₁₂J₂₁. Os termos em L₂² se cancelam. Sobra L₁ L₂ [sen(q₁ + q₂) cos q₁ − cos(q₁ + q₂) sen q₁] = **L₁ L₂ sen(q₂)**. Ele zera quando q₂ = 0° (estendido) ou 180° (dobrado). A matriz perde **posto**, que é o número de direções diferentes que as colunas alcançam. Aqui ele cai de 2 para 1: as duas colunas passam a apontar na mesma linha, eventualmente em sentidos opostos. Por exemplo, no braço estendido com q₁ = 0°:
 
 ```text
 J = [ 0     0   ]
@@ -52,7 +52,7 @@ Qualquer velocidade das juntas dá vₓ = 0 naquele instante. Isso não quer diz
 
 ![Braço estendido para a direita: todas as velocidades instantâneas da ponta ficam numa linha vertical](assets/braco-estendido.png)
 
-No GIF, fixamos a escala e mudamos o ângulo do cotovelo. No painel da direita, os pontos verdes são velocidades da ponta resultantes dos comandos de junta com norma de 1 rad/s. Esse contorno vira uma linha no braço estendido. O menor semieixo da elipse mede quanta velocidade conseguimos na direção mais desfavorável sob esse orçamento de velocidade nas juntas. Essa construção é a [elipse de manipulabilidade de Modern Robotics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-4-manipulability/).
+No GIF, fixamos a escala e mudamos o ângulo do cotovelo. No painel da direita, os pontos verdes são velocidades da ponta resultantes dos comandos de junta com norma de 1 rad/s. Esse contorno vira uma linha no braço estendido. O **semieixo** é a distância do centro à borda da elipse, na direção mais curta ou na mais longa. O menor deles mede quanta velocidade conseguimos na direção mais desfavorável sob esse orçamento de velocidade nas juntas. Essa construção é a [elipse de manipulabilidade de Modern Robotics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-4-manipulability/).
 
 ![GIF: com o braço abrindo, a elipse de velocidades afina até virar uma linha; o menor semieixo e o determinante se aproximam de zero](assets/elipse-singularidade.gif)
 
@@ -94,7 +94,19 @@ O mesmo alvo (0,47; 0) m dá dois resultados no nosso solucionador:
 
 Isso mostra por que uma semente diferente pode ajudar e por que o método numérico precisa reportar seu estado. O exemplo não escolhe caminho livre de colisão nem substitui os limites físicos.
 
-## 6. O que o código confirmou
+## 6. A mesma matriz leva força ao motor
+
+E se a ponta precisa **empurrar**? Sem perdas e com o braço parado ou lento, a potência dos motores sai na ponta: τᵀq̇ = Fᵀṗ. Troque ṗ por J q̇. Como a igualdade vale para qualquer q̇:
+
+```text
+τ = Jᵀ F
+```
+
+F é a força que a ponta faz sobre o mundo. Na pose da seção 2, empurrar 1 N para cima pede **0,260 N·m no ombro e zero no cotovelo**: a força passa pelo eixo do cotovelo e não tem alavanca. O peso do próprio braço é outra parcela, assunto do episódio 7.
+
+A singularidade aparece ao contrário. No braço esticado, a direção em que a ponta não anda é a mesma em que ela segura força **sem torque**. O caderno [Da força na ponta ao controle das duas juntas](../../teoria/02-forca-e-braco-de-duas-juntas.ipynb) desenha as duas elipses e controla o braço completo.
+
+## 7. O que o código confirmou
 
 **NumPy, Go e Rust** conferiram as derivadas em oito poses do mesmo CSV, perturbando uma junta de cada vez em ±10⁻⁶ rad: a coluna i é aproximada por [p(q + h eᵢ) − p(q − h eᵢ)] / (2h), onde eᵢ seleciona a junta. O maior erro por célula ficou abaixo de **3,51 × 10⁻¹¹ m/rad** nas três versões. NumPy também validou o determinante, a estagnação e a convergência do exemplo.
 
