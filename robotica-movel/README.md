@@ -69,6 +69,8 @@ São esquemas animados, não capturas de simulação.
 ## Laboratórios disponíveis
 
 - [R180](r180/): projeto completo de um bípede sobre rodas, com CAD, simulação em MuJoCo, testes, cadernos de teoria e políticas treinadas. É a base dos episódios 08 a 13. Os cadernos usam Python; só a conta das quatro barras tem versão nas cinco linguagens. Ainda não há roteiro do Gazebo.
+
+  [![R180 no CAD](r180/imagens/cad-robo.png)](r180/README.md)
  
 - [Mecanum em X](06-mecanum/): 145 verificações em cinco linguagens, mais testes de reta, lateral e giro.
 

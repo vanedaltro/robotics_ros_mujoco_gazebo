@@ -6,6 +6,10 @@ Uma série em português do Brasil sobre robótica clássica, com contas à mão
 
 [Veja a nova trilha e os laboratórios de robótica móvel](robotica-movel/README.md): forças, contato, espaço de estados, diferencial, Ackermann, Mecanum e equilíbrio em duas rodas com pernas, antes de RL.
 
+[![R180, o robô dos episódios 08 a 13, andando no MuJoCo](robotica-movel/r180/imagens/mujoco-passeio.gif)](robotica-movel/r180/README.md)
+
+O robô da animação é o [R180](robotica-movel/r180/README.md), com CAD, simulação e cadernos nesta trilha.
+
 ## O que você vai aprender
 
 ```mermaid
