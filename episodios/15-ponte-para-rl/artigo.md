@@ -41,7 +41,7 @@ Uma recompensa julga um passo. A política precisa pensar no ensaio, então soma
 G = r₀ + γ·r₁ + γ²·r₂ + ...
 ```
 
-Com γ = 0,9 e as recompensas −0,02, −0,01 e +2: G = −0,02 − 0,009 + 1,62 = **1,591**. O bônus do fim quase paga a espera. Com γ = 0,5, G cai para 0,475: a política fica com pressa e dá menos valor ao fim.
+Com γ = 0,9 e as recompensas −0,02, −0,01 e +2: G = −0,02 − 0,009 + 1,62 = **1,591**. O bônus do fim domina, mesmo descontado por dois passos. Com γ = 0,5, G cai para 0,475: quanto menor o γ, menos o futuro pesa na decisão de agora.
 
 As peças desse problema têm nome, **processo de decisão de Markov** (MDP): estado, ação, regra que leva ao próximo estado, recompensa e γ. "De Markov" quer dizer que o estado atual basta para prever o próximo. Aqui a carga escondida quebra essa hipótese, e por isso falamos em observação parcial.
 

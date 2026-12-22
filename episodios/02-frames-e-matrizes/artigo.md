@@ -30,7 +30,7 @@ Para transformar uma **direção** (um deslocamento entre dois pontos), use [dx,
 
 ![Braço, juntas e matrizes lado a lado: A₁ é a transformação entre cotovelo e base, A₂ entre ponta e cotovelo, e o produto posiciona a ponta na base](assets/robo-composicao.png)
 
-Use a transformação de cada elo A(q,L)=R(q)·Dₓ(L). Isso quer dizer “o deslocamento de comprimento L segue o eixo que a junta já girou”. A coluna de translação é (L cos q, L sen q). Escrevemos T = A(q₁,L₁)·A(q₂,L₂). O frame do meio também fica no cotovelo, mas segue o **primeiro** elo. É outro frame, diferente do da seção 1: ligá-los é girar q₂, e T(base, elo 2) = A₁·R(q₂). Por isso a ponta é (0,20; 0) lá e (0; 0,20) aqui, na última coluna de A₂.
+Use a transformação de cada elo A(q,L)=R(q)·Dₓ(L). Isso quer dizer “o deslocamento de comprimento L segue o eixo que a junta já girou”. A coluna de translação é (L cos q, L sen q). Escrevemos T = A(q₁,L₁)·A(q₂,L₂). O frame do meio também fica no cotovelo, mas segue o **primeiro** elo. Não é o frame da seção 1. Para ir de um ao outro, gire q₂: T(base, elo 2) = A₁·R(q₂). Por isso a ponta é (0,20; 0) lá e (0; 0,20) aqui, na última coluna de A₂.
 
 Para aplicar T ao ponto da ponta, o fator da direita age primeiro; na leitura de frames, a cadeia liga ponta → cotovelo → base.
 

@@ -44,11 +44,11 @@ Para o nosso modelo sem contato, atrito ou perdas:
 - **c(q, q̇)** reúne os termos de velocidade (Coriolis e centrípetos). Eles desaparecem quando as juntas estão paradas.
 - **G(q)** é o torque que compensa a gravidade. Ele pode ser diferente de zero mesmo com velocidade e aceleração zero.
 
-A formulação vem das energias: Com energia cinética K e energia potencial V, a equação de Lagrange é **d/dt(∂K/∂q̇) − ∂K/∂q + ∂V/∂q = τ**.
+A formulação vem das energias. Com energia cinética K e energia potencial V, a equação de Lagrange é **d/dt(∂K/∂q̇) − ∂K/∂q + ∂V/∂q = τ**.
 
 Teste primeiro em **um** elo. A energia de movimento é K = ½ I q̇², em que I é a inércia em torno da junta, e a de altura é V = mg r sen q. Então ∂K/∂q̇ = I q̇, que derivado no tempo dá I q̈. K não depende de q, e ∂V/∂q = mg r cos q. Resultado: **I q̈ + mg r cos q = τ**. É F = ma para giros, com o peso. Com dois elos a conta é a mesma, mas K passa a depender de q₂, e dessa dependência nascem os termos c. O passo a passo está no [tutorial de Newton e Lagrange](../../robotica-movel/r180/teoria/T00-tutorial-newton-lagrange.ipynb).
 
- No termo gravitacional, V é a soma de **mg y** para cada centro de massa. Derivar cada altura em relação ao ângulo dá a projeção horizontal. Por exemplo, a carga tem altura **yₚ = L₁ sen q₁ + L₂ sen(q₁ + q₂)**, então sua contribuição ao cotovelo é **mₚgL₂ cos(q₁ + q₂)**. É a mesma conta de alavanca da seção anterior. [Referência: Modern Robotics, capítulo 8](https://modernrobotics.northwestern.edu/chapters/chapter8/).
+No termo gravitacional, V é a soma de **mg y** para cada centro de massa. Derivar cada altura em relação ao ângulo dá a projeção horizontal. Por exemplo, a carga tem altura **yₚ = L₁ sen q₁ + L₂ sen(q₁ + q₂)**, então sua contribuição ao cotovelo é **mₚgL₂ cos(q₁ + q₂)**. É a mesma conta de alavanca da seção anterior. [Referência: Modern Robotics, capítulo 8](https://modernrobotics.northwestern.edu/chapters/chapter8/).
 
 ### Como a massa entra na matriz
 

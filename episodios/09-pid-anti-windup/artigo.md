@@ -37,7 +37,7 @@ rapidez        ωₙ = √(Kp/J)             = √(2/0,009)          ≈ 14,9 ra
 amortecimento  ζ  = (Kd + b)/(2√(Kp·J)) = 0,27/(2√(2·0,009))  ≈ 1,01
 ```
 
-Com ζ < 1 a junta oscila, e com ζ = 1 chega o mais rápido possível sem passar. **Para escolher ganhos**, faça o caminho inverso: decida ωₙ e ζ, calcule Kp = J·ωₙ² e Kd = 2ζ√(Kp·J) − b, e só depois suba Ki aos poucos. A ultrapassagem que veremos abaixo não vem de P nem de D: vem do I e do limite do motor.
+Com ζ < 1 a junta oscila, e com ζ = 1 chega o mais rápido possível sem passar. **Para escolher ganhos**, faça o caminho inverso: decida ωₙ e ζ, calcule Kp = J·ωₙ² e Kd = 2ζ√(Kp·J) − b, e só depois suba Ki aos poucos. A ultrapassagem que veremos abaixo nasce do I. No mesmo ensaio, só P e D com o peso compensado não passam da meta. Com o I e um motor sem limite, a junta passa 4,7°. Com o limite de 0,60 N·m, passa 7,5°.
 
 O laço abaixo atualiza a velocidade e depois usa a velocidade **nova** na posição. Esse método se chama Euler semi-implícito. O caderno [Estabilidade](../../teoria/03-estabilidade.ipynb) compara com os outros.
 
