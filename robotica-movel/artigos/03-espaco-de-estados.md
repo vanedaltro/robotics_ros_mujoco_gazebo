@@ -26,7 +26,7 @@ Neste episódio vamos da física às matrizes A, B, C e D, fazemos duas contas �
 
 ![Dois carrinhos alinhados em x = 0; com torque zero, A fica parado e B continua andando, enquanto os valores de x e v mudam](assets/ep03-dois-carrinhos.gif)
 
-*Na animação, as pistas têm a mesma origem longitudinal, embora estejam lado a lado. O carrinho A começa com estado $[0,0]^T$ e o B com $[0,1]^T$. Com torque zero, A fica parado. B desacelera por causa do arrasto, mas em 1 s já andou 0,79 m. É uma ilustração da equação, não uma filmagem ou um teste de contato.*
+*Na animação, as pistas têm a mesma origem longitudinal, embora estejam lado a lado. O carrinho A começa com estado [0, 0]ᵀ e o B com [0, 1]ᵀ. Com torque zero, A fica parado. B desacelera por causa do arrasto, mas em 1 s já andou 0,79 m. É uma ilustração da equação, não uma filmagem ou um teste de contato.*
 
 ## 1. Da física às matrizes
 
