@@ -35,7 +35,7 @@ Os vídeos dos cadernos precisam de FFmpeg com H.264.
 | [teoria/](teoria/README.md) | cadernos curtos de teoria, com animações |
 | [politicas/](politicas) | redes treinadas e curvas de treino |
 | [visual/](visual) | malhas do CAD simplificadas (desvio de até 0,11 mm), **só para exibição** |
-| [referencias/](referencias) | montagem no FreeCAD e guia visual |
+| [referencias/](referencias) | montagem no FreeCAD e guia visual, sob [CC BY 4.0](referencias/LICENCA.md) |
 | [R180-V7-Codex.md](R180-V7-Codex.md) | especificação do projeto |
 
 ## Imprimir as peças
