@@ -1,0 +1,27 @@
+{
+  "gravity_m_s2": 9.81,
+  "wheel_width_m": 0.008,
+  "floor_friction": [0.8, 0.005, 0.0001],
+  "wheel_damping_Nm_s_rad": 0.00001,
+  "wheel_torque_limit_Nm": 0.025,
+  "motor_voltage_limit_V": 6,
+  "rotor_inertia_kg_m2": 1e-8,
+  "trunk_center_m": [0, 0, 0],
+  "head_center_m": [0, 0, 0.027],
+  "leg_boxes": {
+    "arm": {"mass_kg": 0.005, "center_m": [-0.008, 0.005, -0.0195], "size_m": [0.022, 0.010, 0.042]},
+    "guide": {"mass_kg": 0.002, "center_m": [-0.0015, 0.0025, -0.0125], "size_m": [0.008, 0.005, 0.025]},
+    "shin": {"center_m": [0.007, 0.00425, -0.021], "size_m": [0.030, 0.016, 0.046]}
+  },
+  "timestep_s": 0.001,
+  "pitch_period_s": 0.004,
+  "speed_period_s": 0.020,
+  "gyro_filter_s": 0.010,
+  "pitch_kp_Nm_rad": 0.50,
+  "pitch_kd_Nm_s_rad": 0.037,
+  "speed_kp_rad_s_m": 0.45,
+  "speed_ki_rad_m": 0.75,
+  "position_gain_per_s": 0.8,
+  "pitch_offset_limit_deg": 3,
+  "fall_angle_deg": 35
+}

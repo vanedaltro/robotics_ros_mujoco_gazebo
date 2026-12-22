@@ -1,0 +1,11 @@
+mujoco==3.3.7
+matplotlib==3.10.8
+numpy==2.4.1
+ipykernel==7.4.0
+jupyterlab==4.7.0
+nbconvert==7.18.0
+scipy==1.18.1
+sympy==1.14.0
+gymnasium==1.4.0
+stable-baselines3==2.9.2
+torch==2.16.0

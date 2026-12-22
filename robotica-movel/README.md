@@ -12,6 +12,12 @@ flowchart LR
   D --> A["05 · Quatro rodas: Ackermann"]
   A --> O["06 · Quatro rodas: Mecanum"]
   O --> B["07 · Duas rodas com pernas: equilíbrio"]
+  B --> R8["08 · R180: do modelo ao PID"]
+  R8 --> R9["09 · Sensores e EKF"]
+  R9 --> R10["10 · LQR e MPC"]
+  R10 --> R11["11 · PPO e terrenos"]
+  R11 --> R12["12 · Pernas articuladas"]
+  R12 --> R13["13 · Uma rede para tudo"]
 ```
 
 | Episódio | Conta à mão | Experimento |
@@ -23,6 +29,12 @@ flowchart LR
 | 05 · [Quatro rodas com direção Ackermann](artigos/05-quatro-rodas-ackermann.md) | Modelo bicicleta, raio de curva e ângulos interno/externo | Reta e curva; comparar pose ideal e medida em simulação |
 | 06 · [Quatro rodas omnidirecionais](artigos/06-omnidirecional-mecanum.md) | Mecanum em X, matriz roda↔chassi, posto e pseudoinversa | Avanço, movimento lateral e giro; testar saturação, assimetria e deriva |
 | 07 · [Duas rodas com pernas](artigos/07-duas-rodas-com-pernas.md) | Pêndulo invertido, cinemática das pernas e linearização em torno do equilíbrio | Comparar PD e LQR com empurrão, saturação e mudança de altura; dois contatos primeiro |
+| 08 · [R180: do modelo ao PID](08-r180-modelo-e-pid/) | Newton e Lagrange, linearização, alocação de polos e giro diferencial | Ficar em pé, parar, virar e seguir um caminho no MuJoCo |
+| 09 · [R180: sensores e EKF](09-r180-sensores-e-ekf/) | Odometria, jacobianos do filtro, Q e R | Pilotar pela estimativa; injetar falhas de encoder e giroscópio |
+| 10 · [R180: LQR e MPC](10-r180-lqr-e-mpc/) | Riccati, LQG e programa quadrático | Comparar LQR, MPC linear e não linear lendo sensores simulados |
+| 11 · [R180: PPO e terrenos](11-r180-ppo/) | Recompensa, vantagem e correção limitada do LQR | Robôs sorteados, rampa, lombada, piso desigual e empurrão |
+| 12 · [R180: pernas articuladas](12-r180-pernas/) | Quatro barras em cinco linguagens, perna como mola | Subir e descer em equilíbrio |
+| 13 · [R180: uma rede para tudo](13-r180-rede-unica/) (em preparo) | Política condicionada ao pedido | Uma rede para equilíbrio, posição, rumo e altura, no plano e nos terrenos |
 
 Nas referências visuais há também um hexápode. Ele é outro tipo de robô: o episódio 07 usa **duas pernas articuladas, cada uma com uma roda na ponta**, começando sem saltos e com ambos os contatos no chão.
 
@@ -56,6 +68,8 @@ São esquemas animados, não capturas de simulação.
 
 ## Laboratórios disponíveis
 
+- [R180](r180/): projeto completo de um bípede sobre rodas, com CAD, simulação em MuJoCo, testes, cadernos de teoria e políticas treinadas. É a base dos episódios 08 a 13. Os cadernos usam Python; só a conta das quatro barras tem versão nas cinco linguagens. Ainda não há roteiro do Gazebo.
+ 
 - [Mecanum em X](06-mecanum/): 145 verificações em cinco linguagens, mais testes de reta, lateral e giro.
 
 - [Direção Ackermann](05-ackermann/): 90 verificações em cinco linguagens; reta e curvas no MuJoCo e roteiro headless do Gazebo.
