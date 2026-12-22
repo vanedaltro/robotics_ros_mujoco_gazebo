@@ -16,14 +16,17 @@ from .body_env import BodyEnv, Classic, draw_body, draw_plan
 from .body_terrain import BodyTerrainEnv, Leveling, crossing, draw_terrain, surface
 from .diagram import INK, RED
 from .legs import LONG, SHORT, leg_xml
+from .memory_env import MemoryEnv, MemoryTerrainEnv
 from .rl_env import TICKS, period
 from .rl_train import FOLDER
+from .single_env import SingleEnv, SingleTerrainEnv, summed_lqr, summed_mpc
 from .terrain_env import fill, with_terrain
 
 KEYS = "t ahead left heading height roll pitch common turn servos opposite length x y yaw".split()
 
 
-KINDS = {"clássico": Classic, "nivela": Leveling, "pid": Cascade, "mpc": LinearMPC, "nmpc": NonlinearMPC}
+KINDS = {"clássico": Classic, "nivela": Leveling, "pid": Cascade, "mpc": LinearMPC, "nmpc": NonlinearMPC,
+         "clássico+soma": summed_lqr, "mpc+soma": summed_mpc}
 
 
 def controller(name):
@@ -75,9 +78,18 @@ def summary(runs):
     }
 
 
+def world(name, terrain=False):
+    """O ambiente que o controle espera. As redes do caderno 21 recebem uma entrada maior."""
+    if "memoria" in name:
+        return MemoryTerrainEnv() if terrain else MemoryEnv()
+    if "imita" in name or "final" in name:
+        return SingleTerrainEnv() if terrain else SingleEnv()
+    return BodyTerrainEnv() if terrain else BodyEnv()
+
+
 def evaluate(name, seeds, amount=1.0, kind=None):
     """Sem kind, os pedidos do caderno 18 no piso plano. Com kind, a travessia de um terreno."""
-    make, env, runs = controller(name), BodyTerrainEnv() if kind else BodyEnv(), []
+    make, env, runs = controller(name), world(name, bool(kind)), []
     for seed in seeds:
         rng = np.random.default_rng(seed)
         if kind:

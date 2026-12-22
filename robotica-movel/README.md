@@ -34,7 +34,7 @@ flowchart LR
 | 10 · [R180: LQR e MPC](10-r180-lqr-e-mpc/) | Riccati, LQG e programa quadrático | Comparar LQR, MPC linear e não linear lendo sensores simulados |
 | 11 · [R180: PPO e terrenos](11-r180-ppo/) | Recompensa, vantagem e correção limitada do LQR | Robôs sorteados, rampa, lombada, piso desigual e empurrão |
 | 12 · [R180: pernas articuladas](12-r180-pernas/) | Quatro barras em cinco linguagens, perna como mola | Subir e descer em equilíbrio |
-| 13 · [R180: uma rede para tudo](13-r180-rede-unica/) (em preparo) | Política condicionada ao pedido | Uma rede para equilíbrio, posição, rumo e altura, no plano e nos terrenos |
+| 13 · [R180: uma rede para tudo](13-r180-rede-unica/) | Política condicionada ao pedido | Uma rede para equilíbrio, posição, rumo e altura, no plano e nos terrenos |
 
 Nas referências visuais há também um hexápode. Ele é outro tipo de robô: o episódio 07 usa **duas pernas articuladas, cada uma com uma roda na ponta**, começando sem saltos e com ambos os contatos no chão.
 

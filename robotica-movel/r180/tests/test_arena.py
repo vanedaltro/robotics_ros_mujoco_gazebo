@@ -8,7 +8,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from sim.arena import SHARE, LinearMPC, NonlinearMPC, Residual, ResidualEnv
+from sim.arena import BASE, SHARE, LinearMPC, NonlinearMPC, Residual, ResidualEnv
 from sim.body_bench import controller, episode
 from sim.body_env import Body, BodyEnv, plan
 from sim.rl_env import LIMIT
@@ -54,7 +54,7 @@ class Arena(unittest.TestCase):
         env.reset(seed=3, options=dict(robot=Body(), plan=TOUR))
         for _ in range(200):
             env.step(np.zeros(4))
-        run = episode(self.env, controller("clássico 0.05"), 3, robot=Body(), plan=TOUR)
+        run = episode(self.env, controller("clássico {} {}".format(*BASE)), 3, robot=Body(), plan=TOUR)
         np.testing.assert_allclose(env.data.qpos, run["poses"][199], atol=1e-9)
 
 

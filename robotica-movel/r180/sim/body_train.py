@@ -1,4 +1,4 @@
-"""Treina as redes dos cadernos 18 a 20: python -m sim.body_train corpo 0
+"""Treina as redes dos cadernos 18 a 21: python -m sim.body_train corpo 0
 
 O modo corpo_terreno continua a rede corpo da mesma semente, agora nos terrenos.
 O segundo argumento é a semente, o terceiro o número de decisões e o quarto o de processos.
@@ -16,6 +16,7 @@ from .arena import ResidualEnv
 from .body_env import BodyEnv
 from .body_terrain import BodyTerrainEnv
 from .group_env import GroupVecEnv
+from .memory_env import CurriculumEnv, MemoryCurriculumEnv, MemoryEnv
 from .rl_train import FOLDER, learn, stage_file
 
 STEPS = 3_000_000
@@ -26,6 +27,9 @@ STAGES = (0, 200_000, 500_000)  # decisões em que a semente 0 é guardada para 
 MODES = {  # os ambientes que cada processo simula
     "corpo": [BodyEnv] * 8,
     "corpo_residual": [ResidualEnv] * 8,  # caderno 20: a rede corrige o clássico
+    "corpo_memoria": [MemoryEnv] * 8,  # caderno 21
+    "corpo_curriculo": [CurriculumEnv] * 8,
+    "corpo_memoria_curriculo": [MemoryCurriculumEnv] * 8,
     "corpo_terreno": [BodyEnv] * 3 + [BodyTerrainEnv] * 5,
 }
 
