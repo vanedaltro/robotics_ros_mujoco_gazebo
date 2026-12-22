@@ -26,7 +26,7 @@ Neste episódio vamos da física às matrizes A, B, C e D, fazemos duas contas �
 
 ![Dois carrinhos alinhados em x = 0; com torque zero, A fica parado e B continua andando, enquanto os valores de x e v mudam](assets/ep03-dois-carrinhos.gif)
 
-*Na animação, as pistas têm a mesma origem longitudinal, embora estejam lado a lado. O carrinho A começa com estado $[0,0]^T$ e o B com $[0,1]^T$. Com torque zero, A fica parado. B desacelera por causa do arrasto, mas em 1 s já andou 0,79 m. É uma ilustração da equação, não uma filmagem ou um teste de contato.*
+*Na animação, as pistas têm a mesma origem longitudinal, embora estejam lado a lado. O carrinho A começa com estado [0, 0]ᵀ e o B com [0, 1]ᵀ. Com torque zero, A fica parado. B desacelera por causa do arrasto, mas em 1 s já andou 0,79 m. É uma ilustração da equação, não uma filmagem ou um teste de contato.*
 
 ## 1. Da física às matrizes
 
@@ -171,11 +171,11 @@ A abordagem de **espaço de estados**, comum no controle moderno, descreve o que
 
 Pense no mesmo carrinho, agora **estacionando numa marca**. Se ele está 20 cm à frente e continua andando para a frente, só olhar a distância perde uma informação importante. Uma lei simples de realimentação de estado usa posição **e** velocidade:
 
-$
+$$
 u=-k_x(x-x_{\mathrm{alvo}})-k_v v
-$
+$$
 
-O primeiro termo puxa para a marca; o segundo freia o movimento. Para $k_x=0{,}10$ N·m/m, $k_v=0{,}05$ N·m/(m/s), erro de posição de $+0{,}20$ m e velocidade de $+0{,}50$ m/s, o pedido é $-0{,}020-0{,}025=-0{,}045$ N·m. É um exemplo à mão, separado do benchmark de PI. Perto dessa marca, sem saturar e com velocidade-alvo zero, podemos escrever o modelo em malha fechada como $\dot s_e=(A-BK)s_e$, em que $s_e=[x-x_{\mathrm{alvo}},v]^T$ e $K=[k_x\;\;k_v]$. Isso mostra onde o ganho do controlador entra na matriz da dinâmica.
+O primeiro termo puxa para a marca; o segundo freia o movimento. Para $k_x=0{,}10$ N·m/m, $k_v=0{,}05$ N·m/(m/s), erro de posição de $+0{,}20$ m e velocidade de $+0{,}50$ m/s, o pedido é $-0{,}020-0{,}025=-0{,}045$ N·m. É um exemplo à mão, separado do benchmark de PI. Perto dessa marca, sem saturar e com velocidade-alvo zero, podemos escrever o modelo em malha fechada como $\dot s_e=(A-BK)s_e$, em que $s_e=[x-x_{\mathrm{alvo}},v]^T$ e $K=[k_x\;\;k_v]$. Isso mostra onde o ganho do controlador entra na matriz da dinâmica. O caderno [Estabilidade](../../teoria/03-estabilidade.ipynb) usa esta matriz para prever se o carrinho para, oscila ou foge da marca.
 
 **E o PI?** O laboratório usa o PI clássico para seguir uma referência de velocidade, e usa espaço de estados para descrever a bancada. Os dois convivem. Controle clássico também pode usar modelos; é comum trabalhar com função de transferência e resposta em frequência. Espaço de estados fica particularmente útil quando há várias entradas e saídas, como rodas esquerda/direita e velocidade/guinada. Não significa usar IA, nem que um PI é uma escolha pior.
 

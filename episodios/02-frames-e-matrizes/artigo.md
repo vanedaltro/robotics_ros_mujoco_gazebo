@@ -6,7 +6,7 @@ O braço de dois elos do [episódio 1](../01-elos-e-juntas/artigo.md) continua o
 
 ## 1. Um ponto, dois sistemas de coordenadas
 
-O ponto a 20 cm do cotovelo ao longo do segundo elo pode ser escrito como (0,20; 0) no frame que acompanha o elo. Se o cotovelo estiver em (0,30; 0) na base e o elo estiver girado 90°, o mesmo ponto estará em (0,30; 0,20) na base. O ponto não mudou; mudou o referencial usado para descrevê-lo. Chamamos de **T(base, cotovelo)** a pose do cotovelo vista da base. Para converter coordenadas, a direção da operação é **cotovelo → base**: entram números medidos a partir do cotovelo, saem números medidos a partir da base.
+O ponto a 20 cm do cotovelo ao longo do segundo elo pode ser escrito como (0,20; 0) no frame que acompanha o elo. Se o cotovelo estiver em (0,30; 0) na base e o elo estiver girado 90°, o mesmo ponto estará em (0,30; 0,20) na base. O ponto não mudou; mudou o referencial usado para descrevê-lo. Chamamos de **T(base, elo 2)** a pose desse frame vista da base: a origem fica no cotovelo e o eixo x segue o **segundo** elo. Para converter coordenadas, a direção da operação é **cotovelo → base**: entram números medidos a partir do cotovelo, saem números medidos a partir da base.
 
 Usaremos vetores coluna. O ângulo positivo gira do eixo +x para +y, em sentido anti-horário visto do +z. Em código, ângulos em radianos e distâncias em metros.
 
@@ -30,7 +30,9 @@ Para transformar uma **direção** (um deslocamento entre dois pontos), use [dx,
 
 ![Braço, juntas e matrizes lado a lado: A₁ é a transformação entre cotovelo e base, A₂ entre ponta e cotovelo, e o produto posiciona a ponta na base](assets/robo-composicao.png)
 
-Use a transformação de cada elo A(q,L)=R(q)·Dₓ(L). Isso quer dizer “o deslocamento de comprimento L segue o eixo que a junta já girou”. A coluna de translação é (L cos q, L sen q). Escrevemos T = A(q₁,L₁)·A(q₂,L₂). Para aplicar T ao ponto da ponta, o fator da direita age primeiro; na leitura de frames, a cadeia liga ponta → cotovelo → base.
+Use a transformação de cada elo A(q,L)=R(q)·Dₓ(L). Isso quer dizer “o deslocamento de comprimento L segue o eixo que a junta já girou”. A coluna de translação é (L cos q, L sen q). Escrevemos T = A(q₁,L₁)·A(q₂,L₂). O frame do meio também fica no cotovelo, mas segue o **primeiro** elo. Não é o frame da seção 1. Para ir de um ao outro, gire q₂: T(base, elo 2) = A₁·R(q₂). Por isso a ponta é (0,20; 0) lá e (0; 0,20) aqui, na última coluna de A₂.
+
+Para aplicar T ao ponto da ponta, o fator da direita age primeiro; na leitura de frames, a cadeia liga ponta → cotovelo → base.
 
 Para q₁=0°, q₂=90°, substitua cos 0°=1, sen 0°=0, cos 90°=0 e sen 90°=1:
 

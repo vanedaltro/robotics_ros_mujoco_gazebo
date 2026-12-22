@@ -24,6 +24,23 @@ O código guarda I em N·m, já com Ki aplicado. Kp, Ki e Kd valem 2, 10 e 0,25 
 
 ![Diagrama do PID: medir, calcular, limitar e aplicar, com a decisão do integrador](figuras/fluxo-pid.png)
 
+### O que cada parcela faz, e de onde saem os ganhos
+
+- **P** é uma mola presa à meta. Mais P puxa mais forte e responde mais rápido, mas tende a passar do ponto.
+- **D** é o amortecedor. Freia proporcionalmente à velocidade.
+- **I** soma o erro que insiste. É quem sustenta o peso sem precisar de erro. Demais, atrasa a resposta e balança.
+
+Sem I e com o peso compensado, a junta obedece a J·ë + (Kd + b)·ė + Kp·e = 0, igual a uma mola com amortecedor. Dois números resumem essa equação:
+
+```text
+rapidez        ωₙ = √(Kp/J)             = √(2/0,009)          ≈ 14,9 rad/s
+amortecimento  ζ  = (Kd + b)/(2√(Kp·J)) = 0,27/(2√(2·0,009))  ≈ 1,01
+```
+
+Com ζ < 1 a junta oscila, e com ζ = 1 chega o mais rápido possível sem passar. **Para escolher ganhos**, faça o caminho inverso: decida ωₙ e ζ, calcule Kp = J·ωₙ² e Kd = 2ζ√(Kp·J) − b, e só depois suba Ki aos poucos. A ultrapassagem que veremos abaixo nasce do I. No mesmo ensaio, só P e D com o peso compensado não passam da meta. Com o I e um motor sem limite, a junta passa 4,7°. Com o limite de 0,60 N·m, passa 7,5°.
+
+O laço abaixo atualiza a velocidade e depois usa a velocidade **nova** na posição. Esse método se chama Euler semi-implícito. O caderno [Estabilidade](../../teoria/03-estabilidade.ipynb) compara com os outros.
+
 ## 2. Os primeiros 10 ms, à mão
 
 1. A meta é 0 rad. A junta começa em q = −π/6 rad e ω = 0. Logo e ≈ 0,5236 rad, P ≈ 1,0472 N·m e D = 0.

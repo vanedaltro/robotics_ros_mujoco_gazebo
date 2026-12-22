@@ -19,7 +19,7 @@ Uma transformação homogênea muda a referência de uma coordenada. A matriz **
 
 ![Estado, entrada e saída ao lado das equações com A, B, C e D.](figuras/matrizes.png)
 
-Vamos voltar ao elo vertical do episódio 10: comprimento de 0,30 m, massa de 0,30 kg e eixo da junta perpendicular ao plano. Escolhemos a horizontal como `q = 0`, com sentido anti-horário positivo. O estado é `x = [q, ω]ᵀ`. O comando físico é `τ`. O encoder ideal mede só `y = q`.
+Vamos voltar ao elo do episódio 10, que gira no plano vertical: comprimento de 0,30 m, massa de 0,30 kg e eixo da junta perpendicular ao plano. Escolhemos a horizontal como `q = 0`, com sentido anti-horário positivo. O estado é `x = [q, ω]ᵀ`. O comando físico é `τ`. O encoder ideal mede só `y = q`.
 
 Em tempo contínuo, com inércia `I = 0,009 kg·m²` e amortecimento `b = 0,02 N·m·s/rad`:
 
@@ -70,11 +70,13 @@ Derive `pₓ` e `pᵧ` com respeito a `q₁` e depois a `q₂`. As **linhas** di
 
 Em `q₀ = [30°, −60°]ᵀ`, a ponta está em aproximadamente `[0,4330; 0,0500] m`. Para pequenas mudanças, `Δp ≈ J(q₀)Δq`. Se `Δx = [Δq₁, Δq₂, Δω₁, Δω₂]ᵀ`, escrevemos **`C = [J(q₀) | 0₂×₂]`** quando a saída é a **posição da ponta**. Velocidade não muda a posição do instante corrente; se a saída fosse velocidade cartesiana, ela entraria em `ṗ = J(q)ω`. No braço esticado, o Jacobiano da posição pode perder posto: a ponta não pode se mover instantaneamente em todas as direções, ainda que o motor consiga acelerar as juntas.
 
-Há Jacobianos também em **A e B**, mas eles derivam **outra função**. Para um modelo discreto geral `xₖ₊₁ = F(xₖ, uₖ)` e `yₖ = H(xₖ, uₖ)`, linearizados no ponto de trabalho, `A = ∂F/∂x`, `B = ∂F/∂u`, `C = ∂H/∂x` e `D = ∂H/∂u`. O Jacobiano geométrico é o caso particular em que `H` usa a cinemática da ponta. **Não copie as matrizes de uma junta para duas:** a dinâmica 2R pode acoplar os elos. O laboratório deriva a dinâmica de **uma** junta e mede a geometria de **duas**.
+Há Jacobianos também em **A e B**, mas eles derivam **outra função**. Para um modelo discreto geral `xₖ₊₁ = F(xₖ, uₖ)` e `yₖ = H(xₖ, uₖ)`, linearizados no ponto de trabalho, `A = ∂F/∂x`, `B = ∂F/∂u`, `C = ∂H/∂x` e `D = ∂H/∂u`. O Jacobiano de posição da ponta é o caso particular em que `H` usa a cinemática da ponta. **Não copie as matrizes de uma junta para duas:** a dinâmica 2R pode acoplar os elos. O laboratório deriva a dinâmica de **uma** junta e mede a geometria de **duas**.
 
 ## 4. O que se chama de controle moderno?
 
 É a família de métodos que trabalha explicitamente com **estados, entradas e saídas**. Isso é útil quando há vários motores e sensores, quando nem tudo é medido e quando precisamos prever como as variáveis se afetam. Um PID continua útil: com alvo fixo e sem integral, o PD com compensação do episódio 10 tem a forma de um caso simples de **feedback de estado**.
+
+Antes da lista, uma ideia que ela usa. A cada passo a matriz multiplica o estado, e existem combinações do estado que ela só estica por um número: os **autovalores**, ou **polos**. Depois de n passos o erro foi multiplicado por esse número n vezes. Se o módulo é menor que 1, ele some. É isso que "dentro do círculo unitário" quer dizer. Um par complexo, como a ± bi, significa que o erro some **oscilando**; aqui o módulo é √(0,9167² + 0,06455²) ≈ 0,919, então a oscilação encolhe para cerca de 43% depois de 10 passos. O caderno [Estabilidade](../../teoria/03-estabilidade.ipynb) mostra isso em gráficos e animação, e explica posto, controlabilidade e observabilidade com números.
 
 - **Feedback de estado:** escolha `Δτ = −KΔx`. Inserindo na planta, a matriz vira `A − BK`. No nosso exemplo local, `K = [1,0  0,12]` como vetor linha gera polos `0,9167 ± 0,06455i`: estão dentro do círculo unitário, então o modelo **linear discreto sem saturação** converge ao equilíbrio. Isso não garante a mesma coisa longe da horizontal.
 - **Controlabilidade:** o torque consegue afetar todos os componentes do estado ao longo de alguns passos? No exemplo, `[B | AB]` tem posto 2. Isso não remove o teto de torque do motor.

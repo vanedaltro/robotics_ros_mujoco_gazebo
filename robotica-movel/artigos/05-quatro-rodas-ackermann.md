@@ -62,7 +62,7 @@ No capítulo 3 vimos um modelo linear do motor. Aqui o sistema é **não linear*
 - **B descreve a influência das entradas.** Derivando v tan(δ)/L em relação a δ, em reta obtemos v₀/L = 0,3333. Aumentar a direção muda a taxa de giro se o veículo já estiver andando.
 - **C e D descrevem a saída escolhida.** Se observarmos a pose ideal completa, C é a identidade 3×3 e D é zero 3×2. Isso não quer dizer que os encoders meçam x, y e θ diretamente. Usar somente encoders é outro modelo de saída e exige estimar a pose por odometria.
 
-Como usar no controle: referência de velocidade → erro medido → controlador PI → comando do motor → rodas → encoder → medição de volta. Em paralelo, o controlador de trajetória usa erro lateral e de rumo para pedir direção. Em simulação, impor v e δ ideais pula a dinâmica desses atuadores: A e B acima descrevem a **cinemática**, não a corrente do motor, folgas ou limites. A matriz de pose planar do episódio anterior continua útil para trocar de referencial; ela não é a matriz A do controle.
+Como usar no controle: referência de velocidade → erro medido → controlador PI → comando do motor → rodas → encoder → medição de volta. Em paralelo, o controlador de trajetória usa erro lateral e de rumo para pedir direção. O caderno [Seguir um caminho](../../teoria/05-seguir-um-caminho.ipynb) constrói três desses controladores. Em simulação, impor v e δ ideais pula a dinâmica desses atuadores: A e B acima descrevem a **cinemática**, não a corrente do motor, folgas ou limites. A matriz de pose planar do episódio anterior continua útil para trocar de referencial; ela não é a matriz A do controle.
 
 ## 4. Laboratório: da conta ao chão simulado
 
