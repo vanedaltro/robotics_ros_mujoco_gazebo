@@ -228,6 +228,9 @@ class BodyEnv(gym.Env):
             speed / MAX_SPEED, rate / MAX_TURN, level, self.action[:2], (left + right) / 2, (left - right) / 2,
         ]
 
+    def _remember(self):
+        self.frames.append(self._reading())
+
     def _observation(self):
         return np.clip(np.concatenate(self.frames), -10, 10).astype(np.float32)
 
@@ -261,7 +264,7 @@ class BodyEnv(gym.Env):
             self.ticks += 1
             self._sense()
         self.count += 1
-        self.frames.append(self._reading())
+        self._remember()
         gap = self._gap(self.true_pose())
         fell = abs(self.truth[0]) >= FALL or abs(self.truth[2]) >= FALL or hypot(*gap[:2]) >= LOST
         reward, terms = self._reward(gap, self.action - before, fell)

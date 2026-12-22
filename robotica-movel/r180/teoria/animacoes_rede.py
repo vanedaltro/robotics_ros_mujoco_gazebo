@@ -1,4 +1,4 @@
-"""Animações do T14 (perna como mola) e do T15 (uma rede, muitos pedidos)."""
+"""Animações do T14 (perna como mola), do T15 (uma rede, muitos pedidos) e do T16 (memória)."""
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -59,3 +59,22 @@ def animar_pedido(t, pedido, trajetos):
             bandeira.set_data([pedido[i]] * 2, [0, .6])
 
     return _video(fig, desenhar, range(0, len(t), 4))
+
+
+def animar_pendulos(casos, limite, passo=2):
+    """casos = [(nome, ângulos em rad)]. O pêndulo fica vermelho quando passa do limite."""
+    fig, eixos = plt.subplots(1, len(casos), figsize=(3.6 * len(casos), 3.4), layout="constrained")
+    partes = []
+    for ax, (nome, angulos) in zip(np.atleast_1d(eixos), casos):
+        ax.set(xlim=(-1.1, 1.1), ylim=(-.15, 1.15), xticks=[], yticks=[], title=nome, aspect="equal"); ax.grid(False)
+        ax.axhline(0, color=CINZA, lw=1)
+        haste, = ax.plot([], [], "o-", color=AZUL, lw=4, markersize=12, markevery=[1])
+        partes.append((haste, angulos))
+
+    def desenhar(i):
+        for haste, angulos in partes:
+            a = np.clip(angulos[i], -1.5, 1.5)
+            haste.set_data([0, np.sin(a)], [0, np.cos(a)])
+            haste.set_color("#b83a1d" if abs(a) > limite else AZUL)
+
+    return _video(fig, desenhar, range(0, len(casos[0][1]), passo))

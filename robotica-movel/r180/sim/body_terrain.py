@@ -6,7 +6,7 @@ from math import cos, radians, sin, tan
 import numpy as np
 
 from .body_env import HALF, LONG, SHORT, BodyEnv, Classic, draw_body, plan
-from .legs import leg_xml
+from .legs import EFFORT, leg_xml
 from .rl_env import PUSH_TIME
 from .sensor_bench import period
 from .terrain_env import HARDEST, UNITS, XS, YS, Scene, fill, heights, with_terrain
@@ -78,8 +78,8 @@ class Leveling(Classic):
     A integral é a própria ação anterior, então ela continua certa quando outro controle dirige.
     """
 
-    def __init__(self, env, distance=0.10, rate=3.0):
-        super().__init__(env, distance)
+    def __init__(self, env, distance=0.10, effort=EFFORT, rate=3.0):
+        super().__init__(env, distance, effort)
         self.rate = rate
 
     def __call__(self, env):

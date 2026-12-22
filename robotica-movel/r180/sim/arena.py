@@ -127,6 +127,7 @@ class NonlinearMPC(LinearMPC):
         return u
 
 
+BASE = (0.03, 0.003)  # melhor LQR de sim.arena_tune: erro aceito em metros e torque aceito em N·m
 SHARE = np.array([0.4, 0.4, 0.3, 0.3])  # parte de cada comando que a rede pode somar ao clássico
 
 
@@ -143,7 +144,7 @@ class Residual:
 class ResidualEnv(BodyEnv):
     def reset(self, **options):
         out = super().reset(**options)
-        self.base = Classic(self, 0.05)
+        self.base = Classic(self, *BASE)
         return out
 
     def step(self, correction):
@@ -152,7 +153,7 @@ class ResidualEnv(BodyEnv):
 
 class ResidualPolicy:
     def __init__(self, model, env):
-        self.model, self.base = model, Classic(env, 0.05)
+        self.model, self.base = model, Classic(env, *BASE)
 
     def predict(self, obs, deterministic=True):
         return Residual(self.base, self.model.predict(obs, deterministic=deterministic)[0]), None
