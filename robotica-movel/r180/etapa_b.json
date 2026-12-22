@@ -1,0 +1,11 @@
+{
+  "servo_stall_Nm": 0.12,
+  "servo_no_load_rad_s": 8.0,
+  "servo_kp_Nm_rad": 3.0,
+  "servo_armature_kg_m2": 2e-4,
+  "servo_friction_Nm": 0.01,
+  "servo_rate_limit_rad_s": 6.0,
+  "joint_damping_Nm_s_rad": 1e-5,
+  "servo_range_rad": [-0.2791474213871979, 0.22340214425500005],
+  "closure_solref": [0.002, 1.0]
+}
