@@ -70,6 +70,8 @@ São esquemas animados, não capturas de simulação.
 
 - [R180](r180/): projeto completo de um bípede sobre rodas, com CAD, simulação em MuJoCo, testes, cadernos de teoria e políticas treinadas. É a base dos episódios 08 a 13. Os cadernos usam Python; só a conta das quatro barras tem versão nas cinco linguagens. Ainda não há roteiro do Gazebo.
  
+- [Mecanum em X](06-mecanum/): 145 verificações em cinco linguagens, mais testes de reta, lateral e giro.
+
 - [Direção Ackermann](05-ackermann/): 90 verificações em cinco linguagens; reta e curvas no MuJoCo e roteiro headless do Gazebo.
 
 - [Forças e movimento](01-forcas-e-movimento/): quatro casos iguais em Python, C, C++, Rust e Go; MuJoCo validado para o sistema reduzido com junta prismática. No [Gazebo reduzido](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/actions/runs/49941783543/job/153931434831), velocidade de 1,9958 m/s em regime para 2,0000 m/s previstos; não testa a resposta de 1 s.
