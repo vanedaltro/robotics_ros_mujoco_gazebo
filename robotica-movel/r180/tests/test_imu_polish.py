@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from sim import imu_polish
 from sim.imu_polish import MEMORY, HardEnv
-from sim.imu_train import EPISODES, REPEATS, scenario, trials_for
+from sim.imu_train import HARD, EPISODES, REPEATS, scenario, trials_for
 
 
 def fall(env):
@@ -55,11 +55,11 @@ class TrialsTest(unittest.TestCase):
         self.assertEqual({seed for seed, noise in trials if noise}, {7, 8})
 
     def test_reinforcement_has_more_ramps_than_the_first_training(self):
-        def ramps(hard):
-            drawn = [scenario(np.random.default_rng(i), 8.0, hard) for i in range(400)]
+        def ramps(kinds):
+            drawn = [scenario(np.random.default_rng(i), 8.0, kinds) for i in range(400)]
             return sum(terrain and options["scene"].kind == "rampa" for terrain, options in drawn)
 
-        self.assertGreater(ramps(True), 2 * ramps(False))
+        self.assertGreater(ramps(HARD), 2 * ramps(None))
 
 
 if __name__ == "__main__":
