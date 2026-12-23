@@ -1,5 +1,5 @@
 ---
-title: "11.4 · A garra: segurar sem derrubar"
+title: "11.5 · A garra: segurar sem derrubar"
 description: "O braço chegou no copo, a garra fechou e o copo subiu. Aí alguém começou a encher de água, e ele foi parar no chão. Era só apertar mais?"
 ---
 

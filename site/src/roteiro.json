@@ -188,6 +188,7 @@
   "paginas": [
    "visao/camera",
    "visao/redes-convolucionais",
+   "visao/yolo",
    "visao/controle-visual",
    "visao/garra"
   ],

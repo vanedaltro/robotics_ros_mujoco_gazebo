@@ -23,7 +23,7 @@ O menu ao lado mostra todos os capítulos. Esta página mostra o que ele não co
 | [Parte 8 · Reinforcement Learning](/rl/) | Probabilidade e o básico de controle; a Parte 7 para os capítulos do R180 |
 | [Parte 9 · Robô real](/robo-real/) | Partes 5 e 6 |
 | [Parte 10 · Projetos](/projetos/) | Partes 3 a 6 |
-| [Parte 11 · Visão e manipulação](/visao/) | Matrizes, de 1.5, mínimos quadrados, de 1.12, e rotações, de 4.4. O 11.2 pede redes neurais, de 8.5, e o 11.3, o Jacobiano, de 4.3 |
+| [Parte 11 · Visão e manipulação](/visao/) | Matrizes, de 1.5, mínimos quadrados, de 1.12, e rotações, de 4.4. O 11.2 pede redes neurais, de 8.5, e o 11.4, o Jacobiano, de 4.3 |
 
 As trilhas [Pernas e corpo inteiro](/pernas-avancado/), [Drones e aviões](/voo/) e [Aprofundamentos](/aprofundamentos/) são opcionais e pedem as Partes 1 a 5 (o V7 pede também a Parte 6). Para consulta, há os [apêndices](/apendices/), com o [caderno de verificação](/apendices/verificacao/) e o [atlas de animações 3D](/apendices/atlas/).
 

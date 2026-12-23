@@ -456,4 +456,4 @@ Sem eles, a melhor resposta é o centro do bloco. O objeto cai em qualquer ponto
 
 </details>
 
-**Próximo:** [11.3 · Guiar o braço pela imagem](/visao/controle-visual/)
+**Próximo:** [11.3 · YOLO: da foto à caixa](/visao/yolo/)
