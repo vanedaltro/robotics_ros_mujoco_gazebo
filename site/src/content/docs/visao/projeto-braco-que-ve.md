@@ -1,5 +1,5 @@
 ---
-title: "11.6 · Projeto: o braço que vê, pega e guarda"
+title: "11.7 · Projeto: o braço que vê, pega e guarda"
 description: "Três peças jogadas na mesa, uma câmera no alto e um braço. Copo vai para um lado, caixa para o outro. Sem ninguém dizer onde estão."
 ---
 
@@ -7,7 +7,7 @@ Três peças jogadas na mesa, uma câmera no alto e um braço. Copo vai para um 
 
 Você já tem todas as partes. A câmera, a rede, o Jacobiano, a garra. Falta a parte que ninguém conta: fazer elas trabalharem juntas, e descobrir o que acontece quando uma delas mente para as outras.
 
-**Antes de começar:** os cinco capítulos desta parte, [cinemática inversa](/bracos/cinematica-inversa/) e o [MuJoCo](/robo-real/mujoco/).
+**Antes de começar:** os capítulos desta parte (o de Vision Transformer pode esperar), [cinemática inversa](/bracos/cinematica-inversa/) e o [MuJoCo](/robo-real/mujoco/).
 
 **Você vai entregar** um programa que limpa a mesa sozinho e uma tabela honesta de quando ele falha.
 

@@ -800,4 +800,4 @@ Porque um objeto pode ter dois nomes ao mesmo tempo, como "pessoa" e "mulher". E
 - [YOLOv4](https://arxiv.org/abs/2004.10934), [YOLOX](https://arxiv.org/abs/2107.08430), [YOLOv10](https://arxiv.org/abs/2405.14458) e [YOLOv12](https://arxiv.org/abs/2502.12524).
 - [Documentação do YOLO26](https://docs.ultralytics.com/models/yolo26/) e a [página do YOLO27](https://docs.ultralytics.com/models/yolo27/), que diz o que já saiu.
 
-**Próximo:** [11.4 · Guiar o braço pela imagem](/visao/controle-visual/)
+**Próximo:** [11.4 · Vision Transformer](/visao/vision-transformer/)

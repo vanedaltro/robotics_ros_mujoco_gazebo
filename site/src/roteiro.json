@@ -189,6 +189,7 @@
    "visao/camera",
    "visao/redes-convolucionais",
    "visao/yolo",
+   "visao/vision-transformer",
    "visao/controle-visual",
    "visao/garra",
    "visao/projeto-braco-que-ve"

@@ -1,5 +1,5 @@
 ---
-title: "11.5 · A garra: segurar sem derrubar"
+title: "11.6 · A garra: segurar sem derrubar"
 description: "O braço chegou no copo, a garra fechou e o copo subiu. Aí alguém começou a encher de água, e ele foi parar no chão. Era só apertar mais?"
 ---
 
@@ -300,4 +300,4 @@ O de deslizar, $2\mu N$, não muda: a área não entra. O de girar cresce 1,5 ve
 
 </details>
 
-**Próximo:** [11.6 · Projeto: o braço que vê, pega e guarda](/visao/projeto-braco-que-ve/)
+**Próximo:** [11.7 · Projeto: o braço que vê, pega e guarda](/visao/projeto-braco-que-ve/)
