@@ -1,5 +1,5 @@
 ---
-title: "7.5 · Girar e seguir um caminho"
+title: "7.6 · Girar e seguir um caminho"
 description: "Em pé, parado no lugar, andando para a frente e para trás. E só. Se aparecer uma cadeira, o R180 bate nela com uma postura excelente. Falta virar, e virar sem…"
 ---
 

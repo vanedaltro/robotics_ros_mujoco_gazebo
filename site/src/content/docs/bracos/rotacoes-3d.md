@@ -1,5 +1,5 @@
 ---
-title: "4.11 · Rotações em 3D"
+title: "4.4 · Rotações em 3D"
 description: "Dois drones apontam o nariz para o norte. Um está inclinado para a direita, o outro para a esquerda. Mesmo rumo, e um acelera para o leste enquanto o outro foge para…"
 ---
 
@@ -195,7 +195,7 @@ Leve a arfagem a 90° e tente separar rolagem de guinada:
 
 Isso se chama **singularidade de Euler**, ou *gimbal lock*. Vídeo: [Robótica em Manim](/midia/robotica-manim.mp4), em 14:48.
 
-O robô perdeu alguma liberdade? Não. Ele continua girando para onde quiser. Quem quebrou foi a descrição com três ângulos. A saída é usar a matriz inteira ou os [quatérnios](/bracos/quaternios/), que são o próximo assunto.
+O robô perdeu alguma liberdade? Não. Ele continua girando para onde quiser. Quem quebrou foi a descrição com três ângulos. A saída é usar a matriz inteira ou os [quatérnios](/bracos/quaternios/), que ficam para mais adiante.
 
 ## Girar e deslocar ao mesmo tempo
 
@@ -424,4 +424,4 @@ A ordem. Primeiro se tira o deslocamento, depois se desfaz o giro: $p_B=R^T(p_W-
 
 </details>
 
-**Próximo:** [4.12 · Quatérnios](/bracos/quaternios/)
+**Próximo:** [4.5 · Braço 3R e Denavit–Hartenberg](/bracos/denavit-hartenberg/)

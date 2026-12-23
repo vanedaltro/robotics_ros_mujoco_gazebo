@@ -348,4 +348,4 @@ A melhor de 20 foi escolhida em parte por sorte **naquelas** sementes, então a 
 
 </details>
 
-**Próximo:** [8.11 · R180 · LQR com PPO residual](/rl/ppo-residual/)
+**Próximo:** [8.11 · Da simulação ao robô: sorteio de domínio](/rl/sim-to-real/)

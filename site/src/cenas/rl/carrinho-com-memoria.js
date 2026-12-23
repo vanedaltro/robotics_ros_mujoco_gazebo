@@ -6,7 +6,7 @@ export const opcoes = { camera: [0.3, -6, 3.1], alvo: [0.2, 0, 0.2] };
 
 const H = 0.02, C = 3, GANHO = 3, LIMITE = 0.5;
 
-/** O carrinho do capítulo 8.14. Devolve o estado depois de um passo. */
+/** O carrinho do capítulo 8.15. Devolve o estado depois de um passo. */
 export function passo({ x, v, soma }, { k, d, memoria }) {
   soma = limitar(soma + x * H, -LIMITE, LIMITE);
   v += (-k * x - C * v - (memoria ? GANHO * soma : 0) + d) * H;

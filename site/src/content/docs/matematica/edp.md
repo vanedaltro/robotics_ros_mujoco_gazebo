@@ -1,5 +1,5 @@
 ---
-title: "1.15 · Equações diferenciais parciais"
+title: "X12 · Equações diferenciais parciais"
 description: "Você desliga o motor e a carcaça continua esquentando. Motor desligado! Para entender, uma temperatura só não basta: é preciso saber quanto, onde e quando."
 ---
 
@@ -32,7 +32,7 @@ Entre parênteses está "média dos vizinhos menos eu". Com vizinhos a 20 °C e 
 
 ## Calor: quem destoa é puxado para a média
 
-Corte a barra em fatias. No [capítulo anterior](/matematica/edo/), a bobina e a carcaça trocavam calor na proporção da diferença. Agora são muitas fatias, e cada uma troca com as duas vizinhas:
+Corte a barra em fatias. Em [Equações diferenciais ordinárias](/matematica/edo/), a bobina e a carcaça trocavam calor na proporção da diferença. Agora são muitas fatias, e cada uma troca com as duas vizinhas:
 
 $$
 \dot u_j=\frac{\alpha}{\Delta x^2}\left(u_{j-1}-u_j\right)+\frac{\alpha}{\Delta x^2}\left(u_{j+1}-u_j\right)=\alpha\,\frac{u_{j-1}-2u_j+u_{j+1}}{\Delta x^2}.
@@ -477,4 +477,4 @@ Porque 1 é o valor máximo e, pela regra da média, toda casa livre ligada ao d
 
 </details>
 
-**Próximo:** [2.1 · Massa, força e as leis de Newton](/fisica/leis-de-newton/)
+**Próximo:** [Z1 · Preparar o ambiente: Python, NumPy, SymPy e MuJoCo](/apendices/ambiente/)

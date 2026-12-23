@@ -1,5 +1,5 @@
 ---
-title: "7.1 · Conheça o R180"
+title: "7.2 · Conheça o R180"
 description: "Este robô tem duas rodas, duas pernas e nenhum lugar para se apoiar. Desligue os motores e ele vai ao chão em dois décimos de segundo. Como é que uma coisa dessas…"
 ---
 

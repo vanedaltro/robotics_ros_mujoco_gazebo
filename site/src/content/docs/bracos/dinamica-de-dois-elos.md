@@ -1,5 +1,5 @@
 ---
-title: "4.7 · Dinâmica do braço de dois elos"
+title: "4.8 · Dinâmica do braço de dois elos"
 description: "Ligue só o motor do cotovelo. O ombro, sem motor nenhum, sai andando para trás. Não é curto-circuito nem assombração: os dois elos conversam, e mexer em um mexe no…"
 ---
 
@@ -449,4 +449,4 @@ O elemento M₂₂ = 1 é positivo e o determinante, 2 − cos²b, é pelo menos
 
 Cadernos para baixar: [Robotica-38-45.zip](/midia/robotica-38-45.zip) traz o braço em espaço de estados, [Controle-46-60.zip](/midia/controle-46-60.zip) traz o oscilador, e [Derivacoes.ipynb](/midia/derivacoes.ipynb), a conferência simbólica.
 
-**Próximo:** [4.8 · Newton–Euler e validação](/bracos/newton-euler/)
+**Próximo:** [4.9 · Newton–Euler e validação](/bracos/newton-euler/)

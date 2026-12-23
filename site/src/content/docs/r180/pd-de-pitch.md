@@ -1,5 +1,5 @@
 ---
-title: "7.3 · Ficar em pé: PD de pitch"
+title: "7.4 · Ficar em pé: PD de pitch"
 description: "Já sabemos por que o R180 cai: a inclinação alimenta a própria inclinação. Temos as equações, e o robô continua indo ao chão em 0,2 s. Conhecer a doença não curou o…"
 ---
 

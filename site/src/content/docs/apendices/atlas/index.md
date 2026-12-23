@@ -239,7 +239,7 @@ Equações das cenas: [guia do filme 5](/apendices/atlas/atlas-5/), com a numera
 
 ### 6 · Jacobiano
 
-▶ [Assistir: Jacobiano](/midia/hd-02-jacobiano.mp4) · Capítulos: [4.1 · Dois elos, uma ponta: cinemática direta](/bracos/braco-de-dois-elos/), [4.3 · Jacobiano e singularidades](/bracos/jacobiano/) e [4.5 · Da força na ponta ao torque nas juntas](/bracos/forca-nas-juntas/)
+▶ [Assistir: Jacobiano](/midia/hd-02-jacobiano.mp4) · Capítulos: [4.1 · Dois elos, uma ponta: cinemática direta](/bracos/braco-de-dois-elos/), [4.3 · Jacobiano e singularidades](/bracos/jacobiano/) e [4.6 · Da força na ponta ao torque nas juntas](/bracos/forca-nas-juntas/)
 
 Equações das cenas: [guia do filme 6](/apendices/atlas/atlas-6/), com a numeração de uma edição anterior.
 
@@ -283,7 +283,7 @@ Equações das cenas: [guia do filme 6](/apendices/atlas/atlas-6/), com a numera
 
 ### 7 · Multicorpos
 
-▶ [Assistir: Multicorpos](/midia/hd-03-multicorpos.mp4) · Capítulos: [4.7 · Dinâmica do braço de dois elos](/bracos/dinamica-de-dois-elos/) e [4.8 · Newton–Euler e validação](/bracos/newton-euler/)
+▶ [Assistir: Multicorpos](/midia/hd-03-multicorpos.mp4) · Capítulos: [4.8 · Dinâmica do braço de dois elos](/bracos/dinamica-de-dois-elos/) e [4.9 · Newton–Euler e validação](/bracos/newton-euler/)
 
 Equações das cenas: [guia do filme 7](/apendices/atlas/atlas-7/), com a numeração de uma edição anterior.
 
@@ -327,7 +327,7 @@ Equações das cenas: [guia do filme 7](/apendices/atlas/atlas-7/), com a numera
 
 ### 8 · Contato
 
-▶ [Assistir: Contato](/midia/hd-04-contato.mp4) · Capítulos: [4.9 · Vínculos, reações e forças de contato](/bracos/vinculos/) e [4.10 · Impacto e restituição](/bracos/impacto/)
+▶ [Assistir: Contato](/midia/hd-04-contato.mp4) · Capítulos: [4.10 · Vínculos, reações e forças de contato](/bracos/vinculos/) e [4.11 · Impacto e restituição](/bracos/impacto/)
 
 Equações das cenas: [guia do filme 8](/apendices/atlas/atlas-8/), com a numeração de uma edição anterior.
 
@@ -371,7 +371,7 @@ Equações das cenas: [guia do filme 8](/apendices/atlas/atlas-8/), com a numera
 
 ### 9 · Rotações e motores
 
-▶ [Assistir: Rotações e motores](/midia/hd-05-corpos-rigidos.mp4) · Capítulos: [4.11 · Rotações em 3D](/bracos/rotacoes-3d/), [4.13 · Inércia e rotação de um corpo rígido](/bracos/corpo-rigido/) e [V1 · Empuxo dos rotores e mistura](/voo/empuxo-e-mistura/)
+▶ [Assistir: Rotações e motores](/midia/hd-05-corpos-rigidos.mp4) · Capítulos: [4.4 · Rotações em 3D](/bracos/rotacoes-3d/), [4.13 · Inércia e rotação de um corpo rígido](/bracos/corpo-rigido/) e [V1 · Empuxo dos rotores e mistura](/voo/empuxo-e-mistura/)
 
 Equações das cenas: [guia do filme 9](/apendices/atlas/atlas-9/), com a numeração de uma edição anterior.
 
@@ -421,7 +421,7 @@ Equações das cenas: [guia do filme 9](/apendices/atlas/atlas-9/), com a numera
 |---|---|---|
 | 00:00 | A Hessiana na origem de uma sela | [5.7 · Linearização, polos e realimentação de estado](/controle/espaco-de-estados/) |
 | 00:15 | As duas colunas do Jacobiano de posição | [4.3 · Jacobiano e singularidades](/bracos/jacobiano/) |
-| 00:30 | Força e deslocamento virtual | [4.5 · Da força na ponta ao torque nas juntas](/bracos/forca-nas-juntas/) |
+| 00:30 | Força e deslocamento virtual | [4.6 · Da força na ponta ao torque nas juntas](/bracos/forca-nas-juntas/) |
 | 00:45 | Odometria em piso liso | [3.3 · Odometria e o erro que se acumula](/robos-moveis/odometria/) |
 | 01:00 | Extensão das pernas em apoio duplo | [10.4 · Projeto · Duas pernas com rodas](/projetos/projeto-duas-pernas/) |
 | 01:15 | Voo com rajada lateral | [V6 · Projeto · Drone com MPC](/voo/drone-com-mpc/) |
@@ -454,8 +454,8 @@ Todas têm 8 s. Código, notebook e fontes em [Modelagem.zip](/midia/modelagem.z
 Cenas de 8 s. Laboratórios e fontes em [Robotica-38-45.zip](/midia/robotica-38-45.zip).
 
 - [2.11 · Como modelar um sistema físico](/fisica/como-modelar/) · [3D](/midia/t38.mp4): a marca dourada gira enquanto o centro da roda avança. [2D](/midia/p38.mp4): carrinho com força constante e resistência viscosa.
-- [4.7 · Dinâmica do braço de dois elos](/bracos/dinamica-de-dois-elos/) · [3D](/midia/t39.mp4): dois elos ligados por uma junta. [2D](/midia/p39.mp4): a inércia muda com a abertura do cotovelo.
-- [4.9 · Vínculos, reações e forças de contato](/bracos/vinculos/) · [3D](/midia/t40.mp4): haste de comprimento constante. [2D](/midia/p40.mp4): tração na passagem pelo ponto mais baixo.
+- [4.8 · Dinâmica do braço de dois elos](/bracos/dinamica-de-dois-elos/) · [3D](/midia/t39.mp4): dois elos ligados por uma junta. [2D](/midia/p39.mp4): a inércia muda com a abertura do cotovelo.
+- [4.10 · Vínculos, reações e forças de contato](/bracos/vinculos/) · [3D](/midia/t40.mp4): haste de comprimento constante. [2D](/midia/p40.mp4): tração na passagem pelo ponto mais baixo.
 - [P1 · Dinâmica centroidal e ZMP](/pernas-avancado/zmp/) · [3D](/midia/t41.mp4): centro de massa sobre quatro contatos. [2D](/midia/p41.mp4): o ZMP vai para a borda na aceleração.
 - [10.4 · Projeto · Duas pernas com rodas](/projetos/projeto-duas-pernas/) · [3D](/midia/t42.mp4): tronco sobre duas guias telescópicas. [2D](/midia/p42.mp4): a carga passa de uma roda à outra.
 - [X10 · Fluidos, aerodinâmica e rajadas](/aprofundamentos/fluidos/) · [3D](/midia/t43.mp4): partículas num tubo, cada uma na sua velocidade. [2D](/midia/p43-u04u9.mp4): o perfil parabólico e a média.
@@ -467,11 +467,11 @@ Cenas de 8 s. Laboratórios e fontes em [Robotica-38-45.zip](/midia/robotica-38-
 
 Código, resultados em CSV e fontes em [Controle-46-60.zip](/midia/controle-46-60.zip).
 
-- [4.7 · Dinâmica do braço de dois elos](/bracos/dinamica-de-dois-elos/) · [2D](/midia/p10.mp4): Euler explícito ganha energia; o simplético oscila perto do valor inicial.
+- [4.8 · Dinâmica do braço de dois elos](/bracos/dinamica-de-dois-elos/) · [2D](/midia/p10.mp4): Euler explícito ganha energia; o simplético oscila perto do valor inicial.
 - [5.2 · PID passo a passo e anti-windup](/controle/pid/) · [2D](/midia/p19.mp4): quanto do erro e do ruído passa pela malha. Verde é $|S|$, laranja é $|T|$.
 - [X10 · Fluidos, aerodinâmica e rajadas](/aprofundamentos/fluidos/) · [2D](/midia/p43.mp4): uma rajada com memória.
 - [X5 · Trajetórias linearizadas e sistemas híbridos](/aprofundamentos/sistemas-hibridos/) · [2D](/midia/p45-sjljo.mp4): duas partidas, o mesmo ápice de um metro.
-- [9.3 · Motores, transmissões e baterias](/robo-real/motores-e-baterias/) · [2D](/midia/p46.mp4): a corrente cai à medida que o motor acelera.
+- [9.2 · Motores, transmissões e baterias](/robo-real/motores-e-baterias/) · [2D](/midia/p46.mp4): a corrente cai à medida que o motor acelera.
 - [6.1 · Ruído e calibração](/estimacao/ruido-e-calibracao/) · [2D](/midia/p47.mp4): verde é a estimativa; laranja, a previsão para médias de $m$ amostras.
 - [5.5 · Amostragem, filtros e atraso](/controle/amostragem-e-atraso/) · [2D](/midia/p48.mp4): verde reduz a taxa direto; laranja filtra antes.
 - [6.7 · Identificação de parâmetros](/estimacao/identificacao/) · [2D](/midia/p49.mp4): verde estima o atrito viscoso; laranja, o seco.
@@ -484,7 +484,7 @@ Código, resultados em CSV e fontes em [Controle-46-60.zip](/midia/controle-46-6
 - [V5 · Trajetórias de mínimo snap](/voo/minimo-snap/) · [2D](/midia/p56.mp4) e [3D](/midia/t56.mp4): subida de um metro, simulada em laranja e pedida em verde.
 - [V14 · Aviões: controle lateral e navegação](/voo/navegacao-de-avioes/) · [2D](/midia/p57.mp4) e [3D](/midia/t57.mp4): o avião começa um metro a leste e volta à linha.
 - [V17 · VTOL: transição e voo longitudinal](/voo/vtol/) · [2D](/midia/p58.mp4) e [3D](/midia/t58.mp4): verde é a asa; laranja, a parcela vertical dos rotores.
-- [9.4 · Tempo real, SIL e HIL](/robo-real/tempo-real/) · [2D](/midia/p59.mp4): verde aplica o comando na hora; laranja espera três amostras.
+- [9.3 · Tempo real, SIL e HIL](/robo-real/tempo-real/) · [2D](/midia/p59.mp4): verde aplica o comando na hora; laranja espera três amostras.
 - [10.2 · Projeto · Veículo Ackermann](/projetos/projeto-ackermann/) · [2D](/midia/p60.mp4): verde usa a velocidade nominal; laranja tem ruído e velocidade menor.
 
 ## Missões e modelos
@@ -519,8 +519,8 @@ Modelos, testes e fontes em [Projetos-71-76.zip](/midia/projetos-71-76.zip).
 - [X9 · Tração, frenagem e direção integradas](/aprofundamentos/controle-integrado/) · [2D: velocidade e referência](/midia/p72.mp4) · [3D: veículo seguindo um arco](/midia/t72.mp4)
 - [V16 · Decolagem, aproximação e pouso](/voo/pouso/) · [2D: altura do Cessna, da partida à parada](/midia/p73.mp4) · [3D: a trajetória no JSBSim](/midia/t73.mp4)
 - [6.11 · Sensores imperfeitos e perda de posição](/estimacao/sensores-imperfeitos/) · [2D: erro com e sem rejeição da medida](/midia/p74.mp4) · [3D: posição estimada e verdadeira](/midia/t74.mp4)
-- [9.7 · Falhas de sensores e atuadores](/robo-real/falhas/) · [2D: altura com e sem redistribuição](/midia/p75.mp4) · [3D: forças após a falha de um rotor](/midia/t75.mp4)
-- [9.6 · Da simulação à bancada](/robo-real/identificar-e-validar/) · [2D: velocidade na bancada virtual e previsão](/midia/p76.mp4) · [3D: fases dos eixos](/midia/t76.mp4)
+- [9.6 · Falhas de sensores e atuadores](/robo-real/falhas/) · [2D: altura com e sem redistribuição](/midia/p75.mp4) · [3D: forças após a falha de um rotor](/midia/t75.mp4)
+- [9.5 · Da simulação à bancada](/robo-real/identificar-e-validar/) · [2D: velocidade na bancada virtual e previsão](/midia/p76.mp4) · [3D: fases dos eixos](/midia/t76.mp4)
 
 ## CFD, aprendizagem e navegação
 
@@ -530,8 +530,8 @@ Modelos, testes e fontes em [Projetos-77-82.zip](/midia/projetos-77-82.zip). Par
 - [X7 · Controle adaptativo](/aprofundamentos/controle-adaptativo/) · [2D: erro antes e depois da mudança de carga](/midia/p78.mp4) · [3D: respostas fixa, adaptativa e de referência](/midia/t78-yvuae.mp4)
 - [8.4 · Aprender sem modelo: Monte Carlo, TD e Q-learning](/rl/q-learning/) · [2D: a roda em dois níveis de atrito](/midia/p79.mp4) · [3D: rotação no MuJoCo e torque da política](/midia/t79.mp4)
 - [6.10 · SLAM visual-inercial em 3D](/estimacao/slam-3d/) · [2D: erro inercial e após o ajuste visual](/midia/p80.mp4) · [3D: marcos e trajetórias](/midia/t80.mp4)
-- [9.5 · Controle em microcontrolador: PWM, prazos e watchdog](/robo-real/microcontrolador/) · [2D: pulsos e atraso do ciclo](/midia/p81.mp4) · [3D: fase do encoder e PWM](/midia/t81.mp4)
-- [9.6 · Da simulação à bancada](/robo-real/identificar-e-validar/) · [2D: erros antes e depois da calibração](/midia/p82.mp4) · [3D: quadrado com duas geometrias](/midia/t82.mp4)
+- [9.4 · Controle em microcontrolador: PWM, prazos e watchdog](/robo-real/microcontrolador/) · [2D: pulsos e atraso do ciclo](/midia/p81.mp4) · [3D: fase do encoder e PWM](/midia/t81.mp4)
+- [9.5 · Da simulação à bancada](/robo-real/identificar-e-validar/) · [2D: erros antes e depois da calibração](/midia/p82.mp4) · [3D: quadrado com duas geometrias](/midia/t82.mp4)
 
 As seis cenas mais recentes, sobre CFD, PPO, fechamento de ciclo, degraus, prazos e frenagem, estão na tabela de vídeos do [Z3 · Caderno de verificação](/apendices/verificacao/).
 

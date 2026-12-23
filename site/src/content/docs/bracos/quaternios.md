@@ -113,7 +113,7 @@ q: [0.     0.     0.7071 0.7071]
 frente girada: [0. 1. 0.]
 ```
 
-Os próximos blocos continuam no mesmo arquivo. Vamos repetir a experiência da caneta do capítulo anterior, girando em y e depois em x, e comparar com a biblioteca:
+Os próximos blocos continuam no mesmo arquivo. Vamos repetir a experiência da caneta de [Rotações em 3D](/bracos/rotacoes-3d/), girando em y e depois em x, e comparar com a biblioteca:
 
 ```python
 from scipy.spatial.transform import Rotation
@@ -256,7 +256,7 @@ print(para_matriz(q))
  [ 0.  0.  1.]]
 ```
 
-É a mesma matriz de 90° que montamos com colunas no capítulo anterior. A função normaliza antes de converter. Se a norma for zero, não há rotação nenhuma ali: recuse o dado.
+É a mesma matriz de 90° que montamos com colunas em Rotações em 3D. A função normaliza antes de converter. Se a norma for zero, não há rotação nenhuma ali: recuse o dado.
 
 ## Integrando o giroscópio
 

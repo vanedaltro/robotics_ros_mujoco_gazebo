@@ -1,5 +1,5 @@
 ---
-title: "8.14 · R180 · Memória, currículo e professor"
+title: "8.15 · R180 · Memória, currículo e professor"
 description: "A rede única do R180 equilibra, anda, gira e agacha. E estaciona a 5 cm de onde eu mandei. O PID, velho de guerra, chega a 1,4 cm. Passei a rede por três remédios…"
 ---
 
@@ -308,4 +308,4 @@ Seria. Entre 12 versões, a que tirou a maior nota também teve sorte com aquele
 
 </details>
 
-**Próximo:** [Da simulação ao robô: sorteio de domínio](/rl/sim-to-real/)
+**Próximo:** [8.16 · R180 · O acelerômetro e o professor](/rl/acelerometro-e-professor/)

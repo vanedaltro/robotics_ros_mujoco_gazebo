@@ -57,12 +57,12 @@ Deu negativo? Pergunte se pode. Uma força normal negativa num piso que não gru
 | 63 | [3.8 · Planejamento de caminho e busca em grafos](/robos-moveis/planejamento/) | Trajetória quíntica de 1,2 m com velocidade máxima de 0,6 m/s. Duração mínima em s? | 3,75 |
 | 20 | [4.1 · Dois elos, uma ponta: cinemática direta](/bracos/braco-de-dois-elos/) | Dois elos de 1 m, ângulos relativos $\pi/2$ e $-\pi/2$. Coordenada x da ponta? | 1 |
 | 09 | [4.3 · Jacobiano e singularidades](/bracos/jacobiano/) | Braço de dois elos de 1 m, esticado. Determinante do Jacobiano? | 0 |
-| 10 | [4.7 · Dinâmica do braço de dois elos](/bracos/dinamica-de-dois-elos/) | Atrito viscoso $b=2$, inércia 4, momento 6. Derivada da energia em W? | −4,5 |
-| 39 | [4.7 · Dinâmica do braço de dois elos](/bracos/dinamica-de-dois-elos/) | Matriz de inércia com linhas (3, 1) e (1, 1). Determinante? | 2 |
-| 18 | [4.9 · Vínculos, reações e forças de contato](/bracos/vinculos/) | Inércia com linhas (2, 1) e (1, 2), força (1, 0). Segunda aceleração, sem guia? | −0,333333 |
-| 40 | [4.9 · Vínculos, reações e forças de contato](/bracos/vinculos/) | 1 kg no ponto mais baixo, a 4 m/s, raio 1 m. Tração em N? | 25,81 |
-| 21 | [4.10 · Impacto e restituição](/bracos/impacto/) | Energia normal de 9 J, restituição 0,6. Energia perdida em J? | 5,76 |
-| 13 | [4.11 · Rotações em 3D](/bracos/rotacoes-3d/) | Gire (1, 0, 0) por 90° em torno de z. Componente y? | 1 |
+| 10 | [4.8 · Dinâmica do braço de dois elos](/bracos/dinamica-de-dois-elos/) | Atrito viscoso $b=2$, inércia 4, momento 6. Derivada da energia em W? | −4,5 |
+| 39 | [4.8 · Dinâmica do braço de dois elos](/bracos/dinamica-de-dois-elos/) | Matriz de inércia com linhas (3, 1) e (1, 1). Determinante? | 2 |
+| 18 | [4.10 · Vínculos, reações e forças de contato](/bracos/vinculos/) | Inércia com linhas (2, 1) e (1, 2), força (1, 0). Segunda aceleração, sem guia? | −0,333333 |
+| 40 | [4.10 · Vínculos, reações e forças de contato](/bracos/vinculos/) | 1 kg no ponto mais baixo, a 4 m/s, raio 1 m. Tração em N? | 25,81 |
+| 21 | [4.11 · Impacto e restituição](/bracos/impacto/) | Energia normal de 9 J, restituição 0,6. Energia perdida em J? | 5,76 |
+| 13 | [4.4 · Rotações em 3D](/bracos/rotacoes-3d/) | Gire (1, 0, 0) por 90° em torno de z. Componente y? | 1 |
 
 ## Controle
 
@@ -96,14 +96,14 @@ Deu negativo? Pergunte se pode. Uma força normal negativa num piso que não gru
 |---|---|---|---:|
 | 79 | [8.4 · Aprender sem modelo: Monte Carlo, TD e Q-learning](/rl/q-learning/) | $Q=-2$, alvo −1,45, taxa 0,12. Novo valor? | −1,934 |
 | 84 | [8.8 · PPO por dentro](/rl/ppo/) | Razão 1,4, vantagem −1, corte de 0,2. Objetivo? | −1,4 |
-| 46 | [9.3 · Motores, transmissões e baterias](/robo-real/motores-e-baterias/) | Motor bloqueado, 12,6 V e 0,92 Ω. Corrente em A? | 13,695652 |
-| 59 | [9.4 · Tempo real, SIL e HIL](/robo-real/tempo-real/) | Atraso de três passos de 20 ms. Ganho crítico em s⁻¹? | 22,252093 |
-| 81 | [9.5 · Controle em microcontrolador: PWM, prazos e watchdog](/robo-real/microcontrolador/) | 60 pulsos por janela. Metade da janela, mesma velocidade. Pulsos esperados? | 30 |
-| 87 | [9.5 · Controle em microcontrolador: PWM, prazos e watchdog](/robo-real/microcontrolador/) | Quantos dos cinco ciclos do exemplo passam de 1 ms? | 1 |
-| 76 | [9.6 · Da simulação à bancada](/robo-real/identificar-e-validar/) | Polo discreto 0,95, passo de 10 ms. Constante de tempo em s? | 0,194957 |
-| 82 | [9.6 · Da simulação à bancada](/robo-real/identificar-e-validar/) | Centros (30, 0) e (0, 16) mm. Erro sistemático em mm? | 30 |
-| 75 | [9.7 · Falhas de sensores e atuadores](/robo-real/falhas/) | Perda de 2,4525 N a 0,32 m, inércia 0,14 kg·m². Aceleração em rad/s²? | 5,605714 |
-| 88 | [9.8 · A simulação funcionou. E agora?](/robo-real/robo-real/) | Ajuste o atraso, em s, só com os dois pontos de ajuste. | 0,1224 |
+| 46 | [9.2 · Motores, transmissões e baterias](/robo-real/motores-e-baterias/) | Motor bloqueado, 12,6 V e 0,92 Ω. Corrente em A? | 13,695652 |
+| 59 | [9.3 · Tempo real, SIL e HIL](/robo-real/tempo-real/) | Atraso de três passos de 20 ms. Ganho crítico em s⁻¹? | 22,252093 |
+| 81 | [9.4 · Controle em microcontrolador: PWM, prazos e watchdog](/robo-real/microcontrolador/) | 60 pulsos por janela. Metade da janela, mesma velocidade. Pulsos esperados? | 30 |
+| 87 | [9.4 · Controle em microcontrolador: PWM, prazos e watchdog](/robo-real/microcontrolador/) | Quantos dos cinco ciclos do exemplo passam de 1 ms? | 1 |
+| 76 | [9.5 · Da simulação à bancada](/robo-real/identificar-e-validar/) | Polo discreto 0,95, passo de 10 ms. Constante de tempo em s? | 0,194957 |
+| 82 | [9.5 · Da simulação à bancada](/robo-real/identificar-e-validar/) | Centros (30, 0) e (0, 16) mm. Erro sistemático em mm? | 30 |
+| 75 | [9.6 · Falhas de sensores e atuadores](/robo-real/falhas/) | Perda de 2,4525 N a 0,32 m, inércia 0,14 kg·m². Aceleração em rad/s²? | 5,605714 |
+| 88 | [9.7 · A simulação funcionou. E agora?](/robo-real/robo-real/) | Ajuste o atraso, em s, só com os dois pontos de ajuste. | 0,1224 |
 
 ## Projetos e pernas
 
@@ -172,8 +172,8 @@ O `LEIA-ME.md` do pacote traz os comandos. Ele cita Python 3.11 e diz que a rend
 | `Cap84` | [O corte do PPO · 14 s](/midia/cap84.mp4) | [8.8 · PPO por dentro](/rl/ppo/) |
 | `Cap85` | [Fechamento de ciclo · 16 s](/midia/cap85.mp4) | [6.10 · SLAM visual-inercial em 3D](/estimacao/slam-3d/) |
 | `Cap86` | [Margem de apoio no degrau · 15 s](/midia/cap86.mp4) | [P5 · Terreno desconhecido e escadas](/pernas-avancado/terreno-desconhecido/) |
-| `Cap87` | [Violação do prazo de controle · 11 s](/midia/cap87.mp4) | [9.5 · Controle em microcontrolador: PWM, prazos e watchdog](/robo-real/microcontrolador/) |
-| `Cap88` | [Distância de parada e atraso · 14 s](/midia/cap88.mp4) | [9.8 · A simulação funcionou. E agora?](/robo-real/robo-real/) |
+| `Cap87` | [Violação do prazo de controle · 11 s](/midia/cap87.mp4) | [9.4 · Controle em microcontrolador: PWM, prazos e watchdog](/robo-real/microcontrolador/) |
+| `Cap88` | [Distância de parada e atraso · 14 s](/midia/cap88.mp4) | [9.7 · A simulação funcionou. E agora?](/robo-real/robo-real/) |
 
 ## O que estes testes não dizem
 

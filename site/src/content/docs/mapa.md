@@ -12,7 +12,7 @@ O menu ao lado mostra todos os capítulos. Esta página mostra o que ele não co
 | [Parte 1 · Matemática](/matematica/) | Nada. É aqui que começa |
 | [1.6 · Limites](/matematica/limites/) | Funções e ângulos, de 1.2 e 1.3. Vem antes das derivadas |
 | [1.14 · Equações diferenciais ordinárias](/matematica/edo/) | Exponencial, integrais e autovalores, de 1.9, 1.10 e 1.12 |
-| [1.15 · Equações diferenciais parciais](/matematica/edp/) | 1.14 e as derivadas parciais de 1.11 |
+| [X12 · Equações diferenciais parciais](/matematica/edp/) | 1.14 e as derivadas parciais de 1.11. É opcional |
 | [Parte 2 · Física](/fisica/) | Vetores, derivadas e integrais, da Parte 1 |
 | [Parte 3 · Robôs móveis](/robos-moveis/) | Trigonometria, matrizes e forças |
 | [Parte 4 · Braços e dinâmica](/bracos/) | Parte 2 e o Jacobiano de 1.11 |
@@ -37,7 +37,7 @@ Algumas figuras, filmes e pacotes foram feitos em uma edição anterior e ainda 
 | --- | --- | --- |
 | 00:00 | A Hessiana na origem de uma sela | [5.7 · Linearização, polos e realimentação de estado](/controle/espaco-de-estados/) |
 | 00:15 | As duas colunas do Jacobiano de posição | [4.3 · Jacobiano e singularidades](/bracos/jacobiano/) |
-| 00:30 | Força e deslocamento virtual | [4.5 · Da força na ponta ao torque nas juntas](/bracos/forca-nas-juntas/) |
+| 00:30 | Força e deslocamento virtual | [4.6 · Da força na ponta ao torque nas juntas](/bracos/forca-nas-juntas/) |
 | 00:45 | Odometria em piso liso | [3.3 · Odometria e o erro que se acumula](/robos-moveis/odometria/) |
 | 01:00 | Extensão das pernas em apoio duplo | [10.4 · Projeto · Duas pernas com rodas](/projetos/projeto-duas-pernas/) |
 | 01:15 | Voo com rajada lateral | [V6 · Projeto · Drone com MPC](/voo/drone-com-mpc/) |

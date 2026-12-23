@@ -1,5 +1,5 @@
 ---
-title: "9.5 · Controle em microcontrolador: PWM, prazos e watchdog"
+title: "9.4 · Controle em microcontrolador: PWM, prazos e watchdog"
 description: "A roda gira a 60 pulsos por ciclo, tudo certo. De repente o sensor diz 121. A roda dobrou de velocidade em 10 ms? Não. Foi o processador que chegou atrasado e contou…"
 ---
 
@@ -422,4 +422,4 @@ Ele compara resultados de contas. O tempo real depende de interrupções, memór
 
 Mais ensaios em [Caderno de verificação](/apendices/verificacao/).
 
-**Próximo:** [9.6 · Da simulação à bancada](/robo-real/identificar-e-validar/)
+**Próximo:** [9.5 · Da simulação à bancada](/robo-real/identificar-e-validar/)

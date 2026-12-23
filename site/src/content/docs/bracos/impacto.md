@@ -1,5 +1,5 @@
 ---
-title: "4.10 · Impacto e restituição"
+title: "4.11 · Impacto e restituição"
 description: "Solte uma bola de 1 m. Ela volta até 36 cm, depois 13, depois 5. No ar, a velocidade muda aos poucos. No chão, muda de repente: era para baixo, virou para cima. O que…"
 ---
 
@@ -277,4 +277,4 @@ A primeira queda dura 0,4515 s. Cada voo seguinte dura 2 × 0,4515 × eⁿ. A so
 
 **Material para baixar:** [Derivacoes.ipynb](/midia/derivacoes.ipynb), com a verificação do impacto generalizado e do disco com atrito.
 
-**Próximo:** [4.11 · Rotações em 3D](/bracos/rotacoes-3d/)
+**Próximo:** [4.12 · Quatérnios](/bracos/quaternios/)

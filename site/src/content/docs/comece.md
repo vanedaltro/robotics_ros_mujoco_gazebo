@@ -52,9 +52,21 @@ Depois disso, siga o que der vontade: [pernas e corpo inteiro](/pernas-avancado/
 * **Sei cálculo, mas a física enferrujou.** [2.1 · Massa, força e as leis de Newton](/fisica/leis-de-newton/).
 * **Quero controle.** [5.1 · O que é uma malha de controle](/controle/malha-de-controle/). Se travar nas equações diferenciais, volte à Parte 2.
 * **Vim pelo Reinforcement Learning.** [8.1 · Do controle ao aprendizado](/rl/do-controle-ao-aprendizado/). Antes, dê uma olhada em probabilidade, na Parte 1.
-* **Só quero ver o robô.** [7.1 · Conheça o R180](/r180/conheca-o-r180/). Pode espiar, a gente não conta para ninguém.
+* **Só quero ver o robô.** [7.2 · Conheça o R180](/r180/conheca-o-r180/). Pode espiar, a gente não conta para ninguém.
 
 Antes do primeiro código, passe em [Z1 · Preparar o ambiente](/apendices/ambiente/).
+
+## Quero ver robô andando logo
+
+A Parte 1 é comprida. Ninguém precisa dela inteira para ligar o primeiro robô. Pegue um destes atalhos e volte para buscar o resto quando fizer falta:
+
+| Quero… | Siga por aqui |
+| --- | --- |
+| **Um robô andando**, em 7 capítulos | [1.2 · Funções](/matematica/funcoes-e-graficos/) → [1.3 · Ângulos](/matematica/triangulos-e-angulos/) → [1.4 · Vetores](/matematica/vetores/) → [1.5 · Matrizes](/matematica/matrizes/) → [3.1 · Referenciais](/robos-moveis/referenciais-no-plano/) → [3.2 · Base diferencial](/robos-moveis/base-diferencial/) → [3.3 · Odometria](/robos-moveis/odometria/) |
+| **Um robô que obedece**, mais 11 | [1.7 · Derivadas](/matematica/derivadas/) → [1.8 · Regras de derivação](/matematica/regras-de-derivacao/) → [1.9 · Exponencial](/matematica/exponencial-e-taylor/) → [1.10 · Integrais](/matematica/integrais/) → [2.1 · Newton](/fisica/leis-de-newton/) → [2.2 · Atrito e mola](/fisica/rampa-atrito-e-mola/) → [2.7 · Movimento](/fisica/equacoes-diferenciais/) → [2.8 · Simulação](/fisica/simulacao-numerica/) → [5.1 · Malha](/controle/malha-de-controle/) → [5.2 · PID](/controle/pid/) → [5.4 · Seguir uma curva](/controle/seguir-uma-curva/) |
+| **Um robô que aprende**, mais 11 | [1.11 · Várias variáveis](/matematica/varias-variaveis/) → [1.12 · Autovalores](/matematica/autovalores-e-svd/) → [1.13 · Probabilidade](/matematica/probabilidade/) → [2.9 · Estado](/fisica/estado/) → [5.7 · Polos](/controle/espaco-de-estados/) → [5.8 · LQR](/controle/lqr/) → [8.1 · Do controle ao aprendizado](/rl/do-controle-ao-aprendizado/) → [8.2 · MDP](/rl/mdp-e-retorno/) → [8.3 · Bellman](/rl/bellman/) → [8.4 · Q-learning](/rl/q-learning/) → [8.5 · Redes neurais](/rl/redes-neurais/) |
+
+Se a álgebra enferrujou, passe antes em [1.1 · Números, unidades e álgebra](/matematica/numeros-e-algebra/). O atalho pula demonstrações, e às vezes você vai topar com um símbolo desconhecido. O "Antes de começar" de cada capítulo diz de onde ele veio. Para o R180 inteiro, aí sim, faça o caminho completo.
 
 ## Como estudar sem se enganar
 

@@ -1,5 +1,5 @@
 ---
-title: "8.13 · R180 · Uma rede para rodas e pernas"
+title: "8.14 · R180 · Uma rede para rodas e pernas"
 description: "Até aqui o R180 atravessou lombadas com as pernas duras, como quem desce escada de bota de esqui. E o controle virou uma colcha: um LQR para o equilíbrio, um PD para…"
 ---
 

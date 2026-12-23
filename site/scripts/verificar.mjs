@@ -12,6 +12,12 @@ const ids = new Map([...html].map(([p, t]) => [p, new Set([...t.matchAll(/\sid="
 const usadas = new Set();
 
 for (const { paginas: capitulos } of roteiro) for (const c of capitulos) if (!html.has(`${c}/index.html`)) defeitos.push(`roteiro: falta ${c}`);
+// Pré-requisito ("Antes de começar", "Antes daqui") nunca aponta para um capítulo posterior do caminho principal.
+const ordem = roteiro.filter(({ nome }) => nome.startsWith('Parte')).flatMap(({ paginas: capitulos }) => capitulos);
+for (const [i, c] of ordem.entries()) {
+  const [antes = ''] = readFileSync(`src/content/docs/${c}.md`, 'utf8').match(/\*\*Antes d[^\n]*/) ?? [];
+  for (const [, pre] of antes.matchAll(/\]\(\/([^)#]+)\//g)) if (ordem.indexOf(pre) > i) defeitos.push(`${c}: pede ${pre}, que só vem depois`);
+}
 
 /** Caminho em dist/ do endereço, ou undefined quando não existe. */
 function arquivoDe(caminho) {

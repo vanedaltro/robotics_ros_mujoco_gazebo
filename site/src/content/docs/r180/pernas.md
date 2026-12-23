@@ -1,5 +1,5 @@
 ---
-title: "7.9 · Pernas articuladas e quatro barras"
+title: "7.10 · Pernas articuladas e quatro barras"
 description: "Todo controle até aqui supôs uma perna dura como um cabo de vassoura. Só que o R180 tem um servo em cada perna, e ele abaixa e levanta. Quando soltei as pernas no…"
 ---
 

@@ -291,4 +291,4 @@ São 50 voltas e 100 passagens por segundo. $0{,}01/40=0{,}25$ ms. Repita com 0,
 
 </details>
 
-**Próximo:** [Z1 · Preparar o ambiente: Python, NumPy, SymPy e MuJoCo](/apendices/ambiente/)
+**Próximo:** [X12 · Equações diferenciais parciais](/matematica/edp/)

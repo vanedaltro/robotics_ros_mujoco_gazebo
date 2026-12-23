@@ -1,5 +1,5 @@
 ---
-title: "7.8 · MPC linear e não linear no R180"
+title: "7.9 · MPC linear e não linear no R180"
 description: "Solte o R180 a 18° do equilíbrio. O cálculo sem limite pede 61 mN·m, o motor entrega 25, e alguém precisa decidir o que fazer com a diferença. O LQR corta e finge que…"
 ---
 

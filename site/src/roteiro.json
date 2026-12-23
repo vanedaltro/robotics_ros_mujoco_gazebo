@@ -16,8 +16,7 @@
    "matematica/varias-variaveis",
    "matematica/autovalores-e-svd",
    "matematica/probabilidade",
-   "matematica/edo",
-   "matematica/edp"
+   "matematica/edo"
   ],
   "pergunta": "Que contas descrevem um robô se mexendo?"
  },
@@ -61,6 +60,7 @@
    "bracos/braco-de-dois-elos",
    "bracos/cinematica-inversa",
    "bracos/jacobiano",
+   "bracos/rotacoes-3d",
    "bracos/denavit-hartenberg",
    "bracos/forca-nas-juntas",
    "bracos/lagrange",
@@ -68,7 +68,6 @@
    "bracos/newton-euler",
    "bracos/vinculos",
    "bracos/impacto",
-   "bracos/rotacoes-3d",
    "bracos/quaternios",
    "bracos/corpo-rigido",
    "bracos/trajetorias",
@@ -118,6 +117,7 @@
   "pasta": "r180",
   "nome": "Parte 7 · R180: equilíbrio sobre duas rodas com pernas",
   "paginas": [
+   "robo-real/mujoco",
    "r180/conheca-o-r180",
    "r180/modelo",
    "r180/pd-de-pitch",
@@ -145,11 +145,11 @@
    "rl/ppo",
    "rl/sac",
    "rl/recompensa-e-ambiente",
+   "rl/sim-to-real",
    "rl/ppo-residual",
    "rl/terrenos",
    "rl/rede-unica",
    "rl/memoria-e-curriculo",
-   "rl/sim-to-real",
    "rl/acelerometro-e-professor"
   ],
   "pergunta": "E se o robô aprender sozinho?"
@@ -158,7 +158,6 @@
   "pasta": "robo-real",
   "nome": "Parte 9 · Do modelo ao robô real",
   "paginas": [
-   "robo-real/mujoco",
    "robo-real/ros2-e-gazebo",
    "robo-real/motores-e-baterias",
    "robo-real/tempo-real",
@@ -233,7 +232,8 @@
    "aprofundamentos/terramecanica",
    "aprofundamentos/controle-integrado",
    "aprofundamentos/fluidos",
-   "aprofundamentos/cfd"
+   "aprofundamentos/cfd",
+   "matematica/edp"
   ],
   "pergunta": "Quero ir mais fundo. Por onde?"
  },

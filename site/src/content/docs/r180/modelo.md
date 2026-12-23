@@ -1,5 +1,5 @@
 ---
-title: "7.2 · O modelo: por que ele cai"
+title: "7.3 · O modelo: por que ele cai"
 description: "Solte o R180 sem controle e ele cai em dois décimos de segundo. Não dá tempo nem de falar \"opa\". Mas por que ele cai, se no desenho está perfeitamente em pé?"
 ---
 
