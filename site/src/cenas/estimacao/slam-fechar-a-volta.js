@@ -4,7 +4,7 @@ export const descricao = 'Um robô dá uma volta em elipse. A odometria termina 
 export const dica = 'Laranja é a odometria, branco é a verdade e turquesa é o ajuste. Troque a mola do ciclo pela falsa e a perda por quadrado puro, e veja uma mentira só entortar o mapa.';
 export const opcoes = { camera: [0, -6.4, 7.4], alvo: [0, 0.05, 0] };
 
-// Ruídos do capítulo 6.9 (semente 3 do NumPy), em décimos de milímetro: assim a cena repete os números do texto.
+// Ruídos do capítulo 6.10 (semente 3 do NumPy), em décimos de milímetro: assim a cena repete os números do texto.
 const RUIDO_ODO = [408, -511, 84, -114, -91, -43, -404, -46, -173, 665, 45, -71, -56, -134, -211, -78, 96, -48, 192, -40, 5, 309, 109, -101, -37, 108, 387, -54, -49, 200, -177, -58, 177, 116, 18, 134, -566, 204, -192, -334, 55, 140, -89, -215, 5, -11, 281, 149, 39, 222, -41, -185, 117, 117, -43, -157, 46, -499, 138, 98, -328, 12, -193, 151, -407, -183, 142, 231, -432, -100, 66, -122, 318, -238, 71, -210, 281, -4, -74, -344, 336, 151, 151, 228, 70, -128, -160, -160, 274, -292, -119, -64, 45, 115, -250, -346, -1, 243, 151, 43, -63, 59, -49, 163, -159, 27, -22, 109, 45, 510, 300, 299, -408, -68, -122, 107, -456, 235, 213, -260];
 const RUIDO_DIST = [-391, -320, 17, 256, 819, -79, 307, 62, 704, 297, 547, -431, -77, -326, 602, 263, -122, -181, 194, -281, -372, 193, 985, -98, -222, -468, -534, 210, 340, 4, 133, 46, 55, -610, -183, 45, -313, -191, -328, -133, 341, -163, -62, 325, 258, 678, -836, 343, -193, 54, 335, 433, 416, 62, 644, -113, -56, 320, -221, 864, 408, 870, -11];
 

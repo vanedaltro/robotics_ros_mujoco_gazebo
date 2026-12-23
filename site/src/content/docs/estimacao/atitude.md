@@ -220,4 +220,4 @@ A covariância entre ângulo e viés fica em zero, então o ganho do viés é ze
 
 </details>
 
-**Próximo:** [6.9 · Localização e SLAM](/estimacao/slam/)
+**Próximo:** [6.9 · Filtro de partículas](/estimacao/particulas/)

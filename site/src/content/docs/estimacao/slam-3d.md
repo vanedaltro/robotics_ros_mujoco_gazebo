@@ -1,5 +1,5 @@
 ---
-title: "6.10 · SLAM visual-inercial em 3D"
+title: "6.11 · SLAM visual-inercial em 3D"
 description: "Você dá uma volta no galpão e retorna à mesma porta. O mapa do robô mostra duas portas, a 20 cm uma da outra. Cada trecho foi medido direitinho; os errinhos é que se…"
 ---
 
@@ -277,4 +277,4 @@ A primeira pose é a âncora. Sobram $40\times5+16\times2+3=235$. Os 147 pares d
 
 Mais ensaios em [Caderno de verificação](/apendices/verificacao/).
 
-**Próximo:** [6.11 · Sensores imperfeitos e perda de posição](/estimacao/sensores-imperfeitos/)
+**Próximo:** [6.12 · Sensores imperfeitos e perda de posição](/estimacao/sensores-imperfeitos/)
