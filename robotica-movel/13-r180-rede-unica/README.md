@@ -13,8 +13,31 @@ No episódio 11 a rede corrigia o LQR. Aqui ela fica sozinha: recebe os sensores
 | [22 · Acelerômetro e professor que conhece o robô](22-imu-e-professor.ipynb) | Dá para vencer os clássicos com uma rede só? |
 | [23 · Rampa e lombada](23-rampa-e-lombada.ipynb) | Dá para cair menos nos terrenos sem perder precisão? |
 | [24 · Degrau e meia rampa](24-degrau-e-meia-rampa.ipynb) | Por que o PPO falhava, e o robô aguenta um degrau e uma roda só na rampa? |
+| [25 · Empurrão lateral](25-empurrao-lateral.ipynb) | Dá para corrigir uma fraqueza sem a rede esquecer o resto? |
 
-## Onde chegamos: caderno 24
+## Onde chegamos: caderno 25
+
+O caderno 24 deixou uma fraqueza: o empurrão lateral forte. Aqui o professor corrige só o torque das rodas logo depois do empurrão, e no resto a rede imita a si mesma. São robôs novos, 600 no empurrão e 300 nas outras cenas, com o terreno no tamanho máximo.
+
+| Quedas (erro de posição) | LQR com giro e soma | MPC com soma | Rede antes | **Rede depois da aula** |
+|---|---:|---:|---:|---:|
+| Empurrão lateral 2,5 N, em 600 | **32** (32 mm) | 40 (22 mm) | 88 (25 mm) | 49 (24 mm) |
+| Rampa 15° | 25 (31 mm) | 71 (23 mm) | 18 (32 mm) | 26 (31 mm) |
+| Lombada 12 mm | 105 (33 mm) | 151 (31 mm) | 60 (26 mm) | **69** (23 mm) |
+| Degrau 50 mm | 13 (48 mm) | 20 (47 mm) | 1 (42 mm) | **3** (40 mm) |
+| Meia rampa 50 mm | 17 (35 mm) | 36 (26 mm) | 1 (28 mm) | **0** (28 mm) |
+| Plano | 0 (31 mm) | 2 (20 mm) | 0 (20 mm) | 0 (20 mm) |
+| Robô 50% além da faixa | 52 (44 mm) | 143 (28 mm) | 31 (34 mm) | **38** (34 mm) |
+
+Em negrito, quem cai claramente menos entre o LQR e a rede depois da aula.
+
+**A rede ganha do LQR em quedas em quatro cenas, empata em duas e ainda perde no empurrão lateral.** As três sementes da aula deram resultado parecido.
+
+Em cima, um empurrão que derrubava a rede e não derruba mais. Embaixo, um em que ela ainda cai e o LQR passa:
+
+![Rede antes e depois da aula, e LQR, no empurrão lateral](assets/lateral.gif)
+
+## Cenas novas: caderno 24
 
 São duas cenas novas: cair de um degrau de 50 mm e andar com uma roda na rampa e a outra no chão. Cada linha tem 300 robôs novos, com o terreno **sempre no tamanho máximo**. Por isso há mais quedas que nas tabelas abaixo. Entre parênteses, o erro de posição.
 
@@ -108,7 +131,9 @@ python -m sim.imu_train 0 reforco         # caderno 23, repete as cenas perdidas
 python -m sim.imu_polish 0                # caderno 23, tentativa com PPO
 python -m sim.imu_train 0 cenas           # caderno 24, aula com o degrau e a meia rampa
 python -m sim.imu_safe 0                  # caderno 24, PPO com a queda mais cara
-python -m sim.imu_exam                    # caderno 24, prova final
+python -m sim.imu_exam 24                 # caderno 24, prova final
+python -m sim.imu_lateral 0               # caderno 25, aula do empurrão lateral
+python -m sim.imu_exam 25                 # caderno 25, prova final
 ```
 
 ## Teoria, se faltar base

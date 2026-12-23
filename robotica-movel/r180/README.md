@@ -84,7 +84,7 @@ O desenho resume a trilha. Cada episódio liga só as partes que estuda.
 | [10](../10-r180-lqr-e-mpc/) | LQR, LQG e MPC | 10 a 14 |
 | [11](../11-r180-ppo/) | PPO somado ao LQR e terrenos | 15 e 16 |
 | [12](../12-r180-pernas/) | pernas articuladas e servos | 17 |
-| [13](../13-r180-rede-unica/) | uma rede para o robô inteiro | 18 a 24 |
+| [13](../13-r180-rede-unica/) | uma rede para o robô inteiro | 18 a 25 |
 
 ## Instalar
 

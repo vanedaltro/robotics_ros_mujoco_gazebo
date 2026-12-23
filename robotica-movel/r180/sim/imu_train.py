@@ -7,6 +7,7 @@ python -m sim.imu_train 0 cenas      # caderno 24: continua do reforço, com a q
 
 import sys
 import time
+from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
@@ -99,30 +100,40 @@ def trials_for(turn, first, lost):
     return fresh + [(seed, 1000 * turn + i) for seed in again for i in range(1, REPEATS + 1)]
 
 
+def keep_all(lost, falls):
+    """Uma cena perdida fica na lista até o fim."""
+    return lost + [seed for seed in falls if seed not in lost]
+
+
+def teach(model, path, first, show, extra, ready=None, review=None, rounds=ROUNDS, rates=(1e-3, 7e-4)):
+    """Voltas de DAgger. show recebe (ensaios, rede atual, extra), e review decide quais cenas perdidas voltam."""
+    data, lost = [], []
+    with ProcessPoolExecutor(WORKERS) as pool:
+        for turn in range(rounds):
+            started, last = time.time(), turn == rounds - 1
+            trials = trials_for(turn, first + 100_000 * turn, lost if review else [])
+            student = path if turn else ready
+            shows = list(pool.map(show, [(trials[i::PARTS], student, extra) for i in range(PARTS)]))
+            data += [(seen, answers) for seen, answers, _ in shows]
+            falls = Counter(seed for *_, seeds in shows for seed in seeds)
+            lost = review(lost, falls) if review else lost
+            seen, answers = (torch.tensor(np.concatenate(part)) for part in zip(*data))
+            error = fit(model, seen, answers, 20 if last else 5, rates[last])
+            model.save(path)
+            print(f"volta {turn}: {len(seen)} exemplos, erro {error:.3f}, {falls.total()} perdas em {len(trials)}, "
+                  f"{time.time() - started:.0f} s", flush=True)
+
+
 def main():
     seed, stage = int(sys.argv[1]), "".join(sys.argv[2:])
     before, block, kinds = STAGES[stage]
     torch.manual_seed(seed)
     torch.set_num_threads(WORKERS)
-    model, data, lost, path = new_model(seed), [], [], FOLDER / f"corpo_imu{stage and '_' + stage}_{seed}"
+    model, path = new_model(seed), FOLDER / f"corpo_imu{stage and '_' + stage}_{seed}"
     ready = before and FOLDER / f"{before}_{seed}"  # as etapas seguintes continuam da rede já treinada
     if ready:
         model.policy.load_state_dict(PPO.load(ready, device="cpu").policy.state_dict())
-    with ProcessPoolExecutor(WORKERS) as pool:
-        for turn in range(ROUNDS):
-            started, last = time.time(), turn == ROUNDS - 1
-            first = 10_000_000 * (seed + block) + 100_000 * turn
-            trials = trials_for(turn, first, lost if kinds else [])
-            student = path if turn else ready
-            shows = list(pool.map(show, [(trials[i::PARTS], student, kinds) for i in range(PARTS)]))
-            data += [(seen, answers) for seen, answers, _ in shows]
-            fallen = [seed for *_, seeds in shows for seed in seeds]
-            lost += [seed for seed in dict.fromkeys(fallen) if seed not in lost]
-            seen, answers = (torch.tensor(np.concatenate(part)) for part in zip(*data))
-            error = fit(model, seen, answers, 20 if last else 5, 7e-4 if last else 1e-3)
-            model.save(path)
-            print(f"volta {turn}: {len(seen)} exemplos, erro {error:.3f}, {len(fallen)} perdas em {len(trials)}, "
-                  f"{time.time() - started:.0f} s", flush=True)
+    teach(model, path, 10_000_000 * (seed + block), show, kinds, ready, keep_all if kinds else None)
 
 
 if __name__ == "__main__":

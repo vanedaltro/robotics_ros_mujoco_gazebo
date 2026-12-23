@@ -1,6 +1,7 @@
-"""Prova final do caderno 24: 300 robôs nunca usados por cena, os mesmos para todos os controles.
+"""Prova final dos cadernos 24 e 25: robôs nunca usados, os mesmos para todos os controles.
 
-python -m sim.imu_exam     # grava politicas/prova_24.json
+python -m sim.imu_exam 24     # grava politicas/prova_24.json
+python -m sim.imu_exam 25     # a candidata é a semente 0 da aula lateral; as outras mostram se a aula é confiável
 
 Critério, escrito antes da prova, para cada cena e sempre contra o LQR:
 - quedas: teste do sinal nas cenas perdidas por só um dos dois; há diferença se p < 0,05;
@@ -10,6 +11,7 @@ Critério, escrito antes da prova, para cada cena e sempre contra o LQR:
 """
 
 import json
+import sys
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
 from math import comb
@@ -21,11 +23,16 @@ from .body_terrain import HARDEST, crossing, draw_terrain
 from .legs import LONG, SHORT
 from .rl_train import FOLDER
 
-FIRST, ROBOTS, PART = 5_000_000, 300, 10
+ROBOTS, PART = 300, 10
 LQR = "imu giro+soma 0.03 0.003 0.06"
 NAMES = {
     LQR: "LQR", "imu mpc+soma": "MPC", "imu professor": "professor",
     "corpo_imu_seguro_0": "PPO novo", "corpo_imu_ppo_1": "PPO do caderno 23"}
+LATERAL = {
+    LQR: "LQR", "imu mpc+soma": "MPC", "corpo_imu_ppo_1": "PPO do caderno 23",
+    **{f"corpo_imu_lateral_{seed}": f"aula lateral {seed}" for seed in range(3)}}
+# caderno: (primeiro robô, controles, robôs no empurrão lateral). No 25, essa é a cena em dúvida e leva o dobro.
+EXAMS = {"24": (5_000_000, NAMES, ROBOTS), "25": (6_000_000, LATERAL, 2 * ROBOTS)}
 SCENES = {
     "rampa": (1.0, "rampa"), "lombada": (1.0, "lombada"), "degrau": (1.0, "queda"), "meia rampa": (1.0, "meia rampa"),
     "lateral": (1.0, "lateral"), "plano": (1.0, None), "50% além": (1.5, None)}
@@ -69,15 +76,18 @@ def compare(ours, theirs):
 
 
 def main():
-    jobs = [(name, scene, FIRST + i) for scene in SCENES for name in NAMES for i in range(0, ROBOTS, PART)]
-    results = {name: {scene: [] for scene in SCENES} for name in NAMES}
+    book = sys.argv[1]
+    first, names, pushed = EXAMS[book]
+    jobs = [(name, scene, first + i) for scene in SCENES for name in names
+            for i in range(0, pushed if scene == "lateral" else ROBOTS, PART)]
+    results = {name: {scene: [] for scene in SCENES} for name in names}
     with ProcessPoolExecutor(10) as pool:
         for (name, scene, _), part in zip(jobs, pool.map(run, jobs)):
             results[name][scene] += part
-    (FOLDER / "prova_24.json").write_text(json.dumps(results))
+    (FOLDER / f"prova_{book}.json").write_text(json.dumps(results))
     for scene in SCENES:
         print(scene)
-        for name, label in NAMES.items():
+        for name, label in names.items():
             c = compare(results[name][scene], results[LQR][scene])
             print(f"  {label:18} {c['quedas']:3d} quedas ({c['so_ele']}:{c['so_outro']}, p={c['p']:.4f})"
                   f"  {c['mm']:5.1f} mm  troca {c['troca']:+.1f} ± {c['margem']:.1f}", flush=True)
