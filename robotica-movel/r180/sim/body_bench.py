@@ -72,6 +72,7 @@ def summary(runs):
     safe = [run for run in runs if not run["fell"]]
     mean = lambda f: float(np.mean([f(run) for run in safe])) if safe else float("nan")
     return {
+        "perdidos": np.array([run["fell"] for run in runs]),
         "quedas_%": 100 * float(np.mean([run["fell"] for run in runs])),
         "posição_mm": mean(lambda r: 1000 * np.mean(np.hypot(r["ahead"], r["left"]))),
         "fim_mm": mean(lambda r: 1000 * np.mean(np.hypot(r["ahead"], r["left"])[-60:])),

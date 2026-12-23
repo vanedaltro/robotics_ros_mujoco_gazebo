@@ -11,8 +11,27 @@ No episódio 11 a rede corrigia o LQR. Aqui ela fica sozinha: recebe os sensores
 | [20 · Comparação](20-comparacao.ipynb) | PID, LQR, MPC, LQR com PPO ou rede única: qual usar? |
 | [21 · Memória, currículo e professor](21-memoria-curriculo-professor.ipynb) | Como fazer a rede errar menos a posição? |
 | [22 · Acelerômetro e professor que conhece o robô](22-imu-e-professor.ipynb) | Dá para vencer os clássicos com uma rede só? |
+| [23 · Rampa e lombada](23-rampa-e-lombada.ipynb) | Dá para cair menos nos terrenos sem perder precisão? |
 
-## Onde chegamos: caderno 22
+## Onde chegamos: caderno 23
+
+A rede do caderno 22 continuou o treino com mais rampas e lombadas, repetindo as cenas que perdeu. São 300 robôs novos por terreno e 100 na última coluna.
+
+| | Posição na rampa | Perdas na rampa | Perdas na lombada | Perdas, robô diferente |
+|---|---:|---:|---:|---:|
+| LQR com giro e soma | 29 mm | **0,7%** | 6% | 15% |
+| MPC com soma | 18 mm | 6% | 10% | 47% |
+| Rede do caderno 22, três sementes | 14 a 15 mm | 3 a 5% | 6 a 7% | 15 a 17% |
+| **Rede com reforço, três sementes** | **14 a 15 mm** | 2 a 3% | 4 a 5% | 15 a 17% |
+| Rede com PPO, só uma semente | 23 mm | 1,3% | **2%** | 16% |
+
+**A rede é mais precisa e empata com o LQR na lombada, mas ainda perde para ele na rampa.** A versão com PPO empata também na rampa e fica menos precisa. Ela saiu em uma de três tentativas.
+
+Em cima, a mesma rampa antes e depois do reforço. Embaixo, uma rampa em que a rede ainda cai e o LQR passa:
+
+![Rede do caderno 22, rede com reforço e LQR subindo rampas](assets/rampa.gif)
+
+## A base: caderno 22
 
 Quando uma roda patina, a velocidade medida dá um salto. O acelerômetro da IMU resolve isso, e **todos** os controles abaixo o usam. São 100 robôs novos, e 50 por terreno.
 
@@ -23,7 +42,7 @@ Quando uma roda patina, a velocidade medida dá um salto. O acelerômetro da IMU
 | MPC com soma | 19 mm | 1,5° | 3% | 42% | 2% | 4% | 16% |
 | **Rede única, três sementes** | **17 mm** | 1,4 a 1,5° | 0% | **13 a 16%** | 2% | 4 a 8% | 8 a 12% |
 
-**A rede é a mais precisa e a que junta melhor precisão e resistência, mas não vence em tudo.** Contra o LQR, a diferença nos robôs muito diferentes pode ser sorte, e na rampa e na lombada ela perde mais.
+**A rede é a mais precisa e a que junta melhor precisão e resistência, mas não vence em tudo.** Contra o LQR, a diferença nos robôs muito diferentes pode ser sorte, e na rampa e na lombada ela perde mais. Com 300 robôs, no caderno 23, a desvantagem na lombada sumiu e a da rampa ficou.
 
 Um robô mais pesado, torto, com motor fraco e atraso leva um empurrão. O MPC cai:
 
@@ -62,6 +81,8 @@ python -m sim.body_train corpo_terreno 0  # caderno 19, continua nos terrenos
 python -m sim.arena_tune                  # caderno 20, ajusta PID, LQR e MPC
 python -m sim.single_train 0              # caderno 21, professor e depois PPO
 python -m sim.imu_train 0                 # caderno 22, professor que conhece o robô
+python -m sim.imu_train 0 reforco         # caderno 23, repete as cenas perdidas
+python -m sim.imu_polish 0                # caderno 23, tentativa com PPO
 ```
 
 ## Teoria, se faltar base
