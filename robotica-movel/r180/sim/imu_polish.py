@@ -19,7 +19,7 @@ from .body_bench import evaluate
 from .body_train import monitored
 from .group_env import GroupVecEnv
 from .imu_env import StudentEnv, StudentTerrainEnv
-from .imu_train import scenario
+from .imu_train import HARD, scenario
 from .rl_train import FOLDER, VALIDATION, learn
 from .single_train import warm_up
 
@@ -42,7 +42,7 @@ class HardEnv(gymnasium.Env):
         super().reset(seed=seed)
         fresh = not self.lost or self.np_random.random() >= AGAIN
         self.scene = int(self.np_random.integers(2**31)) if fresh else int(self.np_random.choice(self.lost))
-        terrain, options = scenario(np.random.default_rng(self.scene), self.flat.duration, hard=True)
+        terrain, options = scenario(np.random.default_rng(self.scene), self.flat.duration, HARD)
         self.env = self.rough if terrain else self.flat
         return self.env.reset(seed=int(self.np_random.integers(2**31)), options=options)
 
@@ -53,12 +53,12 @@ class HardEnv(gymnasium.Env):
         return result
 
 
-def new_model(env, seed):
-    return PPO(
-        "MlpPolicy", env, seed=seed, device="cpu", gamma=0.995, gae_lambda=0.98,
-        learning_rate=lambda left: 5e-5 * max(left, 0.1), n_steps=2048, batch_size=4096, n_epochs=5, target_kl=0.01,
-        policy_kwargs=dict(net_arch=[256, 256], activation_fn=torch.nn.ELU),
-    )
+def new_model(env, seed, **changes):
+    settings = dict(
+        gamma=0.995, gae_lambda=0.98, learning_rate=lambda left: 5e-5 * max(left, 0.1), n_steps=2048,
+        batch_size=4096, n_epochs=5, target_kl=0.01,
+        policy_kwargs=dict(net_arch=[256, 256], activation_fn=torch.nn.ELU))
+    return PPO("MlpPolicy", env, seed=seed, device="cpu", **{**settings, **changes})
 
 
 def improve(seed, start, stages, steps=STEPS):

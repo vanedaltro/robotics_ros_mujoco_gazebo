@@ -2,6 +2,7 @@
 
 python -m sim.imu_train 0            # o número é a semente
 python -m sim.imu_train 0 reforco    # depois: mais rampas e lombadas, e repete os ensaios perdidos
+python -m sim.imu_train 0 cenas      # caderno 24: continua do reforço, com a queda de um degrau e a meia rampa
 """
 
 import sys
@@ -25,6 +26,10 @@ WEIGHT = torch.tensor([9.0, 4.0, 1.0, 1.0])  # o equilíbrio é o que mais impor
 LEADS = (0, 0, 0.5, 1)  # parte das decisões que fica com o professor em cada ensaio
 REPEATS, MEMORY = 4, 60  # vezes que cada ensaio perdido volta, e quantos deles voltam por volta
 HARD = ("rampa", "rampa", "rampa", "lombada", "lombada", "lateral", "desigual", "inclinado")  # sorteio do reforço
+NEW_SCENES = ("rampa", "rampa", "lombada", "queda", "queda", "meia rampa", "meia rampa",
+              "lateral", "desigual", "inclinado")
+STAGES = {  # etapa: (rede de onde parte, primeira semente das cenas, sorteio dos terrenos)
+    "": (None, 20, None), "reforco": ("corpo_imu", 40, HARD), "cenas": ("corpo_imu_reforco", 60, NEW_SCENES)}
 
 
 def new_model(seed):
@@ -33,10 +38,10 @@ def new_model(seed):
                policy_kwargs=dict(net_arch=[256, 256], activation_fn=torch.nn.ELU))
 
 
-def scenario(rng, duration, hard=False):
-    """Pedidos no plano e travessias, da faixa fácil até além do normal. O reforço tem mais travessias difíceis."""
-    if rng.random() < (0.6 if hard else 0.4):
-        low, kind = (0.6, HARD[rng.integers(len(HARD))]) if hard else (0.2, None)
+def scenario(rng, duration, kinds=None):
+    """Pedidos no plano e travessias, da faixa fácil até além do normal. Com kinds, mais travessias e mais difíceis."""
+    if rng.random() < (0.6 if kinds else 0.4):
+        low, kind = (0.6, kinds[rng.integers(len(kinds))]) if kinds else (0.2, None)
         scene = draw_terrain(rng, rng.uniform(low, 1.3), kind)
         return True, dict(scene=scene, plan=crossing(*rng.uniform(SHORT, LONG, 2)))
     amount, path = rng.uniform(0.2, 1.6), draw_plan(rng, duration)
@@ -49,13 +54,13 @@ def show(job):
 
     Cada ensaio é um par: a semente da cena e a do ruído. Repetir a cena com outro ruído não repete os dados.
     """
-    trials, student, hard = job
+    trials, student, kinds = job
     torch.set_num_threads(1)
     flat, rough = StudentEnv(), StudentTerrainEnv()
     student = student and PPO.load(student, device="cpu")
     seen, answers, lost = [], [], []
     for seed, noise in trials:
-        terrain, options = scenario(np.random.default_rng(seed), flat.duration, hard)
+        terrain, options = scenario(np.random.default_rng(seed), flat.duration, kinds)
         env, rng = rough if terrain else flat, np.random.default_rng((seed, noise))
         obs, _ = env.reset(seed=seed + noise, options=options)
         teacher, done = Teacher(env), False
@@ -95,20 +100,21 @@ def trials_for(turn, first, lost):
 
 
 def main():
-    seed, hard = int(sys.argv[1]), "reforco" in sys.argv[2:]
+    seed, stage = int(sys.argv[1]), "".join(sys.argv[2:])
+    before, block, kinds = STAGES[stage]
     torch.manual_seed(seed)
     torch.set_num_threads(WORKERS)
-    model, data, lost, path = new_model(seed), [], [], FOLDER / f"corpo_imu{'_reforco' if hard else ''}_{seed}"
-    ready = FOLDER / f"corpo_imu_{seed}" if hard else None  # o reforço continua da rede já treinada
-    if hard:
+    model, data, lost, path = new_model(seed), [], [], FOLDER / f"corpo_imu{stage and '_' + stage}_{seed}"
+    ready = before and FOLDER / f"{before}_{seed}"  # as etapas seguintes continuam da rede já treinada
+    if ready:
         model.policy.load_state_dict(PPO.load(ready, device="cpu").policy.state_dict())
     with ProcessPoolExecutor(WORKERS) as pool:
         for turn in range(ROUNDS):
             started, last = time.time(), turn == ROUNDS - 1
-            first = 10_000_000 * (seed + (40 if hard else 20)) + 100_000 * turn
-            trials = trials_for(turn, first, lost if hard else [])
+            first = 10_000_000 * (seed + block) + 100_000 * turn
+            trials = trials_for(turn, first, lost if kinds else [])
             student = path if turn else ready
-            shows = list(pool.map(show, [(trials[i::PARTS], student, hard) for i in range(PARTS)]))
+            shows = list(pool.map(show, [(trials[i::PARTS], student, kinds) for i in range(PARTS)]))
             data += [(seen, answers) for seen, answers, _ in shows]
             fallen = [seed for *_, seeds in shows for seed in seeds]
             lost += [seed for seed in dict.fromkeys(fallen) if seed not in lost]

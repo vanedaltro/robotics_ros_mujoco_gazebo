@@ -119,6 +119,7 @@ class BodyEnv(gym.Env):
     """
 
     LEVEL = 0.06, radians(3)  # peso do corpo de lado e o ângulo que já custa metade dele
+    FALL_COST = 50.0
 
     def __init__(self, amount=1.0, duration=8.0):
         self.amount, self.duration = amount, duration
@@ -290,7 +291,7 @@ class BodyEnv(gym.Env):
             "nível": -self.LEVEL[0] * soft(self.truth[2], self.LEVEL[1]),
             "energia": -0.03 * float(np.mean((self.applied / LIMIT) ** 2)),
             "oscilação": -0.12 * float(np.mean(np.minimum(change**2, 1))),
-            "queda": -50.0 * fell,
+            "queda": -self.FALL_COST * fell,
         }
         return float(sum(terms.values())), terms
 

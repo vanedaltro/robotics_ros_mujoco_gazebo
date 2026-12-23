@@ -12,17 +12,23 @@ from .sensor_bench import period
 from .terrain_env import HARDEST, UNITS, XS, YS, Scene, fill, heights, with_terrain
 
 KINDS = ("plano", "rampa", "lombada", "desigual", "lateral", "inclinado")
-HARDEST = dict(HARDEST, inclinado=8.0)
-UNITS = dict(UNITS, inclinado="°")
+NEW_KINDS = ("queda", "meia rampa")  # caderno 24. Fora de KINDS, para os sorteios antigos não mudarem
+HARDEST = {**HARDEST, "inclinado": 8.0, "queda": 50.0, "meia rampa": 50.0}
+UNITS = {**UNITS, "inclinado": "°", "queda": " mm", "meia rampa": " mm"}
 SPEED = 0.25
 
 
 def surface(scene):
-    """Os terrenos do caderno 16 e um piso inclinado para o lado, que começa plano."""
-    if scene.kind != "inclinado":
-        return heights(scene)
+    """Os terrenos do caderno 16 e os três que só fazem sentido com pernas."""
     x, y = np.meshgrid(XS, YS)
-    return y * tan(radians(scene.size)) * np.clip((x - 0.15) / 0.25, 0, 1)
+    if scene.kind == "inclinado":  # para o lado, começando no plano
+        return y * tan(radians(scene.size)) * np.clip((x - 0.15) / 0.25, 0, 1)
+    climb = np.clip((x - 0.3) / 0.2, 0, 1)
+    if scene.kind == "queda":  # sobe uma rampa curta, anda no alto e cai de uma vez
+        return scene.size / 1000 * climb * (x < 0.85)
+    if scene.kind == "meia rampa":  # só uma roda sobe, anda no alto e desce. O sinal escolhe a roda
+        return abs(scene.size) / 1000 * np.minimum(climb, np.clip((1.05 - x) / 0.2, 0, 1)) * (y * scene.size > 0)
+    return heights(scene)
 
 
 def draw_terrain(rng, amount=1.0, kind=None):
@@ -30,7 +36,7 @@ def draw_terrain(rng, amount=1.0, kind=None):
     pushes = tuple((start, force / 1.5) for start, force in robot.pushes)
     kind = kind or KINDS[rng.integers(len(KINDS))]
     size = amount * HARDEST[kind] * rng.uniform()
-    if kind in ("rampa", "lateral", "inclinado"):
+    if kind in ("rampa", "lateral", "inclinado", "meia rampa"):
         size *= rng.choice((-1, 1))
     return Scene(replace(robot, pushes=pushes), kind, float(size), int(rng.integers(2**31)), rng.uniform(1.5, 5.0))
 

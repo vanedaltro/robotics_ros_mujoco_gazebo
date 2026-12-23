@@ -12,8 +12,31 @@ No episódio 11 a rede corrigia o LQR. Aqui ela fica sozinha: recebe os sensores
 | [21 · Memória, currículo e professor](21-memoria-curriculo-professor.ipynb) | Como fazer a rede errar menos a posição? |
 | [22 · Acelerômetro e professor que conhece o robô](22-imu-e-professor.ipynb) | Dá para vencer os clássicos com uma rede só? |
 | [23 · Rampa e lombada](23-rampa-e-lombada.ipynb) | Dá para cair menos nos terrenos sem perder precisão? |
+| [24 · Degrau e meia rampa](24-degrau-e-meia-rampa.ipynb) | Por que o PPO falhava, e o robô aguenta um degrau e uma roda só na rampa? |
 
-## Onde chegamos: caderno 23
+## Onde chegamos: caderno 24
+
+São duas cenas novas: cair de um degrau de 50 mm e andar com uma roda na rampa e a outra no chão. Cada linha tem 300 robôs novos, com o terreno **sempre no tamanho máximo**. Por isso há mais quedas que nas tabelas abaixo. Entre parênteses, o erro de posição.
+
+| Quedas em 300 | LQR com giro e soma | MPC com soma | PPO novo | PPO do caderno 23 |
+|---|---:|---:|---:|---:|
+| Rampa 15° | 26 (31 mm) | 65 (23 mm) | 18 (42 mm) | 21 (31 mm) |
+| Lombada 12 mm | 110 (34 mm) | 180 (27 mm) | **69** (18 mm) | **69** (25 mm) |
+| Degrau 50 mm | 12 (46 mm) | 19 (45 mm) | **3** (23 mm) | **3** (42 mm) |
+| Meia rampa 50 mm | 20 (35 mm) | 37 (27 mm) | **1** (23 mm) | **3** (29 mm) |
+| Empurrão lateral 2,5 N | **18** (32 mm) | **18** (21 mm) | 42 (24 mm) | 37 (24 mm) |
+| Plano | 1 (29 mm) | 8 (19 mm) | 0 (21 mm) | 0 (18 mm) |
+| Robô 50% além da faixa | 46 (43 mm) | 132 (26 mm) | 50 (35 mm) | 40 (32 mm) |
+
+Em negrito, as diferenças claras de quedas entre as redes e o LQR.
+
+**A rede do caderno 23 ganha do LQR ou empata em tudo, menos no empurrão lateral forte.** A nova também perde em posição na rampa. As duas são a melhor de três sementes: o PPO ainda não funciona em qualquer uma.
+
+À esquerda o LQR, à direita o PPO novo. Nas duas primeiras cenas o LQR cai, e na última quem cai é a rede:
+
+![LQR e PPO novo na meia rampa, no degrau e no empurrão lateral](assets/degrau.gif)
+
+## Antes, com o tamanho sorteado: caderno 23
 
 A rede do caderno 22 continuou o treino com mais rampas e lombadas, repetindo as cenas que perdeu. São 300 robôs novos por terreno e 100 na última coluna.
 
@@ -83,6 +106,9 @@ python -m sim.single_train 0              # caderno 21, professor e depois PPO
 python -m sim.imu_train 0                 # caderno 22, professor que conhece o robô
 python -m sim.imu_train 0 reforco         # caderno 23, repete as cenas perdidas
 python -m sim.imu_polish 0                # caderno 23, tentativa com PPO
+python -m sim.imu_train 0 cenas           # caderno 24, aula com o degrau e a meia rampa
+python -m sim.imu_safe 0                  # caderno 24, PPO com a queda mais cara
+python -m sim.imu_exam                    # caderno 24, prova final
 ```
 
 ## Teoria, se faltar base
