@@ -188,7 +188,8 @@
   "paginas": [
    "visao/camera",
    "visao/redes-convolucionais",
-   "visao/controle-visual"
+   "visao/controle-visual",
+   "visao/garra"
   ],
   "pergunta": "Como o robô acha um objeto e pega?"
  },

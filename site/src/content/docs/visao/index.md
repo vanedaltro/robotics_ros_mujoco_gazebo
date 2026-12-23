@@ -7,6 +7,6 @@ Tem um copo na mesa e um braço do lado. O braço sabe ir a qualquer lugar. Só 
 
 **Antes de começar:** matrizes e estatística, na Parte 1, rotações em 3D e o Jacobiano, na Parte 4, malha de controle, na Parte 5, e redes neurais, na Parte 8.
 
-**Com o que já está aqui, você consegue** prever em que pixel um ponto vai cair, calibrar uma câmera sem se enganar, transformar um pixel em centímetros na mesa, treinar uma rede que acha o copo na foto e levar o braço até ele olhando o caminho todo.
+**Com o que já está aqui, você consegue** prever em que pixel um ponto vai cair, calibrar uma câmera sem se enganar, transformar um pixel em centímetros na mesa, treinar uma rede que acha o copo na foto, levar o braço até ele olhando o caminho todo e segurar sem derrubar nem amassar.
 
-A parte está crescendo. Faltam dois capítulos: segurar sem derrubar e um projeto que junta tudo.
+A parte está crescendo. Falta um capítulo: o projeto que junta tudo.
