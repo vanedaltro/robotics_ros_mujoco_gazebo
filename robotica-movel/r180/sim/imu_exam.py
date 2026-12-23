@@ -1,7 +1,8 @@
-"""Prova final dos cadernos 24 e 25: robôs nunca usados, os mesmos para todos os controles.
+"""Prova final dos cadernos 24 a 26: robôs nunca usados, os mesmos para todos os controles.
 
 python -m sim.imu_exam 24     # grava politicas/prova_24.json
 python -m sim.imu_exam 25     # a candidata é a semente 0 da aula lateral; as outras mostram se a aula é confiável
+python -m sim.imu_exam 26     # a candidata é a semente 1 da aula das pernas
 
 Critério, escrito antes da prova, para cada cena e sempre contra o LQR:
 - quedas: teste do sinal nas cenas perdidas por só um dos dois; há diferença se p < 0,05;
@@ -31,8 +32,13 @@ NAMES = {
 LATERAL = {
     LQR: "LQR", "imu mpc+soma": "MPC", "corpo_imu_ppo_1": "PPO do caderno 23",
     **{f"corpo_imu_lateral_{seed}": f"aula lateral {seed}" for seed in range(3)}}
-# caderno: (primeiro robô, controles, robôs no empurrão lateral). No 25, essa é a cena em dúvida e leva o dobro.
-EXAMS = {"24": (5_000_000, NAMES, ROBOTS), "25": (6_000_000, LATERAL, 2 * ROBOTS)}
+LEGS = {
+    LQR: "LQR", "imu mpc+soma": "MPC", "corpo_imu_ppo_1": "PPO do caderno 23", "corpo_imu_lateral_0": "aula lateral 0",
+    **{f"corpo_imu_pernas_{seed}": f"aula das pernas {seed}" for seed in range(3)}}
+# caderno: (primeiro robô, controles, cenas em dúvida na validação, que levam o dobro de robôs)
+EXAMS = {
+    "24": (5_000_000, NAMES, ()), "25": (6_000_000, LATERAL, ("lateral",)),
+    "26": (7_000_000, LEGS, ("lateral", "rampa"))}
 SCENES = {
     "rampa": (1.0, "rampa"), "lombada": (1.0, "lombada"), "degrau": (1.0, "queda"), "meia rampa": (1.0, "meia rampa"),
     "lateral": (1.0, "lateral"), "plano": (1.0, None), "50% além": (1.5, None)}
@@ -77,9 +83,9 @@ def compare(ours, theirs):
 
 def main():
     book = sys.argv[1]
-    first, names, pushed = EXAMS[book]
+    first, names, doubtful = EXAMS[book]
     jobs = [(name, scene, first + i) for scene in SCENES for name in names
-            for i in range(0, pushed if scene == "lateral" else ROBOTS, PART)]
+            for i in range(0, ROBOTS * (1 + (scene in doubtful)), PART)]
     results = {name: {scene: [] for scene in SCENES} for name in names}
     with ProcessPoolExecutor(10) as pool:
         for (name, scene, _), part in zip(jobs, pool.map(run, jobs)):

@@ -14,8 +14,29 @@ No episódio 11 a rede corrigia o LQR. Aqui ela fica sozinha: recebe os sensores
 | [23 · Rampa e lombada](23-rampa-e-lombada.ipynb) | Dá para cair menos nos terrenos sem perder precisão? |
 | [24 · Degrau e meia rampa](24-degrau-e-meia-rampa.ipynb) | Por que o PPO falhava, e o robô aguenta um degrau e uma roda só na rampa? |
 | [25 · Empurrão lateral](25-empurrao-lateral.ipynb) | Dá para corrigir uma fraqueza sem a rede esquecer o resto? |
+| [26 · Segurar as pernas](26-segurar-as-pernas.ipynb) | O que o LQR faz melhor no empurrão, e dá para ensinar? |
 
-## Onde chegamos: caderno 25
+## Onde chegamos: caderno 26
+
+No empurrão, a rede nivelava o corpo cedo demais e tombava para o outro lado. Ela aprendeu a esperar meio segundo. São robôs novos, com o terreno no tamanho máximo: 600 no empurrão e na rampa, 300 nas outras cenas.
+
+| Quedas (erro de posição) | LQR com giro e soma | MPC com soma | **Rede nova** | Contra o LQR |
+|---|---:|---:|---:|---|
+| Empurrão lateral 2,5 N, em 600 | 40 (32 mm) | 48 (22 mm) | 34 (23 mm) | empata em quedas, ganha em posição |
+| Rampa 15°, em 600 | 54 (31 mm) | 113 (24 mm) | 42 (33 mm) | empata em quedas, **perde em posição** |
+| Lombada 12 mm | 107 (34 mm) | 175 (30 mm) | 79 (25 mm) | ganha |
+| Degrau 50 mm | 15 (48 mm) | 24 (47 mm) | 4 (43 mm) | ganha |
+| Meia rampa 50 mm | 16 (35 mm) | 26 (27 mm) | 0 (28 mm) | ganha |
+| Plano | 0 (29 mm) | 8 (19 mm) | 0 (18 mm) | empata em quedas, ganha em posição |
+| Robô 50% além da faixa | 51 (40 mm) | 134 (25 mm) | 48 (29 mm) | empata em quedas, ganha em posição |
+
+**A rede não perde do LQR em quedas em nenhuma cena. Falta um item: na rampa máxima, ela para 2,3 mm mais longe do ponto.** As três sementes deram o mesmo veredito. O MPC é mais preciso em algumas cenas e cai mais em todas.
+
+Em cima, o mesmo empurrão antes e depois da aula. Embaixo, um em que o LQR cai e a rede passa:
+
+![Rede antes e depois da aula das pernas, e LQR, no empurrão lateral](assets/pernas.gif)
+
+## A primeira aula: caderno 25
 
 O caderno 24 deixou uma fraqueza: o empurrão lateral forte. Aqui o professor corrige só o torque das rodas logo depois do empurrão, e no resto a rede imita a si mesma. São robôs novos, 600 no empurrão e 300 nas outras cenas, com o terreno no tamanho máximo.
 
@@ -134,6 +155,8 @@ python -m sim.imu_safe 0                  # caderno 24, PPO com a queda mais car
 python -m sim.imu_exam 24                 # caderno 24, prova final
 python -m sim.imu_lateral 0               # caderno 25, aula do empurrão lateral
 python -m sim.imu_exam 25                 # caderno 25, prova final
+python -m sim.imu_lateral 1 pernas        # caderno 26, aula das pernas
+python -m sim.imu_exam 26                 # caderno 26, prova final
 ```
 
 ## Teoria, se faltar base
