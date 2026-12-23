@@ -9,4 +9,4 @@ Tem um copo na mesa e um braço do lado. O braço sabe ir a qualquer lugar. Só 
 
 **Com o que já está aqui, você consegue** prever em que pixel um ponto vai cair, calibrar uma câmera sem se enganar, transformar um pixel em centímetros na mesa, treinar uma rede que acha o copo na foto, entender um YOLO e um Vision Transformer por dentro, levar o braço até ele olhando o caminho todo e segurar sem derrubar nem amassar.
 
-No fim, um projeto junta tudo no MuJoCo: um braço que olha a mesa, pega cada peça, confere e guarda.
+Um projeto junta tudo no MuJoCo: um braço que olha a mesa, pega cada peça, confere e guarda. No fim, o mesmo braço aprende só de ver o professor, e passa a obedecer a frases.

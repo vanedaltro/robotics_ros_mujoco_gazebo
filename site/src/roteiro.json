@@ -192,7 +192,8 @@
    "visao/vision-transformer",
    "visao/controle-visual",
    "visao/garra",
-   "visao/projeto-braco-que-ve"
+   "visao/projeto-braco-que-ve",
+   "visao/imitacao"
   ],
   "pergunta": "Como o robô acha um objeto e pega?"
  },
