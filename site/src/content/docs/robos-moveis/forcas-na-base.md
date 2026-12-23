@@ -110,6 +110,56 @@ maior aceleração em linha reta: 4.71 m/s²
 
 Motor que entrega 5 N·m nessa roda? Os 3 que sobram viram fumaça. Dobrar a normal dobra a força disponível, mas o ângulo do cone fica igual. Pôr peso em cima ajuda a tração, só que a massa também cresce: se todo o peso está nas motrizes, a aceleração máxima é $\mu g$ de qualquer jeito.
 
+## Acelerar joga peso para trás
+
+A conta acima fingiu que o peso fica parado. Não fica. Quando o carro arranca, a frente alivia e a traseira afunda. O piso empurra lá embaixo, o centro de massa está lá em cima, a uma altura $h$, e isso cria um torque que passa carga da frente para trás. Com distância $L$ entre os eixos e uma fração $f$ do peso atrás, com o carro parado:
+
+$$
+N_{tras}=m\left(g f+\frac{a h}{L}\right),\qquad N_{frente}=m\left(g(1-f)-\frac{a h}{L}\right)
+$$
+
+O teto é quando a força que acelera, $ma$, iguala $\mu$ vezes a normal do eixo que puxa. Resolvendo para $a$:
+
+- tração **traseira**: $a=\mu g f/(1-\mu h/L)$. Quanto mais acelera, mais agarra.
+- tração **dianteira**: $a=\mu g(1-f)/(1+\mu h/L)$. Quanto mais acelera, menos agarra.
+- tração **nas quatro**, com o torque bem dividido: $a=\mu g$.
+
+Há mais um limite. Quando $N_{frente}$ chega a zero, em $a=g(1-f)L/h$, a frente levanta. O robô empina antes de patinar.
+
+```python
+g, mu = 9.81, 0.6
+L, atras = 0.40, 0.5                             # entre-eixos em m, fração do peso no eixo de trás parado
+
+def maior_aceleracao(tracao, h):
+    traseira = mu * g * atras / (1 - mu * h / L)
+    dianteira = mu * g * (1 - atras) / (1 + mu * h / L)
+    empinar = g * (1 - atras) * L / h            # aqui a normal da frente chega a zero
+    aderencia = {"traseira": traseira, "dianteira": dianteira, "quatro": mu * g}[tracao]
+    return (aderencia, "patina") if aderencia < empinar else (empinar, "empina")
+
+for h in (0.05, 0.20, 0.40):
+    print(f"centro de massa a {h:.2f} m:  " + "   ".join(
+        f"{t} {a:.2f} m/s² ({fim})" for t in ("traseira", "dianteira", "quatro") for a, fim in [maior_aceleracao(t, h)]))
+
+# Conferência pelas normais, com tração traseira e h = 0,20 m
+a = maior_aceleracao("traseira", 0.20)[0]
+N_tras = 8 * (g * atras + a * 0.20 / L)
+print(f"normal atrás {N_tras:.2f} N   atrito máximo {mu * N_tras:.2f} N   massa vezes aceleração {8 * a:.2f} N")
+```
+
+```text
+centro de massa a 0.05 m:  traseira 3.18 m/s² (patina)   dianteira 2.74 m/s² (patina)   quatro 5.89 m/s² (patina)
+centro de massa a 0.20 m:  traseira 4.20 m/s² (patina)   dianteira 2.26 m/s² (patina)   quatro 5.89 m/s² (patina)
+centro de massa a 0.40 m:  traseira 4.91 m/s² (empina)   dianteira 1.84 m/s² (patina)   quatro 4.91 m/s² (empina)
+normal atrás 56.06 N   atrito máximo 33.63 N   massa vezes aceleração 33.63 N
+```
+
+Subir o centro de massa ajuda a tração traseira, até o ponto em que ela vira uma motocicleta. Experimente:
+
+<cena-3d nome="arrancada"></cena-3d>
+
+Repare que a massa sumiu de todos os tetos. Robô pesado e robô leve, com o mesmo formato e a mesma borracha, arrancam igual. Na freada tudo se inverte: a carga vai para a frente.
+
 ## A normal também muda
 
 Quando o corpo do robô acelera para cima, o piso empurra mais do que o peso. Se um corpo de massa $m$ está sobre uma base de massa $M$ e sobe com aceleração $\ddot z$, Newton na vertical dá

@@ -11,13 +11,13 @@ export function recompensa([phi], acao) { return 1 - 0.8 * Math.min((phi / 0.2) 
 export const partida = (s) => [s.uniforme(-0.15, 0.15), s.uniforme(-0.3, 0.3)];
 export const caiu = ([phi]) => Math.abs(phi) > QUEDA;
 
-/** Nota média de um par de ganhos, com o comando chegando `atraso` decisões depois. */
-export function testar(ganhos, s, quantos, atraso = 0) {
+/** Nota média de uma política (estado → comando), com o comando chegando `atraso` decisões depois. */
+export function avaliar(politica, s, quantos, atraso = 0) {
   let total = 0, emPe = 0;
   for (let n = 0; n < quantos; n++) {
     let x = partida(s), k = 0; const fila = new Array(atraso).fill(0);
     for (; k < PASSOS; k++) {
-      fila.push(comando(ganhos, x));
+      fila.push(politica(x));
       const a = fila.shift();
       total += recompensa(x, a); x = avancar(x, a);
       if (caiu(x)) { total -= 10; break; }
@@ -25,6 +25,22 @@ export function testar(ganhos, s, quantos, atraso = 0) {
     emPe += k === PASSOS;
   }
   return { nota: total / quantos, emPe: emPe / quantos };
+}
+/** A mesma nota, para um par de ganhos. */
+export const testar = (ganhos, s, quantos, atraso) => avaliar((x) => comando(ganhos, x), s, quantos, atraso);
+
+/** Um pêndulo que segue a política em tempo real e recomeça quando cai ou quando o tempo acaba. */
+export function plateia(p, cor, s, politica, escala = 1) {
+  const desenho = desenharPendulo(p, cor, escala); let x, k, espera;
+  const voltar = () => { x = partida(s); k = 0; espera = 0; };
+  p.inicio(voltar);
+  p.fisica(DT, () => {
+    if (espera > 0) { if (--espera === 0) voltar(); return; }
+    x = avancar(x, politica(x));
+    if (caiu(x)) espera = 35; else if (++k === 2 * PASSOS) voltar();
+  });
+  p.quadro(() => { desenho.inclinar(x[0]); desenho.pintar(espera ? p.COR.vermelho : cor); });
+  return desenho;
 }
 
 /** Pêndulo desenhado: base, haste e massa. grupo.inclinar(phi) gira em torno do pé. */

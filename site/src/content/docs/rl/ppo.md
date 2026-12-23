@@ -278,6 +278,12 @@ O que dá para tirar daqui:
 
 Com cinco sementes, diferenças desse tamanho ainda podem ser sorte. E o problema é de brinquedo. No tutorial do R180, com outra política e poucos dados, o corte com passo pequeno até **atrapalhou**: 75% das execuções tiveram recaída com ele, contra 31% sem. Com passo grande aconteceu o contrário: 12% com corte, 56% sem. Coleira é coleira; quem escolhe o tamanho do passo é você.
 
+Veja a coleira trabalhando. Cada bolinha é uma decisão guardada, e o PPO treina de verdade no seu navegador:
+
+<cena-3d nome="ppo-coleira"></cena-3d>
+
+Com corte, a superfície fica plana depois das linhas laranja, e mesmo assim várias bolinhas passam para o outro lado. Umas passaram no embalo do último passo; outras foram arrastadas pelas vizinhas, porque os pesos são os mesmos. Suba o passo para 0,01 e espere. A nota passa dezenas de rodadas perto de 200 antes de desabar.
+
 ## Quais botões mexer primeiro?
 
 | Botão | Aqui | Sintoma de que está errado |

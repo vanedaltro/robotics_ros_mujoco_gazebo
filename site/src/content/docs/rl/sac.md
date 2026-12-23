@@ -288,6 +288,12 @@ um crítico só
 - **Prêmio alto demais**, e ele passa quase metade do treino se divertindo com a indecisão. Aprende, mas só depois de umas 145 quedas.
 - **Um crítico só** foi tão bem quanto dois. Neste problema de duas entradas, a peça mais famosa do SAC não fez falta. Em tarefas maiores ela costuma importar, mas este teste não mostra isso.
 
+Acompanhe a dúvida virando decisão. O SAC abaixo treina ao vivo, com os mesmos números do programa:
+
+<cena-3d nome="sac-temperatura"></cena-3d>
+
+A crista mostra o melhor comando para cada inclinação. No automático, a temperatura começa em 0,2 e cai para perto de 0,02, e as bolinhas se juntam na crista. Com a temperatura fixa em 5, elas ficam passeando, e o contador de quedas passa de 100.
+
 ## Onde isso falha
 
 - **Memória velha em robô mudado.** Se a bateria descarregou ou você trocou a roda, as lembranças antigas descrevem outro robô.

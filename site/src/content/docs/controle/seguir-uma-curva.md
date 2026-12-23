@@ -296,6 +296,59 @@ Mexa no $L$ e no atraso:
 
 Qual dos dois usar? Pure pursuit só precisa do desenho do caminho; a lei dos três erros precisa saber onde estar em cada instante, e em troca cumpre horário.
 
+### A lei de Stanley, para quem tem volante
+
+Num carro, quem aponta é a roda da frente. A lei de **Stanley**, do carro de mesmo nome que venceu o DARPA Grand Challenge de 2005, olha para o **eixo da frente** e soma duas correções no ângulo do volante:
+
+$$
+\delta=e_\psi+\operatorname{atan}\frac{k\,e}{v}
+$$
+
+$e_\psi$ é a diferença entre o rumo do caminho e o do carro. $e$ é a distância lateral do eixo da frente até o caminho, positiva quando o caminho está à esquerda. A primeira parte deixa o carro paralelo; a segunda aponta para o caminho. O $k$ está em 1/s.
+
+**À mão:** carro paralelo ao caminho, 0,2 m à direita dele, a 0,4 m/s, com $k=2$: $\delta=\operatorname{atan}(2\times0{,}2/0{,}4)=45°$. A 4 m/s, o mesmo erro pede só 5,7°. Rápido, o carro vira pouco. Faz sentido.
+
+```python
+import numpy as np
+h, v, eixos = 0.01, 0.4, 0.2                    # s, m/s, m entre os eixos
+s = np.arange(0, 6, 0.005)
+caminho = np.c_[s, 0.5*np.sin(1.5*s)]
+rumo = np.arctan(0.75*np.cos(1.5*s))            # direção do caminho em cada ponto
+
+def stanley(k, atraso=0.0, T=14):
+    x, y, psi, volante = 0.0, -0.3, 0.0, 0.0    # (x, y) é o eixo da FRENTE
+    perto, desvios = 0, []
+    for _ in range(round(T/h)):
+        dist = np.hypot(*(caminho[perto:perto+200] - [x, y]).T)
+        perto += np.argmin(dist)
+        dx, dy = caminho[perto] - [x, y]
+        lado = -np.sin(rumo[perto])*dx + np.cos(rumo[perto])*dy       # caminho à esquerda: positivo
+        pedido = np.clip(rumo[perto] - psi + np.arctan2(k*lado, v), -0.6, 0.6)
+        volante += h*(pedido - volante)/atraso if atraso else pedido - volante
+        x += h*v*np.cos(psi + volante); y += h*v*np.sin(psi + volante)
+        psi += h*v/eixos*np.sin(volante)
+        desvios.append(dist.min())
+    return np.array(desvios)
+
+for atraso in (0.0, 0.25):
+    for k in (0.5, 2, 8):
+        d = 1000*stanley(k, atraso)[400:]
+        print(f"atraso {atraso:.2f} s  k={k:<3} 1/s   desvio médio {d.mean():5.1f} mm   pico {d.max():5.1f} mm")
+```
+
+```text
+atraso 0.00 s  k=0.5 1/s   desvio médio   7.7 mm   pico  34.9 mm
+atraso 0.00 s  k=2   1/s   desvio médio   1.5 mm   pico   3.1 mm
+atraso 0.00 s  k=8   1/s   desvio médio   1.4 mm   pico   3.1 mm
+atraso 0.25 s  k=0.5 1/s   desvio médio  14.0 mm   pico  25.8 mm
+atraso 0.25 s  k=2   1/s   desvio médio   3.6 mm   pico   5.5 mm
+atraso 0.25 s  k=8   1/s   desvio médio   1.9 mm   pico   6.0 mm
+```
+
+O volante está limitado a ±0,6 rad, uns 34°. O caminho é a mesma senoide de antes, mas não compare milímetro com milímetro: aqui quem segue é o eixo da frente de um carrinho de 20 cm, e lá era o centro de uma base diferencial.
+
+Com $v$ perto de zero, a divisão explode e o volante bate de um lado para o outro por qualquer ruído. O remédio é somar uma constante pequena no denominador.
+
 ## Como o R180 faz
 
 O robô R180, que se equilibra em duas rodas, mistura as duas ideias. O avanço usa $v_d\cos e_\psi + k_x e_x$, com $k_x = 4$ s⁻¹. Para o lado, ele inclina o rumo pedido na direção de um ponto a $L = 4$ cm: $\delta = \operatorname{atan2}(e_y, L)$, limitado a 0,35 rad e reduzido quando a velocidade cai abaixo de 0,035 m/s.

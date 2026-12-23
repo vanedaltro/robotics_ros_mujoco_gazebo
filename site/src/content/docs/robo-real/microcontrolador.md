@@ -98,6 +98,44 @@ A terceira linha é um presente da quadratura: a roda parada bem em cima de uma 
 
 As duas últimas são o aviso. Lendo devagar demais, primeiro aparecem saltos sem sentido definido. Mais devagar ainda, a roda parece girar **para trás**, e nenhum erro é acusado. É o mesmo truque da [roda que gira ao contrário](/controle/amostragem-e-atraso/). Por isso muitos microcontroladores têm um periférico só para contar quadratura, e vale usá-lo. Se não tiver, conte as transições impossíveis e desligue o motor quando elas aparecerem.
 
+### O encoder que sabe onde está
+
+Existe também o encoder **absoluto**. Em vez de contar pulsos, ele diz o ângulo na hora em que liga. Um de 12 bits vai de 0 a 4095 e volta ao 0. E é nessa volta que mora a pegadinha: a roda andou 12 contagens, de 4090 para 6, e a subtração jura que ela deu quase uma volta inteira para trás.
+
+O conserto é escolher sempre o **caminho mais curto** entre as duas leituras. A segunda pegadinha aparece quando uma leitura se perde no fio. A próxima diferença vem dobrada, e quem divide pelo período de sempre vê a roda dobrar de velocidade. Guarde a hora de cada leitura e divida pelo tempo que passou de verdade.
+
+```python
+VOLTA = 4096                                     # contagens por volta
+
+def diferenca(antes, agora):
+    """Menor caminho entre duas leituras, com sinal: de -2048 a 2047."""
+    return (agora - antes + VOLTA // 2) % VOLTA - VOLTA // 2
+
+print("4090 para 6:  subtração", 6 - 4090, "  caminho curto", diferenca(4090, 6))
+print("6 para 4090:  subtração", 4090 - 6, "  caminho curto", diferenca(6, 4090))
+
+# Roda a 3 voltas/s, lida a cada 10 ms. A leitura de 40 ms se perdeu no caminho.
+leituras = [(t, round(3 * VOLTA * t / 1000) % VOLTA) for t in (0, 10, 20, 30, 50, 60)]
+for (t0, c0), (t1, c1) in zip(leituras, leituras[1:]):
+    voltas = diferenca(c0, c1) / VOLTA
+    print(f"{t0:2} a {t1:2} ms:  supondo 10 ms {voltas / 0.010:4.1f} voltas/s   pelo relógio {voltas / ((t1 - t0) / 1000):4.1f} voltas/s")
+
+print("60% de volta entre leituras:", diferenca(0, round(0.6 * VOLTA)) / VOLTA)
+```
+
+```text
+4090 para 6:  subtração -4084   caminho curto 12
+6 para 4090:  subtração 4084   caminho curto -12
+ 0 a 10 ms:  supondo 10 ms  3.0 voltas/s   pelo relógio  3.0 voltas/s
+10 a 20 ms:  supondo 10 ms  3.0 voltas/s   pelo relógio  3.0 voltas/s
+20 a 30 ms:  supondo 10 ms  3.0 voltas/s   pelo relógio  3.0 voltas/s
+30 a 50 ms:  supondo 10 ms  6.0 voltas/s   pelo relógio  3.0 voltas/s
+50 a 60 ms:  supondo 10 ms  3.0 voltas/s   pelo relógio  3.0 voltas/s
+60% de volta entre leituras: -0.39990234375
+```
+
+A última linha é o limite do truque. Se a roda anda mais de **meia volta** entre duas leituras, o caminho curto aponta para o lado errado, sem avisar. A 3 voltas/s, meia volta leva 167 ms: esse é o maior buraco que dá para perdoar.
+
 ## O PI em números inteiros
 
 Muitos microcontroladores fazem conta com vírgula por software, bem mais devagar. Então escolhemos unidades que cabem em inteiros: velocidade em pulsos por janela, comando em milésimos do ciclo ativo, de 0 a 1000.

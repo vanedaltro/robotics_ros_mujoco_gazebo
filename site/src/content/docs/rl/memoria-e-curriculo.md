@@ -27,6 +27,55 @@ _Leonardo Araujo dos Santos, CC BY 4.0._
 
 **À mão:** d = 0,4 m/s² e k = 4 s⁻² dão x = 10 cm. O programa logo abaixo confere, e já traz o segundo remédio de carona.
 
+Puxe o piso para um lado e para o outro. Depois segure os dois carrinhos fora do ponto, espere e solte:
+
+<cena-3d nome="carrinho-com-memoria"></cena-3d>
+
+### Quantas leituras a memória precisa?
+
+Somar o erro é o jeito preguiçoso. O jeito esperto é **deduzir** o empurrão. Se apliquei a aceleração $u$ e a velocidade mudou de um jeito que $u$ não explica, a sobra é o piso:
+
+$$
+\hat d=\frac{v_{t+1}-v_t}{\Delta t}-u_t
+$$
+
+Uma sobra só não presta, porque a velocidade medida tem ruído, e dividir por $\Delta t$ aumenta esse ruído. Tire a média de $N$ sobras seguidas e acontece uma coisa bonita: as velocidades do meio se cancelam, e ficam só a primeira e a última. Com ruído $\sigma$ em cada uma, o erro típico é
+
+$$
+\frac{\sqrt2\,\sigma}{N\,\Delta t}
+$$
+
+```python
+import numpy as np
+
+dt, sigma, d = 0.02, 0.02, 0.4                   # s, m/s de ruído na velocidade, m/s² do piso
+rng = np.random.default_rng(0)
+
+def palpite(N, ensaios=20000):
+    """Adivinha d com N passos: o que mudou na velocidade e a força não explica."""
+    forca = rng.uniform(-1, 1, (ensaios, N))
+    v = np.c_[np.zeros(ensaios), np.cumsum((forca + d) * dt, axis=1)]
+    lida = v + sigma * rng.standard_normal(v.shape)
+    return (np.diff(lida, axis=1) / dt - forca).mean(axis=1)
+
+for N in (1, 5, 10, 25, 50, 100):
+    p = palpite(N)
+    print(f"{N:3} passos ({N * dt:4.2f} s)   erro medido {p.std():.3f}   conta {np.sqrt(2) * sigma / (N * dt):.3f} m/s²")
+```
+
+```text
+  1 passos (0.02 s)   erro medido 1.424   conta 1.414 m/s²
+  5 passos (0.10 s)   erro medido 0.283   conta 0.283 m/s²
+ 10 passos (0.20 s)   erro medido 0.142   conta 0.141 m/s²
+ 25 passos (0.50 s)   erro medido 0.057   conta 0.057 m/s²
+ 50 passos (1.00 s)   erro medido 0.028   conta 0.028 m/s²
+100 passos (2.00 s)   erro medido 0.014   conta 0.014 m/s²
+```
+
+O piso empurra 0,4 m/s². Com uma leitura, o erro é três vezes maior que isso: é chute. Com 10, dá para desconfiar. Com 50, um segundo de história, o erro cai para 7% do que se procura. Dobrou o histórico, caiu pela metade.
+
+Isso ajuda a escolher o tamanho da memória de uma rede: ela precisa enxergar tempo suficiente para o desvio aparecer acima do ruído. E tem o outro lado: se o piso mudar no meio da janela, a média mistura o antigo com o novo.
+
 ## Segundo remédio: currículo
 
 Ninguém aprende a nadar sendo jogado no mar com ressaca. Se todo empurrão do treino é forte demais, todas as tentativas caem e todas recebem a mesma nota. Nota igual não ensina nada:
@@ -139,6 +188,12 @@ com currículo      passaram na prova 16 de 20 treinos
 ![À esquerda, a dificuldade subindo; à direita, a prova difícil](/midia/r180-curriculo.png)
 
 _Versão do projeto, com outro código: 14 de 20 treinos passaram. Leonardo Araujo dos Santos, CC BY 4.0._
+
+Por que o treino direto não sai do lugar? Olhe o terreno que cada um enxerga:
+
+<cena-3d nome="morro-que-foge"></cena-3d>
+
+À esquerda, as tentativas nascem numa planície: todas tiram zero, e o morro está longe demais para alguém saber que ele existe. À direita, com empurrão fraco, o pé do morro fica perto o bastante para algumas tropeçarem nele. Quando ele recua, elas já estão em cima. De vez em quando uma semente fica para trás, como na conta de 16 em 20.
 
 **Mude e preveja:** ponha `DIFICIL = 2.1`, acima do limite físico. O currículo salva alguém?
 
