@@ -530,6 +530,8 @@ E o "mesa vazia" mentiroso? Desconfie do silêncio. Se o brilho da foto saiu da 
 - A tabela das provas, com o número de mesas e as sementes que você usou.
 - Um defeito que você só descobriu porque quebrou de propósito.
 
-Com isto você fechou a parte. O robô olha, entende, vai até lá, segura, confere e, se errou, tenta de novo. É quase tudo que um braço de fábrica faz o dia inteiro.
+O robô olha, entende, vai até lá, segura, confere e, se errou, tenta de novo. É quase tudo que um braço de fábrica faz o dia inteiro.
 
-**Próximo:** [P1 · Dinâmica centroidal e ZMP](/pernas-avancado/zmp/)
+E se, em vez de escrever cada etapa, você só mostrasse como se faz? É o próximo capítulo.
+
+**Próximo:** [11.8 · Aprender vendo](/visao/imitacao/)
