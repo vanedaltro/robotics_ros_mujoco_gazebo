@@ -11,7 +11,7 @@ export function carregar(nome) {
   return CAMADAS.map(([e, s, f], i) => ({ pesos: pegar(e * s * f * f, escalas[2 * i]), vieses: pegar(s, escalas[2 * i + 1]) }));
 }
 
-function convoluir(x, n, [entradas, saidas, f, passo], { pesos, vieses }, cortar) {
+export function convoluir(x, n, [entradas, saidas, f, passo], { pesos, vieses }, cortar) {
   const m = Math.ceil(n / passo), borda = (f - 1) / 2, y = new Float32Array(saidas * m * m);
   for (let s = 0; s < saidas; s++) for (let i = 0; i < m; i++) for (let j = 0; j < m; j++) {
     let soma = vieses[s];
