@@ -362,4 +362,4 @@ $0{,}5\times0{,}2/600\approx0{,}17$ mm. Não é. O que sobra é folga do braço,
 
 </details>
 
-**Próximo:** [P1 · Dinâmica centroidal e ZMP](/pernas-avancado/zmp/)
+**Próximo:** [11.4 · A garra: segurar sem derrubar](/visao/garra/)
