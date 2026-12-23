@@ -1,0 +1,82 @@
+/* Bancada: papel claro ou noite de oficina, com o turquesa e o laranja das figuras do livro. */
+:root {
+  --sl-font: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --sl-font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --fonte-titulo: 'Bricolage Grotesque Variable', var(--sl-font);
+  --turquesa: #2ec4b6; --laranja: #ff9f1c;
+  --palco: #10181d; --palco-texto: #e8efee; --palco-apagado: #9fb1b7; --palco-borda: #2a3a42;
+  --sl-color-accent-low: #0d3834; --sl-color-accent: #14857b; --sl-color-accent-high: #9fe8e0;
+  --sl-color-white: #f3f7f6; --sl-color-gray-1: #dfe8e7; --sl-color-gray-2: #bccbcb; --sl-color-gray-3: #8b9fa3;
+  --sl-color-gray-4: #4b5e66; --sl-color-gray-5: #2a3a42; --sl-color-gray-6: #18242a; --sl-color-black: #0f171b;
+  --sl-content-width: 46rem; --sl-text-h1: 2.4rem;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #cdeeea; --sl-color-accent: #0c7a70; --sl-color-accent-high: #07443f;
+  --sl-color-white: #13201f; --sl-color-gray-1: #20302f; --sl-color-gray-2: #324544; --sl-color-gray-3: #566a69;
+  --sl-color-gray-4: #8a9c9b; --sl-color-gray-5: #c5d1cf; --sl-color-gray-6: #ebf0ee; --sl-color-gray-7: #f4f7f5; --sl-color-black: #fcfdfb;
+}
+h1, h2, h3, h4, .site-title { font-family: var(--fonte-titulo); letter-spacing: -0.02em; text-wrap: balance; }
+.sl-markdown-content { line-height: 1.7; }
+.sl-markdown-content img:not(.not-content *) { border-radius: 0.5rem; background: #fff; margin-inline: auto; }
+.sl-markdown-content table { display: block; overflow-x: auto; }
+.sl-markdown-content .katex-display { overflow: auto hidden; padding-block: 0.4rem; }
+.sl-markdown-content .katex { font-size: 1.08em; }
+/* Sem ligaduras: quem copia o código precisa ver >= e não ≥. */
+code, pre { font-variant-ligatures: none; }
+.sl-markdown-content details { border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem; padding: 0.6rem 1rem; }
+.sl-markdown-content summary { cursor: pointer; font-weight: 700; }
+figure.video { margin-block: 1.5rem; }
+figure.video video { width: 100%; aspect-ratio: 16 / 9; border-radius: 0.5rem; background: var(--palco); }
+figure.video figcaption { font-size: 0.9rem; color: var(--sl-color-gray-3); margin-top: 0.4rem; }
+
+/* Cenas 3D */
+cena-3d { display: block; margin-block: 1.75rem; border-radius: 0.75rem; overflow: hidden; background: var(--palco); color: var(--palco-texto); border: 1px solid var(--palco-borda); font-family: var(--sl-font); }
+.cena-tela { position: relative; aspect-ratio: 16 / 10; }
+.cena-tela canvas { display: block; }
+.cena-tela canvas:focus-visible { outline: 2px solid var(--laranja); outline-offset: -2px; }
+.cena-rotulos { position: absolute !important; inset: 0; pointer-events: none; overflow: hidden; }
+.cena-rotulo { font: 0.85rem/1 var(--sl-font); padding: 0.15rem 0.3rem; background: color-mix(in srgb, var(--palco) 70%, transparent); border-radius: 0.25rem; white-space: nowrap; }
+.cena-aviso { position: absolute; inset: 0; display: grid; place-content: center; padding: 1.5rem; text-align: center; color: var(--palco-apagado); }
+.cena-barra { padding: 0.75rem 1rem 0.25rem; border-top: 1px solid var(--palco-borda); display: grid; gap: 0.75rem; }
+.cena-barra[hidden] { display: none; }
+.cena-geral { display: flex; gap: 0.5rem; order: 2; }
+.cena-geral:empty { display: none; }
+.cena-painel { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: end; }
+.cena-faixa { flex: 1 1 11rem; display: grid; grid-template-columns: 1fr auto; font-size: 0.9rem; gap: 0 0.5rem; }
+.cena-faixa input { grid-column: 1 / -1; width: 100%; height: 1.75rem; accent-color: var(--laranja); cursor: pointer; }
+.cena-faixa output, .cena-leitura strong { font-variant-numeric: tabular-nums; }
+.cena-botao { font: inherit; font-size: 0.9rem; min-height: 2.5rem; padding: 0.4rem 0.9rem; border-radius: 0.4rem; border: 1px solid #4b5e66; background: transparent; color: inherit; cursor: pointer; }
+.cena-botao:hover { border-color: var(--turquesa); }
+.cena-botao:focus-visible, .cena-faixa input:focus-visible { outline: 2px solid var(--laranja); outline-offset: 2px; }
+.cena-botao.destaque { background: var(--laranja); border-color: var(--laranja); color: #1b1204; font-weight: 700; }
+.cena-leitura { font-size: 0.9rem; min-width: 7.5rem; display: grid; }
+.cena-leitura span { color: var(--palco-apagado); }
+.cena-leitura strong { font-size: 1.05rem; }
+.cena-dica { margin: 0; padding: 0.4rem 1rem 0.8rem; font-size: 0.85rem; color: var(--palco-apagado); }
+.cena-dica:empty { display: none; }
+@media (max-width: 40rem) { .cena-tela { aspect-ratio: 5 / 4; } }
+
+/* Página inicial */
+.capa { display: grid; gap: 2rem; align-items: center; }
+@media (min-width: 60rem) { .capa { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.capa h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 0.98; font-weight: 800; color: var(--sl-color-white); }
+.capa > div > p { font-size: 1.2rem; line-height: 1.55; margin-block: 1.25rem; max-width: 34ch; }
+.capa cena-3d { margin: 0; }
+.acoes { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.acoes a { padding: 0.7rem 1.2rem; border-radius: 0.5rem; font-weight: 700; text-decoration: none; border: 1px solid var(--sl-color-gray-4); color: var(--sl-color-white); }
+.acoes a:first-child { background: var(--laranja); border-color: var(--laranja); color: #1b1204; }
+.acoes a:hover { border-color: var(--sl-color-white); }
+.faixa-casa { margin-top: 5rem; }
+.faixa-casa > h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); color: var(--sl-color-white); margin-bottom: 0.5rem; }
+.faixa-casa > p { max-width: 60ch; }
+.percurso { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1px; border: 1px solid var(--sl-color-gray-5); border-radius: 0.75rem; overflow: hidden; }
+.percurso li { box-shadow: 0 0 0 1px var(--sl-color-gray-5); }
+.percurso a { display: grid; align-content: start; gap: 0.5rem; height: 100%; padding: 1.25rem; color: inherit; text-decoration: none; }
+.percurso a:hover { background: var(--sl-color-gray-6); }
+.percurso strong { font: 700 1.2rem/1.2 var(--fonte-titulo); color: var(--sl-color-white); }
+.percurso small { color: var(--sl-color-gray-3); font-size: 0.9rem; }
+.vitrine { display: grid; gap: 1.5rem; margin-top: 2rem; }
+@media (min-width: 60rem) { .vitrine { grid-template-columns: 1fr 1fr; } }
+.vitrine a { color: var(--sl-color-text-accent); }
+.vitrine cena-3d { margin: 0 0 0.75rem; }
+pre.mermaid { background: none; border: 0; text-align: center; overflow-x: auto; margin-block: 1.5rem; }

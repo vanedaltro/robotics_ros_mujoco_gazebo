@@ -1,0 +1,32 @@
+{
+  "name": "curso-robotica",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node scripts/verificar.mjs",
+    "test:cenas": "node scripts/testar-cenas.mjs"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/starlight": "^0.43.4",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "astro": "^7.4.1",
+    "katex": "0.16.47",
+    "mermaid": "^13.0.0",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0",
+    "three": "^0.188.0",
+    "unist-util-visit": "^5.2.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2"
+  }
+}

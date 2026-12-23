@@ -1,0 +1,10 @@
+---
+title: "Parte 9 · Do modelo ao robô real"
+description: "No simulador, a bateria está sempre cheia, a mensagem chega na hora e nenhum fio solta. Aí você liga o robô de verdade. Esta parte prepara o software, o firmware e os…"
+---
+
+No simulador, a bateria está sempre cheia, a mensagem chega na hora e nenhum fio solta. Aí você liga o robô de verdade. Esta parte prepara o software, o firmware e os ensaios para esse encontro.
+
+**Antes de começar:** controle e estimação, nas Partes 5 e 6.
+
+**No fim, você consegue** montar um modelo no MuJoCo, organizar nós em ROS 2, cumprir prazos em um microcontrolador e planejar um ensaio seguro.

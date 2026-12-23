@@ -1,0 +1,30 @@
+# Robótica em movimento
+
+Curso completo de robótica em português: da primeira conta de álgebra a uma rede neural que mantém um robô em pé. Matemática, física, robôs móveis, braços, controle, estimação, o robô R180, Reinforcement Learning, robô real, voo e aprofundamentos, com cenas 3D interativas.
+
+## Rodar
+
+```bash
+cd site
+npm install
+npm run dev            # http://localhost:4321
+npm run build && npm test
+npm run preview -- --port 4322   # em outro terminal:
+npm run test:cenas     # abre e mexe em todas as cenas (precisa de `npx playwright install chromium`)
+```
+
+## Onde fica cada coisa
+
+| Pasta | Conteúdo |
+| --- | --- |
+| `src/content/docs/` | capítulos em Markdown |
+| `src/roteiro.json` | ordem dos capítulos no menu |
+| `src/cenas/` | cenas em Three.js; como escrever uma está em [CENAS.md](CENAS.md) |
+| `public/midia/` | vídeos, figuras e arquivos para baixar |
+| `public/modelos/r180.glb` | CAD do R180, simplificado para a web |
+
+Um push em `main` que mexa em `site/` constrói, confere e publica no GitHub Pages, pelo workflow `.github/workflows/site.yml`. Em *Settings → Pages*, a fonte precisa ser **GitHub Actions**.
+
+## Créditos
+
+Textos, figuras, vídeos e CAD do R180: Leonardo Araujo dos Santos. O CAD está sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
