@@ -187,7 +187,8 @@
   "nome": "Parte 11 · Visão e manipulação",
   "paginas": [
    "visao/camera",
-   "visao/redes-convolucionais"
+   "visao/redes-convolucionais",
+   "visao/controle-visual"
   ],
   "pergunta": "Como o robô acha um objeto e pega?"
  },

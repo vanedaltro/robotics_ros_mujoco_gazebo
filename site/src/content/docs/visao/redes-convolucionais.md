@@ -456,4 +456,4 @@ Sem eles, a melhor resposta é o centro do bloco. O objeto cai em qualquer ponto
 
 </details>
 
-**Próximo:** [P1 · Dinâmica centroidal e ZMP](/pernas-avancado/zmp/)
+**Próximo:** [11.3 · Guiar o braço pela imagem](/visao/controle-visual/)
