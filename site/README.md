@@ -1,6 +1,6 @@
 # Robótica em movimento
 
-Curso completo de robótica em português: da primeira conta de álgebra a uma rede neural que mantém um robô em pé. Matemática, física, robôs móveis, braços, controle, estimação, o robô R180, Reinforcement Learning, robô real, voo e aprofundamentos, com cenas 3D interativas.
+Curso completo de robótica em português: da primeira conta de álgebra a uma rede neural que mantém um robô em pé. Matemática, física, robôs móveis, braços, controle, estimação, o robô R180, Reinforcement Learning, robô real, visão, voo e aprofundamentos, com cenas 3D interativas.
 
 ## Rodar
 

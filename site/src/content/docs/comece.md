@@ -43,6 +43,7 @@ Não antes de começar. Se você programa um pouco em Python e não vê uma deri
 | [8 · Aprendizagem por reforço](/rl/) | E se o robô aprender sozinho? |
 | [9 · Do modelo ao robô real](/robo-real/) | Funcionou na simulação. E agora? |
 | [10 · Projetos](/projetos/) | Consigo montar um do começo ao fim? |
+| [11 · Visão e manipulação](/visao/) | Como o robô acha um objeto e pega? |
 
 Depois disso, siga o que der vontade: [pernas e corpo inteiro](/pernas-avancado/), [drones e aviões](/voo/) ou [aprofundamentos](/aprofundamentos/). Nenhuma dessas trilhas é obrigatória.
 

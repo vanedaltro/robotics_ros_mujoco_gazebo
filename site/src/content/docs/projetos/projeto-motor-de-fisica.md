@@ -271,4 +271,4 @@ Com passo de 1 ms, ele anda 0,5 m por passo. Se os diâmetros forem menores, nen
 
 **Material para baixar:** [Robotica-Laboratorios.zip](/midia/robotica-laboratorios.zip) e [Derivacoes.ipynb](/midia/derivacoes.ipynb).
 
-**Próximo:** [P1 · Dinâmica centroidal e ZMP](/pernas-avancado/zmp/)
+**Próximo:** [11.1 · Câmera: do mundo ao pixel, e a volta](/visao/camera/)
