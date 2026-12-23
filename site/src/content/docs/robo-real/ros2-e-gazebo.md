@@ -7,10 +7,8 @@ Seu robô começou com um arquivo Python. Agora tem um para a câmera, um para o
 
 O ROS 2 responde a essas perguntas. Cada parte vira um programa separado, e eles trocam mensagens com nome e formato combinados. O Gazebo entra como o robô de mentira: recebe os mesmos comandos e devolve as mesmas medidas que o de verdade.
 
-:::caution
-
-**O que foi testado nesta página.** O código ROS 2 e Gazebo desta página ainda não foi executado. Os comandos e a sintaxe foram conferidos na documentação oficial do ROS 2 **Jazzy** e do Gazebo **Harmonic**. Só a lei de controle rodou, em Python puro. O XML, o YAML e os arquivos Python passaram por uma checagem de formato. Por isso não há saída de ROS aqui, e sim o que você deve procurar. Se algo não bater na sua máquina, confie nela.
-
+:::note[Testado]
+O pacote desta página foi compilado e executado como está escrito, em ROS 2 **Jazzy** com Gazebo **Harmonic**, sem janela. O robô parou em (0,96; 0,47), exatamente onde a conta em Python puro previa.
 :::
 
 **Antes de começar:** [Base diferencial](/robos-moveis/base-diferencial/), [Seguir uma curva](/controle/seguir-uma-curva/) e um terminal Linux sem medo. A base é a mesma de [MuJoCo: construir e testar um robô](/robo-real/mujoco/).
@@ -414,7 +412,7 @@ Siga o caminho do sinal, um pedaço de cada vez:
 | O tempo corre? | `ros2 topic echo /clock` | números aumentando |
 | O Gazebo recebeu? | `gz topic -e -t /cmd_vel` | o mesmo comando, do outro lado |
 
-A primeira linha estranha aponta o culpado. O `-v` também mostra a **qualidade de serviço** (QoS) de cada lado: se quem assina exige entrega confiável e quem publica não promete, as mensagens simplesmente não passam. Acontece bastante com sensores.
+Os 50 Hz são no relógio do simulador. Em um computador lento chega menos: no teste desta página, em um contêiner, foram 21. A primeira linha estranha aponta o culpado. O `-v` também mostra a **qualidade de serviço** (QoS) de cada lado: se quem assina exige entrega confiável e quem publica não promete, as mensagens simplesmente não passam. Acontece bastante com sensores.
 
 Para guardar um ensaio e repeti-lo sem o robô:
 
@@ -486,4 +484,4 @@ Em `lei.py`, entram `referencia`, `erros` e `comando`. Em `piloto.py`, o `decidi
 
 </details>
 
-**Próximo:** [9.2 · Motores, transmissões e baterias](/robo-real/motores-e-baterias/)
+**Próximo:** [9.2 · URDF: a ficha do corpo do robô](/robo-real/urdf/)

@@ -277,7 +277,7 @@ Recomeçar também tem preço: se foi só uma pessoa que passou na frente do las
 
 ## No ROS 2
 
-Isso tudo existe pronto no Nav2, com o nome de **AMCL**. O A é de adaptativo: ele usa muitas partículas quando está perdido e poucas depois que se achou. Agora você sabe ler o arquivo de configuração:
+Isso tudo existe pronto no [Nav2](/robo-real/nav2/), com o nome de **AMCL**. O A é de adaptativo: ele usa muitas partículas quando está perdido e poucas depois que se achou. Agora você sabe ler o arquivo de configuração:
 
 | Parâmetro | Valor no exemplo da documentação | O que é aqui |
 | --- | --- | --- |
