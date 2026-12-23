@@ -186,7 +186,8 @@
   "pasta": "visao",
   "nome": "Parte 11 · Visão e manipulação",
   "paginas": [
-   "visao/camera"
+   "visao/camera",
+   "visao/redes-convolucionais"
   ],
   "pergunta": "Como o robô acha um objeto e pega?"
  },
