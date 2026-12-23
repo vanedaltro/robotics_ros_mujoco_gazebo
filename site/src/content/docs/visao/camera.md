@@ -401,4 +401,4 @@ Em 10 ms ele anda 5 mm: $600\times0{,}005/1=3$ pixels. Pare antes de fotografar,
 
 </details>
 
-**Próximo:** [P1 · Dinâmica centroidal e ZMP](/pernas-avancado/zmp/)
+**Próximo:** [11.2 · Achar o objeto: redes convolucionais](/visao/redes-convolucionais/)
