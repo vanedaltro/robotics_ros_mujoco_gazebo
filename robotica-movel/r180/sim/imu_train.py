@@ -1,0 +1,101 @@
+"""Treina a rede única do caderno 22 imitando o professor que conhece o robô (DAgger).
+
+python -m sim.imu_train 0      # o número é a semente
+"""
+
+import sys
+import time
+from concurrent.futures import ProcessPoolExecutor
+
+import numpy as np
+import torch
+from stable_baselines3 import PPO
+
+from .body_env import OFFSET, draw_body, draw_plan
+from .body_terrain import crossing, draw_terrain
+from .imu_env import StudentEnv, StudentTerrainEnv
+from .imu_teacher import Teacher
+from .legs import LONG, SHORT
+from .rl_train import FOLDER
+
+ROUNDS, EPISODES, PARTS, WORKERS = 10, 480, 16, 4
+SHAKE = (0.04, 0.04, 0.02, 0.02)  # ruído nas ações, para o professor mostrar como se recuperar
+WEIGHT = torch.tensor([9.0, 4.0, 1.0, 1.0])  # o equilíbrio é o que mais importa imitar
+LEADS = (0, 0, 0.5, 1)  # parte das decisões que fica com o professor em cada ensaio
+
+
+def new_model(seed):
+    """Só a rede da política interessa aqui. O PPO dá o formato que os outros cadernos já leem."""
+    return PPO("MlpPolicy", StudentEnv(), seed=seed, device="cpu", n_steps=1024, batch_size=1024,
+               policy_kwargs=dict(net_arch=[256, 256], activation_fn=torch.nn.ELU))
+
+
+def scenario(rng, duration):
+    """60% de pedidos no plano e 40% de travessias, da faixa fácil até além do normal."""
+    if rng.random() < 0.4:
+        scene = draw_terrain(rng, rng.uniform(0.2, 1.3))
+        return True, dict(scene=scene, plan=crossing(*rng.uniform(SHORT, LONG, 2)))
+    amount, path = rng.uniform(0.2, 1.6), draw_plan(rng, duration)
+    path[:, :2] += amount * rng.uniform(-OFFSET, OFFSET, 2)
+    return False, dict(robot=draw_body(rng, amount), plan=path)
+
+
+def show(job):
+    """Mistura quem dirige, professor ou aluno, e guarda sempre a resposta do professor."""
+    seeds, student = job
+    torch.set_num_threads(1)
+    flat, rough = StudentEnv(), StudentTerrainEnv()
+    student = student and PPO.load(student, device="cpu")
+    seen, answers = [], []
+    for seed in seeds:
+        rng = np.random.default_rng(seed)
+        terrain, options = scenario(rng, flat.duration)
+        env = rough if terrain else flat
+        obs, _ = env.reset(seed=seed, options=options)
+        teacher, done = Teacher(env), False
+        leads = rng.choice(LEADS) if student else 1
+        while not done:
+            answer = teacher(env)
+            seen.append(obs.astype(np.float16))
+            answers.append(answer)
+            action = answer if rng.random() < leads else student.predict(obs, deterministic=True)[0]
+            obs, _, fell, late, _ = env.step(np.clip(action + rng.normal(0, SHAKE), -1, 1))
+            done = fell or late
+    return np.array(seen), np.array(answers, np.float16)
+
+
+def fit(model, seen, answers, epochs, rate):
+    actor = [w for name, w in model.policy.named_parameters() if "value" not in name and "log_std" not in name]
+    optimizer = torch.optim.Adam(actor, rate)
+    schedule = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, epochs)
+    for _ in range(epochs):
+        for part in torch.randperm(len(seen)).split(4096):
+            guess = model.policy.get_distribution(seen[part].float()).distribution.mean
+            loss = (WEIGHT * (guess - answers[part].float()) ** 2).mean()
+            optimizer.zero_grad()
+            loss.backward()
+            optimizer.step()
+        schedule.step()
+    return float(loss.detach()) ** 0.5
+
+
+def main():
+    seed = int(sys.argv[1])
+    torch.manual_seed(seed)
+    torch.set_num_threads(WORKERS)
+    model, data, path = new_model(seed), [], FOLDER / f"corpo_imu_{seed}"
+    share = EPISODES // PARTS
+    with ProcessPoolExecutor(WORKERS) as pool:
+        for turn in range(ROUNDS):
+            started, last = time.time(), turn == ROUNDS - 1
+            first = 10_000_000 * (seed + 20) + 100_000 * turn
+            starts = range(first, first + share * PARTS, share)
+            data += pool.map(show, [(range(s, s + share), path if turn else None) for s in starts])
+            seen, answers = (torch.tensor(np.concatenate(part)) for part in zip(*data))
+            error = fit(model, seen, answers, 20 if last else 5, 7e-4 if last else 1e-3)
+            model.save(path)
+            print(f"volta {turn}: {len(seen)} exemplos, erro {error:.3f}, {time.time() - started:.0f} s", flush=True)
+
+
+if __name__ == "__main__":
+    main()

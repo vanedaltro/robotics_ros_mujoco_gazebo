@@ -15,18 +15,22 @@ from .arena import Cascade, LinearMPC, NonlinearMPC, ResidualPolicy
 from .body_env import BodyEnv, Classic, draw_body, draw_plan
 from .body_terrain import BodyTerrainEnv, Leveling, crossing, draw_terrain, surface
 from .diagram import INK, RED
+from .imu_env import GyroLQR, ImuEnv, ImuTerrainEnv, StudentEnv, StudentTerrainEnv
+from .imu_teacher import Teacher
 from .legs import LONG, SHORT, leg_xml
 from .memory_env import MemoryEnv, MemoryTerrainEnv
 from .rl_env import TICKS, period
 from .rl_train import FOLDER
-from .single_env import SingleEnv, SingleTerrainEnv, summed_lqr, summed_mpc
+from .single_env import SingleEnv, SingleTerrainEnv, Summed, summed_lqr, summed_mpc
 from .terrain_env import fill, with_terrain
 
 KEYS = "t ahead left heading height roll pitch common turn servos opposite length x y yaw".split()
 
 
 KINDS = {"clássico": Classic, "nivela": Leveling, "pid": Cascade, "mpc": LinearMPC, "nmpc": NonlinearMPC,
-         "clássico+soma": summed_lqr, "mpc+soma": summed_mpc}
+         "clássico+soma": summed_lqr, "mpc+soma": summed_mpc,
+         "giro+soma": lambda env, *settings: Summed(GyroLQR(env, *settings)), "professor": Teacher}
+IMU = "imu "  # antes do nome de um clássico: a velocidade vem das rodas e do acelerômetro
 
 
 def controller(name):
@@ -34,7 +38,7 @@ def controller(name):
 
     Devolve uma função que recebe o ambiente e entrega o controle.
     """
-    kind, *settings = name.split()
+    kind, *settings = name.removeprefix(IMU).split()
     if kind in KINDS:
         return lambda env: KINDS[kind](env, *map(float, settings))
     torch.set_num_threads(1)
@@ -79,7 +83,11 @@ def summary(runs):
 
 
 def world(name, terrain=False):
-    """O ambiente que o controle espera. As redes do caderno 21 recebem uma entrada maior."""
+    """O ambiente que o controle espera. As redes dos cadernos 21 e 22 recebem uma entrada maior."""
+    if name.startswith(IMU):
+        return ImuTerrainEnv() if terrain else ImuEnv()
+    if name.startswith("corpo_imu"):
+        return StudentTerrainEnv() if terrain else StudentEnv()
     if "memoria" in name:
         return MemoryTerrainEnv() if terrain else MemoryEnv()
     if "imita" in name or "final" in name:
