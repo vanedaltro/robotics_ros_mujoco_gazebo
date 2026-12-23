@@ -193,7 +193,8 @@
    "visao/controle-visual",
    "visao/garra",
    "visao/projeto-braco-que-ve",
-   "visao/imitacao"
+   "visao/imitacao",
+   "visao/impedancia"
   ],
   "pergunta": "Como o robô acha um objeto e pega?"
  },

@@ -695,4 +695,4 @@ $16/20=0{,}8$ s, ou 24 cm. Com 8, são 0,4 s e 12 cm. Compare com o quanto o obj
 - [OpenVLA](https://arxiv.org/abs/2406.09246), [Octo](https://arxiv.org/abs/2405.12213), [π0](https://arxiv.org/abs/2410.24164) e [SmolVLA](https://arxiv.org/abs/2506.01844), para baixar ou ler antes de escolher.
 - [ALVINN](https://publications.ri.cmu.edu/knowledge-based-training-of-artificial-neural-networks-for-autonomous-robot-driving), na página da Carnegie Mellon.
 
-**Próximo:** [P1 · Dinâmica centroidal e ZMP](/pernas-avancado/zmp/)
+**Próximo:** [11.9 · Encostar sem quebrar](/visao/impedancia/)
