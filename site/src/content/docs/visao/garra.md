@@ -300,4 +300,4 @@ O de deslizar, $2\mu N$, não muda: a área não entra. O de girar cresce 1,5 ve
 
 </details>
 
-**Próximo:** [P1 · Dinâmica centroidal e ZMP](/pernas-avancado/zmp/)
+**Próximo:** [11.6 · Projeto: o braço que vê, pega e guarda](/visao/projeto-braco-que-ve/)
