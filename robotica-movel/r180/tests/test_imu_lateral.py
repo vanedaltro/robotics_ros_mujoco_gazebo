@@ -4,6 +4,7 @@ import sys
 import unittest
 from collections import Counter
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 
@@ -11,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from sim.body_terrain import HARDEST
 from sim.imu_env import StudentEnv, StudentTerrainEnv
-from sim.imu_lateral import AFTER, just_pushed, lesson, show, winnable
+from sim.imu_lateral import AFTER, HOLD, MORE_RAMPS, Legs, Torque, just_pushed, lesson, show, winnable
 from sim.imu_train import REPEATS
 from sim.rl_env import period
 from sim.rl_train import FOLDER
@@ -42,9 +43,21 @@ class LessonTest(unittest.TestCase):
 
     def test_show_returns_one_answer_for_each_reading(self):
         start = FOLDER / "corpo_imu_ppo_1"
-        seen, answers, _ = show(([(3, 0)], start, start))
-        self.assertEqual(len(seen), len(answers))
-        self.assertEqual(answers.shape[1], 4)
+        for correction in (Torque, Legs):
+            seen, answers, _ = show(([(3, 0)], start, (correction, start, MORE_RAMPS)))
+            self.assertEqual(len(seen), len(answers))
+            self.assertEqual(answers.shape[1], 4)
+
+    def test_opposite_legs_hold_still_and_then_move_again(self):
+        env = mock.Mock(scene=mock.Mock(kind="lateral", push_at=2.0), action=np.array([0, 0, 0, 0.3]))
+        expert = mock.Mock(predict=lambda obs, deterministic: (np.array([0.5, 0.5, 0.5, 0.9]), None))
+        correct, old = Legs(env, expert), np.zeros(4)
+        for moment, expected in ((1.9, 0), (2.01, 0.3), (2.0 + HOLD - 0.05, 0.3), (2.0 + HOLD + 0.05, 0.9),
+                                 (2.0 + AFTER + 0.05, 0)):
+            env.ticks = round(moment / period)
+            self.assertAlmostEqual(correct(None, old.copy())[3], expected)
+            if moment > 2:
+                env.action = np.array([0, 0, 0, -0.7])
 
 
 if __name__ == "__main__":
