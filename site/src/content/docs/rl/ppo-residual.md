@@ -1,11 +1,11 @@
 ---
-title: "8.11 · R180 · LQR com PPO residual"
+title: "8.12 · R180 · LQR com PPO residual"
 description: "O LQR deixa o R180 em pé, mas estaciona longe do ponto quando o centro de massa fica dois milímetros fora do lugar. Uma rede treinada do zero talvez resolvesse isso.…"
 ---
 
 O LQR deixa o R180 em pé, mas estaciona longe do ponto quando o centro de massa fica dois milímetros fora do lugar. Uma rede treinada do zero talvez resolvesse isso. Só que, nas primeiras tentativas, ela cai em 0,17 s. Dá para ficar com a segurança de um e a esperteza da outra?
 
-**Antes de começar:** [LQR e LQG no R180](/r180/lqr-e-lqg/), [PPO por dentro](/rl/ppo/) e [Recompensa, ambiente Gymnasium e avaliação](/rl/recompensa-e-ambiente/).
+**Antes de começar:** [LQR e LQG no R180](/r180/lqr-e-lqg/), [PPO por dentro](/rl/ppo/), [Recompensa, ambiente Gymnasium e avaliação](/rl/recompensa-e-ambiente/) e [Da simulação ao robô: sorteio de domínio](/rl/sim-to-real/).
 
 ## O instrutor com pedal próprio
 
@@ -70,7 +70,7 @@ Cada decisão em pé vale 1 ponto. Dele saem descontos por distância, velocidad
 
 ## Um robô diferente a cada tentativa
 
-Treinada sempre no mesmo corpo, a rede decora aquele corpo. Então cada tentativa sorteia um robô novo:
+Treinada sempre no mesmo corpo, a rede decora aquele corpo. Então entra o [sorteio de domínio](/rl/sim-to-real/): cada tentativa usa um robô novo.
 
 ![O traço vermelho é o robô do projeto](/midia/r180-robos-sorteados.png)
 

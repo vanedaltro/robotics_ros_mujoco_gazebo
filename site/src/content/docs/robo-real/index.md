@@ -5,6 +5,6 @@ description: "No simulador, a bateria está sempre cheia, a mensagem chega na ho
 
 No simulador, a bateria está sempre cheia, a mensagem chega na hora e nenhum fio solta. Aí você liga o robô de verdade. Esta parte prepara o software, o firmware e os ensaios para esse encontro.
 
-**Antes de começar:** controle e estimação, nas Partes 5 e 6.
+**Antes de começar:** controle e estimação, nas Partes 5 e 6, e o [MuJoCo](/robo-real/mujoco/), que abre a Parte 7.
 
-**No fim, você consegue** montar um modelo no MuJoCo, organizar nós em ROS 2, cumprir prazos em um microcontrolador e planejar um ensaio seguro.
+**No fim, você consegue** organizar nós em ROS 2, cumprir prazos em um microcontrolador e planejar um ensaio seguro.

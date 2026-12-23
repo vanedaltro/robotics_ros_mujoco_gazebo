@@ -29,7 +29,7 @@ $$
 
 Bateu, para todo $t$. Agora repita com $5e^{-2t}$ e veja que também serve. Com $Ce^{-2t}$, serve sempre. A equação tem uma **família** de soluções, e falta uma informação para escolher uma delas. É a **condição inicial**, $y(0)$. O rio é o mesmo, mas o barco foi solto em um ponto só.
 
-"Ordinária" quer dizer que a função depende de uma variável só, quase sempre o tempo. Quando ela depende de tempo *e* lugar, a equação vira [parcial](/matematica/edp/), assunto do próximo capítulo.
+"Ordinária" quer dizer que a função depende de uma variável só, quase sempre o tempo. Quando ela depende de tempo *e* lugar, a equação vira [parcial](/matematica/edp/), assunto de um aprofundamento, para quando der vontade.
 
 ## A ficha técnica
 
@@ -276,7 +276,7 @@ for t in [0.0, 0.5, 2.0]:
 2.0 [60.549 59.451] [60.549 59.451] [60.549 59.451]
 ```
 
-Três caminhos, a mesma temperatura. Guarde essa dupla de pedaços trocando calor. No próximo capítulo ela vira uma fila inteira.
+Três caminhos, a mesma temperatura. Guarde essa dupla de pedaços trocando calor. Em [Equações diferenciais parciais](/matematica/edp/) ela vira uma fila inteira.
 
 E a segunda ordem? Entra aqui também: chame a velocidade de variável nova e $\ddot y+3\dot y+2y=0$ vira um sistema de duas de primeira, com autovalores −1 e −2, as mesmas raízes de antes. [Estado: a memória do sistema](/fisica/estado/) faz isso com calma.
 
@@ -473,4 +473,4 @@ $y(1-y^2)=0$ em −1, 0 e 1. A derivada é $1-3y^2$: vale 1 em zero, instável, 
 
 </details>
 
-**Próximo:** [1.15 · Equações diferenciais parciais](/matematica/edp/)
+**Próximo:** [2.1 · Massa, força e as leis de Newton](/fisica/leis-de-newton/)

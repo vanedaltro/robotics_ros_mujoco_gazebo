@@ -19,7 +19,7 @@ export function aguenta([kp, kd], empurroes) {
   }
   return vivos / empurroes.length;
 }
-/** O treino do capítulo 8.14: sorteia 40 tentativas, guarda as 8 melhores e repete em volta delas. */
+/** O treino do capítulo 8.15: sorteia 40 tentativas, guarda as 8 melhores e repete em volta delas. */
 export class Treino {
   constructor(comCurriculo, semente) { Object.assign(this, { comCurriculo, s: sorteador(semente), centro: [0, 0], largura: [1.5, 1.5], nivel: comCurriculo ? 0.1 : DIFICIL, rodada: 0, tentativas: [], notas: [] }); }
   passo() {

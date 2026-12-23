@@ -1,6 +1,6 @@
 import { limitar } from '../palco.js';
 
-// Modelo plano e ganhos dos capítulos 7.2 a 7.4.
+// Modelo plano e ganhos dos capítulos 7.3 a 7.5.
 const m = 0.29332, M = 0.02268, r = 0.03, l = 0.081759, I = 4.70073e-4, b = 1e-5, g = 9.81;
 export const FISICA = { m, M, r, l, I, b, g };
 export const EQUILIBRIO = (1.376 * Math.PI) / 180;

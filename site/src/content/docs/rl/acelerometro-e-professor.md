@@ -118,7 +118,7 @@ No robô há um detalhe a mais. A placa fica acima do eixo e anda quando o corpo
 
 ## Um professor que trapaceia
 
-Sensor consertado, hora da aula. No capítulo 8.14, o professor de equilíbrio era o LQR com soma, que sabia tão pouco sobre o robô quanto o aluno. Agora é um [MPC](/controle/mpc/) com privilégios que só existem no simulador:
+Sensor consertado, hora da aula. No capítulo 8.15, o professor de equilíbrio era o LQR com soma, que sabia tão pouco sobre o robô quanto o aluno. Agora é um [MPC](/controle/mpc/) com privilégios que só existem no simulador:
 
 - conhece a massa, o centro de massa, a força do motor e o atraso **daquele** robô sorteado;
 - vê o estado sem ruído;
@@ -187,7 +187,7 @@ O pedido futuro está ali por justiça: o MPC também o recebe. E a ideia tem um
 
 ## Por que não basta gravar o professor dirigindo?
 
-Porque professor bom não erra, e o vídeo dele não mostra o que fazer depois do erro. O conserto você já conhece do capítulo 8.14, o **DAgger**: o aluno dirige, o professor anota o que faria em cada situação e o aluno estuda tudo de novo. Aqui dá para ver a diferença. O robô leva um esbarrão de 8° e só sabe copiar a anotação mais parecida:
+Porque professor bom não erra, e o vídeo dele não mostra o que fazer depois do erro. O conserto você já conhece do capítulo 8.15, o **DAgger**: o aluno dirige, o professor anota o que faria em cada situação e o aluno estuda tudo de novo. Aqui dá para ver a diferença. O robô leva um esbarrão de 8° e só sabe copiar a anotação mais parecida:
 
 <cena-3d nome="dagger-professor"></cena-3d>
 
@@ -298,7 +298,7 @@ E o PPO? Ficou de fora desta rodada. A rede aprendeu só por imitação.
 
 ## A prova final
 
-Cem robôs inéditos, com as versões escolhidas antes de olhar. O acelerômetro é do robô, não da rede, então PID, LQR e MPC também o ganharam e foram reajustados. A rede do capítulo 8.14 roda com o sensor antigo, porque foi treinada assim.
+Cem robôs inéditos, com as versões escolhidas antes de olhar. O acelerômetro é do robô, não da rede, então PID, LQR e MPC também o ganharam e foram reajustados. A rede do capítulo 8.15 roda com o sensor antigo, porque foi treinada assim.
 
 | Controle | Posição | Rumo | Perdas | Perdas com sorteio 50% mais largo |
 | --- | --- | --- | --- | --- |
@@ -306,13 +306,13 @@ Cem robôs inéditos, com as versões escolhidas antes de olhar. O acelerômetro
 | LQR | 30,5 mm | 2,1° | 0% | 23% |
 | LQR com soma e mais peso no giro | 29,2 mm | 2,1° | 0% | 17% |
 | MPC + soma | 18,8 mm | 1,5° | 3% | 42% |
-| rede do capítulo 8.14 | 32,0 mm | **0,4°** | 0% | 25% |
+| rede do capítulo 8.15 | 32,0 mm | **0,4°** | 0% | 25% |
 | rede nova, três sementes | **17,2 / 17,1 / 17,0 mm** | 1,5 / 1,5 / 1,4° | 0% | **13 / 16 / 15%** |
 | professor, que sabe tudo | 16,6 mm | 1,4° | 0% | 11% |
 
 ![Posição, rumo e perdas de todos os controles](/midia/r180-imu-prova-final.png)
 
-_"Rede do 21" é a do capítulo 8.14. Leonardo Araujo dos Santos, CC BY 4.0._
+_"Rede do 21" é a do capítulo 8.15. Leonardo Araujo dos Santos, CC BY 4.0._
 
 Entre os clássicos, o mais preciso é o que mais cai. A rede é a única que vai bem nos dois lados. Agora, os descontos:
 
@@ -328,7 +328,7 @@ _O LQR estaciona a 10,0 mm, o MPC a 1,3, a rede a 1,2 e o professor a 0,0. Leona
 
 ![O mesmo robô torto levando um empurrão](/midia/r180-imu-mesmo-empurrao.gif)
 
-_O MPC cai. O LQR termina a 11 mm do ponto, a rede nova a 3 e a do capítulo 8.14 ("rede do 21") a 5. É um caso só, não uma estatística. Leonardo Araujo dos Santos, CC BY 4.0._
+_O MPC cai. O LQR termina a 11 mm do ponto, a rede nova a 3 e a do capítulo 8.15 ("rede do 21") a 5. É um caso só, não uma estatística. Leonardo Araujo dos Santos, CC BY 4.0._
 
 ## E nos terrenos, ela ganha?
 
@@ -339,7 +339,7 @@ Na posição, sim, nos seis. Em ficar de pé, **não**. São 50 robôs por terre
 | PID | 36% | 56% | 4% |
 | LQR com soma e mais peso no giro | **0%** | **6%** | 2% |
 | MPC + soma | 4% | 16% | 2% |
-| rede do capítulo 8.14 | 2% | 24% | 34% |
+| rede do capítulo 8.15 | 2% | 24% | 34% |
 | rede nova, três sementes | 4 / 8 / 6% | 8 / 8 / 12% | 2 / 2 / 2% |
 | professor | 2% | 4% | 0% |
 
@@ -424,4 +424,4 @@ Ela mede o sensor e dá o crédito à rede. Com a mesma placa, o empurrão de la
 
 </details>
 
-**Próximo:** [MuJoCo: construir e testar um robô](/robo-real/mujoco/)
+**Próximo:** [9.1 · ROS 2 e Gazebo](/robo-real/ros2-e-gazebo/)

@@ -1,5 +1,5 @@
 ---
-title: "8.12 · R180 · Rampas, lombadas e empurrões"
+title: "8.13 · R180 · Rampas, lombadas e empurrões"
 description: "O LQR com correção aprendida foi treinado num chão de salão de baile. Casa de verdade tem tapete, soleira de porta e, com sorte, um cachorro. Levei o R180 para um…"
 ---
 

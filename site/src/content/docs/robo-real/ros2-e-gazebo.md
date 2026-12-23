@@ -1,5 +1,5 @@
 ---
-title: "9.2 · ROS 2 e Gazebo"
+title: "9.1 · ROS 2 e Gazebo"
 description: "Seu robô começou com um arquivo Python. Agora tem um para a câmera, um para o motor, um para o mapa, e eles precisam conversar. Você faz um arquivo gigante que…"
 ---
 
@@ -486,4 +486,4 @@ Em `lei.py`, entram `referencia`, `erros` e `comando`. Em `piloto.py`, o `decidi
 
 </details>
 
-**Próximo:** [9.3 · Motores, transmissões e baterias](/robo-real/motores-e-baterias/)
+**Próximo:** [9.2 · Motores, transmissões e baterias](/robo-real/motores-e-baterias/)

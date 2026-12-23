@@ -1,5 +1,5 @@
 ---
-title: "9.1 · MuJoCo: construir e testar um robô"
+title: "7.1 · MuJoCo: construir e testar um robô"
 description: "Até aqui você escreveu a física na mão: massa, mola, uma roda que nunca escorrega. Aí aparece um robô com duas rodas, dois apoios, chão e atrito, tudo encostando em…"
 ---
 
@@ -384,4 +384,4 @@ $1{,}2 \times 1/4 = 0{,}3$ N por rotor, ou seja, 3,243 N em cada um. Confira com
 
 </details>
 
-**Próximo:** [9.2 · ROS 2 e Gazebo](/robo-real/ros2-e-gazebo/)
+**Próximo:** [7.2 · Conheça o R180](/r180/conheca-o-r180/)

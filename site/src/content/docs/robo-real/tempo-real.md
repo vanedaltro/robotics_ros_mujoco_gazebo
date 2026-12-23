@@ -1,5 +1,5 @@
 ---
-title: "9.4 · Tempo real, SIL e HIL"
+title: "9.3 · Tempo real, SIL e HIL"
 description: "Na simulação o robô fica em pé. Na bancada, com os mesmos ganhos, ele treme feito vara verde e cai. Você confere o código linha por linha e não acha nada errado,…"
 ---
 
@@ -216,4 +216,4 @@ hK ≈ 2π/(4d + 2) ≈ π/(2d), então K·T ≈ π/2 ≈ 1,57. O produto ganho 
 
 </details>
 
-**Próximo:** [9.5 · Controle em microcontrolador: PWM, prazos e watchdog](/robo-real/microcontrolador/)
+**Próximo:** [9.4 · Controle em microcontrolador: PWM, prazos e watchdog](/robo-real/microcontrolador/)

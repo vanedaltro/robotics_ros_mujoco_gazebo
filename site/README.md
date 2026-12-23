@@ -18,7 +18,7 @@ npm run test:cenas     # abre e mexe em todas as cenas (precisa de `npx playwrig
 | Pasta | Conteúdo |
 | --- | --- |
 | `src/content/docs/` | capítulos em Markdown |
-| `src/roteiro.json` | ordem dos capítulos no menu |
+| `src/roteiro.json` | ordem dos capítulos no menu; `npm test` acusa pré-requisito que vem depois |
 | `src/cenas/` | cenas em Three.js; como escrever uma está em [CENAS.md](CENAS.md) |
 | `public/midia/` | vídeos, figuras e arquivos para baixar |
 | `public/modelos/r180.glb` | CAD do R180, simplificado para a web |

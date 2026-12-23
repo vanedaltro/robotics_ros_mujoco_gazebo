@@ -1,5 +1,5 @@
 ---
-title: "4.8 · Newton–Euler e validação"
+title: "4.9 · Newton–Euler e validação"
 description: "Você deduziu a dinâmica do braço, programou e o robô simulado se mexe. Bonito. E se houver um sinal errado escondido em um termo que só aparece quando as duas juntas…"
 ---
 
@@ -271,4 +271,4 @@ No satélite, comece com aceleração da base igual a zero. No teto, nada muda: 
 
 </details>
 
-**Próximo:** [4.9 · Vínculos, reações e forças de contato](/bracos/vinculos/)
+**Próximo:** [4.10 · Vínculos, reações e forças de contato](/bracos/vinculos/)

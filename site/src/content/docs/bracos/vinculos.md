@@ -1,5 +1,5 @@
 ---
-title: "4.9 · Vínculos, reações e forças de contato"
+title: "4.10 · Vínculos, reações e forças de contato"
 description: "A roda do robô passa por uma lombada e, por um instante, sai do chão. Seu simulador, muito aplicado, continua exigindo que ela encoste. Para cumprir a ordem, ele…"
 ---
 
@@ -346,4 +346,4 @@ O total é 98,1 N, então a esquerda leva 28,1 N. O centro de pressão é (70 �
 
 **Material para baixar:** [Robotica-38-45.zip](/midia/robotica-38-45.zip) traz o laboratório de vínculos, no notebook CursoAvancado.ipynb (siga o LEIA-ME.md). [Derivacoes.ipynb](/midia/derivacoes.ipynb) reúne verificações. Leitura complementar: [dinâmica multicorpos e contato, MIT](https://underactuated.mit.edu/multibody.html).
 
-**Próximo:** [4.10 · Impacto e restituição](/bracos/impacto/)
+**Próximo:** [4.11 · Impacto e restituição](/bracos/impacto/)

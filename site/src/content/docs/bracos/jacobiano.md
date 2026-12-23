@@ -297,4 +297,4 @@ Não. As massas continuam lá e a matriz de massa continua invertível. Perder u
 
 As contas simbólicas também estão em [Derivacoes.ipynb](/midia/derivacoes.ipynb).
 
-**Próximo:** [4.4 · Braço 3R e Denavit–Hartenberg](/bracos/denavit-hartenberg/)
+**Próximo:** [4.4 · Rotações em 3D](/bracos/rotacoes-3d/)

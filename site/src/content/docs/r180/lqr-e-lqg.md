@@ -1,5 +1,5 @@
 ---
-title: "7.7 · LQR e LQG no R180"
+title: "7.8 · LQR e LQG no R180"
 description: "Conte os botões que a gente girou até aqui: Kp, Kd, Kv, Ki, a rapidez de cada malha, o ganho de posição. Mexeu na malha de fora, a de dentro reclama. E cada um cuida…"
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "7.6 · Sentir: odometria e EKF na malha"
+title: "7.7 · Sentir: odometria e EKF na malha"
 description: "No capítulo anterior o R180 estacionou a 0,043 mm do alvo. Impressionante, até você lembrar que ele perguntava a posição ao simulador. É como passar na prova com o…"
 ---
 

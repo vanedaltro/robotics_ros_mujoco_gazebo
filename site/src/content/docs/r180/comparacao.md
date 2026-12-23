@@ -1,5 +1,5 @@
 ---
-title: "7.10 · Qual controlador escolher"
+title: "7.11 · Qual controlador escolher"
 description: "Já temos PID em cascata, LQR, MPC linear e MPC não linear. Cada um venceu no próprio capítulo, com o robô e o teste que lhe convinham. Isso não é comparação, é…"
 ---
 

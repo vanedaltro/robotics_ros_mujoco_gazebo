@@ -1,5 +1,5 @@
 ---
-title: "4.4 · Braço 3R e Denavit–Hartenberg"
+title: "4.5 · Braço 3R e Denavit–Hartenberg"
 description: "O braço de dois elos vive numa folha de papel. Ponha a base dele em cima de um prato giratório e pronto: ele alcança o espaço inteiro à volta. Uma junta a mais, e o…"
 ---
 
@@ -7,7 +7,7 @@ O braço de dois elos vive numa folha de papel. Ponha a base dele em cima de um 
 
 Dá para resolver no olho? Este dá. O de seis juntas, não. Por isso a gente aprende agora uma receita que funciona para qualquer braço e confere com a geometria enquanto ainda cabe na cabeça.
 
-**Antes de começar:** [Dois elos, uma ponta](/bracos/braco-de-dois-elos/), [Cinemática inversa: dois cotovelos](/bracos/cinematica-inversa/) e [Jacobiano e singularidades](/bracos/jacobiano/). Se multiplicar matrizes ainda dá calafrio, passe em [Matrizes e sistemas lineares](/matematica/matrizes/).
+**Antes de começar:** [Dois elos, uma ponta](/bracos/braco-de-dois-elos/), [Cinemática inversa: dois cotovelos](/bracos/cinematica-inversa/) e [Rotações em 3D](/bracos/rotacoes-3d/). Se multiplicar matrizes ainda dá calafrio, passe em [Matrizes e sistemas lineares](/matematica/matrizes/).
 
 ## O braço
 
@@ -304,4 +304,4 @@ Alinhada: $a_3$ passa de 0,20 para 0,25 m, e nada mais. Inclinada: multiplique n
 
 </details>
 
-**Próximo:** [4.5 · Da força na ponta ao torque nas juntas](/bracos/forca-nas-juntas/)
+**Próximo:** [4.6 · Da força na ponta ao torque nas juntas](/bracos/forca-nas-juntas/)

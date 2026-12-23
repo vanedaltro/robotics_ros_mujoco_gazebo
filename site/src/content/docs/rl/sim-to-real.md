@@ -1,5 +1,5 @@
 ---
-title: "8.15 · Da simulação ao robô: sorteio de domínio"
+title: "8.11 · Da simulação ao robô: sorteio de domínio"
 description: "Ajustei um controle no simulador até ele errar só 1,4 mm. Perfeito! Depois mudei o robô um pouquinho, do jeito que um robô de verdade muda: massa um pouco diferente,…"
 ---
 
@@ -7,7 +7,7 @@ Ajustei um controle no simulador até ele errar só 1,4 mm. Perfeito! Depois mud
 
 Não. Ele respondeu direitinho à pergunta errada. Eu perguntei "qual o melhor controle para **este** robô?" e queria saber qual o melhor para **o meu**, que ninguém mediu ainda.
 
-**Antes de começar:** [LQR: escolher ganhos por custo](/controle/lqr/), [R180 · LQR com PPO residual](/rl/ppo-residual/) e [Identificação de parâmetros](/estimacao/identificacao/).
+**Antes de começar:** [LQR: escolher ganhos por custo](/controle/lqr/) e [Identificação de parâmetros](/estimacao/identificacao/).
 
 ## Treine para uma família, não para um robô
 
@@ -21,7 +21,7 @@ $$
 
 **À mão:** o controle A custa 1 no robô do projeto e 100 num robô com atraso, porque cai. O controle B custa 3 e 5. Olhando só o projeto, A vence de 1 a 3. Na média, A marca 50,5 e B marca 4. Mudou a pergunta, mudou o vencedor.
 
-Isso serve para treinar rede, como fizemos nos últimos capítulos, e também para escolher dois numerozinhos de um LQR. Vou usar o LQR, que roda em segundos.
+Isso serve para treinar rede, como vamos fazer nos próximos capítulos, e também para escolher dois numerozinhos de um LQR. Vou usar o LQR, que roda em segundos.
 
 ## Três gavetas que não se misturam
 
@@ -145,7 +145,7 @@ Um resultado de outra bancada, também simulada, com um braço robótico em vez 
 
 O erro médio nos reservados caiu 17,6%. A taxa de sucesso não se mexeu. Se o autor mostrasse só a primeira coluna boa, seria uma história de triunfo. Mostrou as duas, e aprendemos mais: melhorar a média não é cruzar a linha de chegada. Também ali o ajuste nominal parou na borda da grade.
 
-No R180 vimos um parente disso. A rede residual do capítulo [R180 · LQR com PPO residual](/rl/ppo-residual/), treinada com sorteio e somada ao LQR, caiu em 0% dos robôs simulados da faixa e em cerca de 30% quando a faixa cresceu 50%, igual ao LQR sozinho. Sorteio nenhum aumenta o torque do motor.
+No R180 aparece um parente disso, já no próximo capítulo. A rede residual de [R180 · LQR com PPO residual](/rl/ppo-residual/), treinada com sorteio e somada ao LQR, caiu em 0% dos robôs simulados da faixa e em cerca de 30% quando a faixa cresceu 50%, igual ao LQR sozinho. Sorteio nenhum aumenta o torque do motor.
 
 ## Quanto sortear?
 
@@ -159,7 +159,7 @@ Pouco, e o robô real fica de fora. Muito, e o controle vira medroso: ocupa-se t
 
 ## O primeiro dia no robô de verdade
 
-Tudo que escrevi sobre o R180 até aqui é simulação. Nenhum desses controles tocou num motor. Quando chegar a hora, eu faria nesta ordem:
+Tudo que o livro mostra do R180 é simulação. Nenhum desses controles tocou num motor. Quando chegar a hora, eu faria nesta ordem:
 
 1. rodas no ar, conferindo o sinal de cada sensor e de cada motor;
 2. gravar o giroscópio parado e com o motor girando, para medir ruído e vibração;
@@ -212,4 +212,4 @@ Não sem avisar. Eles já influenciaram sua decisão. Sorteie outros com uma sem
 
 </details>
 
-**Próximo:** [R180 · O acelerômetro e o professor](/rl/acelerometro-e-professor/)
+**Próximo:** [8.12 · R180 · LQR com PPO residual](/rl/ppo-residual/)

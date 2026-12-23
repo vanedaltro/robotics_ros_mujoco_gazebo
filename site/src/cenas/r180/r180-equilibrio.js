@@ -4,7 +4,7 @@ import { carregarR180 } from './cad.js';
 import { acompanhar, posar } from './_camera.js';
 
 export const descricao = 'O robô R180, com duas rodas e pernas, equilibra-se em pé. Você pode empurrá-lo e desligar o controle para vê-lo cair.';
-export const dica = 'Arraste para girar a câmera. A física e os ganhos são os dos capítulos 7.2 a 7.4.';
+export const dica = 'Arraste para girar a câmera. A física e os ganhos são os dos capítulos 7.3 a 7.5.';
 export const opcoes = { camera: [0.27, -0.34, 0.2], alvo: [0, 0, 0.078] };
 
 export default async function (p) {
