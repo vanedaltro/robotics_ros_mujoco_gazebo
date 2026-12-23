@@ -170,6 +170,66 @@ mesma matriz: True
 
 O `min(1, ...)` existe porque o arredondamento pode produzir 1,0000000002, e o arco cosseno disso não existe.
 
+## De uma pose a outra: slerp
+
+O robô está numa pose e precisa chegar em outra. Como preencher o meio do caminho? A ideia óbvia é andar em linha reta nos três ângulos. Funciona mal: as duas poses podem estar perto uma da outra e ter números bem diferentes. Arfagem de 120° costuma ser devolvida como guinada 180°, arfagem 60° e rolagem 180°. É a mesma pose.
+
+O **slerp** (*spherical linear interpolation*) anda pelo arco mais curto, girando em torno de um eixo fixo e com velocidade constante. Se $\Omega$ é o ângulo entre os dois quatérnios, com $\cos\Omega=a\cdot b$:
+
+$$
+q(t)=\frac{\operatorname{sen}((1-t)\Omega)\,a+\operatorname{sen}(t\Omega)\,b}{\operatorname{sen}\Omega}
+$$
+
+E aqui o sinal cobra a conta. Se $a\cdot b<0$, troque o sinal de um deles, ou o braço vai pelo lado longo.
+
+```python
+import numpy as np
+from scipy.spatial.transform import Rotation, Slerp
+
+def slerp(a, b, t):
+    c = a @ b
+    if c < 0:                                    # q e -q são a mesma pose: escolha o lado curto
+        b, c = -b, -c
+    ang = np.arccos(min(1, c))
+    if ang < 1e-6:
+        return a
+    return (np.sin((1 - t) * ang) * a + np.sin(t * ang) * b) / np.sin(ang)
+
+def graus(a, b):
+    return np.degrees(2 * np.arccos(min(1, abs(a @ b))))
+
+saida, chegada = [0, 60, 0], [180, 60, 180]      # guinada, arfagem e rolagem, em graus
+a, b = Rotation.from_euler("ZYX", [saida, chegada], degrees=True).as_quat()
+ts = np.linspace(0, 1, 101)
+pelo_slerp = np.array([slerp(a, b, t) for t in ts])
+retas = np.outer(1 - ts, saida) + np.outer(ts, chegada)
+pelos_angulos = Rotation.from_euler("ZYX", retas, degrees=True).as_quat()
+print("chegada escrita como arfagem de 120°: mesma pose?", np.isclose(graus(b, Rotation.from_euler("ZYX", [0, 120, 0], degrees=True).as_quat()), 0, atol=1e-3))
+print("confere com o SciPy:", np.allclose(Rotation.from_quat(pelo_slerp).as_matrix(), Slerp([0, 1], Rotation.from_quat([a, b]))(ts).as_matrix()))
+print(f"ângulo entre as poses: {graus(a, b):.1f}°")
+for nome, q in (("slerp", pelo_slerp), ("três ângulos", pelos_angulos)):
+    print(f"{nome:13} giro total {sum(graus(x, y) for x, y in zip(q, q[1:])):.1f}°")
+
+a, b = Rotation.from_euler("z", [[0], [150]], degrees=True).as_quat()
+media = 0.75 * a + 0.25 * b
+print(f"em 1/4 de um giro de 150°: slerp {graus(a, slerp(a, b, 0.25)):.1f}°   média normalizada {graus(a, media / np.linalg.norm(media)):.1f}°")
+```
+
+```text
+chegada escrita como arfagem de 120°: mesma pose? True
+confere com o SciPy: True
+ângulo entre as poses: 60.0°
+slerp         giro total 60.0°
+três ângulos  giro total 93.2°
+em 1/4 de um giro de 150°: slerp 37.5°   média normalizada 33.0°
+```
+
+O giro necessário era de 60°. Pelos três ângulos, a ferramenta passeou 93°. A última linha mostra o atalho comum: tirar a média dos quatérnios e normalizar. O caminho é o mesmo, mas o ritmo não: ela começa devagar e corre no meio. Para poses próximas, a diferença some, e o atalho é ótimo.
+
+<cena-3d nome="arco-do-slerp"></cena-3d>
+
+O slerp para de repente em cada pose. Para sair e chegar suave, use como $t$ um dos perfis de [Trajetórias](/bracos/trajetorias/). E ele só cuida da orientação: não sabe se há uma mesa no meio do caminho.
+
 ## Do quatérnio para a matriz
 
 Para girar muitos vetores com a mesma atitude, vale montar a matriz uma vez. Expandindo $q\otimes(p,0)\otimes q^*$ e separando o que multiplica p:

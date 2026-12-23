@@ -219,6 +219,12 @@ O problema é estudar só o que **acabou** de acontecer, e não estudar pouco po
 
 Esses resultados valem para este pêndulo e estes ajustes. Outros problemas podem tolerar a falta de um dos remendos.
 
+Agora desligue você mesmo. A rede abaixo é a do capítulo, treinando no seu navegador:
+
+<cena-3d nome="dqn-dois-remendos"></cena-3d>
+
+Sem rede-alvo, a superfície inteira passa do teto de 50 e some lá em cima. Sem memória, sobra uma bolinha só por vez, e a nota sobe e desce como elevador. O sorteio é outro, então as notas não serão idênticas às da tabela. A história é a mesma.
+
 ## Onde isso falha
 
 - **Só ações em lista.** Um motor aceita qualquer torque. Com 5 degraus dá para equilibrar; com 6 motores seriam $5^6=15\,625$ combinações. Os próximos capítulos tratam ações contínuas.

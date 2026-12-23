@@ -246,6 +246,43 @@ Monte a IMU perto do eixo. Se não couber, use a fórmula: o giroscópio dá $\o
 
 E por que não simplesmente recusar toda leitura estranha? Testei no caderno de sensores do R180. No balanço de 0,5 Hz, o filtro desconfiado foi ótimo, com 0,04° de erro. A 2 Hz, o arremesso fazia quase toda leitura parecer suspeita. Ele recusou todas, ficou só com o giroscópio e errou **25,6°**. O filtro que descontava rodas e arremesso errou 0,05° no mesmo ensaio. Primeiro explique o que você sabe explicar. Só depois desconfie do que sobrar.
 
+### A curva engana o giroscópio
+
+Até aqui, o giroscópio do eixo Y media a arfagem e pronto. Isso só vale com o robô sem **rolagem**, sem estar tombado para o lado. O sensor mede nos eixos do corpo. Tombe o corpo de $\phi$ e faça uma curva: um pedaço do giro da curva entra no eixo Y.
+
+$$
+\dot\theta=\omega_y\cos\phi-\omega_z\operatorname{sen}\phi
+$$
+
+O robô abaixo dá meia volta em 2 s, tombado só 5°. A arfagem dele é zero o tempo todo:
+
+```python
+import numpy as np
+from scipy.spatial.transform import Rotation
+
+h, rolagem, curva = 0.001, 5.0, 90.0             # s, graus, graus/s
+t = np.arange(0, 2, h)
+# O corpo dá meia volta em 2 s, com 5° de rolagem e arfagem zero o tempo todo.
+pose = Rotation.from_euler("ZYX", np.c_[curva * t, 0 * t, 0 * t + rolagem], degrees=True)
+giroscopio = (pose[:-1].inv() * pose[1:]).as_rotvec(degrees=True) / h    # o que o chip lê, no corpo
+wx, wy, wz = giroscopio.T
+print(f"giroscópio Y: {wy.mean():.2f}°/s   giroscópio Z: {wz.mean():.2f}°/s")
+
+phi = np.radians(rolagem)
+print(f"arfagem somando só o Y:      {np.sum(wy) * h:6.2f}°")
+print(f"arfagem descontando a curva: {np.sum(wy * np.cos(phi) - wz * np.sin(phi)) * h:6.2f}°")
+```
+
+```text
+giroscópio Y: 7.84°/s   giroscópio Z: 89.66°/s
+arfagem somando só o Y:       15.68°
+arfagem descontando a curva:  -0.00°
+```
+
+Cinco graus de rolagem viraram quase 16° de uma arfagem que não existe. O filtro complementar segura parte disso, porque o acelerômetro puxa de volta, mas durante a curva o erro aparece. O conserto usa o giroscópio Z e a rolagem, que sai do acelerômetro: $\phi=\operatorname{atan2}(f_y, f_z)$.
+
+No piso plano a rolagem é quase zero, e dá para ignorar. Em rampa de lado, com curva, não dá. O filtro que cuida dos três eixos juntos está em [Estimação de atitude](/estimacao/atitude/).
+
 ## Onde isso falha
 
 O filtro não tem como saber que o acelerômetro está mentindo. Dois segundos de aceleração são mais que a constante de tempo de 1 s, então ele acaba convencido. Outro limite: a gravidade não informa o rumo. Gire um copo sobre a mesa e "para baixo" continua igual. Para o rumo, sobra só o giroscópio, com deriva, ou um sensor extra.
