@@ -397,7 +397,7 @@ Primeira fusão: $K=1/2$, média $(x_1+x_2)/2$, variância $\sigma^2/2$. Segunda
 <details>
 <summary>Resposta 5</summary>
 
-O desvio de cada média é $15/5=3$, e o da diferença é $\sqrt{9+9}\approx4{,}2$. A diferença de 6 vale 1,4 desvio: sugestivo, nada conclusivo. Com 100 tentativas cada, a mesma diferença valeria 2,8 desvios.
+O desvio de cada média é $15/5=3$, e o da diferença é $\sqrt{9+9}\approx4{,}2$. A diferença de 6 vale 1,4 desvio: sugestivo, nada conclusivo. Com 100 tentativas cada, a mesma diferença valeria 2,8 desvios. O [próximo capítulo](/matematica/estatistica/) trata só dessa pergunta.
 
 </details>
 
@@ -410,4 +410,4 @@ $E[\partial_\mu\ln p]=\int p\,\frac{\partial_\mu p}{p}\,dx=\partial_\mu\int p\,d
 
 </details>
 
-**Próximo:** [1.14 · Equações diferenciais ordinárias](/matematica/edo/)
+**Próximo:** [1.14 · Estatística: melhorou ou foi sorte?](/matematica/estatistica/)
