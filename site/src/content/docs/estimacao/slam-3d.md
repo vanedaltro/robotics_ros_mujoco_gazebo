@@ -19,7 +19,7 @@ $$
 Z=\frac{fB}{d},\qquad X=\frac{(u-c_x)Z}{f},\qquad Y=\frac{(v-c_y)Z}{f}
 $$
 
-$Z$ é a profundidade, $X$ aponta para a direita e $Y$ para baixo. O ponto $(c_x,c_y)$ é o centro óptico da imagem. Isso vale para imagens **retificadas**: corrigidas pela calibração, de modo que o mesmo ponto caia na mesma linha nas duas.
+$Z$ é a profundidade, $X$ aponta para a direita e $Y$ para baixo. O ponto $(c_x,c_y)$ é o centro óptico da imagem. Isso vale para imagens **retificadas**: corrigidas pela [calibração](/visao/camera/), de modo que o mesmo ponto caia na mesma linha nas duas.
 
 **Na mão.** $f=400$ px, $B=0{,}10$ m, $d=20$ px: $Z=400\times0{,}10/20=2$ m.
 

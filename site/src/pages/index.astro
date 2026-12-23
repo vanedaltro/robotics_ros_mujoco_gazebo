@@ -30,7 +30,7 @@ const capitulos = roteiro.filter(({ pasta }) => pasta !== 'apendices').reduce((n
     <p>São {capitulos} capítulos, com conta feita à mão, código que roda e exercícios com resposta. Siga em ordem ou entre pela pergunta que você já tem.</p>
     <ol class="percurso">
       {partes.map(({ nome, pasta, pergunta, paginas }) => (
-        <li><a href={`${raiz}/${pasta}/`}><strong>{nome}</strong><span>{pergunta}</span><small>{paginas.length} capítulos</small></a></li>
+        <li><a href={`${raiz}/${pasta}/`}><strong>{nome}</strong><span>{pergunta}</span><small>{paginas.length} {paginas.length === 1 ? 'capítulo' : 'capítulos'}</small></a></li>
       ))}
     </ol>
   </section>

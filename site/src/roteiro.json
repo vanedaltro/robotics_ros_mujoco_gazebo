@@ -183,6 +183,14 @@
   "pergunta": "Consigo montar um do começo ao fim?"
  },
  {
+  "pasta": "visao",
+  "nome": "Parte 11 · Visão e manipulação",
+  "paginas": [
+   "visao/camera"
+  ],
+  "pergunta": "Como o robô acha um objeto e pega?"
+ },
+ {
   "pasta": "pernas-avancado",
   "nome": "Trilha opcional · Pernas e corpo inteiro",
   "paginas": [
