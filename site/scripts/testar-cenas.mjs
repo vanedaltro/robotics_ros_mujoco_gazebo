@@ -1,0 +1,54 @@
+// Abre toda cena de dist/ em computador e celular, mexe em cada controle e procura erros.
+// TELA=celular ou TELA=computador testa só uma das telas.
+// Antes: npm run build && npm run preview. NAVEGADOR aponta para um Chromium instalado (opcional).
+import { mkdirSync, readFileSync, readdirSync } from 'node:fs';
+import { chromium } from 'playwright';
+
+// No Mac o 3D usa a placa de vídeo; em servidor sem placa, a CPU.
+const argumentosGpu = ['--ignore-gpu-blocklist', ...(process.platform === 'darwin' ? ['--use-angle=metal'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'])];
+
+const url = (process.env.URL_SITE ?? 'http://localhost:4322') + (process.env.BASE ?? '').replace(/\/$/, '');
+const saida = process.argv[2];
+if (saida) mkdirSync(saida, { recursive: true });
+const paginas = readdirSync('dist', { recursive: true }).filter((f) => f.endsWith('index.html') && readFileSync(`dist/${f}`, 'utf8').includes('<cena-3d')).map((f) => `/${f.replace('index.html', '')}`);
+const defeitos = [];
+let vistas = 0;
+const navegador = await chromium.launch({ executablePath: process.env.NAVEGADOR || undefined, args: argumentosGpu });
+
+async function mexer(cena) {
+  for (const faixa of await cena.locator('input[type=range]').all()) {
+    for (const tecla of ['End', 'Home']) { await faixa.press(tecla); await cena.page().waitForTimeout(80); }
+  }
+  const botoes = cena.locator('.cena-painel button');
+  for (let i = 0; i < await botoes.count(); i++) { await botoes.nth(i).click(); await cena.page().waitForTimeout(80); }
+}
+
+async function testar(tela, caminho) {
+  const pagina = await navegador.newPage({ viewport: tela.tamanho });
+  const anotar = (texto) => defeitos.push(`${tela.nome} ${caminho}: ${texto}`);
+  pagina.on('pageerror', (e) => anotar(e.message));
+  pagina.on('console', (m) => m.type() === 'error' && anotar(m.text().slice(0, 200)));
+  await pagina.goto(url + caminho, { waitUntil: 'load' });
+  for (const cena of await pagina.locator('cena-3d').all()) {
+    const nome = await cena.getAttribute('nome');
+    try {
+      await cena.scrollIntoViewIfNeeded();
+      await cena.and(pagina.locator('[data-pronta], [data-erro]')).waitFor({ timeout: 25000 });
+      await pagina.waitForTimeout(700);
+      if (saida) await cena.screenshot({ path: `${saida}/${nome}-${tela.nome}.png` });
+      await mexer(cena);
+      if ((await cena.innerText()).match(/NaN|undefined|∞/)) anotar(`${nome}: número inválido no painel`);
+      vistas++;
+    } catch (e) { anotar(`${nome}: ${e.message.split('\n')[0]}`); }
+  }
+  const sobra = await pagina.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  if (sobra > 0) anotar(`página ${sobra} px mais larga que a tela`);
+  await pagina.close();
+}
+
+const telas = [{ nome: 'computador', tamanho: { width: 1280, height: 900 } }, { nome: 'celular', tamanho: { width: 390, height: 844 } }].filter((t) => !process.env.TELA || t.nome === process.env.TELA);
+const fila = telas.flatMap((t) => paginas.map((p) => [t, p]));
+await Promise.all(Array.from({ length: 4 }, async () => { while (fila.length) await testar(...fila.shift()); }));
+await navegador.close();
+console.log(`${paginas.length} páginas, ${vistas} aberturas de cena, ${defeitos.length} defeitos`);
+if (defeitos.length) { console.log(defeitos.join('\n')); process.exit(1); }

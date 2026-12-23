@@ -1,0 +1,10 @@
+---
+title: "Parte 5 · Controle"
+description: "Medir, comparar, agir, repetir. É isso. O resto da parte é descobrir quanto agir, porque de menos o robô não chega e de mais ele treme. A gente começa com um…"
+---
+
+Medir, comparar, agir, repetir. É isso. O resto da parte é descobrir quanto agir, porque de menos o robô não chega e de mais ele treme. A gente começa com um controlador de uma linha e termina com um que planeja o futuro a cada passo. Cada método novo só entra quando o anterior apanha.
+
+**Antes de começar:** equações diferenciais e estado, na Parte 2.
+
+**No fim, você consegue** ajustar um PID, projetar um LQR, escrever um MPC pequeno e explicar o que a saturação e o atraso fazem com cada um.

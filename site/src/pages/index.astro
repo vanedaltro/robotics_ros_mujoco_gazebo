@@ -1,0 +1,56 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import roteiro from '../roteiro.json';
+
+const raiz = import.meta.env.BASE_URL.replace(/\/$/, '');
+const partes = roteiro.filter(({ nome }) => nome.startsWith('Parte'));
+const trilhas = roteiro.filter(({ nome }) => nome.startsWith('Trilha'));
+const limpar = (nome: string) => nome.replace('Trilha opcional · ', '');
+const capitulos = roteiro.filter(({ pasta }) => pasta !== 'apendices').reduce((n, { paginas }) => n + paginas.length, 0);
+---
+
+<StarlightPage frontmatter={{ title: 'Robótica em movimento', template: 'splash', pagefind: false }}>
+  <style is:global>
+    .content-panel:has(> .sl-container > h1#_top) { display: none; }
+  </style>
+  <section class="capa not-content">
+    <div>
+      <h1>Empurre o robô.</h1>
+      <p>Ele se segura sozinho. Este curso mostra como: da primeira conta de álgebra até uma rede neural que aprende a ficar em pé.</p>
+      <div class="acoes">
+        <a href={`${raiz}/comece/`}>Começar o curso</a>
+        <a href={`${raiz}/r180/conheca-o-r180/`}>Conhecer o R180</a>
+      </div>
+    </div>
+    <cena-3d nome="r180-equilibrio"></cena-3d>
+  </section>
+
+  <section class="faixa-casa not-content">
+    <h2>Do zero ao robô</h2>
+    <p>São {capitulos} capítulos, com conta feita à mão, código que roda e exercícios com resposta. Siga em ordem ou entre pela pergunta que você já tem.</p>
+    <ol class="percurso">
+      {partes.map(({ nome, pasta, pergunta, paginas }) => (
+        <li><a href={`${raiz}/${pasta}/`}><strong>{nome}</strong><span>{pergunta}</span><small>{paginas.length} capítulos</small></a></li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="faixa-casa not-content">
+    <h2>Mexa antes de ler</h2>
+    <p>As cenas do curso são simulações de verdade. Mude um valor e veja o que acontece com a conta.</p>
+    <div class="vitrine">
+      <div><cena-3d nome="limite"></cena-3d><a href={`${raiz}/matematica/limites/`}>Limites: chegar perto sem encostar</a></div>
+      <div><cena-3d nome="onda-e-calor"></cena-3d><a href={`${raiz}/matematica/edp/`}>Equações diferenciais parciais: a onda e o calor</a></div>
+    </div>
+  </section>
+
+  <section class="faixa-casa not-content">
+    <h2>Trilhas opcionais</h2>
+    <p>Terminou o básico e quer sair do chão? Nenhuma destas é obrigatória.</p>
+    <ul class="percurso">
+      {trilhas.map(({ nome, pasta, pergunta, paginas }) => (
+        <li><a href={`${raiz}/${pasta}/`}><strong>{limpar(nome)}</strong><span>{pergunta}</span><small>{paginas.length} capítulos</small></a></li>
+      ))}
+    </ul>
+  </section>
+</StarlightPage>

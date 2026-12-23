@@ -1,0 +1,262 @@
+[
+ {
+  "pasta": "matematica",
+  "nome": "Parte 1 · Matemática do zero",
+  "paginas": [
+   "matematica/numeros-e-algebra",
+   "matematica/funcoes-e-graficos",
+   "matematica/triangulos-e-angulos",
+   "matematica/vetores",
+   "matematica/matrizes",
+   "matematica/limites",
+   "matematica/derivadas",
+   "matematica/regras-de-derivacao",
+   "matematica/exponencial-e-taylor",
+   "matematica/integrais",
+   "matematica/varias-variaveis",
+   "matematica/autovalores-e-svd",
+   "matematica/probabilidade",
+   "matematica/edo",
+   "matematica/edp"
+  ],
+  "pergunta": "Que contas descrevem um robô se mexendo?"
+ },
+ {
+  "pasta": "fisica",
+  "nome": "Parte 2 · Física do movimento",
+  "paginas": [
+   "fisica/leis-de-newton",
+   "fisica/rampa-atrito-e-mola",
+   "fisica/energia-e-impulso",
+   "fisica/rotacao-e-torque",
+   "fisica/rolamento",
+   "fisica/eletricidade-e-motor",
+   "fisica/equacoes-diferenciais",
+   "fisica/simulacao-numerica",
+   "fisica/estado",
+   "fisica/laplace",
+   "fisica/como-modelar"
+  ],
+  "pergunta": "Por que ele acelera, escorrega e para?"
+ },
+ {
+  "pasta": "robos-moveis",
+  "nome": "Parte 3 · Robôs móveis",
+  "paginas": [
+   "robos-moveis/referenciais-no-plano",
+   "robos-moveis/base-diferencial",
+   "robos-moveis/odometria",
+   "robos-moveis/forcas-na-base",
+   "robos-moveis/ackermann",
+   "robos-moveis/mecanum",
+   "robos-moveis/pneus",
+   "robos-moveis/planejamento"
+  ],
+  "pergunta": "Girei as rodas. Onde fui parar?"
+ },
+ {
+  "pasta": "bracos",
+  "nome": "Parte 4 · Braços, pernas e dinâmica",
+  "paginas": [
+   "bracos/braco-de-dois-elos",
+   "bracos/cinematica-inversa",
+   "bracos/jacobiano",
+   "bracos/denavit-hartenberg",
+   "bracos/forca-nas-juntas",
+   "bracos/lagrange",
+   "bracos/dinamica-de-dois-elos",
+   "bracos/newton-euler",
+   "bracos/vinculos",
+   "bracos/impacto",
+   "bracos/rotacoes-3d",
+   "bracos/quaternios",
+   "bracos/corpo-rigido",
+   "bracos/trajetorias",
+   "bracos/projeto-manipulador"
+  ],
+  "pergunta": "Que torque leva a ponta do braço até ali?"
+ },
+ {
+  "pasta": "controle",
+  "nome": "Parte 5 · Controle",
+  "paginas": [
+   "controle/malha-de-controle",
+   "controle/pid",
+   "controle/feedforward",
+   "controle/seguir-uma-curva",
+   "controle/amostragem-e-atraso",
+   "controle/resposta-em-frequencia",
+   "controle/espaco-de-estados",
+   "controle/lqr",
+   "controle/otimizacao",
+   "controle/programacao-quadratica",
+   "controle/mpc",
+   "controle/mpc-nao-linear",
+   "controle/lyapunov"
+  ],
+  "pergunta": "Como fazer o robô obedecer sem oscilar?"
+ },
+ {
+  "pasta": "estimacao",
+  "nome": "Parte 6 · Sensores e estimação",
+  "paginas": [
+   "estimacao/ruido-e-calibracao",
+   "estimacao/bayes-e-covariancia",
+   "estimacao/imu",
+   "estimacao/kalman",
+   "estimacao/ekf",
+   "estimacao/lqg",
+   "estimacao/identificacao",
+   "estimacao/atitude",
+   "estimacao/slam",
+   "estimacao/slam-3d",
+   "estimacao/sensores-imperfeitos"
+  ],
+  "pergunta": "Em qual sensor eu acredito, e quanto?"
+ },
+ {
+  "pasta": "r180",
+  "nome": "Parte 7 · R180: equilíbrio sobre duas rodas com pernas",
+  "paginas": [
+   "r180/conheca-o-r180",
+   "r180/modelo",
+   "r180/pd-de-pitch",
+   "r180/pi-de-velocidade",
+   "r180/giro-e-trajetoria",
+   "r180/ekf-embarcado",
+   "r180/lqr-e-lqg",
+   "r180/mpc-no-r180",
+   "r180/pernas",
+   "r180/comparacao"
+  ],
+  "pergunta": "Como juntar tudo em um robô que quer cair?"
+ },
+ {
+  "pasta": "rl",
+  "nome": "Parte 8 · Aprendizagem por reforço",
+  "paginas": [
+   "rl/do-controle-ao-aprendizado",
+   "rl/mdp-e-retorno",
+   "rl/bellman",
+   "rl/q-learning",
+   "rl/redes-neurais",
+   "rl/dqn",
+   "rl/gradiente-de-politica",
+   "rl/ppo",
+   "rl/sac",
+   "rl/recompensa-e-ambiente",
+   "rl/ppo-residual",
+   "rl/terrenos",
+   "rl/rede-unica",
+   "rl/memoria-e-curriculo",
+   "rl/sim-to-real",
+   "rl/acelerometro-e-professor"
+  ],
+  "pergunta": "E se o robô aprender sozinho?"
+ },
+ {
+  "pasta": "robo-real",
+  "nome": "Parte 9 · Do modelo ao robô real",
+  "paginas": [
+   "robo-real/mujoco",
+   "robo-real/ros2-e-gazebo",
+   "robo-real/motores-e-baterias",
+   "robo-real/tempo-real",
+   "robo-real/microcontrolador",
+   "robo-real/identificar-e-validar",
+   "robo-real/falhas",
+   "robo-real/robo-real"
+  ],
+  "pergunta": "Funcionou na simulação. E agora?"
+ },
+ {
+  "pasta": "projetos",
+  "nome": "Parte 10 · Projetos",
+  "paginas": [
+   "projetos/projeto-robo-diferencial",
+   "projetos/projeto-ackermann",
+   "projetos/projeto-equilibrio",
+   "projetos/projeto-duas-pernas",
+   "projetos/projeto-integrado",
+   "projetos/projeto-motor-de-fisica"
+  ],
+  "pergunta": "Consigo montar um do começo ao fim?"
+ },
+ {
+  "pasta": "pernas-avancado",
+  "nome": "Trilha opcional · Pernas e corpo inteiro",
+  "paginas": [
+   "pernas-avancado/zmp",
+   "pernas-avancado/impedancia",
+   "pernas-avancado/troca-de-apoio",
+   "pernas-avancado/locomocao-hibrida",
+   "pernas-avancado/terreno-desconhecido"
+  ],
+  "pergunta": "Como andar sem cair a cada passo?"
+ },
+ {
+  "pasta": "voo",
+  "nome": "Trilha opcional · Drones e aviões",
+  "paginas": [
+   "voo/empuxo-e-mistura",
+   "voo/dinamica-do-drone",
+   "voo/controle-do-pairado",
+   "voo/atitude-geometrica",
+   "voo/minimo-snap",
+   "voo/drone-com-mpc",
+   "voo/projeto-drone",
+   "voo/asa-aerodinamica",
+   "voo/asa-mecanica",
+   "voo/asa-comandos",
+   "voo/asa-equilibrio",
+   "voo/asa-modos",
+   "voo/asa-piloto",
+   "voo/navegacao-de-avioes",
+   "voo/projeto-asa-fixa",
+   "voo/pouso",
+   "voo/vtol",
+   "voo/projeto-vtol"
+  ],
+  "pergunta": "Como ficar no ar sem chão para segurar o erro?"
+ },
+ {
+  "pasta": "aprofundamentos",
+  "nome": "Trilha opcional · Aprofundamentos",
+  "paginas": [
+   "aprofundamentos/campos-vetoriais",
+   "aprofundamentos/multicorpos",
+   "aprofundamentos/crba",
+   "aprofundamentos/aba",
+   "aprofundamentos/sistemas-hibridos",
+   "aprofundamentos/controle-robusto",
+   "aprofundamentos/controle-adaptativo",
+   "aprofundamentos/terramecanica",
+   "aprofundamentos/controle-integrado",
+   "aprofundamentos/fluidos",
+   "aprofundamentos/cfd"
+  ],
+  "pergunta": "Quero ir mais fundo. Por onde?"
+ },
+ {
+  "pasta": "apendices",
+  "nome": "Apêndices",
+  "paginas": [
+   "apendices/ambiente",
+   "apendices/experimentos-python",
+   "apendices/derivacoes-sympy",
+   "apendices/simbolos",
+   "apendices/verificacao",
+   "apendices/atlas",
+   "apendices/atlas/atlas-1",
+   "apendices/atlas/atlas-2",
+   "apendices/atlas/atlas-3",
+   "apendices/atlas/atlas-4",
+   "apendices/atlas/atlas-5",
+   "apendices/atlas/atlas-6",
+   "apendices/atlas/atlas-7",
+   "apendices/atlas/atlas-8",
+   "apendices/atlas/atlas-9"
+  ],
+  "pergunta": "Como instalar, consultar e conferir?"
+ }
+]
