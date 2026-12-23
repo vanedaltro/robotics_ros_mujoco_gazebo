@@ -1,5 +1,5 @@
 ---
-title: "1.14 · Equações diferenciais ordinárias"
+title: "1.15 · Equações diferenciais ordinárias"
 description: "Solte um barquinho num rio. Em cada ponto, a correnteza diz para onde ir agora. Ela nunca diz onde ele vai parar, mas dá para descobrir. É isso que uma EDO faz."
 ---
 
