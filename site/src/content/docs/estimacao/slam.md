@@ -1,5 +1,5 @@
 ---
-title: "6.9 · Localização e SLAM"
+title: "6.10 · Localização e SLAM"
 description: "O robô dá uma volta completa e estaciona no ponto de partida. A odometria discorda: para ela, ele parou a 75 centímetros dali. Você olha para o chão, olha para o…"
 ---
 
@@ -11,7 +11,7 @@ A tentação é arrumar só a última posição. Aí o mapa ganha um rasgo: o ro
 
 ## Localizar, mapear ou os dois?
 
-Com o mapa pronto, descobrir onde você está é **localização**. Com a posição conhecida, desenhar o mapa é **mapeamento**. Fazer os dois juntos, sem conhecer nenhum, é **SLAM** (*simultaneous localization and mapping*).
+Com o mapa pronto, descobrir onde você está é **localização**, o que as [partículas](/estimacao/particulas/) acabaram de fazer. Com a posição conhecida, desenhar o mapa é **mapeamento**. Fazer os dois juntos, sem conhecer nenhum, é **SLAM** (*simultaneous localization and mapping*).
 
 Parece o ovo e a galinha, e é. A saída é tratar tudo como uma única lista de incógnitas e procurar a combinação que melhor explica todas as medidas ao mesmo tempo.
 
@@ -200,4 +200,4 @@ Empurrar todos os pontos e marcos pelo mesmo vetor não muda nenhum resíduo. So
 
 </details>
 
-**Próximo:** [6.10 · SLAM visual-inercial em 3D](/estimacao/slam-3d/)
+**Próximo:** [6.11 · SLAM visual-inercial em 3D](/estimacao/slam-3d/)

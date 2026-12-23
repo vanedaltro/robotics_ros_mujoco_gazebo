@@ -1,5 +1,5 @@
 ---
-title: "6.11 · Sensores imperfeitos e perda de posição"
+title: "6.12 · Sensores imperfeitos e perda de posição"
 description: "O drone fica três segundos sem receptor de posição. O sinal volta e a primeira leitura diz: \"você está 3 metros à frente\". Se o filtro acreditar, o controlador vai…"
 ---
 

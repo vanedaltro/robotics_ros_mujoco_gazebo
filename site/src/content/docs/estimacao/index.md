@@ -7,4 +7,4 @@ O giroscópio diz uma coisa, o acelerômetro diz outra, e os dois têm certeza. 
 
 **Antes de começar:** probabilidade, na Parte 1, e a odometria, na Parte 3.
 
-**No fim, você consegue** calibrar um sensor, combinar medidas pela incerteza de cada uma, escrever um filtro de Kalman e localizar um robô no mapa.
+**No fim, você consegue** calibrar um sensor, combinar medidas pela incerteza de cada uma, escrever um filtro de Kalman e localizar um robô no mapa, até quando ele acorda perdido.

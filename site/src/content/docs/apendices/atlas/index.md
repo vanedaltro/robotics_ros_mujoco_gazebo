@@ -494,7 +494,7 @@ Dez modelos, testes e registros em [Projetos-61-70.zip](/midia/projetos-61-70.zi
 - [X6 · Incerteza e controle robusto](/aprofundamentos/controle-robusto/) · [2D](/midia/p61.mp4) · [3D](/midia/t61.mp4)
 - [X8 · Contato, pneus e terramecânica](/aprofundamentos/terramecanica/) · [2D](/midia/p62.mp4) · [3D](/midia/t62.mp4)
 - [3.8 · Planejamento de caminho e busca em grafos](/robos-moveis/planejamento/) · [2D](/midia/p63.mp4) · [3D](/midia/t63.mp4)
-- [6.9 · Localização e SLAM](/estimacao/slam/) · [2D](/midia/p64.mp4) · [3D](/midia/t64.mp4)
+- [6.10 · Localização e SLAM](/estimacao/slam/) · [2D](/midia/p64.mp4) · [3D](/midia/t64.mp4)
 - [10.1 · Projeto · Robô diferencial autônomo](/projetos/projeto-robo-diferencial/) · [2D](/midia/p65.mp4) · [3D](/midia/t65.mp4)
 - [10.2 · Projeto · Veículo Ackermann](/projetos/projeto-ackermann/) · [2D](/midia/p66.mp4) · [3D](/midia/t66.mp4)
 - [10.3 · Projeto · Equilíbrio sobre duas pernas telescópicas](/projetos/projeto-equilibrio/) · [2D](/midia/p67.mp4) · [3D](/midia/t67.mp4)
@@ -518,7 +518,7 @@ Modelos, testes e fontes em [Projetos-71-76.zip](/midia/projetos-71-76.zip).
 - [P4 · Troca de apoio, salto e degraus](/pernas-avancado/locomocao-hibrida/) · [2D: reações do piso nas trocas de apoio](/midia/p71.mp4) · [3D: troca de apoio](/midia/t71.mp4) · [3D: impulsão e volta ao apoio duplo](/midia/t77.mp4) · [3D: dois degraus de 15 mm](/midia/t78.mp4)
 - [X9 · Tração, frenagem e direção integradas](/aprofundamentos/controle-integrado/) · [2D: velocidade e referência](/midia/p72.mp4) · [3D: veículo seguindo um arco](/midia/t72.mp4)
 - [V16 · Decolagem, aproximação e pouso](/voo/pouso/) · [2D: altura do Cessna, da partida à parada](/midia/p73.mp4) · [3D: a trajetória no JSBSim](/midia/t73.mp4)
-- [6.11 · Sensores imperfeitos e perda de posição](/estimacao/sensores-imperfeitos/) · [2D: erro com e sem rejeição da medida](/midia/p74.mp4) · [3D: posição estimada e verdadeira](/midia/t74.mp4)
+- [6.12 · Sensores imperfeitos e perda de posição](/estimacao/sensores-imperfeitos/) · [2D: erro com e sem rejeição da medida](/midia/p74.mp4) · [3D: posição estimada e verdadeira](/midia/t74.mp4)
 - [9.6 · Falhas de sensores e atuadores](/robo-real/falhas/) · [2D: altura com e sem redistribuição](/midia/p75.mp4) · [3D: forças após a falha de um rotor](/midia/t75.mp4)
 - [9.5 · Da simulação à bancada](/robo-real/identificar-e-validar/) · [2D: velocidade na bancada virtual e previsão](/midia/p76.mp4) · [3D: fases dos eixos](/midia/t76.mp4)
 
@@ -529,7 +529,7 @@ Modelos, testes e fontes em [Projetos-77-82.zip](/midia/projetos-77-82.zip). Par
 - [X11 · CFD: do balanço de fluxo à turbulência](/aprofundamentos/cfd/) · [2D: velocidade média e máxima na rede](/midia/p77.mp4) · [3D: escoamento num canal com cilindro](/midia/t77-pvg1x.mp4)
 - [X7 · Controle adaptativo](/aprofundamentos/controle-adaptativo/) · [2D: erro antes e depois da mudança de carga](/midia/p78.mp4) · [3D: respostas fixa, adaptativa e de referência](/midia/t78-yvuae.mp4)
 - [8.4 · Aprender sem modelo: Monte Carlo, TD e Q-learning](/rl/q-learning/) · [2D: a roda em dois níveis de atrito](/midia/p79.mp4) · [3D: rotação no MuJoCo e torque da política](/midia/t79.mp4)
-- [6.10 · SLAM visual-inercial em 3D](/estimacao/slam-3d/) · [2D: erro inercial e após o ajuste visual](/midia/p80.mp4) · [3D: marcos e trajetórias](/midia/t80.mp4)
+- [6.11 · SLAM visual-inercial em 3D](/estimacao/slam-3d/) · [2D: erro inercial e após o ajuste visual](/midia/p80.mp4) · [3D: marcos e trajetórias](/midia/t80.mp4)
 - [9.4 · Controle em microcontrolador: PWM, prazos e watchdog](/robo-real/microcontrolador/) · [2D: pulsos e atraso do ciclo](/midia/p81.mp4) · [3D: fase do encoder e PWM](/midia/t81.mp4)
 - [9.5 · Da simulação à bancada](/robo-real/identificar-e-validar/) · [2D: erros antes e depois da calibração](/midia/p82.mp4) · [3D: quadrado com duas geometrias](/midia/t82.mp4)
 

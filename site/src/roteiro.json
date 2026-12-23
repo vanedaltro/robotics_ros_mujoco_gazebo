@@ -108,6 +108,7 @@
    "estimacao/lqg",
    "estimacao/identificacao",
    "estimacao/atitude",
+   "estimacao/particulas",
    "estimacao/slam",
    "estimacao/slam-3d",
    "estimacao/sensores-imperfeitos"

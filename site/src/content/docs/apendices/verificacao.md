@@ -85,10 +85,10 @@ Deu negativo? Pergunte se pode. Uma força normal negativa num piso que não gru
 | 50 | [6.4 · Filtro de Kalman](/estimacao/kalman/) | Joseph escalar: $P=4$, $H=1$, $K=0{,}8$, ruído de variância 1. Variância final? | 0,8 |
 | 16 | [6.7 · Identificação de parâmetros](/estimacao/identificacao/) | Mínimos quadrados pela origem, com as três velocidades do exemplo. Coeficiente de atrito? | 0,019929 |
 | 49 | [6.7 · Identificação de parâmetros](/estimacao/identificacao/) | Mínimos quadrados recursivos com $P=2$, regressor 3 e esquecimento 1. Ganho? | 0,315789 |
-| 64 | [6.9 · Localização e SLAM](/estimacao/slam/) | Direção (0,6; 0,8), desvio de 0,04 m. Primeira componente do Jacobiano normalizado? | 15 |
-| 80 | [6.10 · SLAM visual-inercial em 3D](/estimacao/slam-3d/) | $fB=43{,}2$ e disparidade de 6 px. Sensibilidade em m por px? | 1,2 |
-| 85 | [6.10 · SLAM visual-inercial em 3D](/estimacao/slam-3d/) | Quadro de 51 ms seguido de um de 20 ms, a 30 Hz. Latência do segundo em ms? | 37,666667 |
-| 74 | [6.11 · Sensores imperfeitos e perda de posição](/estimacao/sensores-imperfeitos/) | 3 s sem posição, viés de 0,02 m/s². Deriva em m? | 0,09 |
+| 64 | [6.10 · Localização e SLAM](/estimacao/slam/) | Direção (0,6; 0,8), desvio de 0,04 m. Primeira componente do Jacobiano normalizado? | 15 |
+| 80 | [6.11 · SLAM visual-inercial em 3D](/estimacao/slam-3d/) | $fB=43{,}2$ e disparidade de 6 px. Sensibilidade em m por px? | 1,2 |
+| 85 | [6.11 · SLAM visual-inercial em 3D](/estimacao/slam-3d/) | Quadro de 51 ms seguido de um de 20 ms, a 30 Hz. Latência do segundo em ms? | 37,666667 |
+| 74 | [6.12 · Sensores imperfeitos e perda de posição](/estimacao/sensores-imperfeitos/) | 3 s sem posição, viés de 0,02 m/s². Deriva em m? | 0,09 |
 
 ## Aprendizagem e robô real
 
@@ -170,7 +170,7 @@ O `LEIA-ME.md` do pacote traz os comandos. Ele cita Python 3.11 e diz que a rend
 |---|---|---|
 | `Cap83` | [Convergência do empuxo · 12 s](/midia/cap83.mp4) | [X11 · CFD: do balanço de fluxo à turbulência](/aprofundamentos/cfd/) |
 | `Cap84` | [O corte do PPO · 14 s](/midia/cap84.mp4) | [8.8 · PPO por dentro](/rl/ppo/) |
-| `Cap85` | [Fechamento de ciclo · 16 s](/midia/cap85.mp4) | [6.10 · SLAM visual-inercial em 3D](/estimacao/slam-3d/) |
+| `Cap85` | [Fechamento de ciclo · 16 s](/midia/cap85.mp4) | [6.11 · SLAM visual-inercial em 3D](/estimacao/slam-3d/) |
 | `Cap86` | [Margem de apoio no degrau · 15 s](/midia/cap86.mp4) | [P5 · Terreno desconhecido e escadas](/pernas-avancado/terreno-desconhecido/) |
 | `Cap87` | [Violação do prazo de controle · 11 s](/midia/cap87.mp4) | [9.4 · Controle em microcontrolador: PWM, prazos e watchdog](/robo-real/microcontrolador/) |
 | `Cap88` | [Distância de parada e atraso · 14 s](/midia/cap88.mp4) | [9.7 · A simulação funcionou. E agora?](/robo-real/robo-real/) |
