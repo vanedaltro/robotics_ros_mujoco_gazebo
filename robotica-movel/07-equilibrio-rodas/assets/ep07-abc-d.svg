@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 660" role="img" aria-labelledby="title desc">
+  <title id="title">Do estado ao feedback: onde entram A, B, C e D</title>
+  <desc id="desc">O controlador compara o estado de referência com as medições. A descreve a dinâmica do estado e B o efeito do comando. C escolhe a saída, D representa efeito direto do comando na saída.</desc>
+  <rect width="1240" height="660" rx="20" fill="#101c2d"/>
+  <style>
+    text {font-family:DejaVu Sans, sans-serif; fill:#f4f7fc} .hint{fill:#c2cddd} .cyan{fill:#59d5c5}
+    .amber{fill:#ffc572} .blue{fill:#82aeff} .box{fill:#182b40;stroke:#526780;stroke-width:2}
+    .line{fill:none;stroke:#c2cddd;stroke-width:3;marker-end:url(#head)}
+  </style>
+  <defs><marker id="head" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#c2cddd"/></marker></defs>
+  <text x="55" y="65" font-size="36" font-weight="bold">ONDE ENTRAM A, B, C E D?</text>
+  <text x="55" y="108" font-size="21" class="hint">Modelo reduzido • x para a frente • θ cresce quando o tronco inclina para a frente</text>
+  <rect x="55" y="149" width="210" height="119" rx="13" class="box"/>
+  <text x="78" y="188" font-size="24" font-weight="bold">Referência</text>
+  <text x="78" y="222" font-size="20" class="hint">x = 0, θ = 0</text>
+  <text x="78" y="249" font-size="20" class="hint">v = 0, ω = 0</text>
+  <path class="line" d="M265 204 H310"/>
+  <rect x="313" y="149" width="237" height="119" rx="13" class="box"/>
+  <text x="336" y="188" font-size="24" font-weight="bold">Controlador</text>
+  <text x="336" y="222" font-size="20" class="hint">PD: usa θ e ω</text>
+  <text x="336" y="249" font-size="20" class="hint">LQR: usa x, v, θ e ω</text>
+  <path class="line" d="M550 204 H655"/>
+  <text x="560" y="184" font-size="18" class="amber">u limitado</text>
+  <rect x="658" y="149" width="254" height="119" rx="13" class="box"/>
+  <text x="682" y="188" font-size="24" font-weight="bold">Dinâmica</text>
+  <text x="682" y="228" font-size="25"><tspan class="cyan">A·s</tspan><tspan> + </tspan><tspan class="amber">B·u</tspan><tspan> = ds/dt</tspan></text>
+  <path class="line" d="M911 204 H954"/>
+  <rect x="956" y="149" width="227" height="119" rx="13" class="box"/>
+  <text x="982" y="187" font-size="24" font-weight="bold">Saída medida</text>
+  <text x="982" y="228" font-size="24"><tspan class="blue">C·s + D·u</tspan><tspan> = y</tspan></text>
+  <path class="line" d="M1070 268 V334 H431 V272"/>
+  <text x="621" y="320" font-size="21" class="hint">feedback da medição ou do estimador</text>
+  <rect x="55" y="375" width="1128" height="229" rx="13" class="box"/>
+  <text x="82" y="417" font-size="22" class="cyan" font-weight="bold">A: como o estado muda sozinho</text>
+  <text x="82" y="460" font-size="20">A[4,3] = 19,62: θ altera a aceleração angular.</text>
+  <text x="82" y="505" font-size="22" class="amber" font-weight="bold">B: como o comando muda o estado</text>
+  <text x="82" y="548" font-size="20">B[4,1] = −2: acelerar a base se opõe à queda.</text>
+  <path d="M660 400 V574" stroke="#526780" stroke-width="2"/>
+  <text x="690" y="417" font-size="22" class="blue" font-weight="bold">C e D: o que sai da planta</text>
+  <text x="690" y="461" font-size="20">C escolhe o que observamos.</text>
+  <text x="690" y="504" font-size="20">D é zero aqui: a saída não recebe u direto.</text>
+  <text x="690" y="549" font-size="19" class="hint">u está em m/s². Não é o torque do motor.</text>
+</svg>

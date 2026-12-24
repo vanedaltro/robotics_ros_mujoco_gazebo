@@ -1,0 +1,60 @@
+{
+  "ensaios": {
+    "livre": {
+      "amostras": 5000,
+      "tempo_s": 5.0,
+      "angulo_inicial_rad": 0.050008499023476,
+      "x_inicial_m": -1.5310781085873e-06,
+      "deslocamento_m": -0.17376387077985142,
+      "desvio_max_m": 0.17377463873249144,
+      "pico_inclinacao_graus": 92.44187404565668,
+      "inclinacao_final_graus": 81.20245977669,
+      "velocidade_final_media_100ms_m_s": 0.0,
+      "torque_aplicado_pico_por_roda_nm": 0.0,
+      "passos_saturados": 0,
+      "erro_odometria_roda_m": 0.08537552024737112,
+      "altura_eixo_min_m": 0.049929808359269,
+      "altura_eixo_max_m": 0.092017953242903
+    },
+    "pd": {
+      "amostras": 5000,
+      "tempo_s": 5.0,
+      "angulo_inicial_rad": 0.049972491279072,
+      "x_inicial_m": 6.2931929154414e-06,
+      "deslocamento_m": 0.25429991815503455,
+      "desvio_max_m": 0.25429991815503455,
+      "pico_inclinacao_graus": 2.863212842045139,
+      "inclinacao_final_graus": 0.004014093972672419,
+      "velocidade_final_media_100ms_m_s": 0.05411160011066772,
+      "torque_aplicado_pico_por_roda_nm": 0.15,
+      "passos_saturados": 0,
+      "erro_odometria_roda_m": 1.3733432389846127,
+      "altura_eixo_min_m": 0.049999999998336,
+      "altura_eixo_max_m": 0.049999999999888
+    },
+    "lqr": {
+      "amostras": 5000,
+      "tempo_s": 5.0,
+      "angulo_inicial_rad": 0.049951564087654,
+      "x_inicial_m": 1.0840548495091e-05,
+      "deslocamento_m": -0.000379964803316401,
+      "desvio_max_m": 0.03196603905512891,
+      "pico_inclinacao_graus": 2.8620138022998245,
+      "inclinacao_final_graus": -0.008627069867547788,
+      "velocidade_final_media_100ms_m_s": 0.00106538786623764,
+      "torque_aplicado_pico_por_roda_nm": 0.237177877,
+      "passos_saturados": 0,
+      "erro_odometria_roda_m": -0.05787623638238452,
+      "altura_eixo_min_m": 0.049990189137368,
+      "altura_eixo_max_m": 0.05
+    }
+  },
+  "criterios": {
+    "malha_aberta_tomba": true,
+    "pd_recupera_inclinacao": true,
+    "lqr_recupera_inclinacao": true,
+    "lqr_termina_mais_perto": true,
+    "lqr_fica_proximo_da_origem": true,
+    "lqr_quase_para": true
+  }
+}

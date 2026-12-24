@@ -1,0 +1,6 @@
+Python: 1056 linhas
+C: 1056 linhas
+C++: 1056 linhas
+Rust: 1056 linhas
+Go: 1056 linhas
+OK: 5280 comparações de linhas + DARE, contagem de saturação, geometria 2R e invariantes.
