@@ -321,4 +321,4 @@ A perturbação chega a 0,8 + 0,5 = 1,3, maior que 1,0. Perto dos picos o contro
 
 </details>
 
-**Próximo:** [6.1 · Ruído e calibração](/estimacao/ruido-e-calibracao/)
+**Próximo:** [5.14 · Barreiras: o filtro que não deixa bater](/controle/barreiras/)

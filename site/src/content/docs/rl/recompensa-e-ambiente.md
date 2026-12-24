@@ -299,7 +299,7 @@ E cuidado com o zero: 0 quedas em 100 ensaios **não** quer dizer que ele nunca 
 ## Onde isso falha
 
 - **O robô acha brechas que você não viu.** Assista aos vídeos, não só aos números. Um erro médio lindo pode esconder uma política que ignora metade dos pedidos.
-- **Limites de segurança não moram na nota.** Corrente máxima e fim de curso vão no código, fora do alcance do aprendizado.
+- **Limites de segurança não moram na nota.** Corrente máxima e fim de curso vão no código, fora do alcance do aprendizado. Um jeito de fazer isso é a [barreira](/controle/barreiras/).
 - **Avaliação em simulador** continua sendo sobre o simulador.
 
 ## Experimento

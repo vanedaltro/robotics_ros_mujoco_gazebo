@@ -7,4 +7,4 @@ Medir, comparar, agir, repetir. É isso. O resto da parte é descobrir quanto ag
 
 **Antes de começar:** equações diferenciais e estado, na Parte 2.
 
-**No fim, você consegue** ajustar um PID, projetar um LQR, escrever um MPC pequeno e explicar o que a saturação e o atraso fazem com cada um.
+**No fim, você consegue** ajustar um PID, projetar um LQR, escrever um MPC pequeno, pôr uma barreira que não deixa o robô bater e explicar o que a saturação e o atraso fazem com cada um.

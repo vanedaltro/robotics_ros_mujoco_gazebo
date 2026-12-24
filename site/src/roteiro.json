@@ -92,7 +92,8 @@
    "controle/programacao-quadratica",
    "controle/mpc",
    "controle/mpc-nao-linear",
-   "controle/lyapunov"
+   "controle/lyapunov",
+   "controle/barreiras"
   ],
   "pergunta": "Como fazer o robô obedecer sem oscilar?"
  },
