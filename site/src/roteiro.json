@@ -161,6 +161,8 @@
   "nome": "Parte 9 · Do modelo ao robô real",
   "paginas": [
    "robo-real/ros2-e-gazebo",
+   "robo-real/urdf",
+   "robo-real/nav2",
    "robo-real/motores-e-baterias",
    "robo-real/tempo-real",
    "robo-real/microcontrolador",

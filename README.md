@@ -12,7 +12,7 @@ O robô da animação é o [R180](robotica-movel/r180/README.md), com CAD, simul
 
 ## Curso no navegador
 
-O [site do curso](https://vanedaltro.github.io/robotics_ros_mujoco_gazebo/) junta tudo em 158 capítulos, da álgebra ao Reinforcement Learning, com 129 cenas 3D interativas. O código está em [site/](site/README.md).
+O [site do curso](https://vanedaltro.github.io/robotics_ros_mujoco_gazebo/) junta tudo em 160 capítulos, da álgebra ao Reinforcement Learning, com 132 cenas 3D interativas. O código está em [site/](site/README.md).
 
 ## O que você vai aprender
 
