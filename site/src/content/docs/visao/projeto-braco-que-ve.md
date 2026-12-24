@@ -137,7 +137,7 @@ A rede é o mini-YOLO do [capítulo 11.3](/visao/yolo/), sem mudar uma linha, co
 
 O dataset sai de graça. O simulador sabe onde pôs cada peça, então o programa tira a foto **e** escreve a caixa certa. Para a rede não decorar uma cena só, cada foto sorteia luz, sombra e cores.
 
-A caixa da rede diz onde está a peça, mais ou menos, e não diz o giro. Para o braço, isso é pouco. A segunda parte do programa recorta a peça na foto grande, de 256 pixels, separa a face de cima, que é a mais clara, e mede o centro e o eixo mais curto. É a [covariância](/matematica/estatistica/) dos pixels: os dedos fecham na direção em que eles se espalham **menos**.
+A caixa da rede diz onde está a peça, mais ou menos, e não diz o giro. Para o braço, isso é pouco. A segunda parte do programa recorta a peça na foto grande, de 256 pixels, separa a face de cima, que é a mais clara, e mede o centro e o eixo mais curto. É a [covariância](/matematica/probabilidade/) dos pixels: os dedos fecham na direção em que eles se espalham **menos**.
 
 ```python
 """Foto do MuJoCo -> peças na mesa: (classe, x, y, giro, nota)."""

@@ -9,6 +9,8 @@ O alarme de falha do motor disparou. O fabricante diz que ele detecta 90% das fa
 
 ## Contando robôs em vez de decorar fórmula
 
+É a mesma conta do bip em [Probabilidade](/matematica/probabilidade/), com uma diferença: a falha agora é bem mais rara. Preste atenção no que isso faz com o alarme.
+
 Imagine 10.000 robôs. A falha é rara: atinge 1% deles. O alarme pega 90% das falhas, mas também dispara à toa em 5% dos robôs saudáveis.
 
 | | Total | Alarme toca |

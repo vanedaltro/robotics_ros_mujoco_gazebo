@@ -64,10 +64,10 @@ Existe também a **margem de ganho**: quanto dá para multiplicar o ganho até t
 
 ### Atraso come margem
 
-Um atraso de $T$ segundos não muda o tamanho do seno, só a fase, em $-\omega T$ radianos. Se a margem é $\phi_m$ (em radianos) no cruzamento $\omega_c$, o maior atraso que a malha aguenta é
+Um atraso de $t_a$ segundos não muda o tamanho do seno, só a fase, em $-\omega t_a$ radianos. Se a margem é $\phi_m$ (em radianos) no cruzamento $\omega_c$, o maior atraso que a malha aguenta é
 
 $$
-T_{\max}=\frac{\phi_m}{\omega_c}
+t_{a,\max}=\frac{\phi_m}{\omega_c}
 $$
 
 Essa é a conta mais útil do capítulo. Vamos usá-la num PID de verdade: planta $1/(s+1)^2$, ganhos $K_p=4$, $K_i=3$, $K_d=1{,}2$ e derivada filtrada com 0,05 s.
@@ -248,7 +248,7 @@ Tudo aqui supõe sistema linear. O R180 a 2° de inclinação cabe nessa hipóte
 
 <summary>Resposta 2</summary>
 
-Margem de 50° = 0,873 rad. T = 0,873/20 ≈ 44 ms.
+Margem de 50° = 0,873 rad. O atraso é 0,873/20 ≈ 44 ms.
 
 </details>
 
@@ -279,6 +279,18 @@ No trecho real, K = −s(s+1)(s+2). O encontro é o máximo de K: derivando, 3s�
 <summary>Resposta 5</summary>
 
 Em frequência zero, S = 1/(1+k). Pedir S ≤ 0,2 dá k ≥ 4, o valor usado no exemplo.
+
+</details>
+
+**6.** (Desafio) A planta é $1/(s+1)$ com ganho $k$, então $S = (s+1)/(s+1+k)$ e $T = k/(s+1+k)$. Você quer erro de no máximo 20% com alvo parado. Seu modelo pode estar errado em 30% em qualquer frequência, e a garantia de estabilidade pede $0{,}3\,|T| < 1$ sempre. Serve $k = 4$? E se o modelo puder errar 130%?
+
+<details>
+
+<summary>Resposta 6</summary>
+
+Com alvo parado, $S(0) = 1/(1+k) \le 0{,}2$ pede $k \ge 4$. O maior $|T|$ está em frequência zero e vale $k/(1+k) = 0{,}8$; vezes 0,3 dá 0,24, bem abaixo de 1. Serve.
+
+Com 1,3 no lugar de 0,3, a condição vira $1{,}3k < 1 + k$, ou $k < 10/3$. Isso briga com $k \ge 4$: nenhum ganho satisfaz os dois pedidos com essa garantia. A saída é melhorar o modelo ou aceitar mais erro.
 
 </details>
 

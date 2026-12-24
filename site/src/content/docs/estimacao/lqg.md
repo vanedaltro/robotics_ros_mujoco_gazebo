@@ -199,25 +199,7 @@ Em tempo discreto, estável quer dizer polo **dentro** do círculo de raio 1. Os
 
 ## O relógio também pode esconder coisas
 
-Pegue um oscilador que completa uma volta a cada $2\pi$ segundos e meça a posição a cada $\pi$ segundos, exatamente meia volta. A segunda leitura é sempre a primeira com o sinal trocado, qualquer que seja a velocidade inicial. Você tirou duas fotos e ganhou uma informação só.
-
-```python
-import numpy as np
-from scipy.linalg import expm
-
-oscilador = np.array([[0.0, 1.0], [-1.0, 0.0]])
-C = np.array([[1.0, 0.0]])
-for nome, h in [("pi", np.pi), ("pi/2", np.pi / 2)]:
-    leituras = np.vstack([C, C @ expm(oscilador * h)])
-    print("h =", nome, "posto", np.linalg.matrix_rank(leituras, tol=1e-10))
-```
-
-```text
-h = pi posto 1
-h = pi/2 posto 2
-```
-
-Com um quarto de volta, a segunda leitura revela a velocidade inicial. Recalcule a observabilidade depois de escolher o período de amostragem.
+Lembra do oscilador medido a cada meia volta, em [Amostragem, filtros e atraso](/controle/amostragem-e-atraso/)? A segunda leitura é sempre a primeira com o sinal trocado, qualquer que seja a velocidade: duas fotos, uma informação só. O posto 1 daquela conta é exatamente falta de observabilidade. Por isso, recalcule o posto depois de escolher o período de amostragem.
 
 ## Onde isso falha
 

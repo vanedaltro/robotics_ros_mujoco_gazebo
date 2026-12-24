@@ -128,7 +128,7 @@ def professor(b):
 
 </details>
 
-O aluno é pequeno. Convoluções olham a foto, o corpo entra do lado, e saem quatro números:
+O aluno é pequeno. Convoluções olham a foto, o corpo entra do lado, e saem quatro números. Salve como `aluno.py`:
 
 ```python
 """O aluno: uma foto e quatro números entram, uma ação sai. Copia o professor e mais nada."""
@@ -284,7 +284,7 @@ $$
 
 Com quem sabe voltar, cada erro custa só um punhado de passos, e a conta fica perto de $\varepsilon T$.
 
-**Na mão.** $\varepsilon=1\%$ e $T=40$: $0{,}01\times1600/2=8$ passos perdidos, em média. Com $T=400$, a conta dá 800, o que não cabe em 400 passos: traduzindo, perdeu quase tudo. A tarefa ficou dez vezes mais longa, e o estrago, cem.
+**Na mão.** $\varepsilon=1\%$ e $T=40$: $0{,}01\times1600/2=8$ passos perdidos, em média. Com $T=400$, a conta dá 800, o que não cabe em 400 passos: traduzindo, perdeu quase tudo. A tarefa ficou dez vezes mais longa, e o estrago cresceu muito mais que dez: na conta exata do exercício 2, de 7 para 303 passos.
 
 <cena-3d nome="bola-de-neve"></cena-3d>
 

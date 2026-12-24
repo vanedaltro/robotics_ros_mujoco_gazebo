@@ -316,7 +316,7 @@ O seno zera em $e=0$, que é o rumo certo, e em $e=\pi$, apontando **exatamente 
 * Em $0$: $f'=-2$. Estável, e perto dali o erro cai como $e^{-2t}$.
 * Em $\pi$: $f'=+2$. Instável, mas é equilíbrio. Um robô apontado perfeitamente ao contrário acha que está tudo ótimo e não gira.
 
-Na prática nenhum erro é exatamente $\pi$. O problema é estar *quase* lá. Separando as variáveis dá para chegar a $\operatorname{tg}(e/2)=\operatorname{tg}(e_0/2)\,e^{-2t}$, e daí tirar o tempo para o erro cair a 5°:
+Na prática nenhum erro é exatamente $\pi$. O problema é estar *quase* lá. Separando as variáveis dá para chegar a $\tan(e/2)=\tan(e_0/2)\,e^{-2t}$, e daí tirar o tempo para o erro cair a 5°:
 
 ```python
 import numpy as np

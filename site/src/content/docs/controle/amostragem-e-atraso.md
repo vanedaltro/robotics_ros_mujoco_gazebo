@@ -138,7 +138,7 @@ O denominador zera em $z=a$, que é o polo discreto. Para um filtro com constant
 
 ## Atraso: a notícia velha
 
-Ler a IMU, calcular e mandar o PWM leva tempo. Se o comando chega uma amostra depois, o controlador está corrigindo o robô de ontem. Isso entra no modelo como uma fila: cada amostra de atraso é mais uma memória no estado, e mais uma linha na matriz.
+Ler a IMU (o sensor que mede giro e aceleração), calcular e mandar o PWM (o liga-desliga rápido que dosa a tensão do motor) leva tempo. Se o comando chega uma amostra depois, o controlador está corrigindo o robô de ontem. Isso entra no modelo como uma fila: cada amostra de atraso é mais uma memória no estado, e mais uma linha na matriz.
 
 ```python
 import numpy as np
@@ -183,7 +183,7 @@ Ache um ganho que segure. Depois aumente o atraso e procure outro:
 
 <cena-3d nome="atraso-que-derruba"></cena-3d>
 
-No modelo linear do R180, com o PD de pitch amostrado a 4 ms, a conta é parecida (simulação): 8 ms de atraso ainda ficam estáveis, com maior módulo 0,976, e 12 ms já não, com 1,013. No MuJoCo, só com o PD, 8 ms funcionam e 12 ms oscilam sem parar. Por isso o orçamento do projeto é de 8 ms para IMU, filtro extra, cálculo e PWM juntos.
+No modelo linear do R180, com o PD de pitch amostrado a 4 ms **e um filtro de 10 ms no giroscópio**, a conta é parecida (simulação): 8 ms de atraso ainda ficam estáveis, com maior módulo 0,976, e 12 ms já não, com 1,013. Sem o filtro a folga é maior, como você vai ver no fim do capítulo. No MuJoCo, só com o PD, 8 ms funcionam e 12 ms oscilam sem parar. Por isso o orçamento do projeto é de 8 ms para IMU, filtro extra, cálculo e PWM juntos.
 
 :::note
 

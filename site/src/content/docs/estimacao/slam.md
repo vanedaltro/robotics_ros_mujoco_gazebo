@@ -134,7 +134,7 @@ Corredor de hotel: todas as portas iguais. O robô chega à posição 60 e jura 
 | falsa | `soft_l1` | 0,066 m |
 | falsa | `linear` (quadrado puro) | 3,490 m |
 
-Com o quadrado puro, uma única mentira arrasta o mapa por três metros e meio, porque erro grande ao quadrado grita mais alto que todo mundo. A perda `soft_l1` cresce em linha reta para resíduos grandes, e a mentira perde a votação. Isso se chama **estimação robusta**.
+Com o quadrado puro, uma única mentira arrasta o mapa por três metros e meio, porque erro grande ao quadrado grita mais alto que todo mundo. A perda `soft_l1` cresce em linha reta para resíduos grandes, e a mentira perde a votação. Isso se chama **estimação robusta**. (Não leia 0,066 contra 0,084 como "a mola falsa ajudou": é um sorteio só e um ponto só. O que a tabela mostra é que a mentira não mandou.)
 
 Esta cena resolve o mesmo problema, com as mesmas medidas. As quatro linhas da tabela estão nos dois botões.
 

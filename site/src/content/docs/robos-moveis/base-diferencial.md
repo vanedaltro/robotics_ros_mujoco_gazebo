@@ -7,7 +7,7 @@ Você manda o robô seguir reto e ele faz uma curva linda para a esquerda, diret
 
 **Como duas rodas que só rolam para a frente fazem uma curva?** A roda de fora percorre um arco maior. Se a direita anda mais depressa, o robô vira para a **esquerda**. A média das duas velocidades dá o avanço; a diferença, dividida pela distância entre elas, dá o giro.
 
-Você vai usar [a pose do robô](/robos-moveis/referenciais-no-plano/) e [o rolamento sem escorregar](/fisica/rolamento/), aquele $v=r\,\omega$.
+**Antes de começar:** [a pose do robô](/robos-moveis/referenciais-no-plano/) e [o rolamento sem escorregar](/fisica/rolamento/), aquele $v=r\,\omega$.
 
 ## As medidas do robô
 

@@ -118,7 +118,7 @@ Este é o mapa. Repare que nunca aparece uma técnica "porque está na moda": el
 | "sabe" a posição porque o simulador contou | estimar com sensores | [Sentir: odometria e EKF na malha](/r180/ekf-embarcado/) |
 | muitos ganhos escolhidos à mão | um custo e uma conta só | [LQR e LQG no R180](/r180/lqr-e-lqg/) |
 | não conhece o limite do motor nem o futuro | planejar | [MPC linear e não linear no R180](/r180/mpc-no-r180/) |
-| pernas duras como pau | articular e lidar com a vibração | [Pernas articuladas e quatro barras](/r180/pernas/) |
+| pernas duras como cabo de vassoura | articular e lidar com a vibração | [Pernas articuladas e quatro barras](/r180/pernas/) |
 | e agora, qual usar? | uma prova igual para todos | [Qual controlador escolher](/r180/comparacao/) |
 
 Depois disso o robô volta na parte de aprendizagem por reforço, com uma rede ajudando o controle e, mais tarde, no lugar dele.

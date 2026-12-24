@@ -52,7 +52,7 @@ Vamos no dedo. Sistema $x_{k+1}=x_k+u_k$, começando em $x_0=1$, com $u_0=u_1=-0
 
 O comando $u_0$ empurra $x_1$, então a derivada em relação a ele é $\lambda_1=2{,}5$. O $u_1$ empurra $x_2$, então é $\lambda_2=1$. Confira abrindo a conta: $J=(1+u_0)^2+(1+u_0+u_1)^2$, e $\partial J/\partial u_0=2(0{,}75)+2(0{,}5)=2{,}5$. Bateu.
 
-No caso geral, com $f_x$ e $f_u$ as matrizes de derivadas do modelo:
+No caso geral, o índice diz em relação a quem se deriva: $f_x$ e $f_u$ são as matrizes de derivadas do modelo, e $\ell_x$ e $\ell_u$ são os gradientes do custo de um passo:
 
 $$
 \lambda_N=\nabla\Phi(x_N),\qquad \lambda_k=\ell_x+f_x^{\mathsf T}\lambda_{k+1},\qquad \frac{\partial J}{\partial u_k}=\ell_u+f_u^{\mathsf T}\lambda_{k+1}
@@ -187,6 +187,8 @@ Há uma condição: a conta inteira precisa aceitar números complexos. `np.sin`
 
 ## iLQR e DDP: quando o plano vem com ganho junto
 
+Esta parte é aperitivo: pode pular sem perder o próximo capítulo. (O $Q$ aqui é a parábola do custo futuro, não o peso do LQR.)
+
 O otimizador acima devolve uma lista de comandos. Se o robô desviar do plano, a lista não sabe reagir. O **iLQR** devolve a lista e também um ganho para cada passo.
 
 A ideia: em volta do plano atual, aproxime o custo futuro por uma parábola $Q$ nos desvios $\delta x$ e $\delta u$. O mínimo de uma parábola se acha derivando e igualando a zero:
@@ -210,7 +212,7 @@ No caderno de MPC do meu robô, testei os dois soltando o R180 a 18° de inclina
 | MPC linear | 61,93 mm | 0,051 ms |
 | MPC não linear | 62,49 mm | 2,037 ms |
 
-Quarenta vezes mais conta para um resultado um pouquinho pior. Doeu, mas faz sentido: a 18° o seno ainda se parece bastante com a reta, e replanejar cem vezes por segundo conserta o erro do modelo linear. O não linear se paga quando o movimento vai longe do equilíbrio e a manobra precisa ser planejada, não só corrigida.
+Quarenta vezes mais conta para um resultado um pouquinho pior. Doeu, mas faz sentido. A 18° a previsão linear já erra feio lá na frente, só que apenas o primeiro comando é usado, e 10 ms depois o robô mede tudo de novo. Replanejar cem vezes por segundo conserta o erro do modelo. Os detalhes estão em [MPC linear e não linear no R180](/r180/mpc-no-r180/). O não linear se paga quando o movimento vai longe do equilíbrio e a manobra precisa ser planejada, não só corrigida.
 
 ## Onde isso falha
 

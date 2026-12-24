@@ -42,7 +42,7 @@ _A numeração na imagem é de uma edição anterior. [Vídeo a partir de 14:00]
 
 ## Com joelho, a conta muda de cara
 
-Numa perna com dois elos e joelho, ninguém estica nada: a altura vem dos ângulos. Com elos de 1 m e dobra b dividida por igual, z = 2 cos(b/2). Perto da perna esticada, a queda vale cerca de b²/4. Para baixar só 2 cm são precisos 16,2° de joelho.
+Numa perna com dois elos e joelho, ninguém estica nada: a altura vem dos ângulos. Com elos de 1 m e dobra β dividida por igual, z = 2 cos(β/2). Perto da perna esticada, a queda vale cerca de β²/4. Para baixar só 2 cm são precisos 16,2° de joelho.
 
 Em geral, com a medido a partir da vertical inferior e b relativo, z = −l₁cos a − l₂cos(a + b). Com a perna toda esticada para cima, as duas derivadas de z dão zero: gire um pouquinho e a altura não muda. É por isso que você descansa com o joelho travado, e é por isso que um controle feito para a telescópica não serve no joelho. Até a ligação dos motores muda. Se o motor da roda está preso na canela e o outro no joelho, os torques entram nas coordenadas (s, a, b) pela matriz
 

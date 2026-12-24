@@ -25,7 +25,7 @@ $$
 F=\frac{13{,}1\cdot9{,}8}{2}=64\ \text{N}
 $$
 
-Com a perna dobrada, o joelho fica uns 13 cm fora da linha da força. O torque é $64\cdot0{,}13\approx8{,}5$ N·m. O motor dá 24. Tem folga, e ele vai precisar dela quando a pata bater no chão.
+Com a perna dobrada, o joelho fica uns 13 cm fora da linha da força. O torque é $64\cdot0{,}13\approx8{,}3$ N·m. O motor dá 24. Tem folga, e ele vai precisar dela quando a pata bater no chão.
 
 ## Trote é um relógio
 

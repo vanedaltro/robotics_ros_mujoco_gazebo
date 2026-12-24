@@ -5,9 +5,9 @@ description: "Você dá uma volta no galpão e retorna à mesma porta. O mapa do
 
 Você dá uma volta no galpão e retorna à mesma porta. O mapa do robô mostra **duas** portas, a 20 cm uma da outra. Cada trecho foi medido direitinho; os errinhos é que se somaram.
 
-Dá para corrigir o passado? Dá. E sem dar um susto no controle, que está usando a posição agora mesmo. Neste capítulo você transforma pixels em metros, casa pontos entre duas imagens, fecha uma volta e descobre o que fazer quando a câmera apaga.
+Dá para corrigir o passado? Dá. E sem dar um susto no controle, que está usando a posição agora mesmo. Neste capítulo você transforma pixels em metros, casa pontos entre duas imagens, fecha uma volta e descobre o que fazer quando a câmera apaga. As contas da câmera são em 3D. O SLAM completo que a gente roda é no plano, para caber em um capítulo; no fim eu digo o que falta para o 3D inteiro.
 
-**Antes daqui:** [Localização e SLAM](/estimacao/slam/), [IMU e filtro complementar](/estimacao/imu/), [Otimização: gradiente, Newton e Gauss–Newton](/controle/otimizacao/) e [Rotações em 3D](/bracos/rotacoes-3d/).
+**Antes de começar:** [Localização e SLAM](/estimacao/slam/), [IMU e filtro complementar](/estimacao/imu/), [Otimização: gradiente, Newton e Gauss–Newton](/controle/otimizacao/) e [Rotações em 3D](/bracos/rotacoes-3d/).
 
 ## Duas câmeras viram uma trena
 
@@ -150,7 +150,7 @@ Uma observação: a primeira pose fica **presa**. Sem âncora, você poderia tra
 
 ## Fechar a volta sem forçar a barra
 
-Vamos encolher o problema até caber na mão. Um robô anda numa linha, vai até 2 m e volta. A odometria diz que ele terminou em 0,20 m, mas a câmera reconheceu o ponto de partida.
+Lembra do robô na linha, de [Localização e SLAM](/estimacao/slam/)? Vamos usá-lo de novo, para o problema caber na mão, e com uma pergunta nova: e se o reconhecimento não for certeza? Ele vai até 2 m e volta. A odometria diz que ele terminou em 0,20 m, mas a câmera reconheceu o ponto de partida.
 
 São quatro passos igualmente duvidosos. Para tirar 0,20 m mudando cada um o mínimo possível, divida por igual: −0,05 m em cada.
 

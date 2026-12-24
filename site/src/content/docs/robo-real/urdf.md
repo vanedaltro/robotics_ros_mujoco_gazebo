@@ -189,7 +189,7 @@ At time 13.980000000
 - Rotation: in RPY (radian) [0.000, -0.000, 0.000]
 ```
 
-Bateu com a conta. É a mesma multiplicação de matrizes da [cinemática direta](/bracos/), só que com nomes.
+Bateu com a conta. É a mesma multiplicação de matrizes da [cinemática direta](/bracos/braco-de-dois-elos/), só que com nomes.
 
 :::tip[Quando a árvore quebra]
 O erro mais comum do ROS 2 é "não existe caminho entre `map` e `laser`". Rode `ros2 run tf2_tools view_frames`: ele desenha a árvore em PDF. Se aparecerem duas árvores separadas, falta alguém publicar a ligação entre elas.

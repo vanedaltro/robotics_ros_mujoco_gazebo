@@ -7,7 +7,7 @@ No simulador, o motor obedece como um anjo. Na bancada, ele responde mais devaga
 
 Segura a chave de fenda. Primeiro descubra se o seu **modelo** prevê medições que ele nunca viu. Neste capítulo você ajusta um motor a partir de um registro, testa a previsão do jeito difícil e depois mede um robô inteiro andando em quadrado. Os dados do motor são de uma bancada **virtual**; os do quadrado vêm de um experimento físico publicado.
 
-**Antes daqui:** [Identificação de parâmetros](/estimacao/identificacao/), [Autovalores, SVD e mínimos quadrados](/matematica/autovalores-e-svd/), [Odometria e o erro que se acumula](/robos-moveis/odometria/) e [Tempo real, SIL e HIL](/robo-real/tempo-real/).
+**Antes de começar:** [Identificação de parâmetros](/estimacao/identificacao/), [Autovalores, SVD e mínimos quadrados](/matematica/autovalores-e-svd/), [Odometria e o erro que se acumula](/robos-moveis/odometria/) e [Tempo real, SIL e HIL](/robo-real/tempo-real/).
 
 ## Um motor em dois números
 
@@ -143,16 +143,16 @@ O [Projetos-71-76.zip](/midia/projetos-71-76.zip) tem o leitor pronto: `python p
 
 Um robô diferencial percorre um quadrado e jura que voltou à origem. A trena diz outra coisa. A culpa é do diâmetro das rodas, da distância entre elas ou do piso?
 
-Partindo da odometria, com raios $R_E$ e $R_D$ e bitola $b$:
+Partindo da odometria, com raios $R_E$ e $R_D$ e bitola $d$:
 
 $$
-\Delta s_E=R_E\Delta\phi_E,\qquad\Delta s_D=R_D\Delta\phi_D,\qquad\Delta\psi=\frac{\Delta s_D-\Delta s_E}{b}
+\Delta s_E=R_E\Delta\phi_E,\qquad\Delta s_D=R_D\Delta\phi_D,\qquad\Delta\psi=\frac{\Delta s_D-\Delta s_E}{d}
 $$
 
 Quanto o rumo muda se cada parâmetro estiver um pouco errado? Derivando:
 
 $$
-\delta\Delta\psi\approx-\frac{\Delta\phi_E}{b}\,\delta R_E+\frac{\Delta\phi_D}{b}\,\delta R_D-\frac{\Delta\psi}{b}\,\delta b
+\delta\Delta\psi\approx-\frac{\Delta\phi_E}{d}\,\delta R_E+\frac{\Delta\phi_D}{d}\,\delta R_D-\frac{\Delta\psi}{d}\,\delta d
 $$
 
 Leia como um detetive:

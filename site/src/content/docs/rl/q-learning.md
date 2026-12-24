@@ -7,7 +7,7 @@ No capítulo anterior a gente sabia tudo: a chance de escorregar, a inércia da 
 
 Dá, e o segredo é uma frase: chute um valor, veja o que aconteceu, corrija um pouquinho. Vamos do corredor até uma roda que aprende sozinha a girar a 6 rad/s. No fim, o resultado é comparado com um PI, porque aprendizado sem rival é propaganda.
 
-**Antes daqui:** [Equação de Bellman](/rl/bellman/) e [PID passo a passo e anti-windup](/controle/pid/).
+**Antes de começar:** [Equação de Bellman](/rl/bellman/) e [PID passo a passo e anti-windup](/controle/pid/).
 
 ## Jeito 1: esperar o fim e tirar a média
 

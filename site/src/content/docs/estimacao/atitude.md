@@ -45,7 +45,7 @@ $$
 R=\hat R\,\exp([\delta\theta]_\times)
 $$
 
-Leia assim: a orientação verdadeira é a estimada seguida de uma rotação pequena. A direção de $\delta\theta$ é o eixo do erro, e o comprimento é o ângulo em radianos. O símbolo $[\cdot]_\times$ monta a matriz que faz o produto vetorial, e $\exp$ a transforma em rotação.
+Leia assim: a orientação verdadeira é a estimada seguida de uma rotação pequena. A direção de $\delta\theta$ é o eixo do erro, e o comprimento é o ângulo em radianos. O símbolo $[\cdot]_\times$ monta a matriz que faz o produto vetorial, e $\exp$ a transforma em rotação. É a fórmula de Rodrigues, do aprofundamento de [Rotações em 3D](/bracos/rotacoes-3d/). Se você pulou, a hora de ler é agora.
 
 ![Rotação da atitude estimada até a referência.](/midia/t50.png)
 
@@ -76,6 +76,8 @@ De vez em quando chega uma orientação de referência: câmera, magnetômetro c
 $$
 K=PH^{\mathsf T}(HPH^{\mathsf T}+V)^{-1}
 $$
+
+Aqui $V$ é a covariância do ruído da referência, o que no [Filtro de Kalman](/estimacao/kalman/) se chamava $R$. A letra mudou porque, neste capítulo, $R$ é a rotação.
 
 Das seis correções $Kr$, três giram a orientação e três se somam ao viés. O erro estimado volta a zero e a conta recomeça.
 
@@ -170,7 +172,7 @@ E se o drone acelerar, o acelerômetro soma a aceleração à gravidade e aponta
 
 O pacote traz também um exemplo vertical em `extras.py`: altura, velocidade e viés, com a IMU prevendo a cada 10 ms, o barômetro corrigindo a 10 Hz e o GNSS a 1 Hz. A estrutura é a mesma deste capítulo: **prever sempre, corrigir quando chegar**. Guarde o horário de cada medida e nunca use a mesma duas vezes.
 
-Quando a função é muito curva para uma linearização, existe o **UKF**. Em vez de derivar, ele escolhe alguns pontos em volta da média, passa cada um pela função verdadeira e refaz média e covariância com pesos. Para $n$ estados, são $2n+1$ pontos. Com um parâmetro de espalhamento $\lambda$, o ponto central pesa $\lambda/(n+\lambda)$ e os outros $1/[2(n+\lambda)]$. A versão escalada soma $1-\alpha^2+\beta$ ao peso central da covariância. Em rotações, a média é feita com vetores de erro, nunca tirando média de ângulos ou de quatérnios componente a componente.
+Quando a função é muito curva para uma linearização, existe o **UKF**. Em vez de derivar, ele escolhe alguns pontos em volta da média, passa cada um pela função verdadeira e refaz média e covariância com pesos. Para $n$ estados, são $2n+1$ pontos. Um ajuste diz o quanto eles se espalham em volta da média, e os pesos saem dele; a documentação da biblioteca que você usar traz as fórmulas. Em rotações, a média é feita com vetores de erro, nunca tirando média de ângulos ou de quatérnios componente a componente.
 
 Para as deduções completas, a referência é [Joan Solà, *Quaternion kinematics for the error-state Kalman filter*](https://arxiv.org/abs/1711.02508).
 

@@ -90,10 +90,10 @@ Dobrar o raio cortou a potência ideal pela metade. É por isso que helicóptero
 **Por que $k_f$ não é bem constante.** Um pedaço de pá a uma distância r do eixo vê o ar vindo de lado, a Ωr, e de cima, a $v_i$. O vento chega inclinado de $\operatorname{atan2}(v_i,\Omega r)$, e esse ângulo é descontado do passo da pá. Se o drone sobe, desce ou pega vento, a inclinação muda e a força também:
 
 $$
-dT=\tfrac12\rho\left[(\Omega r)^2+v_i^2\right]Bc\,(C_L\cos\phi-C_D\sin\phi)\,dr
+dT=\tfrac12\rho\left[(\Omega r)^2+v_i^2\right]Bc_p\,(C_L\cos\phi-C_D\sin\phi)\,dr
 $$
 
-B é o número de pás, c a largura da pá e φ o ângulo do vento. $C_L$ e $C_D$ são os coeficientes de sustentação e arrasto do capítulo de [asa fixa](/voo/asa-aerodinamica/). Descer rápido dentro do próprio ar soprado quebra a hipótese de fluxo uniforme.
+B é o número de pás, $c_p$ a largura da pá e φ o ângulo do vento. $C_L$ e $C_D$ são os coeficientes de sustentação e arrasto do capítulo de [asa fixa](/voo/asa-aerodinamica/). Descer rápido dentro do próprio ar soprado quebra a hipótese de fluxo uniforme.
 
 :::
 

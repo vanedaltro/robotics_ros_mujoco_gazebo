@@ -7,7 +7,7 @@ O drone fica três segundos sem receptor de posição. O sinal volta e a primeir
 
 Mas e se for verdade? Depois de três segundos às cegas, um pouco de erro é esperado. Como separar uma surpresa razoável de um absurdo? E o que acontece quando o filtro fica tão convencido que chama a verdade de absurdo?
 
-**Antes daqui:** [Filtro de Kalman](/estimacao/kalman/), [Covariância e regra de Bayes](/estimacao/bayes-e-covariancia/) e [Estimação de atitude](/estimacao/atitude/).
+**Antes de começar:** [Filtro de Kalman](/estimacao/kalman/), [Covariância e regra de Bayes](/estimacao/bayes-e-covariancia/) e [Estimação de atitude](/estimacao/atitude/).
 
 ## Quanto se erra no escuro?
 
@@ -23,13 +23,15 @@ O filtro sabe disso? Só se você contou para ele. A covariância $P$ precisa cr
 
 ## Medir a surpresa
 
+A inovação e a NIS são as do [Filtro de Kalman](/estimacao/kalman/). O que falta é decidir **onde cortar**.
+
 A **inovação** é a diferença entre o que o sensor disse e o que o filtro esperava: $\nu=z-h(\hat x)$. Três metros é muito? Depende da dúvida. Por isso dividimos pela incerteza da própria inovação, que soma a da previsão e a do sensor:
 
 $$
 S=HP^-H^\top+V,\qquad\text{NIS}=\nu^\top S^{-1}\nu
 $$
 
-NIS é *normalized innovation squared*. Com uma medida só, é $(\nu/\sigma)^2$: quantos desvios-padrão, ao quadrado.
+$V$ é a covariância do ruído do sensor, o $R$ do Kalman. Usamos outra letra porque, no fim do capítulo, $R$ será a rotação. NIS é *normalized innovation squared*. Com uma medida só, é $(\nu/\sigma)^2$: quantos desvios-padrão, ao quadrado.
 
 **Na mão.** Uma inovação de 0,5 m:
 
@@ -156,13 +158,13 @@ Por isso, um portão nunca vai sozinho:
 
 ## A versão do drone completo
 
-Em três dimensões, a orientação é uma rotação, e não dá para somar rotações como se somam metros. A saída é o **filtro de estado de erro**: a estimativa fica de um lado, e o Kalman cuida de 15 pequenos erros, três de cada tipo.
+Em três dimensões, a orientação é uma rotação, e não dá para somar rotações como se somam metros. A saída é o **filtro de estado de erro** de [Estimação de atitude](/estimacao/atitude/), agora com 15 pequenos erros em vez de seis: entram também posição, velocidade e o viés do acelerômetro.
 
 $$
 R=\hat R\,\exp([\delta\theta]_\times),\qquad\delta x=(\delta p,\ \delta v,\ \delta\theta,\ \delta b_g,\ \delta b_a)
 $$
 
-$[\delta\theta]_\times$ é a matriz que faz o produto vetorial, e $\exp$ transforma um pequeno vetor de ângulo em rotação. A IMU mede a taxa de giro $\omega$ e a força específica $f$, e a velocidade segue $\dot v=Rf-g\,e_3$, com z para cima. Trocando $\exp$ por $I+[\delta\theta]_\times$ e usando $\delta\theta\times f=-f\times\delta\theta$:
+Os símbolos são os mesmos de lá. A IMU mede a taxa de giro $\omega$ e a força específica $f$, e a velocidade segue $\dot v=Rf-g\,e_3$, com z para cima. Trocando $\exp$ por $I+[\delta\theta]_\times$ e usando $\delta\theta\times f=-f\times\delta\theta$:
 
 $$
 \delta\dot p=\delta v,\qquad\delta\dot v=-\hat R[f]_\times\delta\theta-\hat R\,\delta b_a,\qquad\delta\dot\theta=-[\omega]_\times\delta\theta-\delta b_g

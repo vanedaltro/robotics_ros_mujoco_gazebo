@@ -7,7 +7,7 @@ O gradiente de política tem um hábito caro: coleta 32 episódios, dá **um** p
 
 O PPO, de *proximal policy optimization*, é a coleira que permite reaproveitar sem fugir. É também o algoritmo que treina o R180 mais adiante. Aqui você vai montá-lo inteiro em um arquivo, treinar em segundos e testar se a coleira segura mesmo. Spoiler: nem sempre.
 
-**Antes daqui:** [Gradiente de política e ator-crítico](/rl/gradiente-de-politica/), [Redes neurais do zero](/rl/redes-neurais/) e o `pendulo.py` de [Do controle ao aprendizado](/rl/do-controle-ao-aprendizado/).
+**Antes de começar:** [Gradiente de política e ator-crítico](/rl/gradiente-de-politica/), [Redes neurais do zero](/rl/redes-neurais/) e o `pendulo.py` de [Do controle ao aprendizado](/rl/do-controle-ao-aprendizado/).
 
 ## Dados velhos, política nova
 
@@ -276,7 +276,7 @@ O que dá para tirar daqui:
 - **Com passo grande, o corte não salvou ninguém.** Ele tira o incentivo de cada amostra, mas não limita quanto a rede inteira anda.
 - **Parar quando a KL passa de 0,02** foi de 5 para 2, sem resolver tudo.
 
-Com cinco sementes, diferenças desse tamanho ainda podem ser sorte. E o problema é de brinquedo. No tutorial do R180, com outra política e poucos dados, o corte com passo pequeno até **atrapalhou**: 75% das execuções tiveram recaída com ele, contra 31% sem. Com passo grande aconteceu o contrário: 12% com corte, 56% sem. Coleira é coleira; quem escolhe o tamanho do passo é você.
+Com cinco sementes, diferenças desse tamanho ainda podem ser sorte. E o problema é de brinquedo. Em um teste à parte, com outra política e poucos dados, o corte com passo pequeno até **atrapalhou**: 75% das execuções tiveram recaída com ele, contra 31% sem. Com passo grande aconteceu o contrário: 12% com corte, 56% sem. Coleira é coleira; quem escolhe o tamanho do passo é você.
 
 Veja a coleira trabalhando. Cada bolinha é uma decisão guardada, e o PPO treina de verdade no seu navegador:
 

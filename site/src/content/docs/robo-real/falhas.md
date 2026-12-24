@@ -7,7 +7,7 @@ Um drone de oito rotores está parado no ar. Um rotor morre. Primeira ideia: os 
 
 Faltou combinar com o braço de alavanca. Neste capítulo você calcula o que ainda dá para fazer com o que sobrou, decide quando acreditar que algo quebrou e descobre por que um limite de força pode acabar com uma solução bonita no papel.
 
-**Antes daqui:** [Matrizes e sistemas lineares](/matematica/matrizes/), [Rotação, torque e centro de massa](/fisica/rotacao-e-torque/), [Restrições e programação quadrática](/controle/programacao-quadratica/) e [Empuxo dos rotores e mistura](/voo/empuxo-e-mistura/).
+**Antes de começar:** [Matrizes e sistemas lineares](/matematica/matrizes/), [Rotação, torque e centro de massa](/fisica/rotacao-e-torque/) e [Restrições e programação quadrática](/controle/programacao-quadratica/). Se quiser saber de onde vem a matriz de mistura, ela é deduzida em [Empuxo dos rotores e mistura](/voo/empuxo-e-mistura/), na trilha de voo. Não precisa ler antes.
 
 ## Por que oito rotores?
 
@@ -58,7 +58,7 @@ Olha a última linha. O peso está certo, e o torque ficou **pior** que antes de
 
 ## Redistribuir direito
 
-Queremos as forças dos sete rotores saudáveis, $f$, tais que $Af=y$, em que $A$ é $B$ sem a coluna do morto. São quatro equações e sete incógnitas: há infinitas soluções. Escolhemos a de menor soma de quadrados.
+Queremos as forças dos sete rotores saudáveis, $f$, tais que $Af=y$, em que $A$ é $B$ sem a coluna do morto. São quatro equações e sete incógnitas: há infinitas soluções. Escolhemos a de menor soma de quadrados, a pseudoinversa de [Soluções de sobra](/matematica/autovalores-e-svd/). Lá ela veio pronta; aqui vai a dedução.
 
 Com o multiplicador de Lagrange $\lambda$:
 

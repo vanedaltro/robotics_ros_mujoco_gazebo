@@ -22,7 +22,7 @@ flowchart LR
 
 ## O robô
 
-Raio da roda $R=0{,}08$ m, bitola $d=0{,}38$ m (distância entre as rodas). Com as velocidades de giro $\omega_L$ e $\omega_R$ em rad/s:
+Raio da roda $R=0{,}08$ m (o $r$ da [base diferencial](/robos-moveis/base-diferencial/)), bitola $d=0{,}38$ m (distância entre as rodas). Com as velocidades de giro $\omega_L$, da esquerda, e $\omega_R$, da direita, em rad/s:
 
 $$
 v=\frac R2(\omega_L+\omega_R),\qquad \Omega=\frac Rd(\omega_R-\omega_L)

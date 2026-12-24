@@ -27,7 +27,7 @@ Parado numa ladeira, você se inclina morro acima. O robô também precisa. Vamo
 
 1. O peso total puxa para baixo ao longo do piso com Mg sen α. As duas rodas, de raio r, precisam segurar: 2τ = Mgr sen α.
 2. Esse torque também empurra o corpo para trás. O corpo se inclina até o próprio peso compensar: mgℓ sen φ = 2τ.
-3. O LQR calcula τ = K₁e + K₃φ, com os ganhos em módulo e e o erro de posição. Ele não sabe o que é rampa. Torque e inclinação já estão decididos pela física, então só e pode ceder:
+3. O LQR calcula $\tau=K_1e+K_3\varphi$. Os ganhos estão em módulo, e $e$ é o erro de posição. Ele não sabe o que é rampa. Torque e inclinação já estão decididos pela física, então só o erro $e$ pode ceder:
 
 $$
 e=\frac{\tau-K_3\varphi}{K_1}.
@@ -116,7 +116,7 @@ Em 60 robôs sorteados por piso, com o mesmo LQR:
 | média das rodas | 31,7% | 28,3% |
 | com verificação | **6,7%** | **8,3%** |
 
-Três linhas de código. Guarde esse número para comparar com o que vem agora, que levou milhões de decisões de treino.
+Meia dúzia de linhas de código. Guarde esse número para comparar com o que vem agora, que levou milhões de decisões de treino.
 
 ## Agora, treinar
 
@@ -263,7 +263,7 @@ No primeiro caso, não: o teste de Fisher dá p perto de 0,24. No segundo, p fic
 <details>
 <summary>Resposta 4</summary>
 
-Talvez ela aprendesse, gastando treino e sem garantia. A medida está errada por um motivo conhecido, e a correção cabe em três linhas que dá para testar. Conserte a informação antes de treinar em cima dela.
+Talvez ela aprendesse, gastando treino e sem garantia. A medida está errada por um motivo conhecido, e a correção cabe em meia dúzia de linhas que dá para testar. Conserte a informação antes de treinar em cima dela.
 
 </details>
 

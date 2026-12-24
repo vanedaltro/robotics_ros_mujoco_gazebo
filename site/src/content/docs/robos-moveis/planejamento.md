@@ -7,7 +7,7 @@ A meta está a nordeste. O robô aponta para lá, anda, e dá de cara com a pare
 
 Um planejador que só aceita chegar mais perto da meta fica preso exatamente assim, porque às vezes o caminho certo começa indo para o lado errado. Como fazer um programa aceitar o desvio e ainda provar que não existe rota mais curta?
 
-**Antes de começar:** você precisa saber localizar um ponto no mapa ([Referenciais no plano](/robos-moveis/referenciais-no-plano/)). O resto é fila de prioridade, que programador já conhece.
+**Antes de começar:** você precisa saber localizar um ponto no mapa ([Referenciais no plano](/robos-moveis/referenciais-no-plano/)). O resto é uma **fila de prioridade**: uma lista que sempre entrega primeiro o item de menor número, não importa a ordem em que entraram. Em Python ela já vem pronta no módulo `heapq`: `heappush` põe um item, `heappop` tira o menor.
 
 ## Primeiro truque: engordar a parede e encolher o robô
 

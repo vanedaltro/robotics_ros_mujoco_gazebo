@@ -7,7 +7,7 @@ O robô parou a 50 cm no simulador. No chão, passou da marca e só parou a 62,3
 
 Antes de pegar a chave de ajuste, faça uma pergunta: **quando começou a frenagem?** Se o robô ainda andava a 1 m/s durante 120 ms entre o pedido e o início da desaceleração, ele percorreu 12 cm nesse intervalo. Nenhum ganho recupera o chão que já ficou para trás.
 
-**Antes daqui:** [Da simulação à bancada](/robo-real/identificar-e-validar/) e [Controle em microcontrolador: PWM, prazos e watchdog](/robo-real/microcontrolador/).
+**Antes de começar:** [Da simulação à bancada](/robo-real/identificar-e-validar/) e [Controle em microcontrolador: PWM, prazos e watchdog](/robo-real/microcontrolador/).
 
 Um modelo representa **alguns** efeitos da realidade, para responder a **uma** pergunta. O mesmo modelo pode acertar o consumo de bateria em uma hora e errar feio os primeiros 100 ms de uma parada. A conclusão útil diz o que ele prevê, em quais condições e com qual erro.
 

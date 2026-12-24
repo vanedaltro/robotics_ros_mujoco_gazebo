@@ -7,7 +7,7 @@ No meio de uma curva molhada, você acelera. O carro responde com menos entusias
 
 Volante e pedal gastam o **mesmo** atrito. Este capítulo junta as duas malhas e responde: **quem tem prioridade quando não dá para atender os dois?**
 
-**Antes daqui:** [3.7 · Pneus e dinâmica lateral](/robos-moveis/pneus/), [10.2 · Projeto · Veículo Ackermann](/projetos/projeto-ackermann/), de onde vem o carro, e [5.2 · PID passo a passo e anti-windup](/controle/pid/).
+**Antes de começar:** [3.7 · Pneus e dinâmica lateral](/robos-moveis/pneus/), [10.2 · Projeto · Veículo Ackermann](/projetos/projeto-ackermann/), de onde vem o carro, e [5.2 · PID passo a passo e anti-windup](/controle/pid/).
 
 ## O orçamento de atrito
 
@@ -23,7 +23,7 @@ $$
 |F_x|\le\sqrt{(\mu N_r)^2-F_r^2}
 $$
 
-**Na mão:** $N_r=11772\times1{,}1/2{,}5=5180$ N. Com $\mu=0{,}72$, o orçamento é 3729 N. Gastou 3000 N de lado? Sobram $\sqrt{3729^2-3000^2}=2215$ N. Não 729! A conta é de Pitágoras, não de subtração.
+**Na mão:** $N_r=11772\times1{,}1/2{,}5=5180$ N. Com $\mu=0{,}72$, o orçamento é 3729 N. Gastou 3000 N de lado? Sobram $\sqrt{3729^2-3000^2}=2215$ N. Não 729! A conta é de Pitágoras, não de subtração: é o círculo de atrito de [Pneus](/robos-moveis/pneus/), agora por eixo.
 
 ```python
 import numpy as np

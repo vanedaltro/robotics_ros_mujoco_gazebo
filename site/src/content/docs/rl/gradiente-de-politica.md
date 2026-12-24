@@ -7,7 +7,7 @@ O DQN pergunta "quanto vale cada botão?" e aperta o melhor. Só que motor não 
 
 O problema é calcular essa direção. O simulador tem quedas, limites e, no robô de verdade, contato. Boa sorte derivando isso. A saída é um truque bonito: **não derivar o simulador**. Derivar só a chance de escolher cada ação, que é uma fórmula nossa.
 
-**Antes daqui:** [MDP e retorno](/rl/mdp-e-retorno/), [exponencial e logaritmo](/matematica/exponencial-e-taylor/), [distribuição normal](/matematica/probabilidade/), [Redes neurais do zero](/rl/redes-neurais/) e o `pendulo.py` de [Do controle ao aprendizado](/rl/do-controle-ao-aprendizado/).
+**Antes de começar:** [MDP e retorno](/rl/mdp-e-retorno/), [exponencial e logaritmo](/matematica/exponencial-e-taylor/), [distribuição normal](/matematica/probabilidade/), [Redes neurais do zero](/rl/redes-neurais/) e o `pendulo.py` de [Do controle ao aprendizado](/rl/do-controle-ao-aprendizado/).
 
 ## Um controlador que hesita de propósito
 
@@ -24,6 +24,8 @@ $$
 Parece piorar o controlador, e piora. Mas é o sorteio que permite comparar: "dessa vez fui um pouco mais forte, e deu melhor". Sem variação não há o que comparar.
 
 ## O truque do logaritmo
+
+Você já viu este truque no fim de [Probabilidade](/matematica/probabilidade/). Aqui ele volta passo a passo, porque agora é ele que treina o robô. E um aviso: daqui em diante, $\log$ é o logaritmo natural, o mesmo $\ln$ da Parte 1. É como os artigos e o PyTorch escrevem.
 
 Pense num problema de uma decisão só. Sorteio $a$, recebo a nota $G(a)$. A nota média é a soma das notas, cada uma vezes a chance de acontecer:
 

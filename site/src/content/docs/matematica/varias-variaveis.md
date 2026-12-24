@@ -209,7 +209,7 @@ velocidade: [0.1 1.  0.4]
 
 Afastar-se do eixo a 0,1 m/s faz subir a 0,4 m/s. Girar a 0,5 rad/s, a 2 m do eixo, dá 1 m/s de lado. Esse mesmo código calcula o Jacobiano de um braço em [Jacobiano e singularidades](/bracos/jacobiano/).
 
-Linearizar um robô inteiro é isto: calcular o Jacobiano da dinâmica em torno do equilíbrio. Se $\dot{\mathbf x}=\mathbf f(\mathbf x,\mathbf u)$, as matrizes $A$ e $B$ do controle são as derivadas de $\mathbf f$ em relação ao estado e ao comando.
+Linearizar um robô inteiro é isto, e você vai fazer em [Estado: a memória do sistema](/fisica/estado/). Junte em $\mathbf x$ os números que descrevem o robô agora (o ângulo e o giro, por exemplo) e em $\mathbf u$ o que o motor manda. A função $\mathbf f$ devolve a taxa de cada um: $\dot{\mathbf x}=\mathbf f(\mathbf x,\mathbf u)$. Derivar $\mathbf f$ em relação a $\mathbf x$ dá uma matriz, que se chama $A$; em relação a $\mathbf u$, outra, que se chama $B$.
 
 ## Fundo, topo ou sela
 
@@ -310,7 +310,7 @@ $\nabla d=(x/d,\ y/d)$, vetor unitário que aponta para longe do farol. Módulo 
 
 </details>
 
-**4.** Linearize $\ddot\theta=\tfrac g\ell\operatorname{sen}\theta+u$ em torno de $\theta=0$, com estado $(\theta,\omega)$. Escreva $A$ e $B$.
+**4.** Linearize $\ddot\theta=\tfrac g\ell\operatorname{sen}\theta+u$ em torno de $\theta=0$, com estado $(\theta,\omega)$. Escreva $A$ e $B$. (É uma haste de cabeça para baixo. Aqui $\mathbf f=(\omega,\ \tfrac g\ell\operatorname{sen}\theta+u)$.)
 
 <details>
 <summary>Resposta 4</summary>

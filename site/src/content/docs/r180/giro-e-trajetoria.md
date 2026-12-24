@@ -23,7 +23,7 @@ $$
 
 ## Quem tem prioridade: virar ou não cair?
 
-Não cair, claro. O PD e o PI pedem um torque comum u para as duas rodas. O giro entra como diferença Δ:
+Não cair, claro. O PD e o PI pedem um torque comum para as duas rodas, que aqui se chama u (no capítulo anterior, u era a inclinação pedida). O giro entra como diferença Δ:
 
 $$
 \tau_E=u-\Delta,\qquad \tau_D=u+\Delta .

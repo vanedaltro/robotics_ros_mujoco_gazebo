@@ -7,7 +7,7 @@ O pedido ao pêndulo foi: "incline pouco, gaste pouca energia, não dê trancos"
 
 O algoritmo estava certo. **A nota** é que era um contrato com letra miúda. Este capítulo mostra como escrever um contrato melhor, empacotar o problema no formato que as bibliotecas entendem e, por fim, medir o resultado sem se enganar.
 
-**Antes daqui:** [Estatística: melhorou ou foi sorte?](/matematica/estatistica/), [MDP e retorno](/rl/mdp-e-retorno/), [PPO por dentro](/rl/ppo/) e o `pendulo.py` de [Do controle ao aprendizado](/rl/do-controle-ao-aprendizado/).
+**Antes de começar:** [Estatística: melhorou ou foi sorte?](/matematica/estatistica/), [MDP e retorno](/rl/mdp-e-retorno/), [PPO por dentro](/rl/ppo/) e o `pendulo.py` de [Do controle ao aprendizado](/rl/do-controle-ao-aprendizado/).
 
 ## A nota que ensina a cair
 
@@ -278,7 +278,7 @@ Os 100% viraram mais de 35% de quedas para todo mundo, e o LQR foi um pouco **me
 
 Duas coisas novas nessa saída:
 
-**O intervalo de 95%.** Com 1000 ensaios, a taxa de quedas ainda tem folga de uns 3 pontos para cada lado. A função `intervalo` descobre isso sorteando os próprios resultados com repetição, 2000 vezes, e olhando quanto a média varia. O nome é *bootstrap*. Se intervalo e comparação em pares são novidade, volte em [Estatística: melhorou ou foi sorte?](/matematica/estatistica/).
+**O intervalo de 95%.** Com 1000 ensaios, a taxa de quedas ainda tem folga de uns 3 pontos para cada lado. A função `intervalo` descobre isso sorteando os próprios resultados com repetição, 2000 vezes, e olhando quanto a média varia. O nome é *bootstrap*. (Não tem relação com o *bootstrapping* do [Q-learning](/rl/q-learning/), que era usar o próprio chute no alvo.) Se intervalo e comparação em pares são novidade, volte em [Estatística: melhorou ou foi sorte?](/matematica/estatistica/).
 
 **A comparação em pares.** Os intervalos do LQR e do PPO se sobrepõem, e alguém apressado diria que empatou. Mas os dois enfrentaram **os mesmos** empurrões. Comparando ensaio por ensaio, a sorte se cancela, e a diferença fica clara: pequena, porém sempre contra o PPO.
 

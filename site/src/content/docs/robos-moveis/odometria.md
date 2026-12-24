@@ -7,7 +7,7 @@ Venda os olhos e atravesse a sala contando passos. Nos primeiros metros você sa
 
 **Dá para saber onde o robô está só contando giros de roda?** Dá, por um tempo. Cada passo soma um deslocamento pequeno à pose anterior, e isso se chama **odometria**. O problema é que os erros também são somados, e um erro de rumo estraga todos os passos seguintes.
 
-Você vai precisar de [duas rodas, uma curva](/robos-moveis/base-diferencial/), da ideia de [integral como soma](/matematica/integrais/) e, na segunda metade, de [média e variância](/matematica/probabilidade/).
+**Antes de começar:** [duas rodas, uma curva](/robos-moveis/base-diferencial/), a ideia de [integral como soma](/matematica/integrais/) e, na segunda metade, [média e variância](/matematica/probabilidade/).
 
 ## O que o encoder conta
 

@@ -11,6 +11,7 @@ npm run dev            # http://localhost:4321
 npm run build && npm test
 npm run preview -- --port 4322   # em outro terminal:
 npm run test:cenas     # abre e mexe em todas as cenas (precisa de `npx playwright install chromium`)
+python scripts/rodar_blocos.py bracos/quaternios   # roda os programas do capítulo e compara com a saída impressa
 ```
 
 ## Onde fica cada coisa

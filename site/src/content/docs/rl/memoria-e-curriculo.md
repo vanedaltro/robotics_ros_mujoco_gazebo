@@ -1,9 +1,9 @@
 ---
 title: "8.15 · R180 · Memória, currículo e professor"
-description: "A rede única do R180 equilibra, anda, gira e agacha. E estaciona a 5 cm de onde eu mandei. O PID, velho de guerra, chega a 1,4 cm. Passei a rede por três remédios…"
+description: "A rede única do R180 equilibra, anda, gira e agacha. E estaciona a 5 cm de onde eu mandei. No fim da prova, o PID, velho de guerra, chega a 1,4 cm. Passei a rede por três remédios…"
 ---
 
-A rede única do R180 equilibra, anda, gira e agacha. E estaciona a 5 cm de onde eu mandei. O PID, velho de guerra, chega a 1,4 cm. Passei a rede por três remédios famosos para resolver isso. Dois deles pioraram a posição. Quer adivinhar quais?
+A rede única do R180 equilibra, anda, gira e agacha. E estaciona a 5 cm de onde eu mandei. No fim da prova, o PID, velho de guerra, chega a 1,4 cm. Passei a rede por três remédios famosos para resolver isso. Dois deles pioraram a posição. Quer adivinhar quais?
 
 **Antes de começar:** [R180 · Uma rede para rodas e pernas](/rl/rede-unica/), [PID passo a passo e anti-windup](/controle/pid/) e [PPO por dentro](/rl/ppo/).
 
@@ -208,7 +208,7 @@ Nos exemplos, os dois remédios são lindos. Agora sim, PPO: os números daqui e
 | só currículo | 57 / 52 / 59 | 13 / 18 / 23% |
 | os dois | 69 / 67 / 72 | **10 / 15 / 8%** |
 
-Vale olhar essa tabela duas vezes. Dei à rede exatamente a informação que faltava, e a posição **piorou**. O currículo a deixou mais resistente, não mais precisa. Ter a informação na entrada não obriga o PPO a descobrir como usá-la.
+Vale olhar essa tabela duas vezes. Dei à rede exatamente a informação que faltava, e a posição **piorou**. Só com currículo, as perdas parecem cair, mas as três sementes se misturam com as de antes: [pode ser sorte](/matematica/estatistica/). Com os dois juntos a queda é clara, de 15 a 28% para 8 a 15%. Mais resistente, sim. Mais precisa, não. Ter a informação na entrada não obriga o PPO a descobrir como usá-la.
 
 Tentei também enxergar mais longe (γ maior), rede maior, rede menor, recompensa mais apertada e um crítico que conhece o robô por dentro. Nada trouxe a precisão. Trate isso como diário de bordo: foram duas sementes por ideia, às vezes uma, em 40 robôs de validação, e essas redes não ficaram guardadas no projeto.
 
@@ -242,7 +242,10 @@ Repare na semente laranja: ela chega ao máximo cedo e depois desaba, terminando
 
 ## A prova final
 
-Cem robôs inéditos. E, por justiça, dei a mesma memória ao LQR e ao MPC:
+Cem robôs inéditos. E, por justiça, dei a mesma memória ao LQR e ao MPC. Dois avisos antes da tabela:
+
+- **"Posição" é a média do caminho inteiro**, não só do fim. Por isso o PID aparece com 27,6 mm, e não com os 1,4 cm da abertura.
+- **"LQR" aqui é o clássico ajustado do [8.14](/rl/rede-unica/)**, sem soma. Não é o LQR original do 8.12. "LQR + soma" é esse mesmo clássico com a memória.
 
 | | Posição | Rumo | Perdas | Perdas com sorteio 50% mais largo |
 | --- | --- | --- | --- | --- |

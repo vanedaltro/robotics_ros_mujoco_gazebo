@@ -3,7 +3,7 @@ title: "V9 · Mecânica de voo em seis graus de liberdade"
 description: "O GPS fala da Terra. O tubo de Pitot fala do ar. O giroscópio fala do corpo. Os três dizem \"velocidade\", os três estão certos, e somar os três dá uma equação com…"
 ---
 
-O GPS fala da Terra. O tubo de Pitot fala do ar. O giroscópio fala do corpo. Os três dizem "velocidade", os três estão certos, e somar os três dá uma equação com unidades perfeitas e física errada.
+O GPS fala da Terra. O tubo de Pitot fala do ar. O giroscópio fala do corpo. Os três dizem "velocidade", e os três estão certos. Os dois primeiros têm até a mesma unidade, e somá-los sem cuidado dá física errada. O terceiro nem isso: mede rad/s.
 
 Aqui a gente coloca cada um no seu lugar e monta as 12 equações de um avião. Elas servem para qualquer corpo que voa; o que muda são as forças.
 
@@ -11,7 +11,7 @@ Aqui a gente coloca cada um no seu lugar e monta as 12 equações de um avião. 
 
 ## Atenção: aqui o z aponta para baixo
 
-A aviação usa outra convenção, e vamos segui-la até o fim da trilha de aviões:
+A aviação usa outra convenção, e vamos segui-la nos capítulos de avião. Quando a conta usar altura para cima, o texto avisa:
 
 * **mundo NED:** x para o norte, y para o leste, z para baixo (*down*);
 * **corpo:** x no nariz, y na asa direita, z para o chão do avião.

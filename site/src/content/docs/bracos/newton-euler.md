@@ -7,7 +7,7 @@ Você deduziu a dinâmica do braço, programou e o robô simulado se mexe. Bonit
 
 **Como saber se um modelo está certo?** Refaça a conta por outro caminho e compare. Neste capítulo o outro caminho é o de **Newton–Euler**: em vez de energia, forças, elo por elo. Depois colocamos os dois contra um simulador que ninguém aqui escreveu.
 
-É bom ter lido [Dinâmica do braço de dois elos](/bracos/dinamica-de-dois-elos/) e lembrar que [torque é força vezes braço](/fisica/rotacao-e-torque/).
+**Antes de começar:** [Dinâmica do braço de dois elos](/bracos/dinamica-de-dois-elos/) e a ideia de que [torque é força vezes braço](/fisica/rotacao-e-torque/).
 
 ## O braço, de novo
 
@@ -138,7 +138,7 @@ Diferença na décima quinta casa: puro arredondamento. Duas deduções que não
 
 ## Contra o MuJoCo
 
-Os dois métodos vieram da mesma cabeça e do mesmo desenho. Se o desenho estiver errado, os dois erram juntos. Por isso vale um terceiro juiz. O [MuJoCo](/robo-real/mujoco/) calcula a dinâmica por conta própria, a partir de uma descrição do braço.
+Os dois métodos vieram da mesma cabeça e do mesmo desenho. Se o desenho estiver errado, os dois erram juntos. Por isso vale um terceiro juiz. O [MuJoCo](/robo-real/mujoco/) calcula a dinâmica por conta própria, a partir de uma descrição do braço. (O capítulo dele vem na Parte 9. Se ainda não instalou, siga [Preparar o ambiente](/apendices/ambiente/) ou só leia a saída.)
 
 Há uma pegadinha. O simulador não aceita massa sem tamanho; usamos esferas de 5 cm de raio. Uma esfera que gira tem inércia própria, $\frac25mr^2$ = 0,001 kg·m². É pouquinho. Será que faz falta?
 

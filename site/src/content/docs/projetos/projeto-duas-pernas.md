@@ -102,7 +102,7 @@ E se a impulsão tirar as rodas do chão? Com o robô inteiro (os 5 kg) subindo 
 
 ## Nível 2 · Quando a carga não é dividida ao meio
 
-Agora olhe de frente. O robô do segundo nível tem 10 kg: tronco de 8 kg e, de cada lado, uma guia e uma roda de 0,5 kg cada. As rodas ficam separadas por $d=0{,}5$ m.
+Agora olhe de frente. É o mesmo robô do [10.3](/projetos/projeto-equilibrio/), de 10 kg: tronco de 8 kg e, de cada lado, uma guia e uma roda de 0,5 kg cada. As rodas ficam separadas por $d=0{,}5$ m.
 
 ![Tronco ligado a duas rodas por guias telescópicas](/midia/t42.png)
 

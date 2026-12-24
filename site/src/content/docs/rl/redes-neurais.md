@@ -7,7 +7,7 @@ A tabela do capítulo anterior tinha uma mania irritante: o que aprendia em 5,00
 
 Você vai montar uma com NumPy, calcular as derivadas na mão, ensiná-la a copiar um LQR e depois ver um jeito fácil de formar um aluno que tira nota máxima na prova e derruba o robô.
 
-**Antes daqui:** [Regras de derivação](/matematica/regras-de-derivacao/), principalmente a regra da cadeia, [gradiente](/matematica/varias-variaveis/), [Matrizes](/matematica/matrizes/) e o arquivo `pendulo.py` de [Do controle ao aprendizado](/rl/do-controle-ao-aprendizado/).
+**Antes de começar:** [Regras de derivação](/matematica/regras-de-derivacao/), principalmente a regra da cadeia, [gradiente](/matematica/varias-variaveis/), [Matrizes](/matematica/matrizes/) e o arquivo `pendulo.py` de [Do controle ao aprendizado](/rl/do-controle-ao-aprendizado/).
 
 ## Um neurônio é uma conta curta
 

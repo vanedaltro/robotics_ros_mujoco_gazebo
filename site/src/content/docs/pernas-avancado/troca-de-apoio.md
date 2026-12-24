@@ -39,7 +39,7 @@ Tente levantar a roda antes e depois de deslocar o corpo.
 
 ### E se o robô acelerar?
 
-Acelerar de lado também transfere peso. Um corpo de massa $m$, com centro de massa à altura $H$ e apoios a $b$ de cada lado, esbarra em dois limites: tombar, quando uma normal zera ($a=gb/H$), e escorregar ($a=\mu g$). Vale o menor.
+É a conta de [Impedância](/pernas-avancado/impedancia/), com os mesmos números. Lá achamos o limite; daqui a pouco ele vira restrição do otimizador. Acelerar de lado também transfere peso. Um corpo de massa $m$, com centro de massa à altura $H$ e apoios a $b$ de cada lado, esbarra em dois limites: tombar, quando uma normal zera ($a=gb/H$), e escorregar ($a=\mu g$). Vale o menor.
 
 ```python
 import numpy as np

@@ -82,10 +82,10 @@ $$
 
 $\alpha$ é o ataque e $\beta$ a **derrapagem**, o quanto o ar chega de lado. O piso de 0,5 m/s evita ângulos malucos no pairado, mas a pressão usa a velocidade verdadeira, de modo que a força da asa some quando o avião para.
 
-Com $Q=\tfrac12\rho SV^2$ (em newtons, com $\rho=1{,}225$ e $S=0{,}55$) e os mesmos $C_L$ e $D$ do capítulo anterior:
+Com $Q=\tfrac12\rho SV^2$ (em newtons, com $\rho=1{,}225$ e $S=0{,}55$) e os mesmos $C_L$ e arrasto do capítulo anterior (o arrasto aqui se chama $D_a$, porque $D$ já é a coordenada para baixo):
 
 $$
-F_a=\begin{bmatrix}L\,\text{sen}\,\alpha-D\cos\alpha\\-0{,}55\,Q\beta\\-L\cos\alpha-D\,\text{sen}\,\alpha\end{bmatrix}
+F_a=\begin{bmatrix}L\,\text{sen}\,\alpha-D_a\cos\alpha\\-0{,}55\,Q\beta\\-L\cos\alpha-D_a\,\text{sen}\,\alpha\end{bmatrix}
 $$
 
 ![Sustentação da asa e tração dos rotores durante a transição.](/midia/carga.png)
@@ -139,7 +139,7 @@ $$
 
 Olhe o denominador. Subir é $a_{c,D}<0$, o que o aumenta: se a sustentação já está maior, inclinar menos basta.
 
-**3. Atitude pede momento.** O erro é o vetor da rotação que falta, $e_R=\log(R^{\mathsf T}R_d)^\vee$ (em Python, `as_rotvec()`):
+**3. Atitude pede momento.** O erro é o vetor da rotação que falta, $e_R=\log(R^{\mathsf T}R_d)^\vee$ (em Python, `as_rotvec()`). Cuidado: este $e_R$ aponta do atual para o desejado, o contrário do capítulo [V4](/voo/atitude-geometrica/), e mede o ângulo inteiro, não o seno. Por isso o ganho aqui entra com sinal mais:
 
 $$
 M_d=J\,[64\,e_R-15(\omega-\omega_{ref})]+\omega\times J\omega
@@ -236,7 +236,7 @@ Matrix([[0, -981/100, 0], [981/100, 0, 0], [0, 0, 0]])
 
 Neste arquivo, `C` é a matriz de **controlabilidade** $[G,\,AG,\,\dots,\,A^{16}G]$. Posto 17 quer dizer que, perto do pairado, os cinco comandos alcançam qualquer pequena mudança de estado. Em cruzeiro o ar entra em jogo, e a conta tem de ser refeita.
 
-Se a saída medida for posição e atitude, a matriz de saída tem 6 linhas e apenas seleciona esses estados, e $D=0$, porque o comando só chega à saída passando pelos motores.
+Se a saída medida for posição e atitude, a matriz de saída tem 6 linhas e apenas seleciona esses estados, e a matriz que levaria o comando direto à saída, também chamada $D$, é zero, porque o comando só chega à saída passando pelos motores.
 
 ## Dois simuladores, um piloto
 

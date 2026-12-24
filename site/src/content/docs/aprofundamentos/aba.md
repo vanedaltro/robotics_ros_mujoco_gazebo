@@ -40,6 +40,8 @@ $$
 \mathcal I^a=\mathcal I^A-\frac{UU^T}{D}
 $$
 
+O resto, que não multiplica $a_0$, também sobe para o pai: $p^a=p+\mathcal I^ac+Uu/D$. O $c$ é a aceleração que aparece só porque o elo já está girando; com o robô parado, $c=0$. No código, $p^a$ é `p_solta`.
+
 A parte subtraída é o que a junta "cede". Confira com a haste:
 
 ```python

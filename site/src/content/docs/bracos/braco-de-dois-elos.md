@@ -7,7 +7,7 @@ Estique o braço para a frente e feche os olhos. Você sabe onde está a sua mã
 
 **Sabendo os ângulos das juntas, onde está a ponta?** Ande pelo primeiro elo, na direção dele. Depois ande pelo segundo, na direção dele. A ponta é a soma dos dois passos. Isso é a **cinemática direta**: dos ângulos para a posição.
 
-O capítulo usa [soma de vetores](/matematica/vetores/), [seno e cosseno](/matematica/triangulos-e-angulos/) e, no fim, as [poses no plano](/robos-moveis/referenciais-no-plano/).
+**Antes de começar:** [soma de vetores](/matematica/vetores/), [seno e cosseno](/matematica/triangulos-e-angulos/) e, no fim, as [poses no plano](/robos-moveis/referenciais-no-plano/).
 
 ## Onde fica o zero?
 
@@ -153,7 +153,7 @@ O segundo elo aponta para 0°. x = 0,3 cos 45° + 0,3 = 0,512 e y = 0,3 sen 45°
 
 <summary>Resposta 2</summary>
 
-a = 30° e b = 60° − 30° = **30°**. A ponta certa é (0,410; 0,410) m. Com 30 e 60 direto, o código responde (0,260; 0,450) m: o segundo elo gira duas vezes.
+a = 30° e b = 60° − 30° = **30°**. A ponta certa é (0,410; 0,410) m. Com 30 e 60 direto, o código responde (0,260; 0,450) m: os 30° do ombro entram duas vezes, e o segundo elo aponta para 90° em vez de 60°.
 
 </details>
 

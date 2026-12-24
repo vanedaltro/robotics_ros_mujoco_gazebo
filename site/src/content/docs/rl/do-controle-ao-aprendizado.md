@@ -7,7 +7,7 @@ Você calculou o controlador, conferiu os autovalores, rodou a simulação e fic
 
 Dá para o robô descobrir ganhos melhores sozinho, só tentando e recebendo uma nota? Dá. Este capítulo faz isso com um pêndulo e menos de 40 linhas. É a forma mais simples de **aprendizagem por reforço**, ou RL, de *reinforcement learning*.
 
-**Antes daqui:** [média e espalhamento](/matematica/probabilidade/), [simulação passo a passo](/fisica/simulacao-numerica/), [realimentação de estado](/controle/espaco-de-estados/) e [LQR](/controle/lqr/).
+**Antes de começar:** [média e espalhamento](/matematica/probabilidade/), [simulação passo a passo](/fisica/simulacao-numerica/), [realimentação de estado](/controle/espaco-de-estados/) e [LQR](/controle/lqr/).
 
 ## De onde vem um controlador?
 
@@ -228,6 +228,8 @@ semente 3   ganhos [0.95 0.84]   nota 197.0   em pé 100%
 semente 4   ganhos [0.88 0.98]   nota 196.8   em pé 100%
 ```
 
+**Semente** é o número que inicia o gerador de sorteios. Mesma semente, mesmos sorteios; semente nova, sorte nova. Treinar com cinco é repetir o experimento cinco vezes, e você vai ver isso em quase todo capítulo daqui em diante.
+
 Cinco sorteios diferentes, cinco resultados bons e parecidos. Os ganhos aprendidos são cerca de um terço dos do LQR na inclinação. Faz sentido: quem recebe a notícia atrasada precisa reagir com menos força, senão corrige um tombo que já passou.
 
 Veja as turmas passando. São 16 pares de ganhos por rodada, e na frente fica o duelo com o LQR sob o mesmo atraso.
@@ -274,6 +276,9 @@ flowchart TD
   G --> I[Recompensa e avaliação]
   H --> I
   I --> J[R180]
+  H --> K[RL offline]
+  K --> L[Modelos de mundo]
+  I --> M[Quadrúpede]
 ```
 
 ## Onde isso falha

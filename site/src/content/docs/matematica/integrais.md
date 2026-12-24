@@ -206,6 +206,8 @@ $$
 \bar x=\frac{\int x\,dm}{\int dm}=\frac{1}{2}\int_0^1\!\!\int_0^1x\,(1+x+y)\,dx\,dy=\frac12\cdot\frac{13}{12}=\frac{13}{24}\ \text{m}.
 $$
 
+Aqui $dm$ é a massa de uma coluna fininha: densidade vezes $h\,dx\,dy$. Com densidade igual em todo lugar, ela aparece em cima e embaixo e cancela. Sobra o volume, 2 m³, no denominador.
+
 Por simetria, $\bar y$ é igual. O apoio fica 4,17 cm além do meio da base. Se a densidade variasse, ela entraria nas duas integrais.
 
 ![A projeção do centro de massa fica um pouco além do centro da base.](/midia/c23.png)

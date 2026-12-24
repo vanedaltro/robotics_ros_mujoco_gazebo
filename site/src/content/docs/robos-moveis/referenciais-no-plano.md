@@ -7,7 +7,7 @@ O sensor do robô grita: "obstáculo a 1 metro, bem na frente!". Você corre par
 
 **Como transformar o que o robô vê em um ponto do mapa, e voltar?** Gire o ponto pelo rumo do robô e depois some a posição do robô. São duas operações, nessa ordem. O resto do capítulo explica de onde elas saem e como não errar a ordem.
 
-Antes de seguir, vale ter à mão [vetores](/matematica/vetores/), [matrizes](/matematica/matrizes/) e [seno e cosseno](/matematica/triangulos-e-angulos/).
+**Antes de começar:** [vetores](/matematica/vetores/), [matrizes](/matematica/matrizes/) e [seno e cosseno](/matematica/triangulos-e-angulos/).
 
 ## Dois jeitos de medir o mesmo lugar
 

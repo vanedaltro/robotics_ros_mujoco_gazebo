@@ -39,7 +39,7 @@ $$
 T(q)=e^{S_1q_1}e^{S_2q_2}\cdots e^{S_nq_n}M_0
 $$
 
-$S_i$ descreve o eixo da junta $i$ no repouso. Teste no papel com dois elos de 1 m, $q_1=90°$ e $q_2=-90°$. A segunda junta gira a ponta, de (2, 0) para (1, −1), em torno de (1, 0). A primeira leva (1, −1) para (1, 1). O programa concorda:
+$S_i$ é a matriz que descreve o eixo da junta $i$ no repouso, e $e^{S_iq_i}$ é girar $q_i$ em torno dele. É o parafuso do aprofundamento de [Rotações em 3D](/bracos/rotacoes-3d/). Se você pulou aquela parte, leve só a ideia: um giro depois do outro. Teste no papel com dois elos de 1 m, $q_1=90°$ e $q_2=-90°$. A segunda junta gira a ponta, de (2, 0) para (1, −1), em torno de (1, 0). A primeira leva (1, −1) para (1, 1). O programa concorda:
 
 ```python
 import numpy as np
@@ -178,6 +178,8 @@ com pesos e freio: [0.01663 0.      0.      0.      0.      0.00222]
 A inversão direta manda a última junta girar **50 rad**, quase oito voltas, para corrigir 3 graus. Com o freio, ela praticamente desiste dessa direção e corrige o resto. Desistir, aqui, é a resposta sensata.
 
 ## Etapa 3 · Mover por torque
+
+Esta etapa usa um controle que você só vai estudar na Parte 5. Por enquanto, basta a ideia: o modelo calcula o torque para o movimento pedido, e uma mola com amortecedor corrige o erro.
 
 Agora o braço ganha massa: seis cápsulas de 0,35 kg, no MuJoCo. A referência é um perfil quíntico de 2 s nas juntas. O controle é o torque calculado de [Feedforward e torque calculado](/controle/feedforward/): aceleração desejada, mais 225 vezes o erro de posição, mais 30 vezes o de velocidade, tudo multiplicado pela matriz de massa, somando gravidade e termos de velocidade. Cada motor aguenta 25 N·m.
 

@@ -9,6 +9,8 @@ Uma equação em que a incógnita não é um número. É uma *história inteira*
 
 **Antes de começar:** [Derivadas: a taxa de variação](/matematica/derivadas/), [Exponencial, logaritmo e aproximação de Taylor](/matematica/exponencial-e-taylor/) e [Rampa, atrito e mola](/fisica/rampa-atrito-e-mola/).
 
+Se você passou por [Equações diferenciais ordinárias](/matematica/edo/), as primeiras contas são revisão. O que entra de novo é a física: de onde a equação vem e o que cada número dela quer dizer.
+
 ## O que é uma equação diferencial
 
 Em uma equação comum, como $2x=6$, você procura um número. Em uma **equação diferencial ordinária** (EDO), você procura uma *função* do tempo, e a pista que recebe envolve a derivada dela.
@@ -59,7 +61,7 @@ $$
 v(t)=v_\infty\left(1-e^{-t/T}\right),\qquad T=\frac mb.
 $$
 
-$T$ é a **constante de tempo**, em segundos. Aqui vale 1 s. Depois de $T$ o carrinho tem 63% da velocidade final; depois de $3T$, 95%; depois de $5T$, mais de 99%. Guarde esses números, porque eles servem para qualquer sistema de primeira ordem: motor, capacitor, café esfriando.
+$T$ é a **constante de tempo**, em segundos. É a que na [exponencial](/matematica/exponencial-e-taylor/) chamamos de $\tau$; aqui a letra $\tau$ fica para o torque. Aqui vale 1 s. Depois de $T$ o carrinho tem 63% da velocidade final; depois de $3T$, 95%; depois de $5T$, mais de 99%. Guarde esses números, porque eles servem para qualquer sistema de primeira ordem: motor, capacitor, café esfriando.
 
 ![Curva da velocidade subindo e se aproximando de 2 m/s](/midia/edo.png)
 

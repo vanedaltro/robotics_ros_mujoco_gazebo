@@ -293,7 +293,7 @@ Olhe a última linha: no exemplo, o socorro vem **desligado**. Se o seu robô fo
 
 - **Lugares iguais.** Dois quartos idênticos e simétricos dão empate para sempre. Não é defeito do filtro: a informação não está lá. Ponha um marco.
 - **O mapa envelheceu.** Mudou o sofá de lugar, e a nota cai na sala inteira.
-- **Muitas dimensões.** Três números já pediram milhares de partículas. Um drone tem seis, só de posição e rumo. Partículas para tudo explode, e por isso se misturam com Kalman.
+- **Muitas dimensões.** Três números já pediram milhares de partículas. Um drone tem seis, só de posição e orientação. Usar partículas para tudo explode a conta, e por isso se misturam com Kalman.
 - **Robô parado.** Sorteando sem andar, a variedade morre e a nuvem vira um ponto, às vezes o errado. Não atualize parado.
 - **Sem mapa.** Aqui o mapa veio pronto. Descobrir o mapa junto é o próximo capítulo.
 

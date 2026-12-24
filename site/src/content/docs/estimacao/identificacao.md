@@ -33,7 +33,7 @@ $$
 
 Com os números: $2{,}1+7{,}8+18=27{,}9$ em cima, $100+400+900=1400$ embaixo, e $b=0{,}01993$ N·m·s/rad. O denominador já traz um aviso: com o motor parado ele é zero, e não há atrito viscoso para medir.
 
-![Os segmentos verticais são os resíduos. Este é um quadro do meio da animação: a reta ainda está sendo ajustada, com inclinação 0,377, e o mínimo fica em 0,453. A numeração na imagem é de uma edição anterior.](/midia/b49.png)
+![Outro conjunto de dados, só para ver a ideia: os segmentos verticais são os resíduos. Este é um quadro do meio da animação: a reta ainda está sendo ajustada, com inclinação 0,377, e o mínimo fica em 0,453. A numeração na imagem é de uma edição anterior.](/midia/b49.png)
 
 A reta procurando o mínimo está em [Robótica em Manim](/midia/robotica-manim.mp4), em 19:12.
 

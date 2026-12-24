@@ -17,7 +17,7 @@ $$
 \mathbf F_1=(3,\,0)\ \text{N},\qquad \mathbf F_2=(0,\,4)\ \text{N}.
 $$
 
-O negrito avisa que é vetor. Um número comum, como a massa, é um **escalar**. Para quem programa, vetor é um array em que cada posição tem significado e todas têm a mesma unidade.
+O negrito avisa que é vetor. Um número comum, como a massa, é um **escalar**. Para quem programa, vetor é um array em que cada posição tem significado. Por enquanto, todas têm a mesma unidade; no fim do capítulo aparece um caso em que não têm.
 
 Somar é somar posição com posição:
 

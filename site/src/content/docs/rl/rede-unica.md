@@ -17,7 +17,7 @@ Uma rede treinada para ficar no ponto zero fica no ponto zero. Você pode gritar
 
 _Leonardo Araujo dos Santos, CC BY 4.0._
 
-Teste com um carrinho. A "rede" aqui tem três pesos e aprende sorteando candidatos e guardando os melhores. Não é PPO, mas o princípio do pedido é o mesmo:
+Teste com um carrinho. A "rede" aqui tem três pesos e aprende sorteando candidatos e guardando os melhores, a [entropia cruzada do 8.1](/rl/do-controle-ao-aprendizado/). Não é PPO, mas o princípio do pedido é o mesmo:
 
 ```python
 import numpy as np
@@ -175,7 +175,9 @@ Uma versão anterior me enganou direitinho. O erro médio de altura era 2,7 mm, 
 
 _Na legenda da figura, corpo 0, 1 e 2 são as três sementes da rede. Leonardo Araujo dos Santos, CC BY 4.0._
 
-Na prova de 100 robôs simulados, sorteados, em piso plano, contra o LQR programado pela altura:
+Na prova de 100 robôs simulados, sorteados, em piso plano, contra o clássico: um LQR com ganhos que mudam com a altura. O **suave** persegue o ponto com calma. O **ajustado** foi afinado para perseguir com mais força.
+
+Atenção à palavra: aqui **perda** é robô perdido, que caiu ou ficou longe demais do pedido, como em [Qual controlador escolher](/r180/comparacao/). Não é a perda que a rede minimiza no treino.
 
 | | Perdas | Posição | Rumo | Perdas com sorteio 50% mais largo |
 | --- | --- | --- | --- | --- |
@@ -189,7 +191,7 @@ Uma rede só dá conta do robô inteiro, o que já é notícia boa. A ruim: ela 
 
 Em piso inclinado para o lado, encolher uma perna e esticar a outra deixa o corpo reto. O limite é geometria: com 13,2 mm de curso e 121 mm entre as rodas, arctan(13,2/121) = 6,2°. Quem gasta todo o curso nivelando não tem mais altura para ajustar.
 
-A rede continuou o treino nos terrenos. Três em cada oito robôs seguiram no piso plano, para ela não esquecer o que já sabia. Funcionou: no plano, continuou sem perdas.
+No lado clássico, a mesma ideia é uma integral que move uma perna contra a outra: é o "clássico que nivela" da tabela abaixo. A rede continuou o treino nos terrenos. Três em cada oito robôs seguiram no piso plano, para ela não esquecer o que já sabia. Funcionou: no plano, continuou sem perdas.
 
 ![Piso inclinado 6°: clássico e rede](/midia/r180-piso-inclinado.gif)
 

@@ -211,7 +211,7 @@ Solte as duas bolas e acompanhe a diferença de altura antes e depois da primeir
 
 ## Parte 3 · Um passo que se repete
 
-Para julgar uma marcha, não olhe o tempo todo. Tire **uma foto por passada**, sempre no mesmo evento: o ápice, ou logo depois do toque do pé esquerdo. A função que leva uma foto à próxima é o **mapa de Poincaré** $P$. Uma marcha periódica é uma foto que se repete: $P(z^*)=z^*$. Ela é estável se os autovalores da derivada de $P$ têm módulo menor que 1.
+Para julgar uma marcha, não olhe o tempo todo. Tire **uma foto por passada**, sempre no mesmo evento: o ápice, ou logo depois do toque do pé esquerdo. A função que leva uma foto à próxima é o **mapa de Poincaré** $P$ (daqui em diante, $P$ é o mapa, não a matriz do LQR). Uma marcha periódica é uma foto que se repete: $P(z^*)=z^*$. Ela é estável se os autovalores da derivada de $P$ têm módulo menor que 1.
 
 Com a esfera, de ápice a ápice, $h^+=e^2h$. Só morre. Dê a ela uma perna que devolve energia a cada contato, um trabalho equivalente a $w$ metros de altura:
 

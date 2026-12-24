@@ -7,7 +7,7 @@ Você dobra a tensão nos motores para o robô arrancar mais rápido. As rodas c
 
 **Quanta força dá para usar?** Os torques das rodas viram forças no piso: a soma acelera o robô e a diferença faz virar. Mas o piso só aceita empurrão até um teto, $\mu N$. Passou disso, a roda patina.
 
-Este capítulo usa [as leis de Newton](/fisica/leis-de-newton/), [torque e inércia](/fisica/rotacao-e-torque/), [atrito](/fisica/rampa-atrito-e-mola/) e a [base diferencial](/robos-moveis/base-diferencial/).
+**Antes de começar:** [as leis de Newton](/fisica/leis-de-newton/), [torque e inércia](/fisica/rotacao-e-torque/), [atrito](/fisica/rampa-atrito-e-mola/) e a [base diferencial](/robos-moveis/base-diferencial/).
 
 ## Do torque à força
 
@@ -112,7 +112,7 @@ Motor que entrega 5 N·m nessa roda? Os 3 que sobram viram fumaça. Dobrar a nor
 
 ## Acelerar joga peso para trás
 
-A conta acima fingiu que o peso fica parado. Não fica. Quando o carro arranca, a frente alivia e a traseira afunda. O piso empurra lá embaixo, o centro de massa está lá em cima, a uma altura $h$, e isso cria um torque que passa carga da frente para trás. Com distância $L$ entre os eixos e uma fração $f$ do peso atrás, com o carro parado:
+A conta acima fingiu que o peso fica parado. Não fica. Quando o carro arranca, a frente alivia e a traseira afunda. O piso empurra lá embaixo, o centro de massa está lá em cima, a uma altura $h$, e isso cria um torque $m\,a\,h$ que passa carga da frente para trás. Quem segura é uma carga $\Delta N$ que muda de eixo, com os eixos a uma distância $L$: $\Delta N\,L=m\,a\,h$, ou $\Delta N=m\,a\,h/L$. Com uma fração $f$ do peso atrás, com o carro parado:
 
 $$
 N_{tras}=m\left(g f+\frac{a h}{L}\right),\qquad N_{frente}=m\left(g(1-f)-\frac{a h}{L}\right)
@@ -124,7 +124,7 @@ O teto é quando a força que acelera, $ma$, iguala $\mu$ vezes a normal do eixo
 - tração **dianteira**: $a=\mu g(1-f)/(1+\mu h/L)$. Quanto mais acelera, menos agarra.
 - tração **nas quatro**, com o torque bem dividido: $a=\mu g$.
 
-Há mais um limite. Quando $N_{frente}$ chega a zero, em $a=g(1-f)L/h$, a frente levanta. O robô empina antes de patinar.
+Há mais um limite. Quando $N_{frente}$ chega a zero, em $a=g(1-f)L/h$, a frente levanta. Se esse número for menor que o teto de tração, o robô empina antes de patinar.
 
 ```python
 g, mu = 9.81, 0.6

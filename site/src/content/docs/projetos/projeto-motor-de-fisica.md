@@ -265,7 +265,7 @@ Compare a soma m·v antes e depois de `disco_com_disco`, com a gravidade desliga
 <details>
 <summary>Resposta 4</summary>
 
-Com passo de 1 ms, ele anda 0,5 m por passo. Se os diâmetros forem menores, nenhum passo vê sobreposição. Calcule o instante de contato dentro do passo com a equação de segundo grau, avance até ele, aplique o impulso e continue com o tempo que sobrou.
+Com passo de 1 ms, ele anda 0,5 m por passo. Se a soma dos dois diâmetros for menor que isso, o disco pode pular de um lado para o outro sem que nenhum passo veja a sobreposição. Calcule o instante de contato dentro do passo com a equação de segundo grau, avance até ele, aplique o impulso e continue com o tempo que sobrou.
 
 </details>
 

@@ -7,7 +7,9 @@ Equilibre uma vassoura na palma da mão. Quando ela tomba, a mão sente um empur
 
 **Dá para achar a equação de movimento sem calcular essas forças internas?** Dá. Em vez de perguntar "quem empurra quem?", a receita de Lagrange pergunta "quanta energia tem?". Escreva a energia, derive, pronto. As forças que só seguram as peças juntas nem aparecem.
 
-Vamos devagar: uma bola, uma mola, um pêndulo e um carrinho com haste. Você precisa de [regras de derivação](/matematica/regras-de-derivacao/), [derivada parcial](/matematica/varias-variaveis/), [energia](/fisica/energia-e-impulso/) e [inércia de rotação](/fisica/rotacao-e-torque/).
+Vamos devagar: uma bola, uma mola, um pêndulo e um carrinho com haste.
+
+**Antes de começar:** [regras de derivação](/matematica/regras-de-derivacao/), [derivada parcial](/matematica/varias-variaveis/), [energia](/fisica/energia-e-impulso/) e [inércia de rotação](/fisica/rotacao-e-torque/).
 
 ![Os quatro sistemas e o que medimos em cada um. Repare: o ângulo do pêndulo parte da vertical de baixo; o do carrinho, da vertical de cima.](/midia/quatro-sistemas.png)
 
@@ -287,7 +289,7 @@ No R180, o motor da roda fica preso no corpo. Quando empurra a roda para um lado
 
 ## Outro jeito de ver: o caminho econômico
 
-Existe uma segunda leitura, bonita e um pouco misteriosa. Pegue uma trajetória inteira, do instante $t_0$ ao $t_1$, e some $L$ ao longo dela. Esse número é a **ação**:
+Existe uma segunda leitura, bonita e um pouco misteriosa. Pegue uma trajetória inteira, do instante $t_0$ ao $t_1$, e some $L$ ao longo dela. Esse número é a **ação**, também escrita com $S$ (não é a tração da haste):
 
 $$
 S=\int_{t_0}^{t_1}(T-V)\,dt

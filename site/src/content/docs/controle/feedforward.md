@@ -102,7 +102,7 @@ $$
 
 ### Só PD
 
-Com $u = K_p e + K_d \dot e$ e $e = q_r - q$, os ganhos saem como no capítulo do PID: frequência $\omega_n = 8$ rad/s e amortecimento 1. Dá $K_p = J\omega_n^2 = 1{,}707$ N·m/rad e $K_d = 2\omega_n J - b = 0{,}407$ N·m·s/rad.
+Com $u = K_p e + K_d \dot e$ e $e = q_r - q$, os ganhos saem como no capítulo do PID: frequência $\omega_n = 8$ rad/s e amortecimento 1. Dá $K_p = J\omega_n^2 = 1{,}707$ N·m/rad e $K_d = 2\omega_n J - b = 0{,}407$ N·m·s/rad. (Aqui dá para derivar o erro inteiro sem medo do tranco do capítulo do PID: a referência é uma curva suave, não um degrau.)
 
 Parado na horizontal, o PD só segura o peso se tiver erro: $e = 0{,}981/1{,}707 = 0{,}575$ rad, ou **33 graus**. O braço fica pendurado como quem perdeu a vontade.
 

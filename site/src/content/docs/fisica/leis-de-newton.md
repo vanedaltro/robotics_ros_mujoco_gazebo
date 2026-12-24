@@ -56,6 +56,8 @@ $$
 \sum \vec F=0\quad\Longrightarrow\quad \vec v\ \text{constante}.
 $$
 
+(A seta em cima da letra avisa que é vetor, igual ao negrito da Parte 1. É como a gente escreve no caderno.)
+
 O símbolo $\sum$ é "some tudo". Ficar parado é só o caso em que a velocidade constante vale zero.
 
 Repare que velocidade é vetor, tem direção. Um robô fazendo uma curva a 1 m/s cravados está mudando de velocidade, porque está mudando de direção. Logo, existe uma força agindo nele. A gente calcula essa força em [Rotação, torque e centro de massa](/fisica/rotacao-e-torque/).
@@ -271,7 +273,7 @@ E atenção: aqui o robô virou um ponto. Para saber se ele tomba, é preciso sa
 
 <summary>Resposta 1</summary>
 
-$P=0{,}316\times9{,}81=3{,}10$ N. Parado, a soma vertical é zero, então as duas normais somam 3,10 N: 1,55 N em cada roda. É o peso de uma maçã, mais ou menos, e é tudo que o R180 tem para se agarrar ao chão.
+$P=0{,}316\times9{,}81=3{,}10$ N. Parado, a soma vertical é zero, então as duas normais somam 3,10 N: 1,55 N em cada roda. É o peso de umas duas maçãs, mais ou menos, e é tudo que o R180 tem para se agarrar ao chão.
 
 </details>
 

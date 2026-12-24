@@ -219,7 +219,7 @@ $$
 z_t=\text{apertar}(\text{fotos}),\qquad z_{t+1}=z_t+f_\theta(z_t,a_t),\qquad \text{foto}_t=\text{desenhar}(z_t)
 $$
 
-A loss compara as fotos imaginadas com as que aconteceram. Ninguém disse à rede que existe ângulo, velocidade ou pêndulo. Ela viu 300 filmes curtos e se virou.
+A perda (em inglês, *loss*) compara as fotos imaginadas com as que aconteceram. Ninguém disse à rede que existe ângulo, velocidade ou pêndulo. Ela viu 300 filmes curtos e se virou.
 
 <cena-3d nome="fotos-imaginadas"></cena-3d>
 

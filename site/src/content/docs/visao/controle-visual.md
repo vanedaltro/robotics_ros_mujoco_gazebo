@@ -107,7 +107,7 @@ $$
 \mathbf v_c=-\lambda\,L^+\,\mathbf e
 $$
 
-$L^+$ é a **pseudoinversa**, a mesma de quando o braço tinha equações demais. Salve como `servo.py`:
+$L^+$ é a **pseudoinversa**, a mesma do [mecanum](/robos-moveis/mecanum/), que também tinha mais equações que incógnitas. Salve como `servo.py`:
 
 ```python
 import numpy as np
@@ -198,7 +198,7 @@ Isso não é licença para chutar qualquer coisa. Erros grandes, somados, podem 
 
 ## O jeito elegante de sair voando
 
-Agora a etiqueta está no lugar perfeito, a 40 cm, só que **girada**. Bastaria a câmera girar em torno do próprio eixo, sem sair do lugar. Veja o que ela faz:
+Agora a etiqueta está no lugar perfeito, a 40 cm, só que **girada**. Bastaria a câmera girar em torno do próprio eixo, sem sair do lugar. Veja o que ela faz. Salve como `recuo.py`:
 
 ```python
 import numpy as np

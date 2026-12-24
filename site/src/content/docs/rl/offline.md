@@ -9,7 +9,7 @@ O [SAC](/rl/sac/) precisou de umas 40 quedas para aprender. No simulador, queda 
 
 E se ele aprendesse só com o que está na gaveta? Isso é **RL offline**. E tem uma pegadinha linda no meio: a rede começa a sonhar.
 
-**Antes de começar:** [Q-learning](/rl/q-learning/) e [SAC](/rl/sac/).
+**Antes de começar:** [Q-learning](/rl/q-learning/) e [SAC](/rl/sac/). Não precisa dos capítulos do R180: se eles pesaram, dá para vir direto do 8.10.
 
 :::note[O que foi executado]
 Tudo com o mesmo pêndulo simulado desta parte do livro, e cinco sorteios de cada treino. Nenhum robô de verdade. Os programas estão em [rl-offline.zip](/midia/rl-offline.zip).
@@ -89,7 +89,7 @@ $$
 \min_\pi\ -\lambda\,Q\bigl(s,\pi(s)\bigr)+\bigl(\pi(s)-a_{\text{caderno}}\bigr)^2
 $$
 
-É uma linha a mais no programa. Isso se chama **TD3+BC**. O $\lambda$ é dividido pelo tamanho médio de $Q$, para a coleira não depender da escala da nota.
+É uma linha a mais no programa. Isso se chama **TD3+BC**: TD3 é um parente do SAC sem o prêmio de entropia, e BC é *behavior cloning*, a clonagem. O $\lambda$ é dividido pelo tamanho médio de $Q$, para a coleira não depender da escala da nota.
 
 **2. Nem pergunte.** O **IQL** nunca avalia uma ação que não está no caderno. Em vez do máximo, ele treina uma segunda rede, $V(s)$, para dizer: "aqui, quem se deu bem tirou quanto?". O truque é uma média torta, que puxa mais para cima do que para baixo:
 
@@ -266,7 +266,7 @@ O máximo da nota é 200. Agora, com calma:
 
 **O caderno do professor foi o pior para ele.** Parece loucura, mas é lógico: o professor quase não treme, então o caderno só mostra **um** comando por estado. Todo o resto é terra desconhecida. A mistura, cheia de gente ruim, mostrou mais comandos, e lá ele acertou três vezes de cinco.
 
-**Copiar ganhou de graça nos cadernos bons.** Professor ou piloto mediano, tanto faz o método: 198, 199. Se quem gravou já é bom, clone e vá para casa.
+**Copiar ganhou de graça nos cadernos bons.** Professor ou piloto mediano, copiar deu o mesmo que os métodos com coleira: 198, 199. Só o solto caiu. Se quem gravou já é bom, clone e vá para casa.
 
 **Na mistura, a cópia afunda.** Ela faz a média do craque com o desastre e fica em pé em 68% das partidas. O IQL separou um do outro e ficou em pé em todas, com notas de 195 a 199. O piloto médio tirou 128. Só não passou do melhor piloto que estava lá, que também tirava 199.
 

@@ -131,9 +131,11 @@ A inércia da carga chega ao motor dividida por $N^2$. Com redução de 10, uma 
 
 O preço vem no sentido contrário: a inércia do motor, vista da roda, é **multiplicada** por $N^2$. Robô com redução alta fica duro quando leva um empurrão. É por isso que pernas dinâmicas costumam usar redução baixa.
 
-Engrenagem de verdade também tem folga e torce. A torção $\delta=\theta_{motor}/N-\theta_{roda}$ age como uma mola com amortecedor no meio da transmissão, com torque $k\delta+b\dot\delta$. Se o controlador for rápido demais, ele começa a conversar com essa mola em vez de conversar com a roda.
+Engrenagem de verdade também tem folga e torce. A torção $\delta=\theta_{motor}/N-\theta_{roda}$ age como uma mola com amortecedor no meio da transmissão, com torque $k_s\delta+b_s\dot\delta$, em que $k_s$ é a dureza da transmissão e $b_s$ o amortecimento dela. Se o controlador for rápido demais, ele começa a conversar com essa mola em vez de conversar com a roda.
 
 ## O motor de três fios
+
+Esta parte é para você reconhecer os nomes no manual do driver. Na primeira leitura, pode ir por alto.
 
 Motores sem escovas não têm um par de terminais, têm três fases, e quem faz a troca das bobinas é a eletrônica. No **BLDC** clássico, a troca é em seis passos. No controle senoidal, chamado **FOC**, as três correntes são descritas num referencial que gira junto com o ímã. Essa mudança de eixos é a **transformação de Park**.
 

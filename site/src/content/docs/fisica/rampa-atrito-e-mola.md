@@ -213,6 +213,8 @@ Olha a lei de Hooke aí. A rigidez da *peça* depende do material e da forma. Do
 
 ### Entortando uma viga
 
+Este pedaço usa [Integrais](/matematica/integrais/) duas vezes seguidas. Na primeira leitura, pode ir direto ao resultado.
+
 Puxar é difícil; entortar é muito mais fácil. Prenda uma régua na mesa e empurre a ponta livre com força $F$. A uma distância $x$ da parte presa, a força da ponta tem uma alavanca $L-x$, e por isso o esforço de flexão ali é $F(L-x)$. (Força vezes alavanca é torque, assunto de [Rotação, torque e centro de massa](/fisica/rotacao-e-torque/).) A viga responde curvando:
 
 $$

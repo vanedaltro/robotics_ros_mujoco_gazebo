@@ -31,7 +31,7 @@ Para ângulo pequeno, dá para chegar perto à mão. A 14 m/s:
 
 1. Sustentação igual ao peso: $C_L=0{,}297$.
 2. Momento zero: $0{,}04-0{,}9\alpha-1{,}1\delta_e=0$, logo $\delta_e=0{,}0364-0{,}818\alpha$.
-3. Coloque em $C_L=0{,}25+4{,}8\alpha+0{,}3\delta_e$: $0{,}297=0{,}261+4{,}555\alpha$, então $\alpha\approx0{,}0080$ rad e $\delta_e\approx0{,}030$ rad.
+3. Coloque em $C_L=0{,}25+4{,}8\alpha+0{,}3\delta_e$: $0{,}297=0{,}261+4{,}555\alpha$, então $\alpha\approx0{,}0080$ rad e $\delta_e\approx0{,}030$ rad. (O $0{,}3\delta_e$ é a parte do profundor na sustentação, que já estava no `aviao.py`: ele também é uma asinha.)
 4. Tração igual ao arrasto: $T\approx66\,(0{,}035+0{,}055\cdot0{,}297^2)=2{,}63$ N.
 
 O computador faz o mesmo sem aproximar. Salve estas funções, com os imports, em `equilibrio.py`, ao lado de `aviao.py`:

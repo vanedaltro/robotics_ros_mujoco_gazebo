@@ -190,14 +190,14 @@ Desenhe o círculo de raio 1 e um ângulo $\theta$ entre 0 e 90°. Três regiõe
 
 * o triângulo que cabe na fatia, com base 1 e altura $\operatorname{sen}\theta$: área $\tfrac12\operatorname{sen}\theta$;
 * a fatia de pizza. A pizza inteira tem área $\pi$ e ângulo $2\pi$, e a fatia leva a fração $\theta/2\pi$: área $\tfrac12\theta$;
-* o triângulo grande, com base 1 e altura $\operatorname{tg}\theta$: área $\tfrac12\operatorname{tg}\theta$.
+* o triângulo grande, com base 1 e altura $\tan\theta$: área $\tfrac12\tan\theta$.
 
 <cena-3d nome="seno-no-aperto"></cena-3d>
 
 Uma cabe na outra, então
 
 $$
-\operatorname{sen}\theta<\theta<\operatorname{tg}\theta=\frac{\operatorname{sen}\theta}{\cos\theta}.
+\operatorname{sen}\theta<\theta<\tan\theta=\frac{\operatorname{sen}\theta}{\cos\theta}.
 $$
 
 Divida tudo por $\operatorname{sen}\theta$, que é positivo, e inverta. Inverter números positivos vira as desigualdades:

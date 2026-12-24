@@ -225,7 +225,7 @@ $$
 I\dot\omega=\tau-r\,F_t.
 $$
 
-Parte do torque acelera a própria roda, e o resto vira tração. Em velocidade constante ($\dot\omega=0$), a conta é direta: $F_t=\tau/r$. No arranque, a tração é um pouco menor, porque parte do torque acelera a própria roda; se a inércia dela for desprezível, $\tau/r$ continua uma boa aproximação. Com 0,3 N·m em uma roda de 10 cm, são 3 N.
+Parte do torque acelera a própria roda, e o resto vira tração. Em velocidade constante ($\dot\omega=0$), a conta é direta: $F_t=\tau/r$. No arranque, a tração é um pouco menor; se a inércia da roda for desprezível, $\tau/r$ continua uma boa aproximação. Com 0,3 N·m em uma roda de 10 cm, são 3 N.
 
 Se $\tau/r$ passar do que o chão aguenta, a roda patina. O encoder então conta voltas que não viraram caminho. É assim que um robô acredita ter chegado à cozinha estando ainda no corredor, assunto de [Odometria e o erro que se acumula](/robos-moveis/odometria/).
 

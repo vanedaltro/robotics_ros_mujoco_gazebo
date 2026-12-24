@@ -14,7 +14,7 @@ O menu ao lado mostra todos os capítulos. Esta página mostra o que ele não co
 | [1.14 · Estatística: melhorou ou foi sorte?](/matematica/estatistica/) | Variância e média de várias leituras, de 1.13, e a exponencial de 1.9 |
 | [1.15 · Equações diferenciais ordinárias](/matematica/edo/) | Exponencial, integrais e autovalores, de 1.9, 1.10 e 1.12 |
 | [X12 · Equações diferenciais parciais](/matematica/edp/) | 1.15 e as derivadas parciais de 1.11. É opcional |
-| [Parte 2 · Física](/fisica/) | Vetores, derivadas e integrais, da Parte 1 |
+| [Parte 2 · Física](/fisica/) | Vetores, derivadas, integrais e exponencial, da Parte 1; matrizes e autovalores para o capítulo de estado |
 | [Parte 3 · Robôs móveis](/robos-moveis/) | Trigonometria, matrizes e forças |
 | [Parte 4 · Braços e dinâmica](/bracos/) | Parte 2 e o Jacobiano de 1.11 |
 | [Parte 5 · Controle](/controle/) | Equações diferenciais e estado, da Parte 2 |

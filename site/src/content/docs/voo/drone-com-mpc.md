@@ -42,7 +42,7 @@ $$
 G=\begin{bmatrix}0{,}5&0&0\\1{,}5&0{,}5&0\\2{,}5&1{,}5&0{,}5\end{bmatrix}
 $$
 
-Leia a primeira coluna: empurrar cedo vale cinco vezes mais, no fim, do que empurrar no último passo.
+Leia a última linha: empurrar cedo vale cinco vezes mais, no fim, do que empurrar no último passo.
 
 O custo soma os erros de altura e de velocidade ao longo do horizonte, mais um preço pela aceleração. Cada $a$ fica entre −3 e 3 m/s². Resolve-se tudo, aplica-se **só a primeira** aceleração e, 50 ms depois, recomeça-se com a medida nova.
 

@@ -7,7 +7,7 @@ Estique o braço todo para a frente, cotovelo travado. Agora tente empurrar a m�
 
 **Que velocidade cada motor dá para a ponta?** O **Jacobiano** é a tabela que responde: uma coluna por junta. Quando as colunas ficam alinhadas, o robô perde uma direção de movimento. Isso é uma **singularidade**, e perto dela um controlador ingênuo manda os motores girarem feito loucos.
 
-Você vai precisar da [cinemática direta](/bracos/braco-de-dois-elos/) (mesmos ângulos: $a$ da horizontal, $b$ do prolongamento do primeiro elo), de [derivadas parciais](/matematica/varias-variaveis/) e, para as elipses, de [valores singulares](/matematica/autovalores-e-svd/).
+**Antes de começar:** a [cinemática direta](/bracos/braco-de-dois-elos/) (mesmos ângulos: $a$ da horizontal, $b$ do prolongamento do primeiro elo), [derivadas parciais](/matematica/varias-variaveis/) e, para as elipses, [valores singulares](/matematica/autovalores-e-svd/).
 
 ## Uma junta de cada vez
 
@@ -168,7 +168,7 @@ for b in (1, 0.3, 0.03, 0.003, 0):
     print(f"{b:6}   {sigma:8.4f}   {np.linalg.norm(livres):10.2f}   {np.linalg.norm(amortecidas):14.3f}   {erro:16.4f}")
 ```
 
-Saída, com taxas em rad/s e erro em m/s:
+Saída, com o tamanho do vetor das duas taxas em rad/s e o erro em m/s:
 
 ```
    b     sigma mín   taxas livres   taxas amortecidas   erro amortecido
@@ -179,13 +179,15 @@ Saída, com taxas em rad/s e erro em m/s:
      0     0.0000         0.00            0.000             1.0000
 ```
 
-Com 0,003 rad de dobra, a inversa pura pede 745 rad/s, mais de 7.000 rpm. O amortecimento limita as taxas, mas olhe a última coluna: a ponta praticamente não obedece. Ele protege o motor; não devolve a direção que a geometria tirou.
+Com 0,003 rad de dobra, a inversa pura pede 745 rad/s, juntando as duas juntas por Pitágoras. Só o cotovelo leva 667 rad/s, mais de 6.000 rpm. O amortecimento limita as taxas, mas olhe a última coluna: a ponta praticamente não obedece. Ele protege o motor; não devolve a direção que a geometria tirou.
 
 Na última linha, a pseudoinversa (`pinv`) responde zero. Ela reconhece que aquela direção não existe e desiste. Um passo antes, com $b$ = 0,003, ela não desistiu. É essa vizinhança que quebra robôs.
 
 **Mude e preveja:** troque o pedido por (0, 1), para cima. As taxas ainda explodem perto de $b=0$?
 
 ## Um Jacobiano, três sotaques
+
+Pode pular na primeira leitura e voltar depois de [Rotações em 3D](/bracos/rotacoes-3d/). Aqui a velocidade angular $\omega$ vira um vetor: a direção é o eixo do giro e o tamanho são os rad/s.
 
 Quando for ler sobre braços em 3D, você vai encontrar três versões. Todas descrevem o mesmo movimento; muda quem conta a história.
 
@@ -247,7 +249,7 @@ O Jacobiano vale para **esta** postura e **este** instante. Meio segundo depois,
 
 **1.** No braço em L (0° e 90°, elos de 1 m), quais taxas levam a ponta para cima a 0,1 m/s, sem andar de lado?
 
-**2.** Perto do braço esticado, com $\beta$ pequeno na postura simétrica do teste, as taxas livres têm tamanho aproximado $\sqrt5/\beta$. Seu motor chega a 10 rad/s. Até que dobra dá para confiar na inversa pura a 1 m/s?
+**2.** Perto do braço esticado, com $b$ pequeno na postura simétrica do teste ($a=-b/2$), as taxas livres têm tamanho aproximado $\sqrt5/b$. Seu motor chega a 10 rad/s. Até que dobra dá para confiar na inversa pura a 1 m/s?
 
 **3.** Com $\lambda$ = 0,2, compare o ganho amortecido para $\sigma$ = 1, 0,2 e 0,01.
 
