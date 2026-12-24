@@ -424,4 +424,4 @@ Ela mede o sensor e dá o crédito à rede. Com a mesma placa, o empurrão de la
 
 </details>
 
-**Próximo:** [9.1 · ROS 2 e Gazebo](/robo-real/ros2-e-gazebo/)
+**Próximo:** [8.17 · RL offline: aprender com o que já está gravado](/rl/offline/)

@@ -9,4 +9,4 @@ E se, em vez de projetar o controlador, a gente deixasse o robô tentar, cair e 
 
 **Antes de começar:** probabilidade e gradiente, na Parte 1, e LQR, na Parte 5.
 
-**No fim, você consegue** transformar um problema em MDP, implementar Q-learning e gradiente de política, treinar com PPO ou SAC e avaliar sem se enganar.
+**No fim, você consegue** transformar um problema em MDP, implementar Q-learning e gradiente de política, treinar com PPO ou SAC, aproveitar dados já gravados e avaliar sem se enganar.
