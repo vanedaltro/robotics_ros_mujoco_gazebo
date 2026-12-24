@@ -127,7 +127,15 @@ Em um ESP32 WROOM-32, pela USB a 921.600 bps:
 | espera pela placa em 8 ms de simulação, com a rede | 5,8 ms |
 | espera em 8 ms com o LQR ou o PID, que conversam duas vezes | 5,1 ms |
 
-De vez em quando uma espera passa de 8 ms: foram 6 em 1.000 decisões da rede, com a pior em 9,7 ms. A causa ainda não foi investigada. Aqui o simulador espera; no robô real, seria um atraso.
+De vez em quando uma espera passava de 8 ms, e muito mais com o computador ocupado. A causa não era a placa: a resposta chegava, mas o macOS demorava uns 5 ms para acordar o simulador. Agora ele pede prioridade de tempo real ao sistema (`sim/prioridade.py`). Com 12 tarefas ocupando o processador de propósito, em 7 segundos de cada:
+
+| Decisões com espera acima de 8 ms | Antes | Agora |
+|---|---|---|
+| rede | 213 em 1.000 | 0 |
+| LQR | 117 em 1.000 | 0 |
+| 99% das esperas com a rede ficam até | 14,5 ms | 6,1 ms |
+
+Só existe no macOS, e `--rapido` não usa. A folga continua pequena: a espera normal com a rede já gasta 5,9 dos 8 ms.
 
 Com a placa no comando e o acelerador no máximo, o robô atravessou os dez obstáculos do parque sem cair, **uma vez cada um**. É uma demonstração, e não uma prova: as provas usam centenas de robôs diferentes.
 
