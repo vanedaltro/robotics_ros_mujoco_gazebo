@@ -194,7 +194,7 @@ A 4 exige portar o ambiente, então vem por último.
 
 ### Etapa 6 · O robô de verdade
 
-1. Rodar a rede no ESP32-S3 e medir o tempo. Ela tem 142.852 números: 571 kB em 32 bits, mais que os 512 kB de RAM interna do chip. Em 8 bits ela cai para 145 kB e anda igual no simulador (veja abaixo). A decisão tem de sair em menos de 8 ms, e esse tempo conta no atraso.
+1. Rodar a rede no ESP32-S3 e medir o tempo. No ESP32 original já deu 2,5 ms. Ela tem 142.852 números: 571 kB em 32 bits, mais que os 512 kB de RAM interna do chip. Em 8 bits ela cai para 145 kB e anda igual no simulador (veja abaixo). A decisão tem de sair em menos de 8 ms, e esse tempo conta no atraso.
 2. Robô suspenso, com os sinais conferidos um a um.
 3. Preso por um cordão, só parado. Primeiro o LQR, depois a rede.
 4. Andar no plano. Rampas e empurrões só depois, começando pequenos.
@@ -228,7 +228,23 @@ Repeti a finalista em **300 robôs novos** por cena: 22 quedas contra 21 na ramp
 3. **A última camada merece 16 bits.** Ela tem só 1.028 números e é a que mais erra.
 4. **Ajustar os desvios não ajudou.** O erro muda com a situação, não é constante.
 
-**O que falta:** o tempo de cada decisão, a ELU aproximada e o arredondamento dos empates só dá para conferir no chip. Também não testei a rede quantizada com os defeitos da seção 4.
+#### O tempo no chip
+
+Medido em um ESP32 WROOM-32 (ESP32-D0WD-V3, 240 MHz), com o programa de [firmware/rede_esp32](../r180/firmware/rede_esp32/). É o ESP32 original, e não o S3 do projeto. São 200 decisões por versão, sem Wi-Fi e sem mais nada rodando.
+
+| Versão | Média | Pior caso |
+|---|---:|---:|
+| 32 bits, na flash | 76,5 ms | 76,7 ms |
+| 8/16 bits, na flash | 21,2 ms | 21,3 ms |
+| 8/16 bits, na RAM, em C comum | 6,1 ms | 6,8 ms |
+| **8/16 bits, na RAM, com a instrução MAC16** | **2,5 ms** | **3,2 ms** |
+
+- **A rede precisa ficar na RAM.** Na flash, só ler os pesos já passa dos 8 ms. A versão de 32 bits não cabe na RAM.
+- **As contas batem.** O mesmo código em C, no computador, difere do Python em até 0,1% em 29.531 decisões. No chip, 8 exemplos diferem em até 0,05%.
+- **Sobra RAM:** 186 kB livres, já com os pesos copiados.
+- **Esse tempo é parte do atraso.** Ainda faltam somar a leitura da IMU e dos encoders, a montagem das 296 entradas e o PWM.
+
+**O que falta:** medir no S3, que tem instruções vetoriais e deve ser mais rápido, e com a IMU, os encoders e o Wi-Fi funcionando. Também não testei a rede quantizada com os defeitos da seção 4.
 
 Para repetir: `python -m sim.quantize` mostra o erro das ações em segundos. Com `quedas` leva uns 7 minutos e com `confirma`, uns 4. Os dois só rodam o que falta em `politicas/quantizacao*.json`.
 
