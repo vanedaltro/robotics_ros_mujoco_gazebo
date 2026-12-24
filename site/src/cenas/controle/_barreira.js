@@ -1,4 +1,4 @@
-// A barreira e a rede do capítulo 5.14, com as mesmas contas do escudo.py.
+// A barreira e a rede do capítulo 5.16, com as mesmas contas do escudo.py.
 export const DT = 0.05, A = 2, V = 1.5, R = 0.6, META = [2, 0], FREIO = 0.8 * A, ALFA = 2, MARGEM = 0.03;
 const limite = (s) => Math.min(Math.sqrt(2 * FREIO * Math.max(s, 0)), s / (2 * DT));
 export function barreira([x, y], [vx, vy], [ux, uy]) {

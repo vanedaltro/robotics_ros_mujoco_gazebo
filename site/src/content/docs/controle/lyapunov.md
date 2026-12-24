@@ -1,5 +1,5 @@
 ---
-title: "5.13 · Estabilidade, Lyapunov e controle não linear"
+title: "5.15 · Estabilidade, Lyapunov e controle não linear"
 description: "Solte uma bolinha dentro de uma tigela. Ela vai parar no fundo. Você não resolveu nenhuma equação e tem certeza absoluta. De onde vem essa certeza?"
 ---
 
@@ -321,4 +321,4 @@ A perturbação chega a 0,8 + 0,5 = 1,3, maior que 1,0. Perto dos picos o contro
 
 </details>
 
-**Próximo:** [5.14 · Barreiras: o filtro que não deixa bater](/controle/barreiras/)
+**Próximo:** [5.16 · Barreiras: o filtro que não deixa bater](/controle/barreiras/)

@@ -1,5 +1,5 @@
 ---
-title: "5.11 · MPC: planejar, agir, replanejar"
+title: "5.13 · MPC: planejar, agir, replanejar"
 description: "Quando você dirige, olha uns 100 metros à frente. Planeja frear, faz a curva na cabeça, mexe um pouco no volante e olha de novo. O plano inteiro é jogado fora e…"
 ---
 
@@ -247,4 +247,4 @@ Sim. P já é o custo exato de todo o futuro. Um passo mais P equivale a infinit
 
 **Material para baixar:** [Derivacoes.ipynb](/midia/derivacoes.ipynb), com a verificação do QP do drone. O voo completo está em [Projeto · Drone com MPC](/voo/drone-com-mpc/).
 
-**Próximo:** [5.12 · Controle ótimo e MPC não linear](/controle/mpc-nao-linear/)
+**Próximo:** [5.14 · Controle ótimo e MPC não linear](/controle/mpc-nao-linear/)

@@ -1,5 +1,5 @@
 ---
-title: "5.9 · Otimização: gradiente, Newton e Gauss–Newton"
+title: "5.11 · Otimização: gradiente, Newton e Gauss–Newton"
 description: "Você está numa montanha, com neblina, e quer chegar ao vale. Não enxerga nada além dos pés. O que dá para fazer? Sentir para que lado o chão desce e dar um passo."
 ---
 
@@ -216,4 +216,4 @@ O erro da curva fica pequeno, mas k e τ podem sair longe de 3 e 0,45: só a raz
 
 **Material para baixar:** [Derivacoes.ipynb](/midia/derivacoes.ipynb).
 
-**Próximo:** [5.10 · Restrições e programação quadrática](/controle/programacao-quadratica/)
+**Próximo:** [5.12 · Restrições e programação quadrática](/controle/programacao-quadratica/)

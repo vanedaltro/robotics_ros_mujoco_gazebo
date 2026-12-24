@@ -1,5 +1,5 @@
 ---
-title: "5.12 · Controle ótimo e MPC não linear"
+title: "5.14 · Controle ótimo e MPC não linear"
 description: "O motor do pêndulo só entrega comandos entre −2 e 2. O regulador calcula, todo confiante, que precisa de 5. O que chega ao eixo é 2, e o plano inteiro que ele fez…"
 ---
 
@@ -260,4 +260,4 @@ Com 0,4 s de visão, o controlador enxerga pouco da chegada. Quem segura o compo
 
 </details>
 
-**Próximo:** [5.13 · Estabilidade, Lyapunov e controle não linear](/controle/lyapunov/)
+**Próximo:** [5.15 · Estabilidade, Lyapunov e controle não linear](/controle/lyapunov/)

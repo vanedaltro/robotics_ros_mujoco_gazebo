@@ -225,7 +225,7 @@ $(2500-4000)/(0{,}8\times1200)=-1{,}56$. Mesmo faltando 1 m/s de velocidade, o i
 
 <summary>Resposta 3</summary>
 
-O pedido parou de crescer de repente, mas o integrador ainda guardava aceleração. A velocidade leva um tempo para responder. Para um limite de verdade, use uma restrição que olhe para a frente, como em [5.11 · MPC: planejar, agir, replanejar](/controle/mpc/).
+O pedido parou de crescer de repente, mas o integrador ainda guardava aceleração. A velocidade leva um tempo para responder. Para um limite de verdade, use uma restrição que olhe para a frente, como em [5.13 · MPC: planejar, agir, replanejar](/controle/mpc/).
 
 </details>
 

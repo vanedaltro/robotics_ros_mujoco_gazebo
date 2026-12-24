@@ -1,5 +1,5 @@
 ---
-title: "5.14 · Barreiras: o filtro que não deixa bater"
+title: "5.16 · Barreiras: o filtro que não deixa bater"
 description: "Seu controlador é ótimo, até o dia em que não é. A barreira fica entre ele e o motor, muda o comando o mínimo possível e impede a batida. Serve até para uma rede neural."
 ---
 

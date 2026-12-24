@@ -70,11 +70,11 @@ Deu negativo? Pergunte se pode. Uma força normal negativa num piso que não gru
 |---|---|---|---:|
 | 48 | [5.5 · Amostragem, filtros e atraso](/controle/amostragem-e-atraso/) | Atraso de 20 ms a 6 Hz. Defasagem em graus? | −43,2 |
 | 08 | [5.6 · Resposta em frequência e margens](/controle/resposta-em-frequencia/) | Na fronteira $K=6$, módulo de $s^3+3s^2+2s+6$ em $s=j\sqrt2$. | 0 |
-| 11 | [5.7 · Linearização, polos e realimentação de estado](/controle/espaco-de-estados/) | Ganho 10,5, desvio 0,2, velocidade zero. Comando antes de saturar? | −2,1 |
-| 51 | [5.10 · Restrições e programação quadrática](/controle/programacao-quadratica/) | Apoio direito com 50 N no centro, mais 250 N por metro de deslocamento, limite de 85 N. Excesso em N com 0,16 m? | 5 |
-| 54 | [5.12 · Controle ótimo e MPC não linear](/controle/mpc-nao-linear/) | Gradiente de 16 comandos por diferenças centrais. Quantas avaliações? | 32 |
-| 19 | [5.13 · Estabilidade, Lyapunov e controle não linear](/controle/lyapunov/) | Com $A=-2$ e $Q=1$, resolva $2AP=-Q$. | 0,25 |
-| 52 | [5.13 · Estabilidade, Lyapunov e controle não linear](/controle/lyapunov/) | Torque saturado em −12 N·m, gravidade 9,55 N·m, inércia 1. Aceleração angular? | −21,55 |
+| 11 | [5.9 · Linearização, polos e realimentação de estado](/controle/espaco-de-estados/) | Ganho 10,5, desvio 0,2, velocidade zero. Comando antes de saturar? | −2,1 |
+| 51 | [5.12 · Restrições e programação quadrática](/controle/programacao-quadratica/) | Apoio direito com 50 N no centro, mais 250 N por metro de deslocamento, limite de 85 N. Excesso em N com 0,16 m? | 5 |
+| 54 | [5.14 · Controle ótimo e MPC não linear](/controle/mpc-nao-linear/) | Gradiente de 16 comandos por diferenças centrais. Quantas avaliações? | 32 |
+| 19 | [5.15 · Estabilidade, Lyapunov e controle não linear](/controle/lyapunov/) | Com $A=-2$ e $Q=1$, resolva $2AP=-Q$. | 0,25 |
+| 52 | [5.15 · Estabilidade, Lyapunov e controle não linear](/controle/lyapunov/) | Torque saturado em −12 N·m, gravidade 9,55 N·m, inércia 1. Aceleração angular? | −21,55 |
 
 ## Sensores e estimação
 

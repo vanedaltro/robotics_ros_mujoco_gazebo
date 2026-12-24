@@ -7,7 +7,7 @@ Você ajustou os ganhos com o carrinho vazio. Ficou lindo. Aí alguém pousou um
 
 Você pode reajustar tudo a cada caixa. Ou pode deixar o controlador fazer isso sozinho, enquanto trabalha. **Dá para o robô mexer nos próprios ganhos sem ficar instável?**
 
-**Antes de começar:** [5.13 · Estabilidade, Lyapunov e controle não linear](/controle/lyapunov/), que explica a função de Lyapunov, e [6.7 · Identificação de parâmetros](/estimacao/identificacao/).
+**Antes de começar:** [5.15 · Estabilidade, Lyapunov e controle não linear](/controle/lyapunov/), que explica a função de Lyapunov, e [6.7 · Identificação de parâmetros](/estimacao/identificacao/).
 
 ## Dizer qual resposta queremos
 

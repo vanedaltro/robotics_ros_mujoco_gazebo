@@ -37,7 +37,7 @@ Algumas figuras, filmes e pacotes foram feitos em uma edição anterior e ainda 
 
 | Início | Cena | Onde estudar |
 | --- | --- | --- |
-| 00:00 | A Hessiana na origem de uma sela | [5.7 · Linearização, polos e realimentação de estado](/controle/espaco-de-estados/) |
+| 00:00 | A Hessiana na origem de uma sela | [5.9 · Linearização, polos e realimentação de estado](/controle/espaco-de-estados/) |
 | 00:15 | As duas colunas do Jacobiano de posição | [4.3 · Jacobiano e singularidades](/bracos/jacobiano/) |
 | 00:30 | Força e deslocamento virtual | [4.6 · Da força na ponta ao torque nas juntas](/bracos/forca-nas-juntas/) |
 | 00:45 | Odometria em piso liso | [3.3 · Odometria e o erro que se acumula](/robos-moveis/odometria/) |
