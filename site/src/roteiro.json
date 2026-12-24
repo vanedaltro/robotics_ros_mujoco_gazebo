@@ -155,7 +155,8 @@
    "rl/memoria-e-curriculo",
    "rl/acelerometro-e-professor",
    "rl/offline",
-   "rl/modelos-de-mundo"
+   "rl/modelos-de-mundo",
+   "rl/quadrupede"
   ],
   "pergunta": "E se o robô aprender sozinho?"
  },

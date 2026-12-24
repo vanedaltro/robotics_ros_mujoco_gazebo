@@ -133,7 +133,7 @@ Os termos novos são ferramentas. Girar o tronco ou os braços cria $\dot H$ e d
 
 :::note
 
-Quatro pés fazem um retângulo de apoio. Duas rodas lado a lado fazem só um **segmento**. Para a frente e para trás, um robô como o R180 não tem base nenhuma, e quem salva é o movimento das rodas. Não empreste a ele o retângulo de um quadrúpede.
+Quatro pés fazem um retângulo de apoio (e dá para [ensinar um robô a trotar](/rl/quadrupede/) com eles). Duas rodas lado a lado fazem só um **segmento**. Para a frente e para trás, um robô como o R180 não tem base nenhuma, e quem salva é o movimento das rodas. Não empreste a ele o retângulo de um quadrúpede.
 
 :::
 

@@ -608,4 +608,4 @@ Preveja com a equação e treine a rede só na sobra: $s_{t+1}-\text{equação}(
 - Hafner, Pasukonis, Ba e Lillicrap, [Mastering Diverse Domains through World Models](https://arxiv.org/abs/2301.04104), 2023. É o DreamerV3.
 - Wu, Escontrela, Hafner, Goldberg e Abbeel, [DayDreamer](https://arxiv.org/abs/2206.14176), 2022. O sonho em robôs de verdade.
 
-**Próximo:** [9.1 · ROS 2 e Gazebo](/robo-real/ros2-e-gazebo/)
+**Próximo:** [8.19 · Quatro patas: ensinar um robô a trotar](/rl/quadrupede/)
