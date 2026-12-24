@@ -245,7 +245,7 @@ def velocidade_segura(distancia, rapidez=1.4):
     return max(0.0, -b + np.sqrt(max(0, b * b + 2 * ACEL * (distancia - rapidez * DT))))
 ```
 
-É um teto em cima da escolha: o planejador pode querer o que quiser, dali não passa.
+É um teto em cima da escolha: o planejador pode querer o que quiser, dali não passa. É prima da [barreira](/controle/barreiras/), que faz o mesmo com qualquer controlador.
 
 ## Parado não é fora do caminho
 
