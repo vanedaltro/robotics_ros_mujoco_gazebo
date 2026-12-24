@@ -181,6 +181,7 @@ python -m sim.imu_lateral 1 limpo         # caderno 27, tentativa de tirar as qu
 python -m sim.imu_exam 27                 # caderno 27, prova final
 python -m sim.imu_gaps                    # plano, defeitos que o treino ainda não simula
 python -m sim.drive                       # plano, motor por tensão com a compensação do firmware
+python -m sim.quantize quedas             # plano, a rede em 8 e 16 bits, como no ESP32-S3
 ```
 
 ## Teoria, se faltar base

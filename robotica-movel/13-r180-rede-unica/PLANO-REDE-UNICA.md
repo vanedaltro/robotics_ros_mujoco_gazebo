@@ -194,12 +194,43 @@ A 4 exige portar o ambiente, então vem por último.
 
 ### Etapa 6 · O robô de verdade
 
-1. Rodar a rede no ESP32-S3 e medir o tempo. Ela tem 142.852 números: 571 kB em 32 bits, mais que os 512 kB de RAM interna do chip. Deve precisar de números de 8 bits, ou ficar na flash, que é mais lenta. A decisão tem de sair em menos de 8 ms, e esse tempo conta no atraso.
+1. Rodar a rede no ESP32-S3 e medir o tempo. Ela tem 142.852 números: 571 kB em 32 bits, mais que os 512 kB de RAM interna do chip. Em 8 bits ela cai para 145 kB e anda igual no simulador (veja abaixo). A decisão tem de sair em menos de 8 ms, e esse tempo conta no atraso.
 2. Robô suspenso, com os sinais conferidos um a um.
 3. Preso por um cordão, só parado. Primeiro o LQR, depois a rede.
 4. Andar no plano. Rampas e empurrões só depois, começando pequenos.
 
 O LQR fica pronto para assumir, e o motor desliga se a inclinação passar do limite.
+
+#### A rede em 8 bits
+
+A biblioteca da Espressif para o ESP32-S3, a [ESP-DL](https://github.com/espressif/esp-dl), usa números inteiros com escala simétrica e passo em potência de 2. `sim/quantize.py` aplica essa regra à `corpo_imu_pernas_1`, **sem treinar de novo**. São 100 robôs por cena, sempre os mesmos.
+
+| Pesos / sinais | Pesos e desvios | Quedas: plano, rampa 15°, lateral | Posição contra a original, em mm |
+|---|---:|---:|---:|
+| original, 32 bits | 571 kB | 0, 10, 3 | |
+| 16 / 16 | 287 kB | 0, 10, 3 | 0,0 · **+0,1** · -0,1 |
+| 8 / 16 | 144 kB | 0, 12, 3 | **+1,5 · +5,4 · +6,3** |
+| 8 / 16, nivelada | 144 kB | 0, 10, 3 | +0,3 · **+2,6** · -0,1 |
+| **8 / 16, nivelada, última camada em 16** | **145 kB** | 0, 8, 3 | **-0,3** · **+2,9** · **-0,6** |
+| 8 / 8, nivelada, última camada em 16 | 145 kB | 0, 7, 3 | **+1,3 · +4,7** · +0,6 |
+| 8 / 8 | 144 kB | 0, 12, 4 | **+2,4 · +7,0 · +5,3** |
+| 6 / 16, nivelada | 109 kB | 0, 12, 5 | **+6,0 · +12,5 · +9,8** |
+| 4 / 16, nivelada | 73 kB | **quase todos caem** | |
+
+Em negrito nas diferenças, o intervalo de 95% não tem o zero.
+
+Repeti a finalista em **300 robôs novos** por cena: 22 quedas contra 21 na rampa, com +0,6 ± 0,6 mm, e 25 contra 24 no empurrão lateral, com -0,7 ± 0,4 mm. Não há diferença clara nas quedas, e os 2,9 mm da rampa não se repetiram.
+
+**O que aprendi:**
+
+1. **De 8 bits para cima, a perda aparece na precisão, e não nas quedas.** Com 6 bits a precisão piora muito, e com 4 a rede deixa de funcionar.
+2. **Os pesos da entrada precisam ser nivelados.** Poucos chegam a 3,4, e a maioria fica perto de 0,15. Multiplicar cada sinal por uma potência de 2 e dividir os pesos dele não muda a rede, e corta o erro do torque pela metade.
+3. **A última camada merece 16 bits.** Ela tem só 1.028 números e é a que mais erra.
+4. **Ajustar os desvios não ajudou.** O erro muda com a situação, não é constante.
+
+**O que falta:** o tempo de cada decisão, a ELU aproximada e o arredondamento dos empates só dá para conferir no chip. Também não testei a rede quantizada com os defeitos da seção 4.
+
+Para repetir: `python -m sim.quantize` mostra o erro das ações em segundos. Com `quedas` leva uns 7 minutos e com `confirma`, uns 4. Os dois só rodam o que falta em `politicas/quantizacao*.json`.
 
 ## 6 · Regras do jogo
 
@@ -214,7 +245,7 @@ O LQR fica pronto para assumir, e o motor desliga se a inclinação passar do li
 | Uso | Gastas | Próxima livre |
 |---|---|---|
 | Prova final | 2.000.000 a 8.000.000, uma por milhão | **9.000.000** |
-| Validação | 1.000.000 a 1.004.999 | **1.005.000** |
+| Validação | 1.000.000 a 1.005.399 | **1.005.400** |
 | Treino, em blocos de 10 milhões | blocos até 122 | **bloco 130** |
 
 ## 7 · Repetir a rede atual
