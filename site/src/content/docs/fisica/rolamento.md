@@ -72,7 +72,7 @@ Olhe para o ponto de contato. Depois mude a rapidez do centro e quebre o acordo 
 
 No quadro, a curva laranja é o rastro do ponto da borda. A numeração na imagem é de uma edição anterior. [Ver a cicloide se formar, em 04:00 do filme](/midia/robotica-manim.mp4).
 
-Consequência que vai reaparecer o livro inteiro: como o ponto de contato está parado, o atrito que segura a roda é o **estático**. E, como potência é força vezes velocidade, com velocidade zero esse atrito **não gasta energia**. Ele só redireciona.
+Consequência que vai reaparecer o livro inteiro: como o ponto de contato está parado, o atrito que segura a roda é o **estático**. E, como potência é força vezes velocidade, com velocidade zero esse atrito **não gasta energia**. Ele só troca de bolso: tira do avanço e põe no giro, ou o contrário.
 
 ## Roda solta na rampa: por que ela perde do bloco?
 
@@ -93,6 +93,8 @@ I\dot\omega=f\,r
 $$
 
 **Rolamento:** $a=r\dot\omega$, ou $\dot\omega=a/r$.
+
+**Com números primeiro.** Disco de 1 kg a 30°. A gravidade puxa 4,905 N rampa abaixo. No disco, $I=\tfrac12mr^2$, e as duas últimas equações juntas dizem que o atrito vale metade de $ma$, ou $f=0{,}5\,a$. A primeira vira $a=4{,}905-0{,}5\,a$. Junte: $1{,}5\,a=4{,}905$ e $a=3{,}27$ m/s². O bloco faria 4,905. Agora com letras, para valer para qualquer roda.
 
 Três equações, três incógnitas ($a$, $f$ e $\dot\omega$). Ponha a terceira na segunda e isole o atrito:
 
@@ -121,6 +123,8 @@ Para o **disco**, $I=\tfrac12mr^2$ e o denominador é 1,5. Para o **aro**, $I=mr
 | Aro | 2,4525 m/s² | 2,4525 N | 0,289 |
 
 Massa e raio cancelam. Bolinha de gude, moeda, pneu de trator: só a *forma* da distribuição de massa conta.
+
+<cena-3d nome="corrida-na-rampa"></cena-3d>
 
 ### O chão precisa concordar
 
@@ -162,6 +166,8 @@ aro   mu=0.15  a=3.6306 m/s²  atrito=1.274 N  desliza=True
 ```
 
 No piso liso, os dois descem empatados. Quem escorrega não paga o giro inteiro, então disco e aro viram blocos com o mesmo atrito.
+
+A conta: escorregando, o atrito vale $\mu mg\cos\alpha$ para os dois, e $a=g\operatorname{sen}\alpha-\mu g\cos\alpha=4{,}905-1{,}274=3{,}631$ m/s². A inércia nem aparece.
 
 **Experimento.** Procure, por tentativa, o μ em que o disco troca de regime. Compare com $\tan30°/3$.
 
@@ -234,6 +240,27 @@ O modelo completo do carrinho com roda motriz é montado em [Como modelar um sis
 ## Onde isso falha
 
 Pneu de verdade amassa. O contato vira uma mancha, não um ponto, e sempre há um pequeno escorregamento quando existe tração. O raio que vale em $s=r\theta$ é um pouco menor que o da régua. Em um robô, descubra o raio efetivo fazendo-o andar uns metros e dividindo a distância pelo ângulo contado no encoder.
+
+## Treino rápido
+
+Rodas rolando sem escorregar.
+
+1. Raio de 5 cm, giro de 4 rad. Quanto a roda avançou?
+2. O centro anda a 0,8 m/s. Qual a velocidade do topo e a do ponto de contato?
+3. O giro necessário para andar a 1,5 m/s com raio de 10 cm
+4. Um aro de 2 kg desce a rampa. Ele se comporta como um bloco de quantos quilos?
+5. A tração de um motor de 0,2 N·m em uma roda de 4 cm de raio, em velocidade constante
+
+<details>
+<summary>Respostas do treino</summary>
+
+1. $0{,}05\times4=0{,}2$ m
+2. 1,6 m/s e zero
+3. $1{,}5/0{,}1=15$ rad/s
+4. 4 kg: 2 dele e 2 de $I/r^2$. O peso continua sendo o de 2 kg, por isso ele desce mais devagar
+5. $0{,}2/0{,}04=5$ N
+
+</details>
 
 ## Exercícios
 

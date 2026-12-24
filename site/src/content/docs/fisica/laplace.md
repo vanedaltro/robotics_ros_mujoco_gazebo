@@ -7,7 +7,7 @@ Você bate de leve na antena do robô e ela vibra: bóin-in-in, e para. Existe u
 
 Os pontos se chamam polos. Para chegar neles precisamos de um número esquisito e de uma transformada com fama de assustadora. Calma, a fama é maior que o bicho.
 
-**Antes de começar:** [Equações diferenciais do movimento](/fisica/equacoes-diferenciais/), [Exponencial, logaritmo e aproximação de Taylor](/matematica/exponencial-e-taylor/) e [Integrais](/matematica/integrais/).
+**Antes de começar:** [Estado: a memória do sistema](/fisica/estado/), [Equações diferenciais do movimento](/fisica/equacoes-diferenciais/), [Exponencial, logaritmo e aproximação de Taylor](/matematica/exponencial-e-taylor/) e [Integrais](/matematica/integrais/).
 
 ## Números complexos: setas que sabem girar
 
@@ -62,9 +62,13 @@ $$
 
 A parte real $\sigma$ faz crescer ou encolher; a imaginária $\omega$ faz girar. Em sistemas reais as raízes vêm em pares, $\sigma\pm j\omega$, e na soma as partes imaginárias se cancelam. O robô nunca anda "dois metros imaginários".
 
+Veja com $-1\pm2j$, o nosso oscilador. Some $e^{-t}(\cos2t+j\operatorname{sen}2t)$ com $e^{-t}(\cos2t-j\operatorname{sen}2t)$. O $j$ some e fica $2e^{-t}\cos2t$: um balanço comum, que encolhe.
+
 ## Laplace: trocar cálculo por álgebra
 
 Resolver EDO dá trabalho porque ela mistura uma função com as suas derivadas. A **transformada de Laplace** leva o problema para um mundo em que *derivar vira multiplicar*. Lá, você resolve com álgebra de escola e volta.
+
+E por que um robô precisa disso? Porque ele é uma fila de sistemas: driver, motor, engrenagem, roda, corpo, sensor. No tempo, juntar tudo é uma EDO enorme. Em $s$, é multiplicar frações.
 
 A receita: multiplique $f(t)$ por uma exponencial que decai e some tudo, de zero ao infinito.
 
@@ -72,7 +76,9 @@ $$
 F(s)=\int_0^\infty f(t)\,e^{-st}\,dt
 $$
 
-$s$ é um número complexo, com unidade de 1/segundo. $F(s)$ diz o quanto $f$ se parece com cada exponencial.
+$s$ é um número complexo, com unidade de 1/segundo. Pense em $s$, por enquanto, como um número comum que você escolhe. A exponencial $e^{-st}$ é um filtro de esquecimento: $s$ grande, só o comecinho de $f$ conta; $s$ pequeno, a história toda pesa. $F(s)$ é a área que sobra.
+
+**Com números.** Um decaimento $f=e^{-2t}$. Com $s=1$, a área embaixo de $e^{-3t}$ é $1/3$. Com $s=3$, a de $e^{-5t}$ é $1/5$. Você troca uma curva no tempo por uma tabela de áreas, uma para cada $s$, e a tabela inteira cabe em uma fração: $1/(s+2)$.
 
 **O primeiro exemplo na mão.** Para $f=e^{-at}$:
 
@@ -81,6 +87,8 @@ F(s)=\int_0^\infty e^{-(s+a)t}\,dt=\left[\frac{-e^{-(s+a)t}}{s+a}\right]_0^\inft
 $$
 
 No infinito a exponencial some (desde que a parte real de $s+a$ seja positiva) e em zero vale 1. Guarde a leitura: *um decaimento de rapidez $a$ vira uma fração que explode em $s=-a$*.
+
+<cena-3d nome="area-que-esquece"></cena-3d>
 
 ### Por que derivar vira multiplicar
 
@@ -130,6 +138,8 @@ Carrinho: $\dot v+2v=4$, partindo do repouso.
 **2. Resolva com álgebra.** $V=\dfrac{4}{s(s+2)}$.
 
 **3. Quebre em pedaços que estão na tabela.** São as **frações parciais**: procure $V=\dfrac As+\dfrac B{s+2}$. Para achar $A$, tampe o $s$ do denominador e faça $s=0$ no resto: $A=4/2=2$. Para achar $B$, tampe $(s+2)$ e faça $s=-2$: $B=4/(-2)=-2$.
+
+Por que tampar funciona? Multiplique os dois lados por $s$: $\dfrac{4}{s+2}=A+\dfrac{Bs}{s+2}$. Agora faça $s=0$ e o termo do $B$ some. Sobrou $A=4/2$. Para o $B$, a mesma ideia com $(s+2)$.
 
 **4. Volte pela tabela.** $v(t)=2-2e^{-2t}$.
 
@@ -256,6 +266,8 @@ polos: [-39.47, -2.53]
 
 ## Da matriz para a fração
 
+*Pode pular na primeira leitura. Volte antes de [Linearização, polos e realimentação de estado](/controle/espaco-de-estados/).*
+
 Com o [estado](/fisica/estado/) $\dot x=Ax+Bu$ e $y=Cx+Du$, a transformada dá $sX=AX+BU$. Junte os $X$, lembrando que $s$ multiplica a identidade:
 
 $$
@@ -295,6 +307,25 @@ A mesma fração, comportadinha. Só que a segunda máquina tem um autovalor $+1
 Laplace serve para sistemas lineares com parâmetros constantes. Batentes, atrito seco e um pêndulo dando a volta ficam de fora, a não ser perto de um ponto de operação. E a função de transferência ignora condições iniciais: se elas importam, volte à EDO transformada. Para um critério de estabilidade que funciona também fora do mundo linear, veja [Estabilidade, Lyapunov e controle não linear](/controle/lyapunov/).
 
 As transformadas do capítulo estão conferidas em [Derivacoes.ipynb](/midia/derivacoes.ipynb).
+
+## Treino rápido
+
+1. $j\,(2-j)$
+2. $|3-4j|$
+3. A transformada de $e^{-4t}$
+4. Os polos de $\dfrac{1}{s^2+9}$ e o que esse sistema faz depois de um empurrão
+5. O ganho estático de $\dfrac{10}{s+5}$
+
+<details>
+<summary>Respostas do treino</summary>
+
+1. $2j-j^2=1+2j$. É a seta $(2,-1)$ girada 90°
+2. $\sqrt{9+16}=5$
+3. $1/(s+4)$
+4. $\pm3j$, em cima da linha vertical: vibra para sempre a 3 rad/s
+5. $10/5=2$. O polo é $-5$, estável, então a conta vale
+
+</details>
 
 ## Exercícios
 
@@ -348,4 +379,4 @@ O polo está em $+2$, então o sistema é instável e nunca assenta. A resposta 
 
 </details>
 
-**Próximo:** [2.11 · Como modelar um sistema físico](/fisica/como-modelar/)
+**Próximo:** [2.11 · Equações de movimento: Newton e Lagrange](/fisica/equacoes-de-movimento/)

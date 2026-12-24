@@ -453,7 +453,7 @@ Todas têm 8 s. Código, notebook e fontes em [Modelagem.zip](/midia/modelagem.z
 
 Cenas de 8 s. Laboratórios e fontes em [Robotica-38-45.zip](/midia/robotica-38-45.zip).
 
-- [2.11 · Como modelar um sistema físico](/fisica/como-modelar/) · [3D](/midia/t38.mp4): a marca dourada gira enquanto o centro da roda avança. [2D](/midia/p38.mp4): carrinho com força constante e resistência viscosa.
+- [2.12 · Como modelar um sistema físico](/fisica/como-modelar/) · [3D](/midia/t38.mp4): a marca dourada gira enquanto o centro da roda avança. [2D](/midia/p38.mp4): carrinho com força constante e resistência viscosa.
 - [4.8 · Dinâmica do braço de dois elos](/bracos/dinamica-de-dois-elos/) · [3D](/midia/t39.mp4): dois elos ligados por uma junta. [2D](/midia/p39.mp4): a inércia muda com a abertura do cotovelo.
 - [4.10 · Vínculos, reações e forças de contato](/bracos/vinculos/) · [3D](/midia/t40.mp4): haste de comprimento constante. [2D](/midia/p40.mp4): tração na passagem pelo ponto mais baixo.
 - [P1 · Dinâmica centroidal e ZMP](/pernas-avancado/zmp/) · [3D](/midia/t41.mp4): centro de massa sobre quatro contatos. [2D](/midia/p41.mp4): o ZMP vai para a borda na aceleração.

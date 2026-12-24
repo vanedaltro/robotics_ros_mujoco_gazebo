@@ -146,7 +146,7 @@ Uma função é **contínua** em um ponto quando três coisas batem: ela tem val
 
 A saturação é menos agressiva do que parece: aproxime-se do limite e a saída não dá susto. O susto dela está na inclinação, que muda de 1 para 0 de repente, e isso é conversa para [Derivadas](/matematica/derivadas/). Já a chave de contato muda o valor inteiro sem passar pelo meio.
 
-Por que se importar? Porque muita rotina conta com a continuidade sem avisar. Se uma função contínua é negativa aqui e positiva ali, ela **tem** de passar por zero no caminho. A bisseção usa isso: corta o intervalo ao meio e fica com a metade em que o sinal troca. Veja o que ela faz com um salto:
+Por que se importar? Porque muita rotina conta com a continuidade sem avisar. Se uma função contínua é negativa aqui e positiva ali, ela **tem** de passar por zero no caminho. A bisseção usa isso: corta o intervalo ao meio e fica com a metade em que o sinal troca. No código, quem percebe a troca é a multiplicação: sinais contrários dão produto negativo. Veja o que ela faz com um salto:
 
 ```python
 def bissecao(f, a, b):
@@ -200,7 +200,13 @@ $$
 \operatorname{sen}\theta<\theta<\tan\theta=\frac{\operatorname{sen}\theta}{\cos\theta}.
 $$
 
-Divida tudo por $\operatorname{sen}\theta$, que é positivo, e inverta. Inverter números positivos vira as desigualdades:
+Um passo de cada vez. Divida tudo por $\operatorname{sen}\theta$, que é positivo:
+
+$$
+1<\frac{\theta}{\operatorname{sen}\theta}<\frac1{\cos\theta}.
+$$
+
+Agora vire as três frações. Entre números positivos, virar troca a ordem: 2 é menor que 4, mas $\tfrac12$ é maior que $\tfrac14$. Então
 
 $$
 \cos\theta<\frac{\operatorname{sen}\theta}{\theta}<1.
@@ -284,7 +290,11 @@ $$
 \frac{(1+h)^3-1}{h}=3+3h+h^2\to3.
 $$
 
-O erro é $3h+h^2$. Então, no computador, é só usar um $h$ minúsculo. Quanto menor, melhor. Certo?
+O erro é $3h+h^2$.
+
+Se a sua cabeça já está cheia de limites, pode parar aqui e ir para o treino. O que falta é sobre o computador, e vai fazer falta só quando você derivar em código.
+
+Então, no computador, é só usar um $h$ minúsculo. Quanto menor, melhor. Certo?
 
 ```python
 def inclinacao(h):

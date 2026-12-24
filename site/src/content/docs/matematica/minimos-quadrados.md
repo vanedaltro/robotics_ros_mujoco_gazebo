@@ -108,7 +108,7 @@ O $c$ negativo sugere uma **zona morta**: pela reta, o robô só começa a andar
 
 O programa mostrou que o resíduo é perpendicular às colunas de $A$. É o que $A^T\mathbf r=0$ diz, e tem um desenho por trás.
 
-Junte tudo o que o modelo consegue produzir, com todos os $a$ e $c$ possíveis. É um plano. As medidas $\mathbf b$ ficam fora dele. O ponto do plano mais perto de $\mathbf b$ é o pé da perpendicular, a sombra ao meio-dia. $A\mathbf x$ é essa sombra, e o resíduo é a altura que sobra.
+Junte tudo o que o modelo consegue produzir, com todos os $a$ e $c$ possíveis. É um plano, mas não no gráfico de velocidade por tensão: ele mora num espaço com um eixo por medida, quatro aqui. Não tente enxergar os quatro. Imagine três e a ideia é a mesma. As medidas $\mathbf b$ ficam fora dele. O ponto do plano mais perto de $\mathbf b$ é o pé da perpendicular, a sombra ao meio-dia. $A\mathbf x$ é essa sombra, e o resíduo é a altura que sobra.
 
 ![Os traços verticais são os resíduos. A reta ajustada minimiza a soma dos quadrados deles.](/midia/mat-minimos.png)
 

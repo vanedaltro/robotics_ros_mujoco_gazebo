@@ -17,7 +17,14 @@ $$
 \frac{d}{dt}t^n=n\,t^{n-1}.
 $$
 
-**O expoente desce multiplicando e perde um.** Serve também para expoente negativo e fracionário: $1/t=t^{-1}$ tem derivada $-1/t^2$, e $\sqrt t=t^{1/2}$ tem derivada $1/(2\sqrt t)$.
+**O expoente desce multiplicando e perde um.** Em $t^5$, dá $5t^4$. Com uma constante na frente, $4t^3$ dá $4\times3t^2=12t^2$.
+
+Serve também para expoente negativo e fracionário. Escreva como potência, aplique a regra e desfaça:
+
+$$
+\frac1t=t^{-1}\ \to\ -1\cdot t^{-2}=-\frac1{t^2},\qquad
+\sqrt t=t^{1/2}\ \to\ \tfrac12t^{-1/2}=\frac1{2\sqrt t}.
+$$
 
 Constante multiplicando fica de fora, e soma se deriva parcela por parcela. Com isso qualquer polinômio cai:
 
@@ -27,7 +34,7 @@ $$
 
 ## Seno e cosseno
 
-Use a soma de ângulos na definição:
+Use a soma de ângulos do capítulo 1.3, $\operatorname{sen}(t+h)=\operatorname{sen}t\cos h+\cos t\operatorname{sen}h$. Tire $\operatorname{sen}t$, junte as duas parcelas que têm $\operatorname{sen}t$ e divida por $h$:
 
 $$
 \frac{\operatorname{sen}(t+h)-\operatorname{sen}t}{h}
@@ -49,6 +56,10 @@ Imagine um retângulo de lados $f$ e $g$, ambos crescendo. A área ganha uma fai
 $$
 (fg)'=f'g+fg'.
 $$
+
+Com números: lados de 4 m e 3 m, crescendo a 0,1 m/s e 0,2 m/s. A regra diz que a área cresce a $0{,}1\times3+4\times0{,}2=1{,}1$ m²/s. Espere 1 s e meça: $4{,}1\times3{,}2=13{,}12$, um ganho de 1,12 m². Os 0,02 que sobraram são o cantinho, $0{,}1\times0{,}2$. Em 0,1 s ele já seria cem vezes menor, e as faixas, só dez.
+
+<cena-3d nome="retangulo-que-cresce"></cena-3d>
 
 Exemplo: $t^2\operatorname{sen}t$ tem derivada $2t\operatorname{sen}t+t^2\cos t$. A derivada do produto **não** é o produto das derivadas. Teste com $t\cdot t$: daria 1, e a resposta é $2t$.
 
@@ -174,7 +185,7 @@ Leve esse teste para a vida. Toda derivada feita à mão merece uma conferência
 
 ### O tamanho do erro numérico
 
-A diferença central em $t^3$, no ponto 1, dá exatamente $3+h^2$. O erro cai com o quadrado do passo:
+A diferença central em $t^3$, no ponto 1, dá exatamente $3+h^2$ (o numerador é $(1+h)^3-(1-h)^3=6h+2h^3$, dividido por $2h$). O erro cai com o quadrado do passo:
 
 ```python
 import numpy as np
@@ -193,7 +204,7 @@ for h in [0.1, 0.05, 0.025]:
 0.025 0.000625
 ```
 
-Metade do passo, um quarto do erro. Mas passo minúsculo também atrapalha, porque o computador subtrai dois números quase iguais e perde dígitos. Com funções limpas, algo perto de $10^{-5}$ costuma ser um bom meio-termo. Com sensor ruidoso, o passo precisa ser muito maior: o ruído $\sigma$ de cada leitura vira $\sigma/(\sqrt2\,h)$ na velocidade.
+Metade do passo, um quarto do erro. Mas passo minúsculo também atrapalha, porque o computador subtrai dois números quase iguais e perde dígitos. Com funções limpas, algo perto de $10^{-5}$ costuma ser um bom meio-termo. Em [Limites](/matematica/limites/) o melhor era $10^{-8}$, porque lá a diferença era só para a frente e o erro caía com $h$. Aqui ele cai com $h^2$, então um passo maior já basta, e o arredondamento incomoda menos. Com sensor ruidoso, o passo precisa ser muito maior: o ruído $\sigma$ de cada leitura vira $\sigma/(\sqrt2\,h)$ na velocidade.
 
 ## Derivar sem isolar
 
@@ -237,6 +248,8 @@ Se houver limites, confira as pontas também. Com a alavanca restrita a no máxi
 
 Descer a ladeira também funciona. Calcule a inclinação, dê um passo no sentido que desce, repita. Para o custo $(x-3)^2$, partindo de 0:
 
+Faça o primeiro na mão. A inclinação do custo é $2(x-3)$. Em $x=0$ ela vale $-6$: negativa, o chão desce para a direita. Ande contra o sinal dela, com passo 0,1: $x=0-0{,}1\times(-6)=0{,}6$. Ali a inclinação é $-4{,}8$, e o próximo ponto é $0{,}6+0{,}48=1{,}08$. Quanto mais perto do fundo, menor o passo, sem ninguém mandar.
+
 ```python
 def custo_ponto(x):
     return 2 * (x - 3)
@@ -257,6 +270,8 @@ for i in range(30):
 ```
 
 Isso é a **descida de gradiente**, em poucas linhas. É assim, com milhões de variáveis no lugar de uma, que se treina uma rede neural. Troque o passo por 1,1 e veja `x` fugir para longe: passo grande demais pula o vale e cai mais alto do outro lado.
+
+A versão com duas variáveis, para ver o zigue-zague, está em [Otimização](/controle/otimizacao/).
 
 ## Onde isso falha
 

@@ -2,7 +2,7 @@ import { br, rk4 } from '../palco.js';
 import { grafico, mola } from './_comum.js';
 
 export const descricao = 'A mesma massa com mola e amortecedor calculada de três formas: solução exata, método de Euler e RK4. Você escolhe o passo de tempo.';
-export const dica = 'Oscilador do capítulo, em câmera lenta, até 3,15 s. Com h acima de 0,4 s, Euler inventa energia. Diminua o passo e veja quem melhora primeiro.';
+export const dica = 'Oscilador do capítulo, em câmera lenta, até 3,15 s. O limite aqui é b/k = 0,4 s: acima dele, Euler inventa energia. Diminua o passo e veja quem melhora primeiro.';
 export const opcoes = { camera: [0, -7.6, 2.4], alvo: [0, 0, 1.75] };
 
 const FIM = 3.15, LENTO = 1.6, REPOUSO = 1.55, TETO = 1.5; // s, vezes, m, m

@@ -189,6 +189,8 @@ Desceu 3,9 cm. É o quanto a suspensão "senta" só com o peso do robô.
 
 Duas molas **lado a lado** dividem a carga e ficam mais duras: $k=k_1+k_2$. Duas **em fila** sentem a mesma força e somam os esticamentos, então ficam mais moles: $1/k=1/k_1+1/k_2$.
 
+**Na mão.** Duas molas de 100 N/m. Lado a lado, 200 N/m. Em fila, $1/k=1/100+1/100=2/100$, ou seja, 50 N/m. Confira a segunda com 10 N: cada mola estica 10 cm, o conjunto estica 20 cm, e $10/0{,}2=50$.
+
 Junte massa, mola e um amortecedor $-bv$ e você tem uma suspensão. O movimento dela está em [Equações diferenciais do movimento](/fisica/equacoes-diferenciais/).
 
 ## Surpresa: a perna do robô também é mola
@@ -211,9 +213,11 @@ $$
 
 Olha a lei de Hooke aí. A rigidez da *peça* depende do material e da forma. Dobrou o comprimento, metade da rigidez.
 
+**Na mão.** Uma tira de alumínio de 20 cm, com seção de 20 mm × 3 mm. A área é $6\times10^{-5}$ m², então $k=70\times10^9\times6\times10^{-5}/0{,}2=2{,}1\times10^7$ N/m. Puxe com 5 N e ela estica 0,24 *milésimo* de milímetro. Guarde essa tira: daqui a pouco a gente vai entortá-la com os mesmos 5 N.
+
 ### Entortando uma viga
 
-Este pedaço usa [Integrais](/matematica/integrais/) duas vezes seguidas. Na primeira leitura, pode ir direto ao resultado.
+Este pedaço usa [Integrais](/matematica/integrais/) duas vezes seguidas. Na primeira leitura, pule para o **Na mão** no fim da seção: basta saber que a ponta desce $FL^3/(3EI)$.
 
 Puxar é difícil; entortar é muito mais fácil. Prenda uma régua na mesa e empurre a ponta livre com força $F$. A uma distância $x$ da parte presa, a força da ponta tem uma alavanca $L-x$, e por isso o esforço de flexão ali é $F(L-x)$. (Força vezes alavanca é torque, assunto de [Rotação, torque e centro de massa](/fisica/rotacao-e-torque/).) A viga responde curvando:
 
@@ -262,6 +266,27 @@ F*L**3/(3*E*I)
 ## Onde isso falha
 
 O coeficiente μ não é uma constante da natureza. Muda com poeira, umidade, temperatura e borracha gasta, então use folga. Hooke só vale até certo ponto: estique demais e a mola não volta. E a conta da viga supõe que ela dobra pouco. Uma haste fina *comprimida* pode fazer pior: ceder de lado de repente, a **flambagem**.
+
+## Treino rápido
+
+Use $g=9{,}81$ m/s².
+
+1. A força que puxa 2 kg rampa abaixo, a 30°
+2. O ângulo em que uma caixa começa a escorregar com $\mu_s=0{,}4$
+3. Uma caixa parada em piso plano, com $\mu_s=0{,}5$ e normal de 10 N. Ninguém empurra. Quanto vale o atrito?
+4. A força de uma mola de 200 N/m comprimida 3 cm
+5. A rigidez de duas molas de 300 N/m em fila
+
+<details>
+<summary>Respostas do treino</summary>
+
+1. $2\times9{,}81\times0{,}5=9{,}81$ N
+2. $\arctan0{,}4\approx21{,}8°$
+3. Zero. Os 5 N são o limite, não o valor
+4. $200\times0{,}03=6$ N, empurrando de volta
+5. 150 N/m: em fila, fica mais mole
+
+</details>
 
 ## Exercícios
 

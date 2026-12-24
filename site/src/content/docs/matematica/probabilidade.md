@@ -67,9 +67,13 @@ $$
 \operatorname{Var}(X)=E[(X-\mu)^2]=E[X^2]-\mu^2,\qquad \operatorname{Var}(aX+b)=a^2\operatorname{Var}(X).
 $$
 
+O passo do meio: $E[X^2-2\mu X+\mu^2]=E[X^2]-2\mu\cdot\mu+\mu^2=E[X^2]-\mu^2$. No atalho do robô, $E[X^2]=0{,}7\times100+0{,}3\times400=190$, e a variância é $190-1=189$. O desvio é 13,7 pontos para uma média de 1. É o que se chama de aposta.
+
 Somar uma constante desloca tudo e não espalha nada. Dobrar a variável quadruplica a variância.
 
 ## A curva em forma de sino
+
+Comece com a mais simples. Um sensor devolve qualquer valor entre 1,9 e 2,1 m, todos com a mesma chance. Desenhe um retângulo sobre essa faixa, com área 1. A base tem 0,2 m, então a altura é 5. A chance de cair entre 1,95 e 2,00 m é a área daquele pedaço: $0{,}05\times5=25\%$. Repare que a altura passou de 1, e tudo bem: quem é probabilidade é a área.
 
 Uma distância é um número contínuo. A chance de sair **exatamente** 2,000000… é zero. Faz sentido perguntar pela chance de cair numa faixa, e ela é a área sob uma curva, a **densidade** $p(x)$:
 
@@ -149,6 +153,8 @@ $$
 \operatorname{Cov}(X,Y)=E[(X-\mu_x)(Y-\mu_y)].
 $$
 
+**Na mão.** Três erros $(x,y)$, em cm: $(2,1)$, $(-1,-2)$ e $(-1,1)$. As médias são zero. Multiplique cada par: 2, 2 e −1. A soma é 3, e dividindo por $n-1=2$ a covariância é 1,5 cm². Os pares de mesmo sinal ganharam: os erros andam juntos.
+
 Positiva: quando um está acima da média, o outro tende a estar também. Negativa: tende ao contrário. Dividida pelos dois desvios vira a **correlação**, entre −1 e 1. Independentes têm covariância zero, mas o inverso não vale: $X$ e $X^2$, com $X$ simétrico em torno de zero, têm covariância nula e um determina o outro.
 
 Com várias grandezas, tudo cabe numa matriz simétrica. Na diagonal, variâncias; fora dela, covariâncias:
@@ -170,6 +176,8 @@ P_y=E[A\,\delta\,\delta^TA^T]=A\,P\,A^T,
 $$
 
 em que $\delta$ é o vetor de afastamentos. É a versão em matriz de $a^2\operatorname{Var}(X)$, e é metade do filtro de Kalman.
+
+Um caso concreto. Use os mesmos números de $P$, mas imagine que agora o primeiro é uma posição, em metros, e o segundo, uma velocidade, em m/s. Depois de 0,1 s, a posição nova é $x+0{,}1v$. A variância dela é a da posição, mais $0{,}1^2$ vezes a da velocidade, mais duas vezes $0{,}1$ vezes a covariância: $0{,}04+0{,}000625+0{,}006=0{,}0466$. É o primeiro número que o programa abaixo imprime. $APA^T$ faz essa conta para todos os pares de uma vez.
 
 ```python
 import numpy as np
@@ -210,6 +218,8 @@ $$
 Um sensor apita diante de obstáculos. Ele acerta 90% das vezes quando há obstáculo, e dá alarme falso em 5% das vezes quando não há. Naquele corredor, há obstáculo em 10% dos trechos. Apitou. Qual a chance de haver algo?
 
 Imagine 1.000 trechos. Em 100 há obstáculo, e o sensor apita em 90. Em 900 não há, e ele apita em 45. São 135 bips, 90 verdadeiros: $90/135\approx67\%$. Não é 90%. Trocar $P(\text{bip}\mid\text{obstáculo})$ por $P(\text{obstáculo}\mid\text{bip})$ é um engano comum e caro.
+
+<cena-3d nome="mil-trechos-e-um-bip"></cena-3d>
 
 Em fórmula, é a **regra de Bayes**:
 
@@ -267,7 +277,11 @@ média: 2.24 desvio: 0.0894
 
 O desvio final, 0,089 m, é menor que o do melhor sensor, 0,1 m. Até o sensor ruim ajudou. O [Filtro de Kalman](/estimacao/kalman/) repete exatamente esse passo, alternado com a previsão $APA^T+Q$.
 
+Quer mexer nas duas incertezas e ver a curva final se mover? A cena está em [Covariância e regra de Bayes](/estimacao/bayes-e-covariancia/).
+
 ## Log-densidade: a ponte para a aprendizagem
+
+Pode pular na primeira leitura. Esta seção só faz falta na [Parte 8](/rl/), e o melhor momento para ela é logo antes de [Gradiente de política e ator-crítico](/rl/gradiente-de-politica/). O capítulo seguinte não depende dela.
 
 Dadas leituras independentes, a densidade conjunta é um produto. O logaritmo transforma produto em soma e salva o computador de números minúsculos. Para a gaussiana:
 
@@ -285,7 +299,7 @@ $$
 
 Ela diz: "para tornar este $x$ mais provável, mova o centro na direção dele". Parece óbvio, e é a chave da coisa.
 
-Um robô sorteia a ação $a$ com média $\mu$ e recebe a recompensa $R(a)$, sem conhecer a fórmula dela. Para onde mover $\mu$? Como $\nabla p=p\,\nabla\ln p$,
+Um robô sorteia a ação $a$ com média $\mu$ e recebe a recompensa $R(a)$, sem conhecer a fórmula dela. Para onde mover $\mu$? A derivada do logaritmo dá $(\ln p)'=p'/p$, então $p'=p\,(\ln p)'$. Isso põe um $p$ de volta dentro da integral, e integral com $p$ é esperança:
 
 $$
 \frac{\partial}{\partial\mu}E[R]=\int R(a)\,\frac{\partial p}{\partial\mu}\,da=E\!\left[R(a)\,\frac{\partial\ln p(a)}{\partial\mu}\right].

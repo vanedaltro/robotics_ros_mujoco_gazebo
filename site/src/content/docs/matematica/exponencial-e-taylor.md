@@ -23,7 +23,7 @@ Também funciona para baixo. Uma bateria hipotética que perde metade da carga p
 
 ## De onde vem o número e
 
-Por que todo mundo usa $e\approx2{,}71828$ em vez de 2? Olhe a derivada de $a^t$:
+Por que todo mundo usa $e\approx2{,}71828$ em vez de 2? Olhe a derivada de $a^t$. Como $a^{t+h}=a^t\cdot a^h$, dá para pôr $a^t$ em evidência:
 
 $$
 \frac{a^{t+h}-a^t}{h}=a^t\cdot\frac{a^h-1}{h}.
@@ -34,6 +34,8 @@ A taxa de crescimento é o próprio valor multiplicado por um número que só de
 $$
 \frac{d}{dt}e^t=e^t.
 $$
+
+<cena-3d nome="por-que-o-e"></cena-3d>
 
 A função que é igual à própria taxa. Dá também para chegar em $e$ com juros. Renda 100% ao ano paga de uma vez: 1 vira 2. Divida em $n$ parcelas que rendem sobre o que já rendeu, e o resultado é $(1+1/n)^n$:
 
@@ -59,13 +61,13 @@ Com a regra da cadeia, $e^{kt}$ tem derivada $k\,e^{kt}$. Se $k$ é positivo, cr
 
 Escreva o decaimento como $e^{-t/\tau}$. A letra $\tau$ (tau), em segundos, é a **constante de tempo**. Em $t=\tau$ sobra $e^{-1}\approx36{,}8\%$. (O torque também usa $\tau$. A unidade separa os dois: segundos aqui, N·m lá.)
 
-Um motor que parte do repouso e tende a 2 m/s, com $\tau=1$ s, segue
+Agora um motor que parte do repouso e tende a 2 m/s, com $\tau=1$ s. Olhe para **o que falta** até o destino. No começo faltam 2 m/s. Depois de 1 s, faltam 36,8% disso, 0,74 m/s, e o motor já está a 1,26. Depois de 2 s, faltam 0,27. Quem decai é a falta, $2e^{-t/\tau}$. A velocidade é o destino menos a falta:
 
 $$
-v(t)=2\,(1-e^{-t/\tau}).
+v(t)=2-2e^{-t/\tau}=2\,(1-e^{-t/\tau}).
 $$
 
-A distância que falta até o destino é que decai. Em um $\tau$ faltam 36,8%, então já foram 63,2%.
+Em um $\tau$ faltam 36,8%, então já foram 63,2%.
 
 ![À esquerda, subida e queda com constante de tempo de 1 s. À direita, as aproximações de Taylor do seno, que vêm mais abaixo.](/midia/mat-exponencial.png)
 
@@ -88,7 +90,7 @@ for t in [0, 1, 2, 3, 5]:
 
 Vale decorar: três constantes de tempo para 95%, cinco para 99%. Para medir $\tau$ num robô, dê um degrau de comando e veja quando ele atinge 63% da velocidade final.
 
-A partida não precisa ser do zero. Com destino 2 m/s e taxa 2 por segundo, $v(t)=2+(v_0-2)e^{-2t}$: quem parte do repouso sobe, quem parte a 4 m/s desce, e os dois se encontram no mesmo patamar.
+A partida não precisa ser do zero. A regra é a mesma: destino mais a diferença inicial, que decai. Com destino 2 m/s, partida $v_0$ e $\tau=0{,}5$ s, fica $v(t)=2+(v_0-2)e^{-2t}$. O 2 do expoente é $1/\tau$, a **taxa**, em "por segundo". Quem parte do repouso sobe, quem parte a 4 m/s desce, e os dois se encontram no mesmo patamar.
 
 ![Duas partidas, um destino: só a diferença até 2 m/s decai.](/midia/a06.png)
 
@@ -114,7 +116,7 @@ $$
 
 Não existe regra para $\ln(a+b)$. Pode parar de procurar.
 
-Volte ao robô caindo. Uma grandeza que cresce como $e^{kt}$ dobra quando $kt=\ln2$. No modelo linear do R180, a dobra calculada é de 37,4 ms, então $k=0{,}693/0{,}0374\approx18{,}5$ por segundo. De 1° a 45°:
+Volte ao robô caindo. Uma grandeza que cresce como $e^{kt}$ dobra quando $kt=\ln2$. No modelo linear do R180, a dobra calculada é de 37,4 ms, então $k=0{,}693/0{,}0374\approx18{,}5$ por segundo. De 1° a 45°, o tempo está preso no expoente. Tire $\ln$ dos dois lados e ele desce, porque $\ln e^{18{,}5\,t}=18{,}5\,t$:
 
 $$
 45=1\cdot e^{18{,}5\,t}\quad\Longrightarrow\quad t=\frac{\ln45}{18{,}5}=\frac{3{,}81}{18{,}5}\approx0{,}21\ \text{s}.
@@ -172,6 +174,14 @@ Tente $p(x)=c_0+c_1x+c_2x^2+c_3x^3$ e exija que as derivadas em zero coincidam c
 $$
 f(x)\approx f(0)+f'(0)\,x+\frac{f''(0)}{2!}x^2+\frac{f'''(0)}{3!}x^3+\cdots
 $$
+
+**Na mão, com o seno.** As derivadas se revezam: $\operatorname{sen}x$, $\cos x$, $-\operatorname{sen}x$, $-\cos x$. Em zero elas valem $0$, $1$, $0$ e $-1$. Ponha na fórmula:
+
+$$
+\operatorname{sen}x\approx0+1\cdot x+\frac{0}{2}x^2+\frac{-1}{6}x^3=x-\frac{x^3}{6}.
+$$
+
+Os termos pares somem porque o seno vale zero ali.
 
 Para um ponto $a$ qualquer, troque $0$ por $a$ e $x$ por $x-a$. As três mais usadas, com $x$ em radianos:
 

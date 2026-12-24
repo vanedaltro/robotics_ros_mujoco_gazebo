@@ -90,7 +90,9 @@ A velocidade cresce 2 m/s a cada segundo:
 | 1 s   | 2 m/s      | 1 m     |
 | 2 s   | 4 m/s      | 4 m     |
 
-De onde veio a coluna da posição? De integrar. A aceleração é constante, então a velocidade é a área de um retângulo de altura $a$ e largura $t$. A posição é a área embaixo da velocidade, que é um triângulo de base $t$ e altura $at$:
+De onde veio a coluna da posição? De integrar. A aceleração é constante, então a velocidade é a área de um retângulo de altura $a$ e largura $t$. A posição é a área embaixo da velocidade, que é um triângulo de base $t$ e altura $at$.
+
+Aos 2 s, o triângulo tem base 2 s e altura 4 m/s: $\tfrac12\times2\times4=4$ m. É o último número da tabela. Com letras no lugar dos números, e contando que ele pode já começar andando:
 
 $$
 v(t)=v_0+at,\qquad x(t)=x_0+v_0t+\tfrac12at^2.
@@ -111,6 +113,8 @@ Confira os dois casos: deixe a resistência em zero, depois em 1 N.
 <cena-3d nome="segunda-lei"></cena-3d>
 
 ### A versão original de Newton
+
+*Na primeira leitura, guarde só o nome e a conta $p=mv$: um robô de 2 kg a 3 m/s tem $p=6$ kg·m/s. O resto volta em [Trabalho, energia e impulso](/fisica/energia-e-impulso/).*
 
 O produto $p=mv$ se chama **quantidade de movimento** (ou momento linear), em kg·m/s. A forma mais geral da segunda lei é
 
@@ -157,6 +161,8 @@ A fronteira também muda o que conta. Com o carrinho inteiro dentro dela, a brig
 ### A força normal
 
 O carrinho está no chão. A gravidade puxa para baixo e ele não afunda, então o piso empurra para cima. Essa força se chama **normal**, de "perpendicular" ao piso, e é representada por $N$.
+
+(Cuidado com a letra repetida: $N$ inclinado é a força normal; N reto, depois de um número, é newton. Em "$N=20$ N" aparecem os dois.)
 
 [Ver as forças em 3D, com a câmera girando · 8 s](/midia/forcas3d.mp4)
 
@@ -256,6 +262,27 @@ Os códigos e as cenas em vídeo dos primeiros fundamentos estão em [Fundamento
 As três leis valem para quem observa de um lugar que não acelera, o chamado **referencial inercial**. O chão do laboratório serve. Dentro de um caminhão freando, não: a caixa solta "acelera para a frente" sem ninguém empurrar. É por isso que um sensor preso a um robô que acelera mede coisas esquisitas, assunto de [IMU e filtro complementar](/estimacao/imu/).
 
 E atenção: aqui o robô virou um ponto. Para saber se ele tomba, é preciso saber *onde* cada força age, o que vem com o torque.
+
+## Treino rápido
+
+Use $g=9{,}81$ m/s².
+
+1. O peso de um robô de 5 kg
+2. A aceleração de um carrinho de 3 kg com 10 N para a frente e 4 N para trás
+3. Velocidade e distância depois de 3 s, partindo a 1 m/s com $a=2$ m/s²
+4. A normal em um robô de 2 kg dentro de um elevador que acelera 1 m/s² **para baixo**
+5. O robô A empurra o B com 5 N. Com quanto B empurra A, e para que lado?
+
+<details>
+<summary>Respostas do treino</summary>
+
+1. $5\times9{,}81=49{,}05$ N
+2. $(10-4)/3=2$ m/s²
+3. $v=1+2\times3=7$ m/s e $x=1\times3+\tfrac12\times2\times3^2=12$ m
+4. $2\times(9{,}81-1)=17{,}62$ N, menos que o peso
+5. 5 N, no sentido contrário
+
+</details>
 
 ## Exercícios
 

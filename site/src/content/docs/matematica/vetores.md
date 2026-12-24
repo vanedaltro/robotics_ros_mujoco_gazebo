@@ -72,7 +72,7 @@ Cuidado com listas comuns: `[3, 0] + [0, 4]` em Python dá `[3, 0, 0, 4]`. Use `
 
 A roda só rola para a frente. Se ela está virada 30°, quanto daquela força de 5 N ajuda a andar? É a sombra da força sobre a linha da roda, e o **produto escalar** calcula essa sombra.
 
-Multiplique componente com componente e some:
+Comece por um caso em que dá para ver a resposta. A força é $(3,4)$ e a direção é $(1,0)$, reto para a frente. A sombra ali só pode ser 3. A conta que acha isso multiplica componente com componente e soma: $3\times1+4\times0=3$. Com letras:
 
 $$
 \mathbf a\cdot\mathbf b=a_xb_x+a_yb_y.
@@ -84,7 +84,7 @@ $$
 \mathbf a\cdot\mathbf b=\lVert\mathbf a\rVert\,\lVert\mathbf b\rVert\cos\theta,
 $$
 
-em que $\theta$ é o ângulo entre os dois. Por que as duas contas dão o mesmo? Escreva cada vetor com seu ângulo, $\mathbf a=a(\cos\alpha,\operatorname{sen}\alpha)$ e $\mathbf b=b(\cos\beta,\operatorname{sen}\beta)$. A soma dos produtos fica
+em que $\theta$ é o ângulo entre os dois. Por que as duas contas dão o mesmo? (Na primeira leitura, pode pular até a tabela.) Escreva cada vetor com seu ângulo, $\mathbf a=a(\cos\alpha,\operatorname{sen}\alpha)$ e $\mathbf b=b(\cos\beta,\operatorname{sen}\beta)$. A soma dos produtos fica
 
 $$
 ab(\cos\alpha\cos\beta+\operatorname{sen}\alpha\operatorname{sen}\beta)=ab\cos(\alpha-\beta),
@@ -96,9 +96,9 @@ O sinal conta uma história:
 
 | Produto escalar | Os vetores | Exemplo |
 |---|---|---|
-| positivo | apontam para o mesmo lado | força que acelera |
+| positivo | apontam mais ou menos para o mesmo lado: menos de 90° entre eles | força que acelera |
 | zero | são perpendiculares | força que não ajuda nem atrapalha |
-| negativo | apontam para lados opostos | freio |
+| negativo | um puxa contra o outro: mais de 90° entre eles | freio |
 
 ### Projetar e ver o que sobra
 
@@ -113,6 +113,8 @@ O que sobra é a força lateral, que a roda precisa segurar sem escorregar:
 $$
 \mathbf F_\perp=\mathbf F-(\mathbf F\cdot\hat{\mathbf u})\,\hat{\mathbf u}.
 $$
+
+Em números: $(3,\,4)-4{,}598\times(0{,}866,\ 0{,}5)=(3-3{,}982,\ 4-2{,}299)=(-0{,}982,\ 1{,}701)$ N, com tamanho 1,96 N. Confira por Pitágoras: $4{,}598^2+1{,}964^2\approx25$, o quadrado dos 5 N.
 
 ```python
 import numpy as np
@@ -155,13 +157,15 @@ Há 5 N empurrando e o sensor jura que está tudo calmo. Ele não quebrou: a for
 
 ## O produto que mede giro
 
-Empurre uma porta pela maçaneta e ela abre. Empurre perto da dobradiça e nada. O que importa é a força, a distância e o ângulo entre elas. O **produto vetorial** junta os três. No plano, com $\mathbf r$ da dobradiça até a mão:
+Empurre uma porta pela maçaneta e ela abre. Empurre perto da dobradiça e nada. O que importa é a força, a distância e o ângulo entre elas. O **produto vetorial** junta os três. 
+
+Ponha a dobradiça na origem e a mão a 0,4 m dela, em $\mathbf r=(0{,}4,\ 0)$. Empurre de lado, com $\mathbf F=(0,\,5)$ N, e cruze as componentes: $0{,}4\times5-0\times0=2$ N·m. Agora empurre na direção da dobradiça, com $\mathbf F=(-5,\,0)$: $0{,}4\times0-0\times(-5)=0$. A porta nem se mexe. Com letras, no plano:
 
 $$
 \tau=r_xF_y-r_yF_x=\lVert\mathbf r\rVert\,\lVert\mathbf F\rVert\operatorname{sen}\theta.
 $$
 
-Com a mão a 0,4 m e 5 N de lado, $\tau=0{,}4\times5=2$ N·m. Positivo é giro anti-horário. Empurrando na direção da própria dobradiça, o seno é zero e a porta não se mexe. Essa grandeza é o torque, assunto de [Rotação, torque e centro de massa](/fisica/rotacao-e-torque/).
+A letra $\tau$ se lê "tau". O $\theta$ é o ângulo entre $\mathbf r$ e $\mathbf F$: de lado, 90°, e o seno é 1. Positivo é giro anti-horário. Empurrando na direção da própria dobradiça, o seno é zero e a porta não se mexe. Essa grandeza é o torque, assunto de [Rotação, torque e centro de massa](/fisica/rotacao-e-torque/).
 
 Em três dimensões a resposta é um vetor, perpendicular aos dois primeiros:
 

@@ -179,21 +179,23 @@ A exponencial nunca é zero, então sobra a **equação característica**, $ar^2
 
 **1. Duas raízes reais.** $y=C_1e^{r_1t}+C_2e^{r_2t}$.
 
-Na mão: $\ddot y+3\dot y+2y=0$, com $y(0)=1$ e $\dot y(0)=0$. As raízes são −1 e −2. As condições pedem $C_1+C_2=1$ e $-C_1-2C_2=0$. Logo $C_1=2$, $C_2=-1$ e
+Na mão: $\ddot y+3\dot y+2y=0$, com $y(0)=1$ e $\dot y(0)=0$. A equação característica é $r^2+3r+2=(r+1)(r+2)=0$, com raízes −1 e −2. Então $y=C_1e^{-t}+C_2e^{-2t}$ e $\dot y=-C_1e^{-t}-2C_2e^{-2t}$. Em $t=0$ todas as exponenciais valem 1, e as condições pedem $C_1+C_2=1$ e $-C_1-2C_2=0$. Logo $C_1=2$, $C_2=-1$ e
 
 $$
 y=2e^{-t}-e^{-2t}.
 $$
 
-**2. Uma raiz repetida.** Só apareceu uma exponencial, e precisamos de duas funções. A outra é $te^{rt}$. Ela não caiu do céu: imagine as raízes quase iguais, $r$ e $r+h$. A combinação $\dfrac{e^{(r+h)t}-e^{rt}}{h}$ também é solução, e quando $h\to0$ ela é a derivada de $e^{rt}$ em relação a $r$, que dá $te^{rt}$. É um [limite](/matematica/limites/) $0/0$ trabalhando de graça. Então $y=(C_1+C_2t)e^{rt}$. Para $\ddot y+2\dot y+y=0$, com as mesmas condições, sai $(1+t)e^{-t}$.
+**2. Uma raiz repetida.** Só apareceu uma exponencial, e precisamos de duas funções. A outra é $te^{rt}$, e a solução é $y=(C_1+C_2t)e^{rt}$. Para $\ddot y+2\dot y+y=0$, com as mesmas condições, sai $(1+t)e^{-t}$.
 
-**3. Raízes complexas**, $\alpha\pm j\beta$, quando Bhaskara pede raiz de número negativo. Não se assuste: a parte real vira um envelope e a imaginária vira uma oscilação.
+De onde veio esse $t$? (Pode pular.) Imagine as raízes quase iguais, $r$ e $r+h$. A combinação $\dfrac{e^{(r+h)t}-e^{rt}}{h}$ também é solução, e quando $h\to0$ ela é a derivada de $e^{rt}$ em relação a $r$, que dá $te^{rt}$. É um [limite](/matematica/limites/) $0/0$ trabalhando de graça.
+
+**3. Raízes complexas**, $\alpha\pm j\beta$, quando Bhaskara pede raiz de número negativo. O $j$ é o número inventado para isso, com $j^2=-1$. Assim, $\sqrt{-36}=6j$. (Em matemática se escreve $i$; em engenharia, $i$ já é corrente.) Você não precisa saber operar com ele agora, só separar as duas partes: $\alpha$, a parte real, vira um envelope, e $\beta$, a que acompanha o $j$, vira uma oscilação.
 
 $$
 y=e^{\alpha t}\left(C_1\cos\beta t+C_2\operatorname{sen}\beta t\right).
 $$
 
-Na mão: $\ddot y+2\dot y+10y=0$ tem raízes $-1\pm3j$. De $y(0)=1$ sai $C_1=1$. A derivada em zero é $\alpha C_1+\beta C_2=-1+3C_2=0$, então $C_2=\tfrac13$. O porquê de um número complexo girar está em [Números complexos, Laplace e função de transferência](/fisica/laplace/).
+Na mão: $\ddot y+2\dot y+10y=0$ tem raízes $-1\pm3j$. De $y(0)=1$ sai $C_1=1$. A derivada em zero é $\alpha C_1+\beta C_2=-1+3C_2=0$, então $C_2=\tfrac13$ e $y=e^{-t}\left(\cos3t+\tfrac13\operatorname{sen}3t\right)$: balança a 3 rad/s enquanto encolhe. O porquê de um número complexo girar está em [Números complexos, Laplace e função de transferência](/fisica/laplace/).
 
 O que esses três casos significam em uma suspensão de verdade, com amortecimento, nome e gráfico para cada um, está em [Equações diferenciais do movimento](/fisica/equacoes-diferenciais/).
 
@@ -282,6 +284,8 @@ E a segunda ordem? Entra aqui também: chame a velocidade de variável nova e $\
 
 ## Sempre existe resposta? É uma só?
 
+Pode pular na primeira leitura e ir direto para "Onde ele para, e se ele volta", que é o que você mais vai usar. Só leve daqui uma frase: em equação bem-comportada, duas soluções nunca se cruzam.
+
 Duas perguntas de advogado que evitam noites perdidas. Para $\dot y=f(t,y)$ e um ponto de partida:
 
 * **Existe?** Se $f$ é contínua ali, existe uma solução, pelo menos por algum tempo.
@@ -302,6 +306,8 @@ Em $t=0{,}9$ vale 10. Em $t=0{,}99$, 100. Em $t=1$, acabou. A equação é suave
 ## Onde ele para, e se ele volta
 
 Boa parte das perguntas de robótica dispensa a solução inteira. Você só quer saber onde o sistema descansa e se ele volta para lá depois de um empurrão.
+
+Pegue $\dot y=6-2y$. Em $y=3$ a taxa é zero: ele descansa ali. Em 3,1 a taxa é −0,2, e ele desce. Em 2,9 é +0,2, e ele sobe. Dos dois lados, volta para 3. Agora troque o sinal, $\dot y=2y-6$. Continua parado em 3, mas em 3,1 a taxa é +0,2, e ele vai embora.
 
 Em $\dot y=f(y)$, o **equilíbrio** é onde a taxa zera: $f(y^*)=0$. Para saber se ele é estável, olhe em volta. Se logo acima de $y^*$ a taxa é negativa e logo abaixo é positiva, os dois lados empurram de volta. Em contas, isso é $f'(y^*)<0$. Com $f'(y^*)>0$, qualquer empurrão cresce.
 
@@ -344,6 +350,8 @@ partindo de 179.9 graus: 5.09 s   (fórmula: 5.09 s)
 ```
 
 Virar de 179° demora mais que o dobro de virar de 90°, e quase todo o tempo extra é gasto hesitando perto de $\pi$. É a segunda equação da cena: ponha o valor inicial em 3,12 e veja o platô. A solução de verdade, com um comando que não enfraquece lá atrás, é usar o próprio erro, ajustado para ficar entre $-\pi$ e $\pi$, no lugar do seno.
+
+<cena-3d nome="robo-teimoso"></cena-3d>
 
 Em um sistema com várias variáveis, o papel de $f'$ é do Jacobiano, e o do sinal é da parte real dos autovalores: todas negativas, os desvios pequenos morrem; alguma positiva, ele cai. Quando a parte real é zero, a linearização se cala. A história completa, com energia no lugar da conta, está em [Estabilidade, Lyapunov e controle não linear](/controle/lyapunov/).
 

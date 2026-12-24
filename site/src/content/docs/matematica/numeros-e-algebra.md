@@ -43,6 +43,8 @@ E quando dá para cortar? Só quando o termo **multiplica** tudo em cima e tudo 
 
 **Porcentagem** é fração com denominador 100: 30% de 12 V são $0{,}30\times12=3{,}6$ V. E grandezas proporcionais se resolvem com duas frações iguais, a velha regra de três. Se 40 pulsos valem 3 cm, 100 pulsos valem $x$ com $x/100=3/40$, isto é, 7,5 cm.
 
+Antes de armar as frações, pergunte: se um dobra, o outro dobra ou cai pela metade? Um robô varre o galpão em 6 h; dois robôs iguais varrem em 3 h. Aqui quem fica igual é a **multiplicação**, $1\times6=2\times3$. Com três robôs, $3x=6$ e são 2 h.
+
 ## Potências, raízes e dez elevado a alguma coisa
 
 $2^3$ é $2\times2\times2=8$. Conte os fatores e as regras aparecem sozinhas:
@@ -120,6 +122,14 @@ A mesma conta, agora na balança. Tire peso de um lado só e veja a afirmação 
 
 Funciona igual quando só há letras. Da relação $s=r\theta$, com $r$ diferente de zero, tiramos $\theta=s/r$. (A letra $\theta$ se lê "teta"; o alfabeto grego está em [Símbolos, unidades e convenções](/apendices/simbolos/).) Tratar letra como número que você ainda não conhece é metade da álgebra.
 
+E se a letra aparece dos dois lados? Junte-a em um só. Um robô a 5 m/s persegue outro que está 6 m à frente e anda a 2 m/s. Ele alcança quando as posições são iguais:
+
+$$
+5t=6+2t\quad\Longrightarrow\quad 3t=6\quad\Longrightarrow\quad t=2\ \text{s}.
+$$
+
+Tirei $2t$ dos dois lados e depois dividi por 3. Confira: $5\times2=10$ e $6+2\times2=10$.
+
 ### Abrir e fechar parênteses
 
 Multiplicar uma soma é multiplicar cada parcela. Isso se chama distribuir:
@@ -128,7 +138,7 @@ $$
 r(a+b)=ra+rb.
 $$
 
-Lido da direita para a esquerda, é **fatorar**: achar o que se repete e colocar em evidência. O caso que mais aparece é o quadrado da soma:
+Lido da direita para a esquerda, é **fatorar**: achar o que se repete e colocar em evidência. Em $4x^2+6x$, o $2x$ está nas duas parcelas: $4x^2+6x=2x(2x+3)$. Para conferir, abra de volta. O caso que mais aparece é o quadrado da soma:
 
 $$
 (a+b)^2=(a+b)(a+b)=a^2+ab+ba+b^2=a^2+2ab+b^2.
@@ -144,15 +154,27 @@ $$
 5t^2-8t+3=0.
 $$
 
-Não dá para isolar $t$ direto, porque ele aparece duas vezes. Para uma equação $at^2+bt+c=0$, com $a\ne0$, a saída é completar um quadrado. Divida por $a$, passe $c/a$ para o outro lado e some $(b/2a)^2$ aos dois. O lado esquerdo vira um quadrado perfeito:
+Não dá para isolar $t$ direto, porque ele aparece duas vezes. O truque é juntar as duas aparições em uma. Divida tudo por 5 e passe o número solto para o outro lado:
+
+$$
+t^2-1{,}6t=-0{,}6.
+$$
+
+Agora lembre do quadrado, desta vez com sinal de menos: $(t-0{,}8)^2=t^2-1{,}6t+0{,}64$. O lado esquerdo já é quase isso, só falta o 0,64. Some 0,64 aos dois lados:
+
+$$
+(t-0{,}8)^2=0{,}04\quad\Longrightarrow\quad t-0{,}8=\pm0{,}2\quad\Longrightarrow\quad t=0{,}6\ \text{s}\ \text{ ou }\ t=1\ \text{s}.
+$$
+
+O $\pm$ aparece porque $0{,}2$ e $-0{,}2$ têm o mesmo quadrado. E o 0,8 é a metade de 1,6. Isso se chama **completar o quadrado**. Repetindo os mesmos passos com letras, para $at^2+bt+c=0$ com $a\ne0$, sai uma fórmula que serve para todas:
 
 $$
 \left(t+\frac{b}{2a}\right)^2=\frac{b^2-4ac}{4a^2}\quad\Longrightarrow\quad t=\frac{-b\pm\sqrt{b^2-4ac}}{2a}.
 $$
 
-Aqui $a=5$, $b=-8$ e $c=3$. O que está dentro da raiz se chama **discriminante** e vale $64-60=4$. Então $t=(8\pm2)/10$, ou seja, 0,6 s e 1 s. Duas respostas, e as duas fazem sentido: a bola passa por 3 m subindo e de novo descendo.
+Confira com a nossa: $a=5$, $b=-8$ e $c=3$. O que está dentro da raiz se chama **discriminante** e vale $64-60=4$. Então $t=(8\pm2)/10$, os mesmos 0,6 s e 1 s. Duas respostas, e as duas fazem sentido: a bola passa por 3 m subindo e de novo descendo.
 
-Se o discriminante for negativo, nenhum número real resolve. Pergunte quando essa bola chega a 10 m e a matemática responde, educadamente, "nunca". Isso volta em [Números complexos, Laplace e função de transferência](/fisica/laplace/), onde um discriminante negativo aparece em sistemas que oscilam.
+Se o discriminante for negativo, nenhum número real resolve. Pergunte quando essa bola chega a 10 m. A equação vira $5t^2-8t+10=0$, o discriminante é $64-200=-136$, e a matemática responde, educadamente, "nunca". Isso volta em [Números complexos, Laplace e função de transferência](/fisica/laplace/), onde um discriminante negativo aparece em sistemas que oscilam.
 
 ## Os 600 pulsos, enfim
 

@@ -37,6 +37,8 @@ for n in [3, 10, 100, 1000]:
 
 A soma vai para 9 m, que é a área do triângulo de base 3 s e altura 6 m/s: $3\times6/2$. A unidade também fecha, porque m/s vezes s dá m.
 
+<cena-3d nome="area-vira-caminho"></cena-3d>
+
 ![A área sob a velocidade é o deslocamento: 9 m neste triângulo.](/midia/calculo.png)
 
 [Veja a área crescer em 8 segundos](/midia/calculo.mp4). A figura abaixo mostra a mesma ideia com outra velocidade.
@@ -45,31 +47,38 @@ A soma vai para 9 m, que é a área do triângulo de base 3 s e altura 6 m/s: $3
 
 [Trecho aos 01:12 do filme](/midia/robotica-manim.mp4).
 
-Dá para provar o limite. Com $\Delta t=T/n$, a soma é
+Esse valor de chegada, quando as fatias ficam infinitamente finas, é a **integral**. Escreve-se
+
+$$
+\int_0^32t\,dt=9.
+$$
+
+O $\int$ é um S esticado, de soma. O $dt$ é a largura da fatia. Os números embaixo e em cima são o começo e o fim do `for`. Com um tempo final $T$ qualquer, o triângulo tem base $T$ e altura $2T$, e a área é $T^2$.
+
+<details>
+<summary>Quer ver o limite provado, sem usar o triângulo? (Pode pular)</summary>
+
+O símbolo $\sum$ é um `for` que acumula. Com $\Delta t=T/n$, a soma dos retângulos é
 
 $$
 S_n=\sum_{k=0}^{n-1}2(k\Delta t)\Delta t=2(\Delta t)^2\,(0+1+\cdots+(n-1)).
 $$
 
-O símbolo $\sum$ é um `for` que acumula. Para somar de 0 a $n-1$, escreva a lista na ida e na volta: cada par dá $n-1$, há $n$ pares, e contamos tudo duas vezes. A soma é $n(n-1)/2$. Então
+Para somar de 0 a $n-1$, escreva a lista na ida e na volta: cada par dá $n-1$, há $n$ pares, e contamos tudo duas vezes. A soma é $n(n-1)/2$. Então
 
 $$
 S_n=2\,\frac{T^2}{n^2}\cdot\frac{n(n-1)}{2}=T^2\left(1-\frac1n\right)\ \longrightarrow\ T^2.
 $$
 
-Esse valor de chegada é a **integral**:
-
-$$
-\int_0^T2t\,dt=T^2.
-$$
-
-O $\int$ é um S esticado, de soma. O $dt$ é a largura da fatia. Os números embaixo e em cima são o começo e o fim do `for`.
+</details>
 
 ## O atalho: desfazer a derivada
 
 Somar retângulos à mão cansa. Repare numa coincidência: $T^2$ tem derivada $2T$, a velocidade de onde saímos.
 
-Não é coincidência. Chame de $A(T)$ a área acumulada até $T$. Avance um pouquinho $h$. A área ganha uma tira de largura $h$ e altura praticamente $v(T)$. Então $(A(T+h)-A(T))/h\approx v(T)$, e no limite $A'(T)=v(T)$. **Derivar a área acumulada devolve a função.** É o teorema fundamental do cálculo:
+Teste com números. Até 3 s a área é 9. Até 3,1 s é $3{,}1^2=9{,}61$. Em 0,1 s ela ganhou 0,61, ou seja, cresceu a 6,1 por segundo. E a velocidade em 3 s é 6. Com um passo menor, até 3,01 s, dá 6,01. A área cresce no ritmo da altura da curva.
+
+Não é coincidência. Agora com letras: chame de $A(T)$ a área acumulada até $T$. Avance um pouquinho $h$. A área ganha uma tira de largura $h$ e altura praticamente $v(T)$. Então $(A(T+h)-A(T))/h\approx v(T)$, e no limite $A'(T)=v(T)$. **Derivar a área acumulada devolve a função.** É o teorema fundamental do cálculo:
 
 $$
 \int_a^bf(t)\,dt=F(b)-F(a),\qquad\text{com }F'=f.
@@ -119,11 +128,13 @@ deslocamento: 0.0 distância: 2.0
 
 No papel, separe onde a velocidade troca de sinal: 1 m para trás de 0 a 1 s, 1 m para a frente de 1 a 2 s.
 
+Volte à cena lá de cima, troque a velocidade e veja o robô dar ré enquanto a área desce.
+
 ## Integrar medições
 
 Com dados, não há fórmula para achar primitiva. Há uma lista. Em vez de retângulos, use **trapézios**: a média das duas pontas vezes a largura. A reta que liga as amostras acompanha melhor a curva.
 
-Uma roda de 10 cm acelera segundo $\omega=4\pi t$ rad/s. A velocidade é $0{,}4\pi t$, e em 1 s o avanço exato é $0{,}2\pi=0{,}62832$ m, uma volta:
+Uma roda com 10 cm de raio acelera segundo $\omega=4\pi t$ rad/s. A borda anda a $v=r\omega$, raio vezes giro, então a velocidade é $0{,}1\times4\pi t=0{,}4\pi t$ m/s, e em 1 s o avanço exato é $0{,}2\pi=0{,}62832$ m, uma volta:
 
 ```python
 import numpy as np
@@ -145,6 +156,8 @@ Para uma reta o trapézio é exato. `np.trapezoid` faz essa soma pronta; em NumP
 **Mude e preveja.** Use só 5 pontos em `linspace`. O resultado muda? Agora troque `omega` por `4 * np.pi * t**2` e compare 5 com 101 pontos.
 
 ## Duas manobras para integrais teimosas
+
+Pode pular na primeira leitura. Você vai precisar delas em [Equações diferenciais ordinárias](/matematica/edo/), e dá para voltar aqui nessa hora.
 
 **Substituição** é a regra da cadeia ao contrário. Procure uma função e, do lado, a derivada dela. Em $\int2t\cos(t^2)\,dt$, chame $u=t^2$; então $du=2t\,dt$ e sobra $\int\cos u\,du=\operatorname{sen}(t^2)+C$.
 
@@ -200,13 +213,17 @@ Com densidade uniforme de 3 kg/m³, a massa é 6 kg.
 
 ### Onde apoiar
 
-O ponto de equilíbrio é a média das posições, com peso maior onde há mais massa:
+O ponto de equilíbrio é a média das posições, com peso maior onde há mais massa.
+
+Comece com dois pesos numa régua sem massa: 1 kg em 0 m e 3 kg em 1 m. A média ponderada é $(1\times0+3\times1)/4=0{,}75$ m, mais perto do pesado. Com a carga é igual, só que há infinitos pesinhos, e a soma vira integral:
 
 $$
 \bar x=\frac{\int x\,dm}{\int dm}=\frac{1}{2}\int_0^1\!\!\int_0^1x\,(1+x+y)\,dx\,dy=\frac12\cdot\frac{13}{12}=\frac{13}{24}\ \text{m}.
 $$
 
 Aqui $dm$ é a massa de uma coluna fininha: densidade vezes $h\,dx\,dy$. Com densidade igual em todo lugar, ela aparece em cima e embaixo e cancela. Sobra o volume, 2 m³, no denominador.
+
+A conta do 13/12, uma direção por vez: em $x$, $\int_0^1(x+x^2+xy)\,dx=\tfrac12+\tfrac13+\tfrac y2=\tfrac56+\tfrac y2$. Em $y$, $\int_0^1\left(\tfrac56+\tfrac y2\right)dy=\tfrac56+\tfrac14=\tfrac{13}{12}$.
 
 Por simetria, $\bar y$ é igual. O apoio fica 4,17 cm além do meio da base. Se a densidade variasse, ela entraria nas duas integrais.
 

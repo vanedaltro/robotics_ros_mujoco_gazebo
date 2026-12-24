@@ -63,7 +63,7 @@ No gráfico, a velocidade média é a inclinação da reta que corta a curva em 
 
 [Veja esse giro aos 48 segundos do filme](/midia/robotica-manim.mp4).
 
-Exemplo com $s(t)=2t^2$ em 1 s. A inclinação média é $4+2h$ e o limite é 4 m/s. A tangente passa por $(1,2)$ com inclinação 4:
+Exemplo com $s(t)=2t^2$ em 1 s. A inclinação média é $\dfrac{2(1+h)^2-2}{h}=\dfrac{4h+2h^2}{h}=4+2h$, e o limite é 4 m/s. A tangente passa por $(1,2)$ com inclinação 4:
 
 $$
 s_{\rm tan}(t)=2+4(t-1).
@@ -82,6 +82,18 @@ $$
 A posição cresce como parábola, a velocidade como reta e a aceleração fica parada em 2. Leia os três gráficos juntos: onde a posição está mais inclinada, a velocidade é maior; onde a velocidade é horizontal, a aceleração é zero.
 
 Cuidado com uma confusão comum. Velocidade zero **não** implica aceleração zero. Uma bola no ponto mais alto está parada por um instante e continua sendo puxada para baixo. Se as duas fossem zero, ela ficaria lá em cima.
+
+Veja em números. A bola do capítulo 1.1 tem altura $z(t)=8t-5t^2$. Pela definição, a velocidade média é $8-10t-5h$, e no limite sobra $8-10t$. Derivando de novo, a aceleração é $-10$ m/s², sempre.
+
+| $t$ (s) | altura (m) | velocidade (m/s) | aceleração (m/s²) |
+|---:|---:|---:|---:|
+| 0,4 | 2,4 | 4 | −10 |
+| 0,8 | 3,2 | 0 | −10 |
+| 1,2 | 2,4 | −4 | −10 |
+
+Na mesma altura de 2,4 m, a bola sobe a 4 m/s e desce a 4 m/s. Quem conta a diferença é a inclinação.
+
+<cena-3d nome="tres-graficos-da-bola"></cena-3d>
 
 ## Quando não existe derivada
 
@@ -147,6 +159,8 @@ A aceleração é 4 em todo lugar, mas a borda mostrou 2. Nas pontas não há vi
 
 ## Um drone em espiral
 
+Três dimensões é demais por hoje? Pode pular para "Uma espiada no caminho de volta". Leve só dois limites, que o próximo capítulo usa: quando $h\to0$, $\operatorname{sen}h/h$ vai para 1 e $(\cos h-1)/h$ vai para 0.
+
 A derivada funciona componente por componente. Um drone faz uma curva de raio 1 m e sobe meio metro por segundo:
 
 $$
@@ -177,7 +191,7 @@ $$
 \lim_{h\to0}\frac{\cos h-1}{h}=0,\qquad \lim_{h\to0}\frac{\operatorname{sen}h}{h}=1.
 $$
 
-O segundo foi provado em [Limites](/matematica/limites/). O primeiro sai do exercício 3 de lá, em que $(1-\cos h)/h^2$ vai para $\tfrac12$: multiplique por $-h$ e sobra zero. O segundo tem uma leitura simples: num arco bem pequeno, a altura do ponto no círculo quase não se distingue do próprio arco. Para $h=0{,}1$ rad, $\operatorname{sen}h=0{,}09983$.
+O segundo foi provado em [Limites](/matematica/limites/). O primeiro sai do exercício 3 de lá, em que $(1-\cos h)/h^2$ vai para $\tfrac12$. Basta escrever $\dfrac{\cos h-1}{h}=-h\cdot\dfrac{1-\cos h}{h^2}$: um fator vai para 0, o outro para $\tfrac12$, e o produto vai para 0. O segundo tem uma leitura simples: num arco bem pequeno, a altura do ponto no círculo quase não se distingue do próprio arco. Para $h=0{,}1$ rad, $\operatorname{sen}h=0{,}09983$.
 
 ![Aproximação pela direita: a velocidade média tende à tangente.](/midia/c04.png)
 
@@ -189,7 +203,7 @@ Arraste o $h$ e faça os dois limites com a mão.
 
 <cena-3d nome="velocidade-na-helice"></cena-3d>
 
-Repetindo em cada instante, a velocidade fica
+Isso foi no instante zero. Para um instante qualquer é preciso saber derivar seno e cosseno, e essa conta está no [próximo capítulo](/matematica/regras-de-derivacao/). Por enquanto, aceite o resultado e confira que em $t=0$ ele dá $(0,\,1,\,1/2)$, o que acabamos de achar:
 
 $$
 \mathbf v(t)=(-\operatorname{sen}t,\ \cos t,\ 1/2),\qquad \lVert\mathbf v\rVert=\sqrt{\operatorname{sen}^2t+\cos^2t+\tfrac14}=\frac{\sqrt5}{2}\approx1{,}118\ \text{m/s}.

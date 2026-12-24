@@ -46,6 +46,8 @@ $$
 
 $\alpha$ é a **difusividade térmica**, em m²/s. Vale $k/(\rho c)$: o quanto o material conduz, dividido pelo quanto ele precisa de calor para esquentar. No alumínio, perto de $10^{-4}$ m²/s. Em plásticos comuns, umas mil vezes menos, e é por isso que motor em suporte impresso cozinha.
 
+**Na mão.** Fatias de 1 cm de alumínio: você a 50 °C, os dois vizinhos a 20 °C. A segunda derivada é $(20-100+20)/0{,}01^2=-600.000$ °C/m². Vezes $10^{-4}$, dá −60 °C por segundo. Você despenca, até ficar parecido com a vizinhança.
+
 As unidades de $\alpha$ já contam um segredo: para o calor atravessar uma distância $L$, o tempo é da ordem de $L^2/\alpha$. O **quadrado** é cruel. Dobrou a distância, quadruplicou a espera.
 
 ## Onda: quem destoa é acelerado para a média
@@ -326,6 +328,8 @@ Em 5 s, a 1 m/s, a nuvem que estava em 1,5 m deve chegar a 6,5 m, com pico 1. Co
 **Mude e preveja.** No código do calor, troque `fatias` para 40 e mantenha os mesmos `dt`. Quais linhas explodem agora? (O limite cai para 0,031 s. Só a primeira sobrevive.)
 
 ## Uma EDP que toma decisões
+
+Pode pular na primeira leitura. Esta seção é a ponte para a [Parte 8](/rl/), e fica mais fácil depois de [Equação de Bellman e programação dinâmica](/rl/bellman/).
 
 Até aqui $u$ era temperatura ou altura. Agora imagine que $V(x)$ é o **preço de estar no estado $x$**: o custo total até o fim da tarefa, se você fizer tudo do melhor jeito possível daqui para a frente. Quem está perto do alvo paga pouco. Se alguém entregasse esse mapa de preços, controlar seria descer a ladeira.
 
