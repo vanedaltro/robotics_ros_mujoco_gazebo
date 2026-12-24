@@ -187,6 +187,8 @@ O horizonte precisa cobrir a parte importante da manobra: a frenagem, o recuo an
 
 O MPC só é bom como o modelo que ele simula. Massa errada, piso escorregadio ou atraso não modelado produzem um plano ótimo para outro robô. E o QP pode não ter solução: se o robô já está fora da região permitida, nenhuma sequência serve. Nos limites de **estado**, costuma-se permitir uma violação pequena com multa alta. O limite do motor continua rígido, porque o motor não aceita multa.
 
+E quando não dá para escrever o modelo? Dá para aprender um: é o assunto de [modelos de mundo](/rl/modelos-de-mundo/).
+
 ## Exercícios
 
 **1.** Faça o passo 4 do exemplo, com $x=0{,}4$. Confira com a saída do programa.
