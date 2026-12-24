@@ -7,7 +7,7 @@ Peça a um braço rígido para encostar em um vidro. Se a posição do vidro est
 
 E quando há mais juntas do que tarefas, mais pés do que o necessário e mais desejos do que atrito, quem decide? As duas perguntas são o assunto deste capítulo.
 
-**Antes de começar:** [Da força na ponta ao torque nas juntas](/bracos/forca-nas-juntas/), [Autovalores, SVD e mínimos quadrados](/matematica/autovalores-e-svd/) e [Restrições e programação quadrática](/controle/programacao-quadratica/).
+**Antes de começar:** [Da força na ponta ao torque nas juntas](/bracos/forca-nas-juntas/), [Mínimos quadrados e SVD](/matematica/minimos-quadrados/) e [Restrições e programação quadrática](/controle/programacao-quadratica/).
 
 ## Finja ser uma mola
 
@@ -52,7 +52,7 @@ Endureça a mola, tire o amortecimento e empurre de novo.
 
 *A força de 5 N atua de 1 a 2 s. A numeração na imagem é de uma edição anterior. ▶ [Vídeo · Controle, a partir de 01:30](/midia/hd-03-controle.mp4).*
 
-Como a mola falsa vira torque? Pela transposta do Jacobiano: $\tau=J^T(-Kx-B\dot x)$, mais a compensação da gravidade. O braço ainda se comporta com a massa que tem. Para trocar também a massa aparente, é preciso medir a força externa. Para ver essa mola esfregando mesa e encaixando pino, vá ao [11.9](/visao/impedancia/).
+Como a mola falsa vira torque? Pela transposta do Jacobiano: $\tau=J^T(-Kx-B\dot x)$, mais a compensação da gravidade. O braço ainda se comporta com a massa que tem. Para trocar também a massa aparente, é preciso medir a força externa. Para ver essa mola esfregando mesa e encaixando pino, vá ao [11.10](/visao/impedancia/).
 
 ## Juntas sobrando: duas tarefas ao mesmo tempo
 

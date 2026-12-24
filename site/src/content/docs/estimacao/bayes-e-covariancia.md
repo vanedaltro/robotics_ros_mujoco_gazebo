@@ -5,7 +5,7 @@ description: "O alarme de falha do motor disparou. O fabricante diz que ele dete
 
 O alarme de falha do motor disparou. O fabricante diz que ele detecta 90% das falhas. Qual a chance de o motor estar mesmo com defeito? Se você pensou em 90%, faça a conta comigo. A resposta é 15%.
 
-**Antes de começar:** [Probabilidade e estatística para robôs](/matematica/probabilidade/) e [Ruído e calibração](/estimacao/ruido-e-calibracao/). Na parte da elipse, ajuda ter visto autovalores em [Autovalores, SVD e mínimos quadrados](/matematica/autovalores-e-svd/).
+**Antes de começar:** [Probabilidade e estatística para robôs](/matematica/probabilidade/) e [Ruído e calibração](/estimacao/ruido-e-calibracao/). Na parte da elipse, ajuda ter visto [autovalores](/matematica/autovalores-e-svd/).
 
 ## Contando robôs em vez de decorar fórmula
 

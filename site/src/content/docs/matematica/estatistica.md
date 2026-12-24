@@ -1,5 +1,5 @@
 ---
-title: "1.14 · Estatística: melhorou ou foi sorte?"
+title: "1.15 · Estatística: melhorou ou foi sorte?"
 description: "Vinte empurrões no controlador antigo: 8 quedas. Vinte no novo: 4 quedas. Caiu pela metade! Pode trocar? Calma. Dois robôs idênticos dão uma diferença dessas em 30% das vezes."
 ---
 
@@ -413,4 +413,4 @@ A diferença existe, mas pode não ser do controlador: temperatura, bateria, pis
 
 </details>
 
-**Próximo:** [1.15 · Equações diferenciais ordinárias](/matematica/edo/)
+**Próximo:** [1.16 · Equações diferenciais ordinárias](/matematica/edo/)

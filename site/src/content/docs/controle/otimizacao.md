@@ -7,7 +7,7 @@ Você está numa montanha, com neblina, e quer chegar ao vale. Não enxerga nada
 
 Isso é o método do gradiente, e é com ele que se treina uma rede neural. Mas o tamanho do passo faz toda a diferença. Um passo grande demais, e você sai do vale voando pelo outro lado. Vamos ver isso com números, depois conhecer dois métodos mais espertos, e no fim ajustar o modelo de um motor.
 
-**Antes de começar:** [Várias variáveis: gradiente, Jacobiano e linearização](/matematica/varias-variaveis/) e mínimos quadrados em [Autovalores, SVD e mínimos quadrados](/matematica/autovalores-e-svd/).
+**Antes de começar:** [Várias variáveis: gradiente, Jacobiano e linearização](/matematica/varias-variaveis/) e [mínimos quadrados](/matematica/minimos-quadrados/).
 
 ## Descer sentindo o chão
 

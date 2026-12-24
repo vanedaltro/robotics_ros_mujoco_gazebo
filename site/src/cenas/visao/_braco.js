@@ -1,4 +1,4 @@
-// O braço de cinco juntas do projeto 11.7, com peças soltas, tocado a partir de gravações do MuJoCo.
+// O braço de cinco juntas do projeto 11.8, com peças soltas, tocado a partir de gravações do MuJoCo.
 export const bytes = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
 export const angulos = (t) => Float32Array.from(new Int16Array(bytes(t).buffer), (v) => v / 10000);
 const N = 28, L1 = 0.3, L2 = 0.3;

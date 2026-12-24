@@ -157,7 +157,7 @@ Agora com altura, para o determinante virar volume. A matriz começa igual à do
 
 O **posto** conta quantas direções independentes a matriz alcança. Se dois propulsores apontam para o mesmo lado, $B=\begin{bmatrix}1&1\\0&0\end{bmatrix}$ tem duas colunas e posto 1: nunca haverá força lateral. Em compensação, o comando $(-1,1)$ não produz nada, porque um cancela o outro. Os comandos que somem assim formam o **núcleo** da matriz. Num robô com atuadores de sobra, o núcleo é a folga que se usa para poupar motor ou desviar de obstáculo.
 
-Posto cheio não é o fim da história. Com determinante 0,001 a matriz é invertível no papel, mas pode pedir comandos gigantes. A medida certa desse perigo está em [Autovalores, SVD e mínimos quadrados](/matematica/autovalores-e-svd/).
+Posto cheio não é o fim da história. Com determinante 0,001 a matriz é invertível no papel, mas pode pedir comandos gigantes. A medida certa desse perigo está em [Mínimos quadrados e SVD](/matematica/minimos-quadrados/).
 
 ## O mesmo vetor, outras coordenadas
 

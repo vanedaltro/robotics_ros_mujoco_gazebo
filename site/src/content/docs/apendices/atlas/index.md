@@ -195,7 +195,7 @@ Equações das cenas e uma conta para refazer: [guia do filme 4](/apendices/atla
 
 ### 5 · Álgebra e cálculo
 
-▶ [Assistir: Álgebra e cálculo](/midia/hd-01-matematica.mp4) · Capítulos: [1.5 · Matrizes e sistemas lineares](/matematica/matrizes/), [1.8 · Regras de derivação, máximos e mínimos](/matematica/regras-de-derivacao/), [1.9 · Exponencial, logaritmo e aproximação de Taylor](/matematica/exponencial-e-taylor/), [1.11 · Várias variáveis: gradiente, Jacobiano e linearização](/matematica/varias-variaveis/) e [1.12 · Autovalores, SVD e mínimos quadrados](/matematica/autovalores-e-svd/)
+▶ [Assistir: Álgebra e cálculo](/midia/hd-01-matematica.mp4) · Capítulos: [1.5 · Matrizes e sistemas lineares](/matematica/matrizes/), [1.8 · Regras de derivação, máximos e mínimos](/matematica/regras-de-derivacao/), [1.9 · Exponencial, logaritmo e aproximação de Taylor](/matematica/exponencial-e-taylor/), [1.11 · Várias variáveis: gradiente, Jacobiano e linearização](/matematica/varias-variaveis/), [1.12 · Autovalores](/matematica/autovalores-e-svd/) e [1.13 · Mínimos quadrados e SVD](/matematica/minimos-quadrados/)
 
 Equações das cenas: [guia do filme 5](/apendices/atlas/atlas-5/), com a numeração de uma edição anterior.
 

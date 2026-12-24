@@ -11,19 +11,19 @@ O menu ao lado mostra todos os capítulos. Esta página mostra o que ele não co
 | --- | --- |
 | [Parte 1 · Matemática](/matematica/) | Nada. É aqui que começa |
 | [1.6 · Limites](/matematica/limites/) | Funções e ângulos, de 1.2 e 1.3. Vem antes das derivadas |
-| [1.14 · Estatística: melhorou ou foi sorte?](/matematica/estatistica/) | Variância e média de várias leituras, de 1.13, e a exponencial de 1.9 |
-| [1.15 · Equações diferenciais ordinárias](/matematica/edo/) | Exponencial, integrais e autovalores, de 1.9, 1.10 e 1.12 |
-| [X12 · Equações diferenciais parciais](/matematica/edp/) | 1.15 e as derivadas parciais de 1.11. É opcional |
+| [1.15 · Estatística: melhorou ou foi sorte?](/matematica/estatistica/) | Variância e média de várias leituras, de 1.14, e a exponencial de 1.9 |
+| [1.16 · Equações diferenciais ordinárias](/matematica/edo/) | Exponencial, integrais e autovalores, de 1.9, 1.10 e 1.12 |
+| [X12 · Equações diferenciais parciais](/matematica/edp/) | 1.16 e as derivadas parciais de 1.11. É opcional |
 | [Parte 2 · Física](/fisica/) | Vetores, derivadas, integrais e exponencial, da Parte 1; matrizes e autovalores para o capítulo de estado |
 | [Parte 3 · Robôs móveis](/robos-moveis/) | Trigonometria, matrizes e forças |
 | [Parte 4 · Braços e dinâmica](/bracos/) | Parte 2 e o Jacobiano de 1.11 |
 | [Parte 5 · Controle](/controle/) | Equações diferenciais e estado, da Parte 2 |
-| [Parte 6 · Estimação](/estimacao/) | Probabilidade, de 1.13, e a odometria da Parte 3 |
+| [Parte 6 · Estimação](/estimacao/) | Probabilidade, de 1.14, e a odometria da Parte 3 |
 | [Parte 7 · R180](/r180/) | Partes 5 e 6 |
 | [Parte 8 · Reinforcement Learning](/rl/) | Probabilidade e o básico de controle; a Parte 7 para os capítulos do R180 |
 | [Parte 9 · Robô real](/robo-real/) | Partes 5 e 6 |
 | [Parte 10 · Projetos](/projetos/) | Partes 3 a 6 |
-| [Parte 11 · Visão e manipulação](/visao/) | Matrizes, de 1.5, mínimos quadrados, de 1.12, e rotações, de 4.4. O 11.2 pede redes neurais, de 8.5, e o 11.5, o Jacobiano, de 4.3. O projeto usa o MuJoCo |
+| [Parte 11 · Visão e manipulação](/visao/) | Matrizes, de 1.5, mínimos quadrados, de 1.13, e rotações, de 4.4. O 11.2 pede redes neurais, de 8.5, e o 11.6, o Jacobiano, de 4.3. O projeto usa o MuJoCo |
 
 As trilhas [Pernas e corpo inteiro](/pernas-avancado/), [Drones e aviões](/voo/) e [Aprofundamentos](/aprofundamentos/) são opcionais e pedem as Partes 1 a 5 (o V7 pede também a Parte 6). Para consulta, há os [apêndices](/apendices/), com o [caderno de verificação](/apendices/verificacao/) e o [atlas de animações 3D](/apendices/atlas/).
 

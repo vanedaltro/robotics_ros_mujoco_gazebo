@@ -328,4 +328,4 @@ Em cada passo, $x$ é multiplicado por $1-2p$ e $y$ por $1-20p$. Com 0,05: $x$ e
 
 </details>
 
-**Próximo:** [1.12 · Autovalores, SVD e mínimos quadrados](/matematica/autovalores-e-svd/)
+**Próximo:** [1.12 · Autovalores: as direções que a matriz não entorta](/matematica/autovalores-e-svd/)

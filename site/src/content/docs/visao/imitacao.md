@@ -1,5 +1,5 @@
 ---
-title: "11.8 · Aprender vendo: imitação, difusão e robôs que obedecem frases"
+title: "11.9 · Aprender vendo: imitação, difusão e robôs que obedecem frases"
 description: "Você mostra 200 vezes como se pega um copo. O robô copia quase perfeito, fecha a mão no ar e sobe todo satisfeito, sem copo nenhum. O que faltou mostrar?"
 ---
 
@@ -601,7 +601,7 @@ A ideia que faz o grande ser grande: ele **já chega** sabendo o que é maçã, 
 
 ## Qual eu uso?
 
-- **Dá para escrever as etapas?** Escreva. O projeto do 11.7 guardou 119 de 120 peças, e quando falha você sabe onde.
+- **Dá para escrever as etapas?** Escreva. O projeto do 11.8 guardou 119 de 120 peças, e quando falha você sabe onde.
 - **Difícil de descrever e fácil de mostrar**, como dobrar pano: imitação, com blocos de ações. Comece com umas 50 aulas.
 - **Professor que faz de vários jeitos:** difusão ou fluxo. Erro quadrático, não.
 - **Várias tarefas pedidas por frase:** ajuste um VLA pronto. Não treine um do zero.
@@ -695,4 +695,4 @@ $16/20=0{,}8$ s, ou 24 cm. Com 8, são 0,4 s e 12 cm. Compare com o quanto o obj
 - [OpenVLA](https://arxiv.org/abs/2406.09246), [Octo](https://arxiv.org/abs/2405.12213), [π0](https://arxiv.org/abs/2410.24164) e [SmolVLA](https://arxiv.org/abs/2506.01844), para baixar ou ler antes de escolher.
 - [ALVINN](https://publications.ri.cmu.edu/knowledge-based-training-of-artificial-neural-networks-for-autonomous-robot-driving), na página da Carnegie Mellon.
 
-**Próximo:** [11.9 · Encostar sem quebrar](/visao/impedancia/)
+**Próximo:** [11.10 · Encostar sem quebrar](/visao/impedancia/)

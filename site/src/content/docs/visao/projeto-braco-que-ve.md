@@ -1,5 +1,5 @@
 ---
-title: "11.7 · Projeto: o braço que vê, pega e guarda"
+title: "11.8 · Projeto: o braço que vê, pega e guarda"
 description: "Três peças jogadas na mesa, uma câmera no alto e um braço. Copo vai para um lado, caixa para o outro. Sem ninguém dizer onde estão."
 ---
 
@@ -534,4 +534,4 @@ O robô olha, entende, vai até lá, segura, confere e, se errou, tenta de novo.
 
 E se, em vez de escrever cada etapa, você só mostrasse como se faz? É o próximo capítulo.
 
-**Próximo:** [11.8 · Aprender vendo](/visao/imitacao/)
+**Próximo:** [11.9 · Aprender vendo](/visao/imitacao/)

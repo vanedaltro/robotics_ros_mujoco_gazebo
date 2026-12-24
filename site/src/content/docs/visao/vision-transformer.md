@@ -1,5 +1,5 @@
 ---
-title: "11.4 · Vision Transformer: quando a foto vira uma conversa"
+title: "11.5 · Vision Transformer: quando a foto vira uma conversa"
 description: "Três objetos na mesa, dois iguais e um diferente. Uma criança aponta na hora. A nossa CNN acerta 32%, que é chutar. O que falta nela?"
 ---
 
@@ -113,7 +113,7 @@ A ficha do copo perguntou, e 65% da resposta veio do outro copo. Repare que a me
 
 Cabe em uma página. O truque para comparar com o YOLO: a nossa foto tem 64 pedaços e a grade tem 64 células. Então **cada ficha responde pela sua célula**, com os mesmos 7 números e a mesma loss. O ViT de classificação faz diferente: põe na fila uma ficha extra, a *class token*, que ouve todo mundo e responde pela foto inteira.
 
-Salve como `mini_vit.py`, junto do `mesa.py` e do `mini_yolo.py` do capítulo anterior:
+Salve como `mini_vit.py`, junto do `mesa.py` e do `mini_yolo.py`, do [YOLO por dentro](/visao/yolo/):
 
 ```python
 import torch
@@ -440,4 +440,4 @@ Na convolução, cada ficha ouve só as 9 vizinhas, e o peso depende da **posiç
 - [Swin](https://arxiv.org/abs/2103.14030), [MAE](https://arxiv.org/abs/2111.06377), [DINOv2](https://arxiv.org/abs/2304.07193) e [SAM](https://arxiv.org/abs/2304.02643).
 - [OpenVLA](https://arxiv.org/abs/2406.09246), do pixel ao movimento.
 
-**Próximo:** [11.5 · Guiar o braço pela imagem](/visao/controle-visual/)
+**Próximo:** [11.6 · Guiar o braço pela imagem](/visao/controle-visual/)

@@ -7,7 +7,7 @@ O robô dá uma volta completa e estaciona no ponto de partida. A odometria disc
 
 A tentação é arrumar só a última posição. Aí o mapa ganha um rasgo: o robô teria se teletransportado 75 cm no passo final. O erro nasceu aos pouquinhos, ao longo da volta inteira. Como devolver cada pedacinho para o lugar certo?
 
-**Antes de começar:** [odometria](/robos-moveis/odometria/), [mínimos quadrados](/matematica/autovalores-e-svd/) e [ruído e desvio padrão](/estimacao/ruido-e-calibracao/).
+**Antes de começar:** [odometria](/robos-moveis/odometria/), [mínimos quadrados](/matematica/minimos-quadrados/) e [ruído e desvio padrão](/estimacao/ruido-e-calibracao/).
 
 ## Localizar, mapear ou os dois?
 
