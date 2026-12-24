@@ -2,6 +2,10 @@
 
 A placa decide, e o MuJoCo faz o papel do robô. É um teste *hardware-in-the-loop*: o código que equilibra o robô simulado é o mesmo que vai para o robô real.
 
+![O simulador e o painel ao mesmo tempo: rampa, troca de controlador, empurrões e a placa sumindo](imagens/funcionando.gif)
+
+*O simulador e o painel com o ESP32 por USB, 2 vezes mais rápido. A rede sobe e desce a rampa, o LQR leva um empurrão por trás e o PID, um de lado. Depois a placa some, o robô cai, e tudo recomeça quando ela volta. O roteiro e a falta da placa foram feitos por programa.*
+
 ![O robô no parque, com o LQR no comando](imagens/pilotar.png)
 
 ```mermaid
@@ -11,6 +15,7 @@ flowchart LR
         mujoco["MuJoCo<br/>sim/pilotar.py"]
         painel["Painel no terminal<br/>firmware/painel, em Rust"]
         mujoco -- "estado, 31 vezes por segundo" --> painel
+        painel -- "comandos" --> mujoco
     end
     subgraph esp32["ESP32, em C"]
         estima["Estima velocidade<br/>e posição"] --> decide{"Rede, LQR<br/>ou PID"} --> comanda["Limita e comanda"]
@@ -49,7 +54,9 @@ cd firmware/controlador && pio run -t upload && cd ../..
 cd firmware/painel && cargo run --release
 ```
 
-![O painel com as entradas, as saídas e os tempos da placa](imagens/painel.png)
+![O painel com as entradas, as saídas, o mapa do parque e o placar](imagens/painel.png)
+
+O painel também manda: troca o controlador, recomeça e empurra o robô, com o mouse ou o teclado. Veja o [guia do painel](painel/).
 
 **4. Pilote**, com um controle de videogame ou com o teclado:
 
@@ -84,6 +91,8 @@ O robô começa no centro, olhando para a rampa verde. A janela diz em qual piso
 As laterais das rampas são paredes: sair pelo lado é uma queda de até 13 cm. Os obstáculos estão em `sim/parque.py`, uma linha para cada um. As cenas das provas continuam disponíveis, por exemplo com `--cena lombada`, e `--cena plano` tira os obstáculos.
 
 O controle só vale depois de passar com os direcionais no centro. Testado com o controle da Stadia. A velocidade máxima é 0,25 m/s, a do treino.
+
+**Se a placa desligar**, as janelas continuam abertas com o aviso "placa não encontrada", e a simulação segue sem controlador: o robô cai. Ao ligar a placa de novo, uma tentativa nova começa sozinha com o mesmo controlador. Também dá para abrir o simulador antes de ligar a placa.
 
 **Sem placa**, tire o `--usb`: o mesmo código em C roda no computador.
 
@@ -124,9 +133,23 @@ Com a placa no comando e o acelerador no máximo, o robô atravessou os dez obst
 
 Com as mesmas mensagens, a placa e o computador dão a mesma resposta, até a sexta casa, com os três controladores. Um ensaio inteiro do LQR na rampa ainda pode terminar alguns milímetros diferente: mudar o torque em um milionésimo já faz isso.
 
+## Pelo Wi-Fi
+
+Funciona com os três controladores, e o ensaio da rampa terminou com o mesmo erro da USB. Mas é lento. Um ensaio de cada, com o computador também no Wi-Fi e uma rede mesh doméstica:
+
+| Espera em 8 ms de simulação | Média | Pior caso | Repetidas em 1.000 decisões |
+|---|---:|---:|---:|
+| rede | 19 ms | 181 ms | 5 |
+| LQR | 30 ms | 266 ms | 14 |
+| PID | 30 ms | 251 ms | 8 |
+
+A simulação anda em câmera lenta: a menos da metade da velocidade com a rede, e a cerca de um quarto com o LQR e o PID, que conversam duas vezes por passo. O atraso é do caminho: um `ping` do computador ao roteador já leva 6 ms, e até a placa, 12 ms. Para tempo real, use a USB.
+
+No robô real isso não atrapalha o equilíbrio: a conta e os sensores ficam na própria placa, e o Wi-Fi levaria só os pedidos de quem pilota.
+
 ## O que este teste não prova
 
 - **O simulador espera a placa.** Uma resposta atrasada segura o tempo da simulação. No robô real, o mundo não espera.
 - **Os sensores são simulados.** Ler a IMU e os encoders também vai gastar tempo.
 - **O motor é ideal**, como no treino. A ponte H aplica tensão, e o firmware vai precisar compensar isso: veja `sim/drive.py`.
-- **O Wi-Fi foi compilado, e não usado.** O protocolo pela rede só foi testado dentro do computador.
+- **O Wi-Fi funciona, mas não em tempo real.** Veja a seção abaixo.

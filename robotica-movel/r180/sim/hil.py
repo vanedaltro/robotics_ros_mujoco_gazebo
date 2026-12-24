@@ -13,11 +13,10 @@ import argparse
 import json
 import socket
 import time
-from glob import glob
 
 import numpy as np
 
-from .body_env import MAX_SPEED, MAX_TURN, draw_body, draw_plan
+from .body_env import FALL, MAX_SPEED, MAX_TURN, draw_body, draw_plan
 from .body_terrain import HARDEST
 from .imu_env import StudentEnv, StudentTerrainEnv
 from .imu_exam import toughest
@@ -102,32 +101,48 @@ def trial(board, scene, seed, watch=lambda *_: None):
     return bool(fell), 1000 * float(np.mean(far))
 
 
-class Panel:
-    """Manda o estado ao painel por UDP. Sem painel aberto, as mensagens se perdem e nada para."""
+def who(reply):
+    return "nenhum" if reply.controller is None else CONTROLLERS[reply.controller]
 
-    def __init__(self, board, scene, trials):
+
+class Panel:
+    """Manda o estado ao painel por UDP. Sem painel aberto, as mensagens se perdem e nada para.
+
+    ground são os obstáculos do mapa: nome, cor e onde começam e acabam em x e y.
+    """
+
+    def __init__(self, board, scene, trials, ground=()):
         self.board, self.scene, self.trials = board, scene, trials
+        self.ground = [dict(cor=item.color, x=item.x, y=item.y) for item in ground]
         self.line = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        self.line.bind(("127.0.0.1", 0))  # os comandos só podem vir deste computador
+        self.line.setblocking(False)
+        self.scores = np.zeros((len(CONTROLLERS), 3))  # decisões, soma do erro em mm e do torque ao quadrado
         self.falls, self.late, self.trip = [0] * len(CONTROLLERS), 0, []  # quedas de cada controlador
         self.cycles, self.last = [], 0.0
 
     def __call__(self, env, reply, trip, seed, number):
         # O ciclo é o tempo de relógio entre duas decisões do controlador
-        rhythm = 1 if reply.controller == NETWORK else TICKS
+        rhythm = TICKS if reply.controller else 1  # só os clássicos decidem duas vezes
         before, self.last = self.last, time.perf_counter()
         if env.count > 1:
             self.cycles.append(1000 * (self.last - before) / rhythm)
         self.trip.append(trip)
         self.late += trip > 1000 * DECISION
+        if reply.controller is not None:
+            far, torque = 1000 * np.hypot(*env.error[:2]), 1000 * reply.torque[0]
+            self.scores[reply.controller] += 1, far, np.mean(torque**2)
         if env.count % REPORT:
             return
         pitch, pitch_rate, roll, roll_rate, yaw, yaw_rate = env.read
         target, length = env.target(), float(np.mean(env.legs.length(env.data)))
         state = dict(
-            placa=self.board.name, controlador=CONTROLLERS[reply.controller],
+            placa=self.board.name, conectada=reply.controller is not None, controlador=who(reply),
             ciclo_ms=float(np.mean(self.cycles or [0])), periodo_ms=1000 * DECISION / rhythm,
             cena=self.scene, semente=seed, ensaio=number, ensaios=self.trials,
-            quedas=self.falls, tempo=env.count * DECISION, duracao=max(env.count, len(env.plan)) * DECISION,
+            placar=self.scoreboard(), mapa=self.ground, pose=env.true_pose().tolist(),
+            caiu=bool(max(abs(env.truth[0]), abs(env.truth[2])) >= FALL),
+            tempo=env.count * DECISION, duracao=max(env.count, len(env.plan)) * DECISION,
             entradas=dict(inclinacao=np.degrees(pitch), giro=np.degrees(pitch_rate), rolagem=np.degrees(roll),
                           giro_rolagem=np.degrees(roll_rate), rumo=np.degrees(yaw), giro_rumo=np.degrees(yaw_rate),
                           velocidade=env.speed, frente=1000 * env.error[0], lado=1000 * env.error[1],
@@ -140,6 +155,21 @@ class Panel:
         self.trip, self.cycles = [], []
         self.line.sendto(json.dumps(state, default=float).encode(), PANEL)
 
+    def scoreboard(self):
+        """De cada controlador: segundos no comando, quedas, erro médio em mm e esforço (torque eficaz) em mN·m."""
+        return [dict(tempo=count * DECISION, quedas=falls, erro=far / max(count, 1),
+                     esforco=float(np.sqrt(square / max(count, 1))))
+                for (count, far, square), falls in zip(self.scores, self.falls)]
+
+    def commands(self):
+        """As palavras que o painel mandou desde a última vez."""
+        words = []
+        while True:
+            try:
+                words.append(self.line.recv(64).decode(errors="replace"))
+            except OSError:  # nada na fila, ou o painel fechou
+                return words
+
 
 class Clock:
     """Segura a simulação para ela andar na velocidade do relógio."""
@@ -151,13 +181,6 @@ class Clock:
         self.next = max(self.next + DECISION, time.perf_counter() - DECISION)
         if not self.fast:
             time.sleep(max(0, self.next - time.perf_counter()))
-
-
-def usb_port():
-    ports = glob("/dev/cu.usbserial*") + glob("/dev/cu.wchusbserial*") + glob("/dev/ttyUSB*") + glob("/dev/ttyACM*")
-    if not ports:
-        raise SystemExit("Nenhuma placa na USB. Passe a porta: --usb /dev/...")
-    return ports[0]
 
 
 def add_link(parser):
@@ -182,7 +205,7 @@ def connect(options):
     if options.wifi:
         board = Wifi(options.wifi)
     elif options.usb:
-        board = Usb(usb_port() if options.usb == "auto" else options.usb)
+        board = Usb(None if options.usb == "auto" else options.usb)
     else:
         board = Local()
     board.choice = CONTROLLERS.index(options.controlador)
@@ -192,6 +215,10 @@ def connect(options):
 def main():
     options = arguments()
     board = connect(options)
+    try:
+        board.open()
+    except OSError as error:
+        raise SystemExit(error)
     panel = Panel(board, options.cena, options.ensaios)
     print(f"{options.controlador} em: {board.name}")
     trips, thinking = [], []

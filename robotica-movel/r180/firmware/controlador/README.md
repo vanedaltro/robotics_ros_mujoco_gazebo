@@ -48,7 +48,7 @@ clássicos  PASSO ─ decide 4 ms ─ MEIO ─ decide 4 ms ─ PASSO
 
 Na troca, quem assume começa sem erro acumulado. A estimativa e o histórico continuam, então a rede não perde a memória enquanto um clássico dirige.
 
-**Para incluir outro controlador:** escreva uma função que recebe o `Controle` e devolve as quatro ações, dê um número a ela em `protocolo.h` e uma linha em `pensa`, em `sessao.c`. No Python, acrescente o nome em `CONTROLLERS`, em `sim/placa.py`, e uma tecla em `sim/pilotar.py`. No painel, aumente a lista de quedas.
+**Para incluir outro controlador:** escreva uma função que recebe o `Controle` e devolve as quatro ações, dê um número a ela em `protocolo.h` e uma linha em `pensa`, em `sessao.c`. No Python, acrescente o nome em `CONTROLLERS`, em `sim/placa.py`, e uma tecla em `sim/pilotar.py`. No painel, acrescente o nome em `CONTROLADORES` e em `COMANDOS`, em `tela.rs`, e aumente o `placar` em `estado.rs`.
 
 ## O protocolo
 
@@ -73,6 +73,8 @@ Os campos estão em [`protocolo.h`](src/protocolo.h) e [`controle.h`](src/contro
 1. Copie `src/wifi_segredo.exemplo.h` para `src/wifi_segredo.h` e preencha nome e senha. O Git ignora a cópia. O ESP32 só entra em redes de 2,4 GHz.
 2. Grave de novo e abra `pio device monitor`. A placa mostra o comando com o endereço dela.
 3. Feche o monitor e rode `python -m sim.pilotar --wifi ENDEREÇO`.
+
+Pelo Wi-Fi a simulação anda em câmera lenta: veja os tempos no [README de cima](../README.md#pelo-wi-fi).
 
 Sem o arquivo, o Wi-Fi nem liga. A senha fica gravada dentro do programa, na memória da placa. A porta UDP 5179 não tem senha: use em uma rede de confiança.
 

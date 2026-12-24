@@ -257,7 +257,7 @@ O controlador inteiro já roda no ESP32, em C: ele recebe as leituras dos sensor
 - **O C repete o Python.** As 296 entradas batem com as do treino, e o robô termina com o mesmo erro com a placa e com o C no computador.
 - **O LQR e o PID também estão na placa**, com os ajustes das provas. Dá para trocar com o robô andando.
 - **O simulador espera a placa.** Este teste prova as contas e o tempo delas, e não o que acontece quando uma resposta atrasa.
-- **O Wi-Fi só foi compilado.** Falta testar na rede de verdade.
+- **Pelo Wi-Fi funciona, mas não em tempo real.** A espera média foi de 19 ms com a rede, quase toda no caminho até o roteador e dele até a placa.
 
 **O que falta:** medir no S3, que tem instruções vetoriais e deve ser mais rápido, e com a IMU e os encoders ligados. Também não testei a rede quantizada com os defeitos da seção 4.
 
