@@ -43,6 +43,10 @@ $$
 
 ## E na diagonal?
 
+Primeiro com números. Você está em $(2,1)$, a 1,25 m de altura, e anda 0,1 m na direção $(0{,}6;\ 0{,}8)$, que tem tamanho 1. Chega em $(2{,}06;\ 1{,}08)$, a 1,3525 m. Subiu 0,1025 m em 0,1 m de caminho: inclinação 1,025.
+
+Agora só com as duas medidas que você já tinha, 1 e 0,5: $1\times0{,}6+0{,}5\times0{,}8=1{,}0$. Quase igual, e a diferença some quando o passo encolhe. Por quê?
+
 Ande um passo pequeno $\varepsilon$ na direção unitária $\mathbf d$. Saindo de $\mathbf p=(x,y)$, expanda os quadrados:
 
 $$
@@ -109,7 +113,7 @@ O mesmo terreno das contas, com o plano tangente em amarelo e o mapa embaixo. Es
 
 Isso é **linearizar**. Teste em $(2,1)$ com um passo de $(0{,}2;\ -0{,}1)$ m. A previsão é $1\times0{,}2-0{,}5\times0{,}1=0{,}15$ m. O valor real é 0,1625 m. Errou 1,25 cm, e dá para saber de onde veio.
 
-Passe uma reta por $\mathbf p$ na direção $\Delta$ e use Taylor nela. O primeiro termo jogado fora envolve as segundas derivadas, organizadas numa matriz, a **Hessiana**:
+Com uma variável, o primeiro termo que a tangente joga fora é $\tfrac12f''\Delta^2$: metade da curvatura vezes o passo ao quadrado. Com duas, há quatro segundas derivadas, porque cada parcial pode ser derivada em $x$ ou em $y$. No nosso terreno, $\partial h/\partial x=x/2$. Derive em $x$ e dá $1/2$; em $y$, dá 0. Com a outra parcial, $y/2$, dá 0 e $1/2$. Guarde os quatro números numa matriz, a **Hessiana**, e o erro tem a mesma cara de antes:
 
 $$
 H=\begin{bmatrix}\dfrac{\partial^2h}{\partial x^2}&\dfrac{\partial^2h}{\partial x\,\partial y}\\[2mm]\dfrac{\partial^2h}{\partial y\,\partial x}&\dfrac{\partial^2h}{\partial y^2}\end{bmatrix},\qquad
@@ -141,7 +145,7 @@ for escala in [1, 0.5, 0.25]:
 
 ![O segmento laranja é o erro vertical do plano. No terreno da imagem ele vale o quadrado da distância dividido por 5.](/midia/c14.png)
 
-Se você souber um limite $M$ para o tamanho de $H$ no trecho, o erro nunca passa de $M\lVert\Delta\rVert^2/2$. É uma regra pronta para recusar passos grandes demais.
+Se a curvatura não passa de $M$ em nenhuma direção do trecho, o erro nunca passa de $M\lVert\Delta\rVert^2/2$. Aqui $M=1/2$. É uma regra pronta para recusar passos grandes demais.
 
 ![Um campo escalar com seu gradiente e a aproximação local.](/midia/m1.png)
 
@@ -178,6 +182,8 @@ $$
 Três saídas e duas entradas dão uma matriz $3\times2$. A coluna $j$ responde: "se eu mexer só na entrada $j$, para onde vai a saída?". É a leitura por colunas que você já conhece.
 
 Exemplo: um ponto sobre uma tigela, dado pela distância $r$ ao eixo e pelo ângulo $a$, está em $(r\cos a,\ r\operatorname{sen}a,\ r^2)$.
+
+**Na mão**, em $r=2$ e $a=0$, uma coluna por vez. Mexendo só em $r$, as derivadas são $(\cos a,\ \operatorname{sen}a,\ 2r)=(1,0,4)$. Mexendo só em $a$, são $(-r\operatorname{sen}a,\ r\cos a,\ 0)=(0,2,0)$. Ponha as duas lado a lado e confira com o programa:
 
 ```python
 import numpy as np
@@ -219,7 +225,11 @@ Onde o gradiente é zero, o terreno está plano naquele ponto. Pode ser fundo, t
 
 [A sela está no minuto 1:15 do filme](/midia/hd-01-matematica.mp4). A Hessiana denuncia o caso: se $\Delta^TH\Delta$ é positivo em toda direção, é mínimo; se negativo em toda direção, máximo; se depende da direção, sela. Verificar "toda direção" parece trabalhoso, mas bastam os autovalores, tema do próximo capítulo. Quando há zeros entre eles, o teste não decide.
 
+<cena-3d nome="fundo-topo-ou-sela"></cena-3d>
+
 ## Onde isso falha
+
+Pode pular na primeira leitura. O resumo: em terreno suave, tudo acima vale; em função com quina ou salto, desconfie do plano.
 
 Ter as duas parciais **não** garante que o plano funcione. Tome $f=xy/(x^2+y^2)$, com valor zero na origem. Nos eixos ela vale zero, então as duas parciais existem e são nulas. O plano prevê zero em volta. Mas na diagonal $y=x$ a função vale 1/2, por mais perto que você chegue. Nem contínua ela é.
 

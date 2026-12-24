@@ -25,6 +25,8 @@ $$
 
 O $2ab$ sai dos dois lados e fica o teorema. Com catetos 3 e 4, $c=\sqrt{9+16}=5$. Um robô que anda 3 m para a frente e 4 m para o lado termina a 5 m de onde saiu.
 
+<cena-3d nome="quatro-triangulos"></cena-3d>
+
 ## Seno, cosseno e tangente
 
 Amplie o triângulo 3-4-5 para 6-8-10. Os lados dobraram, os ângulos não mudaram, e a divisão $3/5$ continua igual a $6/10$. Triângulos com os mesmos ângulos são **semelhantes**, e as razões entre os lados dependem só do ângulo. Como elas são úteis demais, ganharam nome:
@@ -81,6 +83,8 @@ $$
 \theta_{\rm rad}=\theta_{\rm graus}\times\frac{\pi}{180}.
 $$
 
+Com 30°, dá $30\times\pi/180=\pi/6\approx0{,}524$ rad. Para voltar, use a fração virada: $\pi/6\times180/\pi=30°$.
+
 Metro dividido por metro não sobra unidade. Por isso "rad" some nas contas, e $r\omega$ com $\omega$ em rad/s dá m/s direto.
 
 ![Em uma volta, a roda deixa no chão um arco do tamanho do próprio contorno. A numeração na imagem é de uma edição anterior.](/midia/roda.png)
@@ -135,7 +139,9 @@ $$
 
 Refletir o ponto para baixo troca o sinal do seno e não mexe no cosseno: $\operatorname{sen}(-\theta)=-\operatorname{sen}\theta$ e $\cos(-\theta)=\cos\theta$. E uma volta completa não muda nada: $\theta$ e $\theta+2\pi$ são a mesma direção.
 
-Essa última parece inofensiva. Um robô em 179° que quer ir a −179° está a 2° do alvo. Se o programa só subtrair, encontra −358° e manda dar quase uma volta inteira para o lado errado.
+Essa última parece inofensiva. Um robô em 179° que quer ir a −179° está a 2° do alvo. Se o programa só subtrair, encontra −358° e manda dar quase uma volta inteira para o lado errado. O conserto usa a própria frase de cima: some uma volta e nada muda. $-358°+360°=2°$, e o robô gira só dois graus.
+
+<cena-3d nome="menor-giro"></cena-3d>
 
 ## Voltar do ponto para o ângulo
 
@@ -181,7 +187,17 @@ $$
 
 em que $\gamma$ (gama) é o ângulo entre os lados $a$ e $b$.
 
-Para ver de onde vem, ponha o cotovelo na origem e o lado $a$ deitado sobre o eixo horizontal. A ponta de $a$ está em $(a,0)$ e a ponta de $b$ em $(b\cos\gamma,\ b\operatorname{sen}\gamma)$. A distância entre elas, por Pitágoras:
+Teste com os elos de 3 e 4, em três posturas que dá para conferir no olho:
+
+| Cotovelo $\gamma$ | $9+16-24\cos\gamma$ | $d$ |
+|---|---:|---:|
+| 180°, esticado | $25+24=49$ | 7, a soma dos elos |
+| 90° | $25-0=25$ | 5, o velho Pitágoras |
+| 0°, dobrado sobre si | $25-24=1$ | 1, a diferença dos elos |
+
+A correção é isso: abrir o cotovelo aumenta a distância, fechar diminui.
+
+De onde vem a fórmula? (Na primeira leitura, pode pular até o código.) Ponha o cotovelo na origem e o lado $a$ deitado sobre o eixo horizontal. A ponta de $a$ está em $(a,0)$ e a ponta de $b$ em $(b\cos\gamma,\ b\operatorname{sen}\gamma)$. A distância entre elas, por Pitágoras:
 
 $$
 \begin{aligned}
@@ -229,13 +245,29 @@ Teste com 30° e 60°: $0{,}866\times0{,}5-0{,}5\times0{,}866=0$, que é mesmo o
 
 ## Quando o ângulo é o tempo
 
-Faça o ponto do círculo girar sem parar e anote só a altura. O desenho é a onda à direita da figura. Quase toda vibração de robô começa a ser descrita assim:
+Faça o ponto do círculo girar sem parar e anote só a altura. O desenho é a onda à direita da figura.
+
+Uma junta balança 0,2 rad para cada lado, 2 vezes por segundo. Cada balanço completo é uma volta do ponto no círculo, e uma volta são $2\pi$ rad. Duas voltas por segundo dão $4\pi\approx12{,}6$ rad/s. Então o ângulo da junta é
+
+$$
+y(t)=0{,}2\operatorname{sen}(12{,}6\,t).
+$$
+
+Quase toda vibração de robô começa a ser descrita assim. Com letras:
 
 $$
 y(t)=A\operatorname{sen}(\omega t+\varphi).
 $$
 
-A **amplitude** $A$ é a altura máxima. $\omega$ (ômega) é a frequência angular, em rad/s. $\varphi$ (fi) é a fase, o ponto de partida. O período, tempo de uma volta completa, é $T=2\pi/\omega$, e a frequência em hertz é $f=1/T$. Uma junta que balança 2 vezes por segundo tem $f=2$ Hz, $T=0{,}5$ s e $\omega=4\pi\approx12{,}6$ rad/s.
+| Letra | Nome | Na junta |
+|---|---|---|
+| $A$ | **amplitude**, o quanto vai para cada lado | 0,2 rad |
+| $f$ | frequência, balanços por segundo | 2 Hz |
+| $T=1/f$ | período, o tempo de um balanço | 0,5 s |
+| $\omega=2\pi f$ (ômega) | frequência angular | 12,6 rad/s |
+| $\varphi$ (fi) | fase, o ponto de partida no círculo | 0 |
+
+Juntando as duas do meio, $T=2\pi/\omega$.
 
 ## Onde isso falha
 

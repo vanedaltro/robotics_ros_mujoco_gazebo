@@ -31,7 +31,9 @@ $$
 \dot q=v,\qquad\dot v=-\frac kmq-\frac bmv+\frac1mu.
 $$
 
-Duas linhas, e nenhuma derivada segunda. Empilhe as duas variáveis em um vetor $x$ e as contas viram matriz:
+Duas linhas, e nenhuma derivada segunda. Empilhe as duas variáveis em um vetor $x$ e as contas viram matriz.
+
+Atenção à troca de letra: até o capítulo passado, $x$ era a posição. De agora em diante a posição é $q$, e $x$ é a pilha inteira, posição *e* velocidade.
 
 $$
 \underbrace{\begin{bmatrix}\dot q\\\dot v\end{bmatrix}}_{\dot x}=\underbrace{\begin{bmatrix}0&1\\-k/m&-b/m\end{bmatrix}}_{A}\underbrace{\begin{bmatrix}q\\v\end{bmatrix}}_{x}+\underbrace{\begin{bmatrix}0\\1/m\end{bmatrix}}_{B}u.
@@ -85,6 +87,12 @@ O **equilíbrio** é o estado em que nada mais muda: $Ax+Bu=0$. Com 2 N, a mola 
 
 E os [autovalores](/matematica/autovalores-e-svd/) de $A$ são as mesmas raízes $-1\pm2j$ do capítulo das equações diferenciais. Não é coincidência: $\det(\lambda I-A)=\lambda^2+\frac bm\lambda+\frac km$, a mesma equação do segundo grau. A personalidade do sistema mora na matriz.
 
+A conta, com os números do exemplo:
+
+$$
+\det\begin{bmatrix}\lambda&-1\\5&\lambda+2\end{bmatrix}=\lambda(\lambda+2)+5=\lambda^2+2\lambda+5=0\quad\Rightarrow\quad\lambda=-1\pm2j.
+$$
+
 ## O plano de fase: o mapa dos futuros
 
 Desenhe a posição na horizontal e a velocidade na vertical. Cada estado é um ponto. O movimento é um caminho, e em cada ponto a matriz diz para onde ir: a seta é $Ax$.
@@ -134,6 +142,8 @@ Olhe os dois primeiros termos: $I+Ah$ é um passo de Euler. Euler é a exponenci
 
 ### Com comando: o truque da matriz ampliada
 
+*Pode pular na primeira leitura. Você vai precisar disto quando for pôr um controlador em um computador, na Parte 5.*
+
 O computador do robô manda um comando, segura por $h$ segundos e manda outro. Durante o passo, $u$ é constante, isto é, $\dot u=0$. Então finja que $u$ é mais uma variável do estado e empilhe:
 
 $$
@@ -175,6 +185,14 @@ $$
 
 A massa não sabe se esse $-4v$ vem de um amortecedor de verdade ou de uma linha de código.
 
+Olhe a matriz antes e depois. Só um número mudou, e foi uma linha de código que mudou:
+
+$$
+\begin{bmatrix}0&1\\-5&0\end{bmatrix}\ \longrightarrow\ \begin{bmatrix}0&1\\-5&-2\end{bmatrix}.
+$$
+
+O $-2$ é o ganho dividido pela massa, $-4/2$. Os autovalores saem de $\pm2{,}24j$, balanço eterno, para $-1\pm2j$, balanço que morre.
+
 ![Trajetória sem controle em verde girando e com realimentação em laranja caindo no centro](/midia/c31.png)
 
 [Ver em 01:45 do filme](/midia/hd-04-equacoes-diferenciais-3d.mp4).
@@ -208,6 +226,27 @@ ganho 4: energia após 3,2 s = 0.009 J
 O estado depende do modelo. Se o motor tem uma corrente lenta, ou o comando chega com atraso, posição e velocidade não bastam mais, e o que ficou de fora aparece como "comportamento estranho". A forma com $A$ e $B$ só vale para sistemas lineares; em geral temos $\dot x=f(x,u)$ e usamos matrizes perto de um ponto. E o estado raramente é medido inteiro: estimar o que falta é trabalho para a Parte 6.
 
 As matrizes deste capítulo estão conferidas em [Derivacoes.ipynb](/midia/derivacoes.ipynb).
+
+## Treino rápido
+
+Itens 2 e 3: massa de 1 kg, $k=4$ N/m, $b=1$ N·s/m, com estado $x=(q,\,v)$.
+
+1. Que números formam o estado de um carrinho que anda em linha reta?
+2. Escreva $A$
+3. Calcule $\dot x$ em $x=(0{,}5;\ 0)$, sem comando
+4. O sensor mede a posição em centímetros. Como fica $C$?
+5. Os autovalores são $-2$ e $+1$. O sistema volta ao equilíbrio?
+
+<details>
+<summary>Respostas do treino</summary>
+
+1. Posição e velocidade
+2. $\begin{bmatrix}0&1\\-4&-1\end{bmatrix}$
+3. $(0;\ -2)$: parado, mas a mola já puxa de volta
+4. $\begin{bmatrix}100&0\end{bmatrix}$
+5. Não. O $+1$ cresce, e um só basta para estragar
+
+</details>
 
 ## Exercícios
 

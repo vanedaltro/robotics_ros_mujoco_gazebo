@@ -19,6 +19,8 @@ $$
 
 $F$ é a força em newtons, $d$ a distância em metros e $\theta$ o ângulo entre as duas. A unidade é o newton-metro, que aqui ganha o nome de **joule** (J).
 
+**Na mão.** Puxe um carrinho com 10 N por 3 m. Corda na horizontal: $10\times3=30$ J. Corda inclinada 60°: só metade da força puxa para a frente ($\cos60°=0{,}5$), e o trabalho cai para 15 J.
+
 O cosseno faz três coisas úteis:
 
 * força a favor do movimento ($\theta=0$): trabalho positivo, o corpo recebe energia;
@@ -57,7 +59,7 @@ O zero da altura é você quem escolhe: chão, mesa, eixo da roda. Só a *difere
 
 ### E a mola: por que tem um meio?
 
-Para esticar uma mola de rigidez $k$ até $x$, a força começa em zero e termina em $kx$. A área é um triângulo de base $x$ e altura $kx$:
+Para esticar uma mola de rigidez $k$ até $x$, a força começa em zero e termina em $kx$. A área é um triângulo de base $x$ e altura $kx$. (Na integral, $s$ é o esticamento no meio do caminho, indo de 0 até $x$.)
 
 $$
 U=\int_0^x ks\,ds=\tfrac12kx^2.
@@ -67,9 +69,19 @@ O meio é o meio da área do triângulo. Uma mola de 100 N/m esticada 20 cm guar
 
 Derivando a energia em relação a $x$ volta $kx$, a força que a sua mão faz. A força *da mola* é o oposto, $-kx$. Vale em geral: a força aponta para onde a energia potencial diminui, $F=-dU/dx$. Coisas rolam ladeira abaixo.
 
+Teste com o peso: $U=mgh$, a derivada em $h$ é $mg$, e a força é $-mg$. O menos diz "para baixo". Confere.
+
 ## De onde sai o ½mv²
 
-Agora a energia de quem está em movimento. Comece na segunda lei e pergunte quanto trabalho a força resultante faz:
+Agora a energia de quem está em movimento. Primeiro com força constante, que só pede as fórmulas da escola. Um carrinho parado acelera com $a=F/m$ durante um tempo $t$. Ele chega a $v=at$ e anda $d=\tfrac12at^2$. O trabalho é força vezes distância:
+
+$$
+W=F\,d=(ma)\left(\tfrac12at^2\right)=\tfrac12m(at)^2=\tfrac12mv^2.
+$$
+
+**Na mão.** São os 4 N no carrinho de 2 kg de [antes](/fisica/leis-de-newton/): em 2 s ele andou 4 m e chegou a 4 m/s. Trabalho: $4\times4=16$ J. Energia: $\tfrac12\times2\times4^2=16$ J. Bateu.
+
+E se a força mudar no caminho? Comece na segunda lei e pergunte quanto trabalho a força resultante faz:
 
 $$
 W=\int F\,dx=\int m\frac{dv}{dt}\,dx.
@@ -222,6 +234,8 @@ Um robô de 2 kg bate na parede a 1 m/s e para. O impulso é $2\times1=2$ N·s, 
 | Metal na parede | 10 ms | 200 N |
 | Com espuma | 100 ms | 20 N |
 
+<cena-3d nome="para-choque-compra-tempo"></cena-3d>
+
 Mesma mudança de velocidade, força dez vezes menor. O para-choque compra tempo. O caso do robô que quica está em [Impacto e restituição](/bracos/impacto/).
 
 ### Qual dos dois eu uso?
@@ -272,6 +286,27 @@ Energia fecha. Impulso e quantidade de movimento diferem na quarta casa por caus
 ## Onde isso falha
 
 "Energia total constante" só vale sem atrito e sem motor. Com eles, você precisa anotar o que entrou e o que saiu. E energia não tem direção: ela diz que o robô chega a 4,43 m/s, mas não diz para que lado, nem quando.
+
+## Treino rápido
+
+Use $g=9{,}81$ m/s².
+
+1. O trabalho de 20 N por 1,5 m, na direção do movimento
+2. O trabalho da normal quando o robô anda 5 m em piso plano
+3. A energia cinética de 4 kg a 3 m/s
+4. A velocidade de chegada de uma queda de 5 m
+5. A força média para parar um robô de 3 kg, a 2 m/s, em 0,1 s
+
+<details>
+<summary>Respostas do treino</summary>
+
+1. 30 J
+2. Zero: ela é perpendicular ao caminho
+3. $\tfrac12\times4\times9=18$ J
+4. $\sqrt{2\times9{,}81\times5}\approx9{,}90$ m/s
+5. $3\times2/0{,}1=60$ N
+
+</details>
 
 ## Exercícios
 

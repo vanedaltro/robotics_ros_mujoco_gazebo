@@ -45,7 +45,7 @@ Deu negativo? Pergunte se pode. Uma força normal negativa num piso que não gru
 | D1 | [2.7 · Equações diferenciais do movimento](/fisica/equacoes-diferenciais/) | $m=4$ e $k=4$. Amortecimento crítico? | 8 |
 | D2 | [2.8 · Simulação numérica: Euler, RK4 e passo de tempo](/fisica/simulacao-numerica/) | Euler explícito com $h\lambda=-2{,}1$. Razão entre o segundo estado e o inicial? | 1,21 |
 | 06 | [2.10 · Números complexos, Laplace e função de transferência](/fisica/laplace/) | Teste a raiz mais lenta em $s^2+4s+3$. | 0 |
-| 38 | [2.11 · Como modelar um sistema físico](/fisica/como-modelar/) | Entrada de 4 N, massa efetiva de 2 kg, em repouso. Aceleração inicial? | 2 |
+| 38 | [2.12 · Como modelar um sistema físico](/fisica/como-modelar/) | Entrada de 4 N, massa efetiva de 2 kg, em repouso. Aceleração inicial? | 2 |
 
 ## Robôs móveis, braços e contato
 

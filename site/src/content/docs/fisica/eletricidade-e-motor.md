@@ -115,6 +115,8 @@ flowchart LR
 
 Com o eixo **preso**, $\omega=0$: não há contra-tensão, e a corrente vai a $V/R$, a **corrente de rotor travado**. Com o eixo **solto**, a rotação sobe, a contra-tensão cresce e sobra pouca tensão para empurrar corrente.
 
+**Na mão.** Motor de 12 V, 2 Ω e $k_e=0{,}1$ V·s/rad. Preso: $12/2=6$ A. Girando a 24 rad/s, a contra-tensão é $0{,}1\times24=2{,}4$ V, sobram 9,6 V para o fio, e a corrente cai para $9{,}6/2=4{,}8$ A. Mais rápido, menos corrente. Mistério resolvido.
+
 Faça o teste do começo do capítulo, sem queimar o dedo:
 
 <cena-3d nome="motor-travado"></cena-3d>
@@ -170,9 +172,9 @@ A corrente dispara primeiro e depois recua, empurrada pela contra-tensão. A rot
 
 No quadro, cada curva foi dividida pelo seu próprio valor de referência para caberem juntas, então compare as formas, não as alturas. A numeração na imagem é de uma edição anterior. [Ver em 04:24 do filme](/midia/robotica-manim.mp4).
 
-São dois relógios. O elétrico tem tempo típico $L/R=0{,}025$ s. O mecânico, muito mais lento, é de uns 0,4 s neste motor. Com tamanha diferença, muita gente ignora o indutor e usa $i=(V-k_e\omega)/R$ direto. As contas de regime estão conferidas no caderno [Derivacoes.ipynb](/midia/derivacoes.ipynb).
+São dois relógios. O elétrico tem tempo típico $L/R=0{,}025$ s. O mecânico, muito mais lento, é de uns 0,4 s neste motor. (Só com o atrito seria $J/b=0{,}5$ s. A contra-tensão também freia, como um atrito extra de $k^2/R=0{,}005$, e a conta fica $0{,}01/0{,}025=0{,}4$ s.) Com tamanha diferença, muita gente ignora o indutor e usa $i=(V-k_e\omega)/R$ direto. As contas de regime estão conferidas no caderno [Derivacoes.ipynb](/midia/derivacoes.ipynb).
 
-**Experimento.** Ponha `b = 0`. Preveja a rotação final e a corrente final antes de rodar.
+**Experimento.** Ponha `b = 0` e, no `for` e na lista de instantes, troque 30 mil por 150 mil passos (`range(150_001)` e `150_000`). Preveja a rotação final e a corrente final antes de rodar. (Sem atrito, a contra-tensão sobe até empatar com os 12 V: 120 rad/s e corrente quase zero. Mas demora: o relógio mecânico passa de 0,4 s para 2 s, e em 3 s o motor ainda está em 93 rad/s.)
 
 ## Forte ou rápido: escolha um
 
@@ -248,6 +250,8 @@ inércia do rotor vista na roda: 0.016 kg·m²
 
 ## Os defeitos de fábrica: folga e atrito seco
 
+*Daqui até o fim é detalhe de robô de verdade. Se quiser chegar logo às equações, pule para "Onde isso falha" e volte quando for ler a Parte 7.*
+
 Entre os dentes sempre sobra um espacinho, a **folga**. Quando o motor inverte o sentido, ele gira um pouco no vazio até encostar do outro lado. Durante esse tempo, a saída não sente nada. Chamando de $\delta$ a metade da folga, medida na saída, a diferença entre os dois lados fica entre $-\delta$ e $+\delta$:
 
 ```python
@@ -309,6 +313,25 @@ Tudo isso é simulação. A inércia do rotor não está no datasheet; dentro da
 ## Onde isso falha
 
 Motor quente tem mais resistência e menos torque. Bateria cai de tensão quando você puxa corrente. Motores sem escovas (BLDC) têm três bobinas comutadas por eletrônica; este modelo descreve bem o comportamento *médio* deles, não as ondulações a cada comutação. E $k_t$ deixa de ser constante quando o ferro satura. Mais em [Motores, transmissões e baterias](/robo-real/motores-e-baterias/).
+
+## Treino rápido
+
+1. A corrente em um resistor de 3 Ω ligado a 9 V
+2. O calor que ele gera
+3. O torque de um motor com $k_t=0{,}05$ N·m/A puxando 2 A
+4. A contra-tensão desse motor a 100 rad/s
+5. Motor de 0,05 N·m a 300 rad/s, redução $N=10$ e rendimento 0,8. Torque e rotação na roda?
+
+<details>
+<summary>Respostas do treino</summary>
+
+1. $9/3=3$ A
+2. $3\times3^2=27$ W, igual a $9\times3$
+3. $0{,}05\times2=0{,}1$ N·m
+4. $k_e=k_t$ no SI, então $0{,}05\times100=5$ V
+5. $0{,}8\times10\times0{,}05=0{,}4$ N·m a 30 rad/s. Entram 15 W e saem 12 W
+
+</details>
 
 ## Exercícios
 

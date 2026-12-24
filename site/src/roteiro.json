@@ -36,6 +36,7 @@
    "fisica/simulacao-numerica",
    "fisica/estado",
    "fisica/laplace",
+   "fisica/equacoes-de-movimento",
    "fisica/como-modelar"
   ],
   "pergunta": "Por que ele acelera, escorrega e para?"

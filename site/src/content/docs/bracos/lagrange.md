@@ -7,9 +7,9 @@ Equilibre uma vassoura na palma da mão. Quando ela tomba, a mão sente um empur
 
 **Dá para achar a equação de movimento sem calcular essas forças internas?** Dá. Em vez de perguntar "quem empurra quem?", a receita de Lagrange pergunta "quanta energia tem?". Escreva a energia, derive, pronto. As forças que só seguram as peças juntas nem aparecem.
 
-Vamos devagar: uma bola, uma mola, um pêndulo e um carrinho com haste.
+Se você passou por [Equações de movimento](/fisica/equacoes-de-movimento/), já usou a receita. As três primeiras contas são aquecimento. O que entra de novo é o **porquê** de ela funcionar, o carrinho com haste, que é o avô do R180, e o caminho mais econômico.
 
-**Antes de começar:** [regras de derivação](/matematica/regras-de-derivacao/), [derivada parcial](/matematica/varias-variaveis/), [energia](/fisica/energia-e-impulso/) e [inércia de rotação](/fisica/rotacao-e-torque/).
+**Antes de começar:** [equações de movimento](/fisica/equacoes-de-movimento/), [regras de derivação](/matematica/regras-de-derivacao/), [derivada parcial](/matematica/varias-variaveis/), [energia](/fisica/energia-e-impulso/) e [inércia de rotação](/fisica/rotacao-e-torque/).
 
 ![Os quatro sistemas e o que medimos em cada um. Repare: o ângulo do pêndulo parte da vertical de baixo; o do carrinho, da vertical de cima.](/midia/quatro-sistemas.png)
 
@@ -120,6 +120,8 @@ pêndulo: aceleração = -g*sin(theta(t))/ell
 ```
 
 ## Por que isso funciona?
+
+Esta seção é a mais abstrata do capítulo. Na primeira leitura, leia os dois próximos parágrafos e pule para o carrinho com haste.
 
 Calma, não é mágica. É a segunda lei de Newton olhada **só na direção em que o sistema pode se mexer**.
 
@@ -269,6 +271,8 @@ variação da energia: 2.9e-11 J
 
 ![A haste tomba para um lado, o carrinho recua para o outro e o centro de massa do conjunto desce em linha reta.](/midia/carrinho-tombando.gif)
 
+<cena-3d nome="haste-derruba-carrinho"></cena-3d>
+
 Palpite confirmado. Esses dois testes, centro de massa parado e energia constante, valem ouro. Um sinal trocado na equação quase sempre estraga pelo menos um deles.
 
 **Mude e preveja:** faça o carrinho pesar 100 kg. Quanto ele recua? E o tempo de queda, aumenta ou diminui?
@@ -288,6 +292,8 @@ Uma roda motorizada é um exemplo curioso. Ela rola sem patinar, com raio $r$, m
 No R180, o motor da roda fica preso no corpo. Quando empurra a roda para um lado, empurra o corpo para o outro. Se a roda avança $\delta x$ e o corpo inclina $\delta\theta$, o giro do motor é a diferença, e o trabalho fica $U(\delta x/r-\delta\theta)$. Leia os dois coeficientes: $Q_x=U/r$ e $Q_\theta=-U$. O menos é a reação no corpo, e é com ele que o robô se equilibra.
 
 ## Outro jeito de ver: o caminho econômico
+
+Pode pular na primeira leitura. Nada no resto do curso depende da dedução, só da ideia.
 
 Existe uma segunda leitura, bonita e um pouco misteriosa. Pegue uma trajetória inteira, do instante $t_0$ ao $t_1$, e some $L$ ao longo dela. Esse número é a **ação**, também escrita com $S$ (não é a tração da haste):
 

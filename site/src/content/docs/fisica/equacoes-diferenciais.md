@@ -49,6 +49,8 @@ $$
 -\ln(v_\infty-v)=\frac bmt+C.
 $$
 
+Desconfiou do sinal? Derive de volta: $-\ln(v_\infty-v)$ dá $-\dfrac{1}{v_\infty-v}\times(-1)=\dfrac{1}{v_\infty-v}$. É o que estava na integral.
+
 Troque o sinal e aplique a exponencial:
 
 $$
@@ -96,7 +98,7 @@ exata: 2 - 2*exp(-t)
 em 3 s: exata 1.900426, numérica 1.900426 m/s
 ```
 
-**Experimento.** Dobre a massa. Preveja a velocidade final e a velocidade em 3 s. Uma muda e a outra não.
+**Experimento.** Dobre a massa. Ela está escondida em dois lugares: o `2` antes de `v(t).diff(t)` e o `/ 2` do `solve_ivp`. Preveja a velocidade final e a velocidade em 3 s. Uma muda e a outra não. (Em 3 s: 1,554 m/s, porque $T$ virou 2 s.)
 
 <details>
 
@@ -197,6 +199,8 @@ No superamortecido, a raiz lenta ($-0{,}417$) manda no fim da história: constan
 
 ### As fórmulas, com um caso completo
 
+*Na primeira leitura, vá direto ao **Na mão**, logo abaixo, e só reconheça as peças: uma exponencial que encolhe vezes um balanço. A fórmula geral é para consultar.*
+
 **Subamortecido.** Solto de $x_0$ com velocidade $v_0$ e sem força externa:
 
 $$
@@ -281,13 +285,17 @@ $$
 |X|=\frac{F_0}{\sqrt{(k-m\omega^2)^2+(b\omega)^2}}.
 $$
 
-De onde vem? Suponha $x=a\cos\omega t+c\sin\omega t$ e substitua na EDO. Os termos com cosseno e com seno precisam fechar separadamente:
+**Na mão.** Massa de 2 kg, mola de 8 N/m, $b=0{,}4$ N·s/m e uma força de 1 N. Parada, a mola cede $1/8=0{,}125$ m. Agora empurre a 2 rad/s, que é o $\omega_n$: o primeiro parêntese dá $8-2\times2^2=0$, sobra só $b\omega=0{,}8$, e a amplitude é $1/0{,}8=1{,}25$ m. A mesma força, dez vezes mais balanço.
+
+De onde vem? (Pode pular na primeira leitura.) Suponha $x=a\cos\omega t+c\sin\omega t$ e substitua na EDO. Os termos com cosseno e com seno precisam fechar separadamente:
 
 $$
 (k-m\omega^2)a+b\omega c=F_0,\qquad (k-m\omega^2)c-b\omega a=0.
 $$
 
 Eleve as duas ao quadrado e some. Os termos cruzados cancelam e fica $\left[(k-m\omega^2)^2+(b\omega)^2\right](a^2+c^2)=F_0^2$. A amplitude é $\sqrt{a^2+c^2}$.
+
+<cena-3d nome="balanco-na-hora-certa"></cena-3d>
 
 Perto de $\omega_n$ o primeiro termo zera, e só o amortecimento segura:
 
@@ -315,6 +323,27 @@ O buraco do começo do capítulo entra assim: quem se mexe é o chão, com altur
 As fórmulas bonitas valem para sistemas **lineares**: mola proporcional, atrito viscoso. Atrito seco, batentes e o seno do pêndulo quebram a linearidade, e aí a saída é simular. Há ainda EDOs mal comportadas. $\dot x=\sqrt{|x|}$ partindo de zero aceita mais de uma história; $\dot x=x^2$ partindo de 1 explode em 1 s. Se o seu simulador devolver infinito, desconfie do modelo também, não só do passo.
 
 Para mexer: exercícios e animações em [Fundamentos.zip](/midia/fundamentos.zip) e [Modelagem.zip](/midia/modelagem.zip), deduções conferidas em [Derivacoes.ipynb](/midia/derivacoes.ipynb).
+
+## Treino rápido
+
+Itens 1 a 3: carrinho de 4 kg, $b=2$ N·s/m, força de 6 N, partindo do repouso. Itens 4 e 5: massa de 1 kg em uma mola de 25 N/m.
+
+1. A velocidade final
+2. A constante de tempo
+3. A velocidade depois de uma constante de tempo
+4. A frequência natural
+5. Com $b=4$ N·s/m, quanto vale $\zeta$? Ele balança?
+
+<details>
+<summary>Respostas do treino</summary>
+
+1. $6/2=3$ m/s
+2. $4/2=2$ s
+3. 63% de 3, cerca de 1,9 m/s
+4. $\sqrt{25/1}=5$ rad/s
+5. $4/(2\sqrt{25})=0{,}4$. Menor que 1: balança antes de parar
+
+</details>
 
 ## Exercícios
 

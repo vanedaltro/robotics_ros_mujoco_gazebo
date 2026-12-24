@@ -28,6 +28,8 @@ Dá para ler $B\mathbf u$ de dois jeitos, e os dois valem ouro.
 - **Por colunas:** o resultado é uma mistura das colunas. A coluna 1 é "o que acontece se só o atuador 1 ligar".
 - **Por linhas:** cada componente do resultado é o produto escalar de uma linha com $\mathbf u$. A linha 1 é a receita da força para a frente.
 
+Teste os dois com $\mathbf u=(2,\,1)$. Por colunas: $2\,(1,0)+1\,(1,2)=(3,\,2)$. Por linhas: a primeira dá $1\times2+1\times1=3$ e a segunda, $0\times2+2\times1=2$. Mesma força, $(3,2)$ N.
+
 Uma matriz $m\times n$ tem $m$ linhas e $n$ colunas: recebe $n$ números e devolve $m$. No NumPy, `shape` diz isso, e metade dos erros de matriz se resolve imprimindo o `shape`.
 
 ## Descobrir o comando
@@ -39,6 +41,10 @@ $$
 $$
 
 A segunda linha tem uma incógnita só: $u_2=2$. Volte para a primeira: $u_1=3-2=1$. Comando $(1,2)$, pronto.
+
+Agora tente achar o comando na mão. Comece por $u_2$: só ele mexe para o lado.
+
+<cena-3d nome="mistura-das-setas"></cena-3d>
 
 Essa facilidade tem motivo: há um zero no canto de baixo. O **método de Gauss** consiste em fabricar esse zero. Veja num sistema sem ele:
 
@@ -88,11 +94,13 @@ Os tamanhos precisam encaixar: $(m\times n)(n\times p)$ dá $m\times p$. E a ord
 
 ### A matriz que gira
 
-Gire o plano de $\theta$ no sentido anti-horário. O vetor $(1,0)$ vai para $(\cos\theta,\operatorname{sen}\theta)$. O vetor $(0,1)$ vai para $(-\operatorname{sen}\theta,\cos\theta)$. Lendo por colunas, a matriz já está pronta:
+Gire o plano de $\theta$ no sentido anti-horário. O vetor $(1,0)$ vai para $(\cos\theta,\operatorname{sen}\theta)$. O vetor $(0,1)$ vai para $(-\operatorname{sen}\theta,\cos\theta)$. Por quê? Girar um ponto $(x,y)$ de 90° o leva a $(-y,x)$: teste com $(1,0)$, que vai para $(0,1)$. O segundo vetor está sempre 90° adiante do primeiro, então basta fazer isso com $(\cos\theta,\operatorname{sen}\theta)$. Lendo por colunas, a matriz já está pronta:
 
 $$
 R(\theta)=\begin{bmatrix}\cos\theta&-\operatorname{sen}\theta\\\operatorname{sen}\theta&\cos\theta\end{bmatrix}.
 $$
+
+Com 30° e o ponto $(2,0)$, sai $(2\times0{,}866,\ 2\times0{,}5)=(1{,}73,\ 1)$. É o robô torto do capítulo 1.3.
 
 Girar $\beta$ e depois $\alpha$ é girar $\alpha+\beta$. Multiplique $R(\alpha)R(\beta)$ e olhe a primeira coluna: $\cos\alpha\cos\beta-\operatorname{sen}\alpha\operatorname{sen}\beta$ e $\operatorname{sen}\alpha\cos\beta+\cos\alpha\operatorname{sen}\beta$. São as fórmulas de soma de ângulos, de graça.
 
@@ -121,6 +129,8 @@ transposta desfaz? True
 
 Mesmas duas operações, resultados diferentes. A ordem não é detalhe.
 
+<cena-3d nome="gira-ou-estica-primeiro"></cena-3d>
+
 ## Desfazer: identidade, transposta e inversa
 
 A **identidade** $I$ tem 1 na diagonal e 0 no resto. Ela não muda nada: $I\mathbf x=\mathbf x$.
@@ -133,13 +143,21 @@ $$
 \begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac1{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}.
 $$
 
+Nos nossos atuadores, $a=1$, $b=1$, $c=0$ e $d=2$. Então $ad-bc=2$ e
+
+$$
+B^{-1}\begin{bmatrix}3\\4\end{bmatrix}=\frac12\begin{bmatrix}2&-1\\0&1\end{bmatrix}\begin{bmatrix}3\\4\end{bmatrix}=\frac12\begin{bmatrix}2\\4\end{bmatrix}=\begin{bmatrix}1\\2\end{bmatrix}.
+$$
+
+É o mesmo comando que Gauss achou.
+
 Multiplique as duas e veja a identidade aparecer. No caso da rotação, desfazer é girar $-\theta$, e isso coincide com a transposta: $R^{-1}=R^T$. Vale sempre que as colunas são unitárias e perpendiculares entre si.
 
 No código, prefira `solve(A, b)` a `inv(A) @ b`. É mais rápido e perde menos precisão.
 
 ## O número que avisa do desastre
 
-O valor $ad-bc$ se chama **determinante**. Ele é a área do paralelogramo formado pelas colunas, com sinal. Uma matriz de determinante 2 dobra todas as áreas. Se for negativo, ela também espelha o plano.
+O valor $ad-bc$ se chama **determinante**. Ele é a área do paralelogramo formado pelas colunas, com sinal. Nos atuadores, as setas $(1,0)$ e $(1,2)$ formam um paralelogramo de base 1 e altura 2: área 2, e $ad-bc=1\times2-1\times0=2$. Uma matriz de determinante 2 dobra todas as áreas. Se for negativo, ela também espelha o plano.
 
 E se for zero? As colunas estão na mesma linha, e o plano inteiro foi esmagado nela. Não dá para desfazer, porque pontos diferentes caíram no mesmo lugar.
 
@@ -213,6 +231,8 @@ O caderno [Derivacoes.ipynb](/midia/derivacoes.ipynb) traz mais contas de matriz
 ## Quatro rotores, uma matriz
 
 Um drone de 1,2 kg tem quatro rotores em cruz, a 0,2 m do centro. O controlador decide o empuxo total e três torques. Quem traduz para força em cada rotor? Você já sabe: monte a tabela "o que cada rotor faz" e resolva.
+
+No código, as colunas são os rotores, nesta ordem: 1 dianteiro, 2 esquerdo, 3 traseiro, 4 direito. As linhas são o que se quer: empuxo, rolagem (tombar de lado), arfagem (baixar ou levantar o nariz) e guinada (girar sobre si).
 
 Todos somam no empuxo. Os rotores esquerdo e direito giram o drone para os lados, com braço de 0,2 m. O dianteiro e o traseiro o inclinam para a frente e para trás. E o arrasto das hélices gira o corpo, com sinais alternados, 0,015 N·m por newton de empuxo.
 

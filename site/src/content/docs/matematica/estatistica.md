@@ -59,6 +59,8 @@ $$
 P(k)=\frac{\lambda^k e^{-\lambda}}{k!}
 $$
 
+De onde veio o $e$? Da chance de nenhum travamento. São $n$ fatias, e em todas nada acontece: $(1-\lambda/n)^n$. É a conta dos juros do capítulo da exponencial com sinal trocado, e ela vai para $e^{-\lambda}$. (Esse $\lambda$ não é o autovalor. A letra é a mesma, o assunto não.)
+
 A média é $\lambda$, e a variância também. **Na mão**, a chance de uma hora sem travar: $e^{-2}\approx13{,}5\%$.
 
 ```python
@@ -132,6 +134,8 @@ $$
 
 É o **intervalo de confiança** de 95%. **Na mão**, com $s=0{,}515$ e $t=2{,}78$: a folga é $2{,}78\times0{,}515/\sqrt5\approx0{,}64$ cm, e o intervalo vai de 2,46 a 3,74 cm.
 
+O 2,78 vem de uma tabela, ou de `t.ppf(0.975, n - 1)`. É 0,975 e não 0,95 porque os 5% de erro se dividem em duas pontas, 2,5% em cada. E é $n-1$, chamado de **graus de liberdade**, pelo mesmo motivo da variância: a média já gastou um dos dados. Apesar da letra, este $t$ não tem nada a ver com tempo.
+
 ```python
 import numpy as np
 from scipy.stats import t
@@ -168,6 +172,8 @@ O que esses 95% querem dizer? É a taxa de acerto da **receita**. Repita o exper
 Para uma proporção, a receita $\hat p\pm1{,}96\sqrt{\hat p(1-\hat p)/n}$ tem um defeito engraçado: com zero quedas, ela dá um intervalo de largura zero. O robô nunca vai cair, garantido! Claro que não.
 
 O intervalo de **Wilson** conserta isso. Ele pergunta ao contrário: quais taxas verdadeiras tornariam o meu resultado normal, a menos de 1,96 desvio?
+
+Responder dá uma equação do segundo grau em $p$, e a função abaixo é a Bhaskara dela. Não precisa decorar: copie, use e olhe os resultados.
 
 ```python
 import math
@@ -272,7 +278,7 @@ $$
 n\approx\frac{16\,\bar p\,(1-\bar p)}{\Delta^2}\quad\text{ensaios para cada um}
 $$
 
-O 16 vem de $2\,(1{,}96+0{,}84)^2\approx15{,}7$: alarme falso em 5% das vezes e uma melhora de verdade descoberta em 80%. Esses 80% se chamam **poder** do teste.
+São duas exigências. A primeira: com robôs iguais, alarme falso em só 5% das vezes. É o 1,96 de sempre. A segunda: se a melhora existir, descobri-la em 80% das vezes. Esses 80% se chamam **poder** do teste, e custam mais 0,84 desvio, porque um sino tem 80% da área abaixo de 0,84. Junte: $2\,(1{,}96+0{,}84)^2\approx15{,}7$, que a gente arredonda para 16. O 2 está ali porque são dois robôs, cada um com a sua sorte.
 
 **Na mão**, de 40% para 20%: $16\times0{,}3\times0{,}7/0{,}2^2=84$ empurrões para cada um.
 
@@ -328,6 +334,8 @@ robôs iguais. Olhando só no fim: 4.9%   parando na primeira vitória: 22.8%
 ```
 
 **Espiar e parar quando ganhar.** Você olha a cada 10 empurrões e para assim que aparece um "significativo". Com dois robôs iguais, o alarme falso pula de 5% para 23%. Decida o número de ensaios antes e olhe no fim.
+
+<cena-3d nome="espiar-e-parar"></cena-3d>
 
 **Testar vinte ideias e contar uma.** Com 20 comparações sem nenhuma melhora real, há 64% de chance de alguma dar positivo. Conte todas, e repita a vencedora com ensaios novos.
 

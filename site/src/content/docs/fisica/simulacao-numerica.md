@@ -31,7 +31,7 @@ A resposta exata em 0,3 s é $2(1-e^{-0{,}3})=0{,}518$ m/s. Euler passou um pouc
 
 ### Quanto ele erra?
 
-Taylor diz o que Euler jogou fora: $x(t+h)=x+h\dot x+\tfrac12h^2\ddot x+\dots$ O erro de *um* passo, o **erro local**, é do tamanho de $h^2$. Só que, para chegar a um tempo fixo $T$, são $T/h$ passos. O **erro global** fica do tamanho de $h^2\times T/h$, ou seja, proporcional a $h$. Metade do passo, metade do erro, dobro do trabalho.
+Taylor diz o que Euler jogou fora: $x(t+h)=x+h\dot x+\tfrac12h^2\ddot x+\dots$ O erro de *um* passo, o **erro local**, é do tamanho de $h^2$. Só que, para chegar a um tempo final $t_f$, são $t_f/h$ passos. O **erro global** fica do tamanho de $h^2\times t_f/h$, ou seja, proporcional a $h$. Metade do passo, metade do erro, dobro do trabalho.
 
 ```python
 import math
@@ -126,6 +126,15 @@ $$
 
 Cada $k$ é uma inclinação. Custa quatro cálculos de força por passo em vez de um. O retorno: o erro global cai com $h^4$. Metade do passo, *um dezesseis avos* do erro.
 
+**Na mão.** O mesmo carrinho, $\dot v=2-v$, partindo de zero com $h=0{,}1$ s. (Estes $k$ não são a rigidez da mola.)
+
+* no começo, $v=0$: $k_1=2$;
+* no meio, com $v=0{,}05\times2=0{,}1$: $k_2=1{,}9$;
+* no meio de novo, com $v=0{,}05\times1{,}9=0{,}095$: $k_3=1{,}905$;
+* no fim, com $v=0{,}1\times1{,}905=0{,}1905$: $k_4=1{,}8095$.
+
+A média com pesos é $(2+3{,}8+3{,}81+1{,}8095)/6=1{,}90325$, e $v=0{,}1\times1{,}90325=0{,}190325$ m/s. A exata é 0,190325. Euler dizia 0,2.
+
 ```python
 import numpy as np
 
@@ -167,7 +176,17 @@ Nosso oscilador de 2 kg, 4 N·s/m e 10 N/m, com um passo grosseiro de 0,45 s:
 
 ![Órbita exata em verde e Euler em laranja abrindo para fora](/midia/c29.png)
 
-[Ver em 01:15 do filme](/midia/hd-04-equacoes-diferenciais-3d.mp4). O sistema real perde energia. Euler inventa energia e a órbita abre. Com o mesmo passo, o RK4 gruda na curva:
+[Ver em 01:15 do filme](/midia/hd-04-equacoes-diferenciais-3d.mp4). O sistema real perde energia. Euler inventa energia e a órbita abre.
+
+Espere: a regra não era $h<2T$? Aqui o envelope é $e^{-t}$, $T=1$ s, e 0,45 s deveria sobrar. Só que aquela regra vale para quem decai *sem balançar*. Quem balança tem limite mais apertado. Para massa, mola e amortecedor oscilando, Euler só não explode com
+
+$$
+h<\frac bk.
+$$
+
+Aqui, $4/10=0{,}4$ s. Com 0,45 s, a órbita cresce 5,5% por passo. E repare no que acontece sem amortecedor: $b=0$, e nenhum passo serve. Guarde isso para a próxima seção.
+
+Com o mesmo passo, o RK4 gruda na curva:
 
 ![Órbita exata em verde com os pontos do RK4 em cima dela](/midia/c30.png)
 
@@ -255,6 +274,8 @@ Conservar energia não é acertar a posição. Um método pode ficar na órbita 
 :::
 
 ## Duas escalas de tempo na mesma equação
+
+*Pode pular na primeira leitura. Volte quando uma simulação exigir passos ridiculamente pequenos.*
 
 Um robô mistura coisas lentas, como atravessar a sala, com coisas rápidas, como a corrente no motor. Equações assim são chamadas de *stiff*. Um exemplo com dois relógios:
 
@@ -351,6 +372,25 @@ solve_ivp:        0.199992 m; exata: 0.199992 m
 Todos esses métodos supõem que a força muda suavemente. Um pé batendo no chão não é suave: a velocidade salta. Integrar por cima da batida enterra o pé no piso. É preciso detectar o instante do contato e tratar a batida à parte, como em [Impacto e restituição](/bracos/impacto/), ou usar um contato macio com passo bem pequeno.
 
 E um lembrete de humildade: com passo zero e método perfeito, você resolve exatamente o *modelo*. Se o modelo esqueceu o atrito, a resposta é precisa e errada. Material para mexer: [Modelagem.zip](/midia/modelagem.zip) e [Derivacoes.ipynb](/midia/derivacoes.ipynb).
+
+## Treino rápido
+
+1. Um passo de Euler para $\dot v=2-v$, com $v=1$ e $h=0{,}1$
+2. O fator de Euler para $\dot y=-4y$ com $h=0{,}1$
+3. O maior passo que não explode nessa equação
+4. Com Euler, o passo ficou 10 vezes menor. E o erro?
+5. O fator do Euler **implícito** para $\dot y=-4y$ com $h=1$
+
+<details>
+<summary>Respostas do treino</summary>
+
+1. $1+0{,}1\times(2-1)=1{,}1$
+2. $1-0{,}4=0{,}6$
+3. $h<2/4=0{,}5$ s
+4. Cerca de 10 vezes menor
+5. $1/(1+4)=0{,}2$. O explícito daria $-3$ e explodiria
+
+</details>
 
 ## Exercícios
 

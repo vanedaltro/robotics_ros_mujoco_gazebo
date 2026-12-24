@@ -1,5 +1,5 @@
 ---
-title: "2.11 · Como modelar um sistema físico"
+title: "2.12 · Como modelar um sistema físico"
 description: "Uma roda gira a dez radianos por segundo. Quanto o robô avança no próximo segundo?"
 ---
 
@@ -9,7 +9,7 @@ Uma roda gira a dez radianos por segundo. Quanto o robô avança no próximo seg
 
 Nos capítulos anteriores a gente juntou as peças. Agora vamos montar um modelo do começo ao fim, com uma receita que serve para os próximos.
 
-**Antes de começar:** [Rolamento: da roda ao chão](/fisica/rolamento/), [Estado: a memória do sistema](/fisica/estado/) e [Várias variáveis: gradiente, Jacobiano e linearização](/matematica/varias-variaveis/).
+**Antes de começar:** [Equações de movimento: Newton e Lagrange](/fisica/equacoes-de-movimento/), [Rolamento: da roda ao chão](/fisica/rolamento/), [Estado: a memória do sistema](/fisica/estado/) e [Várias variáveis: gradiente, Jacobiano e linearização](/matematica/varias-variaveis/).
 
 ## A receita
 
@@ -17,7 +17,7 @@ Nos capítulos anteriores a gente juntou as peças. Agora vamos montar um modelo
 flowchart TD
     P[1. Escreva a pergunta] --> H[2. Escolha hipóteses e eixos]
     H --> D[3. Isole os corpos e desenhe as forças]
-    D --> E[4. Escreva as leis e os vínculos]
+    D --> E[4. Escreva os vínculos e as equações: Newton ou Lagrange]
     E --> S[5. Escolha o estado e programe]
     S --> C[6. Confira contra algo independente]
     C -->|discorda| H
@@ -42,11 +42,15 @@ Sem patinar, $x=r\theta$ e $v=r\dot\theta$. Uma variável determina a outra. Se 
 
 ## 3 e 4 · Isole e escreva
 
+Newton ou Lagrange? Depende da pergunta. Lagrange entrega a equação do movimento sem falar da força no chão. Só que o passo 7 vai cobrar justamente essa força, para saber se a roda patina. Então aqui vamos de Newton, e deixamos a energia para conferir.
+
 Corte o robô em pedaços e olhe um de cada vez. Comece pela roda motriz.
 
 ![Forças na roda motriz: torque do motor, tração do chão para a frente e o eixo segurando para trás](/midia/roda-motriz-forcas.png)
 
 O motor aplica um torque $\tau$. O chão responde com a tração $F_t$, que empurra o robô para a frente e tenta frear o giro da roda. Símbolos: $I$ é a inércia de giro das rodas (kg·m²), $r$ o raio (m), $m$ a massa total, rodas incluídas (kg), e $b$ a resistência viscosa (N·s/m).
+
+(Aqui $r$ é o raio da roda, e tração é a força do chão, não a do fio.)
 
 **Giro da roda:**
 
@@ -82,9 +86,15 @@ $F$ **não é** a força no chão. Durante a aceleração, parte do torque gira 
 
 Com várias rodas, some $I_i/r_i^2$ na massa e $\tau_i/r_i$ na força.
 
-### O mesmo resultado por outro caminho
+### Conferindo por Lagrange
 
-Pela energia: $T=\tfrac12mv^2+\tfrac12I\dot\theta^2=\tfrac12\left(m+I/r^2\right)v^2$. A mesma $m_e$ sem falar em $F_t$. Dois caminhos que concordam valem mais que um caminho conferido duas vezes.
+Uma coordenada só, $x$, porque $\theta=x/r$. O piso é plano, então $V=0$ e $L$ é só a energia cinética:
+
+$$
+L=\tfrac12mv^2+\tfrac12I\left(\frac vr\right)^2=\tfrac12\left(m+\frac{I}{r^2}\right)v^2.
+$$
+
+Olha a $m_e$ aí. As três contas do [capítulo anterior](/fisica/equacoes-de-movimento/) dão A $=m_ev$, B $=m_e\dot v$ e C $=0$. Motor e atrito entram do lado direito, $Q=\tau/r-bv$. Resultado: $m_e\dot v=\tau/r-bv$, a mesma equação, sem falar em $F_t$. Dois caminhos que concordam valem mais que um caminho conferido duas vezes.
 
 ## 5 · Do papel para o programa
 
@@ -94,7 +104,9 @@ $$
 \frac{d}{dt}\begin{bmatrix}x\\v\end{bmatrix}=\begin{bmatrix}v\\(F-bv)/m_e\end{bmatrix}
 $$
 
-Para chegar às matrizes $A,B,C,D$, use o **Jacobiano**: uma tabela com a derivada de cada linha em relação a cada variável. A segunda linha, $(F-bv)/m_e$, não depende de $x$ (derivada 0), depende de $v$ (derivada $-b/m_e$) e de $F$ (derivada $1/m_e$). Isso dá a segunda linha de $A$, `[0, -b/m]`, e a de $B$, `[1/m]`. O SymPy faz o resto:
+Para chegar às matrizes $A,B,C,D$, use o **Jacobiano**: uma tabela com a derivada de cada linha em relação a cada variável. A segunda linha, $(F-bv)/m_e$, não depende de $x$ (derivada 0), depende de $v$ (derivada $-b/m_e$) e de $F$ (derivada $1/m_e$). Isso dá a segunda linha de $A$, `[0, -b/m]`, e a de $B$, `[1/m]`. O SymPy faz o resto.
+
+**Na mão.** Com $m_e=2$ kg e $b=2$ N·s/m, a segunda linha de $A$ é $[0,\ -1]$ e a de $B$ é $[0{,}5]$. A 1 m/s com 4 N: $\dot v=-1\times1+0{,}5\times4=1$ m/s². Direto da equação: $(4-2\times1)/2=1$. Confere. No código, a letra `m` é a massa equivalente $m_e$, não a massa da balança.
 
 ```python
 import sympy as sp
@@ -195,7 +207,17 @@ normal  5.0 N: a = 2.00 m/s², tração = 3.00 N, rolamento válido = False
 
 No segundo caso, o modelo responde 2 m/s² com toda a confiança do mundo, e a resposta não vale nada: o chão só dá 2,5 N. Nenhuma linha do programa avisou. *Você* precisa perguntar.
 
+<cena-3d nome="modelo-confiante"></cena-3d>
+
 **Experimento.** Com normal de 15 N, aumente o torque aos poucos e preveja em que valor a hipótese quebra. (Conta de cabeça: a tração é $3/4$ de $\tau/r$.)
+
+<details>
+
+<summary>Confira a previsão</summary>
+
+O chão dá no máximo $0{,}5\times15=7{,}5$ N. A tração é $\tfrac34\cdot\tau/0{,}1=7{,}5\,\tau$. Empata em $\tau=1$ N·m. Dali em diante, o modelo mente.
+
+</details>
 
 ## E os parâmetros?
 
@@ -223,6 +245,8 @@ A oscilação morre 17% mais devagar e fica 7% mais lenta. Já sabemos quanto cu
 
 ## SymPy como caderno de contas
 
+*É uma folha de consulta. Se você não vai usar o SymPy agora, pule para "Onde isso falha".*
+
 Quatro comandos resolvem quase tudo:
 
 * `sp.symbols` cria letras. `=` em Python dá nome a uma coisa; `sp.Eq(a, b)` escreve uma igualdade;
@@ -232,7 +256,7 @@ Quatro comandos resolvem quase tudo:
 
 Use `sp.Rational(1, 2)` em vez de `0.5` para manter as frações exatas.
 
-**Derivada parcial ou total?** Em $f=v\cos\psi$, a parcial em $\psi$ finge que $v$ está congelado: $-v\sin\psi$. Ao longo do movimento os dois mudam, e a total soma os dois efeitos: $\dot v\cos\psi-v\sin\psi\,\dot\psi$. O Jacobiano usa a parcial. As equações de movimento costumam pedir a total.
+**Derivada parcial ou total?** Em $f=v\cos\psi$, a parcial em $\psi$ finge que $v$ está congelado: $-v\sin\psi$. Ao longo do movimento os dois mudam, e a total soma os dois efeitos: $\dot v\cos\psi-v\sin\psi\,\dot\psi$. O Jacobiano usa a parcial. Em [Lagrange](/fisica/equacoes-de-movimento/), as contas A e C são parciais, e a B é total.
 
 ### Caderno de derivações: modelos que você vai encontrar adiante
 
@@ -333,7 +357,7 @@ potência nas juntas - potência na ponta = 0
 
 <summary>Pêndulo invertido sobre um carro, com perna fixa e com perna que estica</summary>
 
-Uma base de massa `M` equilibra um corpo de massa `m` na ponta de uma perna. `a` é a inclinação a partir da vertical, `F` empurra a base e `U` estica a perna. A função `lagrange` monta as equações a partir da energia. Usado em [Lagrange: a dinâmica pela energia](/bracos/lagrange/) e nos projetos com pernas.
+Uma base de massa `M` equilibra um corpo de massa `m` na ponta de uma perna. `a` é a inclinação a partir da vertical, `F` empurra a base e `U` estica a perna. A função `lagrange` faz as contas A, B e C de [Newton e Lagrange](/fisica/equacoes-de-movimento/) e já separa as acelerações. Usado em [Lagrange: a dinâmica pela energia](/bracos/lagrange/) e nos projetos com pernas.
 
 ```python
 import sympy as sp
@@ -465,6 +489,27 @@ Modelo bom não é o mais completo. É o mais simples que ainda responde à perg
 
 O material deste capítulo, com notebook e testes, está em [Robotica-38-45.zip](/midia/robotica-38-45.zip): extraia a pasta e siga o `LEIA-ME.md`.
 
+## Treino rápido
+
+Use um carrinho de 3 kg, com $I=0{,}01$ kg·m² nas rodas, raio de 10 cm e sem resistência.
+
+1. A roda girou 8 rad sem patinar. Quanto ele andou?
+2. A massa equivalente
+3. A aceleração com torque de 0,8 N·m
+4. A tração do chão nesse caso
+5. O μ mínimo, com normal de 20 N na roda motriz
+
+<details>
+<summary>Respostas do treino</summary>
+
+1. $0{,}1\times8=0{,}8$ m
+2. $3+0{,}01/0{,}01=4$ kg
+3. $F=0{,}8/0{,}1=8$ N, e $8/4=2$ m/s²
+4. $8-1\times2=6$ N, que também é $3\times2$
+5. $6/20=0{,}3$
+
+</details>
+
 ## Exercícios
 
 **1.** Para $m=1{,}5$ kg, $r=0{,}1$ m, $I=0{,}005$ kg·m² e $\tau=0{,}4$ N·m, calcule à mão a aceleração inicial e a tração.
@@ -498,6 +543,8 @@ Cai o rolamento sem patinar: o chão dá 2,5 N e o modelo pediu 3 N. Guarde a ve
 <summary>Resposta 3</summary>
 
 Entra a parte do peso ao longo da rampa: $m_e\dot v=F-bv-mg\sin\alpha$. Repare: $m_e$ na inércia, mas $m$ no peso, porque o giro não pesa. Parado, $F=mg\sin\alpha$.
+
+Por Lagrange, a rampa entra na energia potencial, $V=mgx\sin\alpha$, e a conta C devolve o mesmo $-mg\sin\alpha$.
 
 </details>
 

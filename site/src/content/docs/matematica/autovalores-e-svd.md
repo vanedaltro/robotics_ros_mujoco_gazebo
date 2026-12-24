@@ -223,6 +223,8 @@ $$
 f=3a^2+1b^2.
 $$
 
+Confira com $\mathbf x=(1,1)$. Pela conta original, $2+2+2=6$. Nos eixos novos, ele está inteiro em cima do primeiro autovetor: $a=\sqrt2$, $b=0$ e $3a^2=6$. Igual.
+
 Os coeficientes são os autovalores. Dois positivos, então $f>0$ em qualquer lugar fora do zero: é tigela. Uma matriz simétrica assim se chama **definida positiva**. Se um autovalor fosse negativo, haveria uma direção de descida, e a tigela viraria sela.
 
 O teste vale sempre: simétrica com todos os autovalores positivos, tigela. Você vai usá-lo em energia, em custo e em incerteza.

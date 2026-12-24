@@ -87,7 +87,7 @@ E a força "centrífuga", que joga a gente para fora na curva? Ninguém a faz. �
 
 ## Torque: força com endereço
 
-Voltemos à porta. O que faz girar é o **torque**, letra grega tau:
+Voltemos à porta. Empurre com 10 N na maçaneta, a 80 cm da dobradiça: $0{,}8\times10=8$. Empurre com os mesmos 10 N a 5 cm: $0{,}05\times10=0{,}5$. Dezesseis vezes menos. Esse produto, distância vezes força, é o **torque**, letra grega tau. Se a força vier torta, entra também o ângulo:
 
 $$
 \tau=r\,F\,\operatorname{sen}\theta.
@@ -96,6 +96,8 @@ $$
 $r$ é a distância do eixo até onde a força age, $F$ é a força e $\theta$ é o ângulo entre as duas. A unidade é N·m. (O joule também é N·m, mas torque não é energia. Só vira energia multiplicado por um ângulo.)
 
 Por que o seno? Porque só a parte da força *perpendicular* ao braço faz girar. A parte que aponta para a dobradiça apenas empurra a dobradiça. Com 90° o torque é máximo; com 0°, zero.
+
+<cena-3d nome="porta-e-torque"></cena-3d>
 
 ![Braço de alavanca em verde e força perpendicular em laranja](/midia/b09.png)
 
@@ -174,6 +176,8 @@ No projeto R180 isso apareceu para valer. Calculando o centro de massa com caixa
 
 ### Quando a massa é contínua
 
+*Pode pular na primeira leitura. Nada do que vem depois neste capítulo depende deste trecho.*
+
 Se o objeto não vem em pedaços, a gente pica em pedaços infinitesimais $dm$ e a soma vira integral:
 
 $$
@@ -218,6 +222,8 @@ volume 2  primeiro momento 13/12  centro x 13/24
 
 Duas rodas de mesma massa e mesmo raio. Uma é um disco cheio, a outra só tem o aro. Você dá o mesmo torque às duas. Qual gira primeiro?
 
+Antes da conta geral, dois números. Um grão de 1 kg a 10 cm do eixo tem inércia $1\times0{,}1^2=0{,}01$ kg·m². Leve o mesmo grão para 20 cm: $1\times0{,}2^2=0{,}04$. O dobro da distância, quatro vezes a teimosia. De onde sai esse quadrado?
+
 Pense em um grão de massa $m$ a uma distância $r$ do eixo. Para acelerar o giro, uma força tangencial $F=ma=m(r\dot\omega)$ precisa agir nele. O torque dessa força é $rF$:
 
 $$
@@ -231,6 +237,8 @@ $$
 $$
 
 É a segunda lei com roupa de giro. $I$ é o **momento de inércia**, em kg·m². Ele faz o papel da massa, com um detalhe importante: a distância entra *ao quadrado*. Massa longe do eixo custa muito caro.
+
+<cena-3d nome="massa-longe-do-eixo"></cena-3d>
 
 **Aro.** Toda a massa está a uma distância $R$: $I=mR^2$.
 
@@ -305,6 +313,8 @@ O disco de $I=0{,}01$ kg·m² a 20 rad/s guarda $\tfrac12\times0{,}01\times400=2
 
 E a quantidade de movimento também tem versão giratória, o **momento angular** $L=I\omega$ (este $L$ não é o comprimento da vareta), que só muda se houver torque externo: $\tau=\dot L$. É o truque da patinadora. Ela fecha os braços, $I$ diminui, e $\omega$ sobe para manter o produto. Pernas de robô em salto fazem o mesmo, querendo ou não.
 
+**Na mão.** Braços abertos, $I=4$ kg·m² a 3 rad/s: $L=12$. Fechou, $I=2$: para o produto continuar 12, $\omega$ vai a 6 rad/s. (A energia dobrou, de 18 J para 36 J. Quem pagou foi o músculo que puxou os braços.)
+
 | Andar em linha | Girar |
 | --- | --- |
 | posição $x$, velocidade $v$ | ângulo $\theta$, velocidade angular $\omega$ |
@@ -319,6 +329,8 @@ E a quantidade de movimento também tem versão giratória, o **momento angular*
 
 Um robô parado tomba quando a vertical do centro de massa sai de cima da base de apoio. Se o centro está a uma altura $h$ e a uma distância horizontal $c$ da roda de baixo, a rampa limite é a que põe os dois na mesma vertical: $\tan\alpha=c/h$. Robô largo e baixo aguenta mais. Compare com o atrito, $\tan\alpha=\mu_s$: o que for menor decide se ele escorrega ou capota primeiro.
 
+**Na mão.** Rodas a 10 cm do meio e centro de massa a 40 cm do chão: $\arctan(10/40)=14°$. Com $\mu_s=0{,}5$ ele só escorregaria a 26,6°. Esse tomba antes.
+
 Incline a rampa e aposte antes: tombo ou escorregão?
 
 <cena-3d nome="tomba-ou-escorrega"></cena-3d>
@@ -326,6 +338,25 @@ Incline a rampa e aposte antes: tombo ou escorregão?
 ## Onde isso falha
 
 $\tau=I\dot\omega$ com um $I$ só vale para giro em torno de um eixo fixo, ou do centro de massa em um movimento plano. Em 3D, a inércia vira uma matriz e aparecem efeitos nada intuitivos, tratados em [Inércia e rotação de um corpo rígido](/bracos/corpo-rigido/). Também supusemos corpo rígido: uma bateria solta dentro do robô muda o centro de massa enquanto você calcula.
+
+## Treino rápido
+
+1. A velocidade na borda de uma roda de 5 cm de raio a 20 rad/s
+2. A aceleração centrípeta a 2 m/s em uma curva de 4 m de raio
+3. O torque de 20 N a 30 cm do eixo, perpendicular ao braço
+4. O centro de massa de 3 kg em $x=0$ e 1 kg em $x=40$ cm
+5. A aceleração angular com 0,6 N·m e $I=0{,}2$ kg·m²
+
+<details>
+<summary>Respostas do treino</summary>
+
+1. $0{,}05\times20=1$ m/s
+2. $2^2/4=1$ m/s²
+3. $0{,}3\times20=6$ N·m
+4. $(3\times0+1\times40)/4=10$ cm, mais perto do pesado
+5. $0{,}6/0{,}2=3$ rad/s²
+
+</details>
 
 ## Exercícios
 

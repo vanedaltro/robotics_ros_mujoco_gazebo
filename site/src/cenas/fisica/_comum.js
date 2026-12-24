@@ -1,14 +1,14 @@
 // Ajuda das cenas de física.
 
-/** Área de gráfico no plano xz. Devolve em(x, y): leva um valor ao ponto da cena, sem sair da moldura. */
-export function grafico(p, { canto, largura, altura, xs, ys, nomes = [] }) {
+/** Área de gráfico no plano xz. Devolve em(x, y): leva um valor ao ponto da cena, sem sair da moldura. titulo: 0 encosta o nome vertical à direita do eixo; 0.5 centraliza. */
+export function grafico(p, { canto, largura, altura, xs, ys, nomes = [], titulo = 0.5 }) {
   const [cx, cy, cz] = canto;
   const entre = (v, [a, b]) => (Math.min(b, Math.max(a, v)) - a) / (b - a);
   const em = (x, y) => [cx + largura * entre(x, xs), cy, cz + altura * entre(y, ys)];
   p.linha([em(xs[0], 0), em(xs[1], 0)], p.COR.apagado, 1.5);
   p.linha([em(xs[0], ys[0]), em(xs[0], ys[1])], p.COR.apagado, 1.5);
   if (nomes[0]) p.rotulo(nomes[0], em(xs[1], 0)).center.set(1, -0.4);
-  if (nomes[1]) p.rotulo(nomes[1], em(xs[0], ys[1])).center.set(0.5, 1.3);
+  if (nomes[1]) p.rotulo(nomes[1], em(xs[0], ys[1])).center.set(titulo, 1.3);
   return em;
 }
 

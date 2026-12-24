@@ -39,6 +39,8 @@ Cuidado com a leitura mais comum e mais errada: num gráfico de posição por te
 
 ### A inclinação da reta
 
+Olhe o robô A entre 1 s e 3 s. Ele foi de 3 m para 7 m: andou 4 m em 2 s, ou seja, 2 metros a cada segundo. Escolha outros dois instantes e dá 2 de novo. Esse número que não muda é a inclinação da reta.
+
 Uma reta tem a forma
 
 $$
@@ -107,7 +109,7 @@ Se $y=kx$, dobrar $x$ dobra $y$. É o caso da mola e do torque ideal do motor. S
 
 ### Quadrática
 
-A bola lançada para cima tem altura $h(t)=8t-5t^2$. O gráfico é uma parábola. Ela corta o zero quando $t(8-5t)=0$, ou seja, em 0 s e em 1,6 s. Pela simetria, o ponto mais alto fica no meio, em 0,8 s:
+A bola lançada para cima tem altura $h(t)=8t-5t^2$. O gráfico é uma parábola. Para achar onde ela corta o zero, coloque $t$ em evidência: $t(8-5t)=0$. Uma multiplicação só dá zero se um dos fatores for zero. Ou $t=0$, ou $8-5t=0$, que dá $t=1{,}6$ s. Pela simetria, o ponto mais alto fica no meio, em 0,8 s:
 
 $$
 h(0{,}8)=8\times0{,}8-5\times0{,}64=6{,}4-3{,}2=3{,}2\ \text{m}.
@@ -154,9 +156,11 @@ for erro in [0.5, 1.5, 3.0, -3.0]:
 -3.0 -12.0 -6
 ```
 
-Escreve-se $g(f(x))$. Com $f(x)=4x$ e $g(x)=x+1$, temos $g(f(2))=9$, mas $f(g(2))=12$. Trocar a ordem troca o resultado.
+Escreve-se $g(f(x))$, e lê-se de dentro para fora. Pegue $f(x)=4x$ e $g(x)=x+1$, com entrada 2. Em $g(f(2))$, primeiro $f(2)=8$, depois $g(8)=9$. Em $f(g(2))$, primeiro $g(2)=3$, depois $f(3)=12$. Trocar a ordem troca o resultado.
 
-A **função inversa** desfaz a primeira. Se $F=(9/5)C+32$ converte Celsius em Fahrenheit, isole $C$ e você tem a volta: $C=(5/9)(F-32)$. Nem toda função tem volta. A saturação não tem: se saíram 6 V, o pedido pode ter sido 6, 12 ou 500. A informação se perdeu. O quadrado também não, porque 3 e $-3$ dão 9. Na notação, $f^{-1}$ é a inversa, e não $1/f$.
+A **função inversa** desfaz a primeira. O robô A responde "onde estou no instante $t$?" com $x=1+2t$. A pergunta ao contrário, "em que instante passo por $x$?", pede a volta: isole $t$ e sai $t=(x-1)/2$. Em 7 m, $t=3$ s, igual à tabela.
+
+Outro exemplo. Se $F=(9/5)C+32$ converte Celsius em Fahrenheit, isole $C$ e você tem a volta: $C=(5/9)(F-32)$. Nem toda função tem volta. A saturação não tem: se saíram 6 V, o pedido pode ter sido 6, 12 ou 500. A informação se perdeu. O quadrado também não, porque 3 e $-3$ dão 9. Na notação, $f^{-1}$ é a inversa, e não $1/f$.
 
 ## Mover e esticar um gráfico
 
@@ -170,6 +174,8 @@ Quatro ajustes resolvem quase tudo o que você precisa para encaixar uma curva e
 | $f(kt)$ | com $k>1$, acelera: comprime na horizontal |
 
 O segundo sempre estranha, porque há um menos e o gráfico vai para a direita. Pense no tempo: se um robô repete o movimento do outro com 3 s de atraso, no instante 5 s ele faz o que o primeiro fez em 2 s. Então a posição dele é $f(t-3)$.
+
+<cena-3d nome="copia-atrasada"></cena-3d>
 
 ## Onde isso falha
 
