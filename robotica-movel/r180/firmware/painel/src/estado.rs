@@ -9,6 +9,8 @@ pub struct Estado {
     pub conectada: bool,
     /// Quem a placa disse que decidiu: rede, LQR ou PID. Sem placa, nenhum.
     pub controlador: String,
+    /// Por que a placa desligou os motores: tombou, sensor ou atraso. Vazio se estão ligados.
+    pub parada: String,
     /// Tempo medido entre duas decisões, e o previsto.
     pub ciclo_ms: f64,
     pub periodo_ms: f64,
@@ -90,7 +92,7 @@ pub struct Pedido {
 #[cfg(test)]
 pub const EXEMPLO: &str = r#"{
     "placa": "USB /dev/cu.usbserial-0001", "conectada": true, "controlador": "LQR", "ciclo_ms": 4.01, "periodo_ms": 4.0,
-    "cena": "rampa", "semente": 7, "ensaio": 2, "ensaios": 5, "caiu": false,
+    "cena": "rampa", "semente": 7, "ensaio": 2, "ensaios": 5, "caiu": false, "parada": "",
     "placar": [{"tempo": 60.0, "quedas": 1, "erro": 12.5, "esforco": 2.5}, {"tempo": 30.0, "quedas": 0, "erro": 20.0,
                "esforco": 4.0}, {"tempo": 0.0, "quedas": 2, "erro": 0.0, "esforco": 0.0}],
     "mapa": [{"cor": [72, 187, 120], "x": [0.8, 2.3], "y": [-0.4, 0.4]}], "pose": [0.0, 0.0, 0.0],

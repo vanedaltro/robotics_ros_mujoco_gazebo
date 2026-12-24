@@ -115,7 +115,7 @@ class ControllerTest(unittest.TestCase):
                 for _ in range(300):
                     self.assertEqual(reply.controller, choice)
                     reply = env.obey(self.board, reply)
-                    if env.outcome[2]:
+                    if env.outcome[2] or reply.halt:  # o PID tomba nesta rampa, e a segurança corta antes do fim
                         break
                 self.assertGreater(len(wrong), 200, (name, scene))
                 self.assertLess(max(wrong), 0.01, (name, scene))

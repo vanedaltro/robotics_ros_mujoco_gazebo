@@ -8,7 +8,7 @@ enum { MARCA_1 = 0xA5, MARCA_2 = 0x5A, CRC_INICIAL = 0xFFFF };
 _Static_assert(sizeof(MsgInicio) == 108, "MsgInicio mudou de tamanho");
 _Static_assert(sizeof(MsgPasso) == 152, "MsgPasso mudou de tamanho");
 _Static_assert(sizeof(MsgMeio) == 48, "MsgMeio mudou de tamanho");
-_Static_assert(sizeof(MsgSaida) == 60, "MsgSaida mudou de tamanho");
+_Static_assert(sizeof(MsgSaida) == 64, "MsgSaida mudou de tamanho");
 
 // CRC-16/CCITT-FALSE
 uint16_t protocolo_crc(uint16_t crc, uint8_t byte) {

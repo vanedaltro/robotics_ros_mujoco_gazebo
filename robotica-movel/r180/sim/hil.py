@@ -20,7 +20,7 @@ from .body_env import FALL, MAX_SPEED, MAX_TURN, draw_body, draw_plan
 from .body_terrain import HARDEST
 from .imu_env import StudentEnv, StudentTerrainEnv
 from .imu_exam import toughest
-from .placa import CONTROLLERS, NETWORK, Local, Usb, Wifi
+from .placa import CONTROLLERS, HALTS, NETWORK, Local, Usb, Wifi
 from .prioridade import hurry
 from .rl_env import TICKS, period
 
@@ -140,7 +140,7 @@ class Panel:
         state = dict(
             placa=self.board.name, conectada=reply.controller is not None, controlador=who(reply),
             ciclo_ms=float(np.mean(self.cycles or [0])), periodo_ms=1000 * DECISION / rhythm,
-            cena=self.scene, semente=seed, ensaio=number, ensaios=self.trials,
+            parada=HALTS[reply.halt], cena=self.scene, semente=seed, ensaio=number, ensaios=self.trials,
             placar=self.scoreboard(), mapa=self.ground, pose=env.true_pose().tolist(),
             caiu=bool(max(abs(env.truth[0]), abs(env.truth[2])) >= FALL),
             tempo=env.count * DECISION, duracao=max(env.count, len(env.plan)) * DECISION,

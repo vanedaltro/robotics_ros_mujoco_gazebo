@@ -31,6 +31,7 @@ Ao pilotar, clique nos botões ou use as teclas, com o terminal em foco:
 | R | recomeça |
 | E | empurra por trás |
 | L | empurra para a esquerda |
+| F | trava a IMU, para ver o desligamento de segurança |
 | Tab e Enter | escolhe e aperta um botão |
 | q | fecha o painel |
 
@@ -40,6 +41,7 @@ Ao pilotar, clique nos botões ou use as teclas, com o terminal em foco:
 - **Espera, em 8 ms** é quanto desse tempo a simulação ficou esperando a placa. Acima de 8 ms, ela atrasa.
 - **Erro médio** é a distância até o ponto pedido, como o robô a estima. **Esforço** é o torque eficaz das rodas: menor gasta menos bateria.
 - **O placar não é uma prova.** Cada controlador passou por onde você o levou. Para comparar, use o mesmo caminho com os três ou veja as provas sorteadas do plano.
+- **MOTORES DESLIGADOS** aparece com o motivo quando a segurança da placa corta: `tombou`, `sensor` ou `atraso`. Só o tombo conta como queda do controlador.
 - **PLACA NÃO ENCONTRADA** aparece em vermelho quando a placa some. A simulação continua sem controlador, e esse tempo e essas quedas não entram no placar.
 
 As mensagens são JSON por UDP em `127.0.0.1:5180`, 31 por segundo. O formato está em [`src/estado.rs`](src/estado.rs), e quem manda é a classe `Panel` de `sim/hil.py`. Os comandos voltam pelo mesmo caminho, uma palavra por mensagem, e só são aceitos deste computador.

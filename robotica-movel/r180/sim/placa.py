@@ -20,21 +20,23 @@ import numpy as np
 from .export_c import FOLDER
 
 START, STEP, OUTPUT, ERROR, HALF = 1, 2, 3, 4, 5
+HALTS = "", "tombou", "sensor", "atraso"  # na ordem de seguranca.h
 NETWORK, CONTROLLERS = 0, ("rede", "LQR", "PID")  # na ordem de protocolo.h
 MARK = b"\xa5\x5a"
 BAUD, PORT = 921_600, 5179
 BOOT = 0.8  # segundos até o controlador responder depois de ligar
 DATA = "rede_dados.h", "controle_dados.h", "classicos_dados.h"  # gerados por sim.export_c
-PORTABLE = "classicos.c", "controle.c", "rede.c", "protocolo.c", "sessao.c"  # o que também roda no computador
+# o que também roda no computador
+PORTABLE = "classicos.c", "controle.c", "rede.c", "protocolo.c", "seguranca.c", "sessao.c"
 TRIES, WAIT = 10, 0.05  # tentativas por passo e segundos de espera em cada uma
 
-Reply = namedtuple("Reply", "step controller action torque servo micros")
+Reply = namedtuple("Reply", "step controller action torque servo micros halt")
 LOST = OSError, RuntimeError  # sem resposta, cabo solto ou placa que reiniciou no meio do ensaio
 
 
 def silence(servo):
     """O que o robô recebe sem placa: rodas sem força e servos parados onde estavam."""
-    return Reply(0, None, np.zeros(4), np.zeros((2, 2)), np.tile(servo, (2, 1)), 0)
+    return Reply(0, None, np.zeros(4), np.zeros((2, 2)), np.tile(servo, (2, 1)), 0, 0)
 
 
 def frame(kind, content):
@@ -121,9 +123,9 @@ class Board:
 
 
 def decode(content):
-    step, controller, *values, micros = struct.unpack("<2I12fI", content)
+    step, controller, *values, micros, halt = struct.unpack("<2I12f2I", content)
     commands = np.reshape(values[4:], (2, 4))  # uma linha por período de 4 ms
-    return Reply(step, controller, np.array(values[:4]), commands[:, :2], commands[:, 2:], micros)
+    return Reply(step, controller, np.array(values[:4]), commands[:, :2], commands[:, 2:], micros, halt)
 
 
 def usb_port():
@@ -201,6 +203,7 @@ def build(folder, data):
                     "-o", str(library), "-lm"], check=True)
     code = ctypes.CDLL(str(library))
     code.computador_atende.restype = ctypes.c_size_t
+    code.computador_silencio.restype = ctypes.c_bool
     code.computador_atende.argtypes = ctypes.c_char_p, ctypes.c_size_t, ctypes.c_char_p
     return code
 

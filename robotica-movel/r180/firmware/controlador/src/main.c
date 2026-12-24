@@ -24,6 +24,30 @@ static size_t atende(const Mensagem *mensagem, uint8_t quadro[QUADRO_MAX]) {
     return tamanho;
 }
 
+// O único lugar que corta a força. Ainda não há motor ligado: aqui entra o pino que habilita a ponte H.
+static void corta_motores(void) {}
+
+// Roda sozinha, fora das tarefas que conversam: se elas travarem ou o cabo sair, os motores desligam mesmo assim.
+static void vigia(void *nada) {
+    (void)nada;
+    static int ocupada;
+    if (xSemaphoreTake(vez, 0) != pdTRUE) {
+        // Uma decisão leva 3 ms. Presa por mais de 50, algo travou
+        if (++ocupada >= 5) corta_motores();
+        return;
+    }
+    ocupada = 0;
+    if (sessao_vigia(&sessao)) corta_motores();
+    xSemaphoreGive(vez);
+}
+
+static void vigia_inicia(void) {
+    const esp_timer_create_args_t ajustes = {.callback = vigia, .name = "vigia"};
+    esp_timer_handle_t relogio;
+    ESP_ERROR_CHECK(esp_timer_create(&ajustes, &relogio));
+    ESP_ERROR_CHECK(esp_timer_start_periodic(relogio, 10000));
+}
+
 // Na flash, só ler os pesos levaria 21 ms por decisão. Na RAM, a decisão toda leva 2,5 ms.
 static const uint8_t *na_ram(const uint8_t *pesos, size_t bytes) {
     uint8_t *copia = heap_caps_malloc(bytes, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
@@ -38,6 +62,7 @@ void app_main(void) {
     sessao.rede.pesos2 = na_ram(PESOS2, sizeof PESOS2);
     sessao.relogio_us = relogio_us;
     esp_log_level_set("wifi_r180", ESP_LOG_INFO);
+    vigia_inicia();
     ligacao_usb_inicia(atende);
     ligacao_wifi_inicia(atende);
 }

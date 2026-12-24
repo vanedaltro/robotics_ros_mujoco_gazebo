@@ -94,6 +94,12 @@ O controle só vale depois de passar com os direcionais no centro. Testado com o
 
 **Se a placa desligar**, as janelas continuam abertas com o aviso "placa não encontrada", e a simulação segue sem controlador: o robô cai. Ao ligar a placa de novo, uma tentativa nova começa sozinha com o mesmo controlador. Também dá para abrir o simulador antes de ligar a placa.
 
+**Com um motor mais parecido com o real**, acrescente `--defeitos`: atrito seco, bateria um pouco fraca, 8 ms de atraso e rodas desiguais. Os valores são hipóteses, em `sim/real_env.py`.
+
+**Desligamento de segurança.** A placa corta os motores se o robô passar de 30°, se um sensor falhar ou se as mensagens pararem. Para ver, aperte F no painel: a IMU trava, os motores desligam em 40 ms e o robô cai. Os detalhes estão no [guia do controlador](controlador/README.md#desligamento-de-segurança).
+
+![O painel com os motores desligados por falha do sensor](imagens/corte.png)
+
 **Sem placa**, tire o `--usb`: o mesmo código em C roda no computador.
 
 **Sem pilotar**, `python -m sim.hil --usb --cena rampa --ensaios 5` repete os ensaios sorteados das provas. Com `--rapido`, sem esperar o relógio.

@@ -119,10 +119,13 @@ class Clean:
 
 
 def show(job):
+    return rehearse(job, StudentEnv(), StudentTerrainEnv())
+
+
+def rehearse(job, flat, rough):
     """Como em imu_train, mas a resposta é a de uma rede anterior, corrigida só no momento da aula."""
     trials, student, (correction, before, expert, kinds) = job
     torch.set_num_threads(1)
-    flat, rough = StudentEnv(), StudentTerrainEnv()
     student, before, expert = (PPO.load(path, device="cpu") for path in (student, before, expert))
     seen, answers, lost = [], [], []
     for seed, noise in trials:
