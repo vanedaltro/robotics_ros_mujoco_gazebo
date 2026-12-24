@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>YOLO no ESP32</title>
+<style>
+  body{margin:0;background:#10181d;color:#e8eef0;font:16px/1.5 system-ui,sans-serif;display:grid;justify-items:center;padding:20px}
+  main{width:min(960px,100%)} h1{font-size:1.4rem;margin:0 0 12px}
+  .telas{display:grid;grid-template-columns:3fr 1fr;gap:16px;align-items:start}
+  canvas{width:100%;border-radius:8px;background:#000;display:block} #vista{image-rendering:pixelated}
+  dl{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0} dt{color:#9aa8ae;font-size:.85rem} dd{margin:0;font-size:1.4rem;font-weight:700}
+  button{background:#ff9f1c;border:0;border-radius:8px;padding:10px 18px;font:inherit;font-weight:700;color:#10181d;cursor:pointer}
+  label{margin-left:16px} small{color:#9aa8ae} #aviso{color:#ff9f1c;min-height:1.5em}
+  @media(max-width:640px){.telas{grid-template-columns:1fr}dl{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+  <h1>YOLO no ESP32: ele acha gente</h1>
+  <div class="telas">
+    <canvas id="tela" width="640" height="480"></canvas>
+    <div><canvas id="vista" width="128" height="96"></canvas><small>O que a placa enxerga: 128 × 96, cinza</small></div>
+  </div>
+  <dl><div><dt>Pessoas</dt><dd id="gente">–</dd></div><div><dt>Rede na placa</dt><dd id="rede">–</dd></div>
+      <div><dt>Ida e volta</dt><dd id="volta">–</dd></div><div><dt>Fotos por segundo</dt><dd id="fps">–</dd></div></dl>
+  <button id="liga">Ligar a câmera</button>
+  <label>Nota mínima <input id="limiar" type="range" min="0.2" max="0.9" step="0.05"> <output id="valor"></output></label>
+  <p id="aviso"></p>
+</main>
+<script>
+const $ = id => document.getElementById(id), video = document.createElement('video');
+video.muted = video.playsInline = true;
+const tela = $('tela').getContext('2d'), vista = $('vista').getContext('2d', { willReadFrequently: true });
+const meio = Object.assign(document.createElement('canvas'), { width: 256, height: 192 }).getContext('2d');
+meio.imageSmoothingQuality = 'high'; vista.imageSmoothingQuality = 'high';
+const br = (n, c) => n.toFixed(c).replace('.', ',');
+let achadas = [], ligada = false;
+
+$('limiar').value = LIMIAR; const mostra = () => $('valor').textContent = br(+$('limiar').value, 2); $('limiar').oninput = mostra; mostra();
+
+function foto() {                                   // recorta em 4:3 e encolhe até 128 x 96, em cinza
+  const w = Math.min(video.videoWidth, video.videoHeight * 4 / 3), h = w * 3 / 4;
+  const corte = [(video.videoWidth - w) / 2, (video.videoHeight - h) / 2, w, h];
+  tela.canvas.fonte = corte;
+  meio.drawImage(video, ...corte, 0, 0, 256, 192); vista.drawImage(meio.canvas, 0, 0, 128, 96);
+  const im = vista.getImageData(0, 0, 128, 96), cinza = new Uint8Array(12288);
+  for (let i = 0; i < 12288; i++) {
+    const g = cinza[i] = Math.round(0.299 * im.data[4 * i] + 0.587 * im.data[4 * i + 1] + 0.114 * im.data[4 * i + 2]);
+    im.data[4 * i] = im.data[4 * i + 1] = im.data[4 * i + 2] = g;
+  }
+  vista.putImageData(im, 0, 0);
+  return cinza;
+}
+
+function desenhar() {
+  if (!ligada) return;
+  if (tela.canvas.fonte) tela.drawImage(video, ...tela.canvas.fonte, 0, 0, 640, 480);
+  tela.lineWidth = 4; tela.strokeStyle = tela.fillStyle = '#2ec4b6'; tela.font = 'bold 20px system-ui';
+  const vale = achadas.filter(c => c[0] >= +$('limiar').value); $('gente').textContent = vale.length;
+  for (const [nota, x0, y0, x1, y1] of vale) {
+    tela.strokeRect(x0 * 640, y0 * 480, (x1 - x0) * 640, (y1 - y0) * 480);
+    tela.fillText(`pessoa ${br(nota, 2)}`, Math.max(4, x0 * 640 + 6), Math.max(22, y0 * 480 + 24));
+  }
+  requestAnimationFrame(desenhar);
+}
+
+// Duas conversas ao mesmo tempo: uma foto viaja pela USB enquanto a placa calcula a outra.
+let ultima = 0, media = 0;
+async function conversar() {
+  while (ligada) {
+    const t0 = performance.now();
+    try {
+      const r = await (await fetch('/foto', { method: 'POST', body: foto() })).json();
+      if (r.erro) throw new Error(r.erro);
+      achadas = r.caixas; const agora = performance.now(), t = agora - t0;
+      if (ultima) media = media ? 0.9 * media + 0.1 * (agora - ultima) : agora - ultima;
+      ultima = agora;
+      $('rede').textContent = `${br(r.us / 1000, 0)} ms`; $('volta').textContent = `${br(t, 0)} ms`; $('fps').textContent = media ? br(1000 / media, 1) : '–'; $('aviso').textContent = '';
+    } catch (e) { $('aviso').textContent = `A placa não respondeu: ${e.message}`; await new Promise(r => setTimeout(r, 1000)); }
+  }
+}
+
+$('liga').onclick = async () => {
+  if (ligada) { ligada = false; achadas = []; video.srcObject.getTracks().forEach(t => t.stop()); $('liga').textContent = 'Ligar a câmera'; return; }
+  try { video.srcObject = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 } }); }
+  catch (e) { $('aviso').textContent = `Sem câmera: ${e.message}`; return; }
+  await video.play(); ligada = true; ultima = media = 0; $('liga').textContent = 'Desligar a câmera'; desenhar(); conversar(); conversar();
+};
+</script>
+</html>

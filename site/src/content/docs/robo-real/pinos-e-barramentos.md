@@ -559,4 +559,4 @@ Porque o tranco vem **antes** do programa. Enquanto o chip liga, o pino está so
 
 </details>
 
-**Próximo:** [9.11 · Da simulação à bancada](/robo-real/identificar-e-validar/)
+**Próximo:** [9.11 · YOLO no ESP32](/robo-real/yolo-no-esp32/)
