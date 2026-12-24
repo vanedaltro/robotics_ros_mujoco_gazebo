@@ -2,6 +2,10 @@
 
 A placa decide, e o MuJoCo faz o papel do robô. É um teste *hardware-in-the-loop*: o código que equilibra o robô simulado é o mesmo que vai para o robô real.
 
+![O simulador e o painel ao mesmo tempo: rampa, troca de controlador, empurrões e a placa sumindo](imagens/funcionando.gif)
+
+*O simulador e o painel com o ESP32 por USB, 2 vezes mais rápido. A rede sobe e desce a rampa, o LQR leva um empurrão por trás e o PID, um de lado. Depois a placa some, o robô cai, e tudo recomeça quando ela volta. O roteiro e a falta da placa foram feitos por programa.*
+
 ![O robô no parque, com o LQR no comando](imagens/pilotar.png)
 
 ```mermaid
