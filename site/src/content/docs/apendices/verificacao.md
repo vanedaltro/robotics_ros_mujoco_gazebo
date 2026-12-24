@@ -96,14 +96,14 @@ Deu negativo? Pergunte se pode. Uma força normal negativa num piso que não gru
 |---|---|---|---:|
 | 79 | [8.4 · Aprender sem modelo: Monte Carlo, TD e Q-learning](/rl/q-learning/) | $Q=-2$, alvo −1,45, taxa 0,12. Novo valor? | −1,934 |
 | 84 | [8.8 · PPO por dentro](/rl/ppo/) | Razão 1,4, vantagem −1, corte de 0,2. Objetivo? | −1,4 |
-| 46 | [9.4 · Motores, transmissões e baterias](/robo-real/motores-e-baterias/) | Motor bloqueado, 12,6 V e 0,92 Ω. Corrente em A? | 13,695652 |
-| 59 | [9.5 · Tempo real, SIL e HIL](/robo-real/tempo-real/) | Atraso de três passos de 20 ms. Ganho crítico em s⁻¹? | 22,252093 |
-| 81 | [9.6 · Controle em microcontrolador: PWM, prazos e watchdog](/robo-real/microcontrolador/) | 60 pulsos por janela. Metade da janela, mesma velocidade. Pulsos esperados? | 30 |
-| 87 | [9.6 · Controle em microcontrolador: PWM, prazos e watchdog](/robo-real/microcontrolador/) | Quantos dos cinco ciclos do exemplo passam de 1 ms? | 1 |
-| 76 | [9.7 · Da simulação à bancada](/robo-real/identificar-e-validar/) | Polo discreto 0,95, passo de 10 ms. Constante de tempo em s? | 0,194957 |
-| 82 | [9.7 · Da simulação à bancada](/robo-real/identificar-e-validar/) | Centros (30, 0) e (0, 16) mm. Erro sistemático em mm? | 30 |
-| 75 | [9.8 · Falhas de sensores e atuadores](/robo-real/falhas/) | Perda de 2,4525 N a 0,32 m, inércia 0,14 kg·m². Aceleração em rad/s²? | 5,605714 |
-| 88 | [9.9 · A simulação funcionou. E agora?](/robo-real/robo-real/) | Ajuste o atraso, em s, só com os dois pontos de ajuste. | 0,1224 |
+| 46 | [9.5 · Motores, transmissões e baterias](/robo-real/motores-e-baterias/) | Motor bloqueado, 12,6 V e 0,92 Ω. Corrente em A? | 13,695652 |
+| 59 | [9.6 · Tempo real, SIL e HIL](/robo-real/tempo-real/) | Atraso de três passos de 20 ms. Ganho crítico em s⁻¹? | 22,252093 |
+| 81 | [9.7 · Controle em microcontrolador: PWM, prazos e watchdog](/robo-real/microcontrolador/) | 60 pulsos por janela. Metade da janela, mesma velocidade. Pulsos esperados? | 30 |
+| 87 | [9.7 · Controle em microcontrolador: PWM, prazos e watchdog](/robo-real/microcontrolador/) | Quantos dos cinco ciclos do exemplo passam de 1 ms? | 1 |
+| 76 | [9.8 · Da simulação à bancada](/robo-real/identificar-e-validar/) | Polo discreto 0,95, passo de 10 ms. Constante de tempo em s? | 0,194957 |
+| 82 | [9.8 · Da simulação à bancada](/robo-real/identificar-e-validar/) | Centros (30, 0) e (0, 16) mm. Erro sistemático em mm? | 30 |
+| 75 | [9.9 · Falhas de sensores e atuadores](/robo-real/falhas/) | Perda de 2,4525 N a 0,32 m, inércia 0,14 kg·m². Aceleração em rad/s²? | 5,605714 |
+| 88 | [9.10 · A simulação funcionou. E agora?](/robo-real/robo-real/) | Ajuste o atraso, em s, só com os dois pontos de ajuste. | 0,1224 |
 
 ## Projetos e pernas
 
@@ -172,8 +172,8 @@ O `LEIA-ME.md` do pacote traz os comandos. Ele cita Python 3.11 e diz que a rend
 | `Cap84` | [O corte do PPO · 14 s](/midia/cap84.mp4) | [8.8 · PPO por dentro](/rl/ppo/) |
 | `Cap85` | [Fechamento de ciclo · 16 s](/midia/cap85.mp4) | [6.11 · SLAM visual-inercial em 3D](/estimacao/slam-3d/) |
 | `Cap86` | [Margem de apoio no degrau · 15 s](/midia/cap86.mp4) | [P5 · Terreno desconhecido e escadas](/pernas-avancado/terreno-desconhecido/) |
-| `Cap87` | [Violação do prazo de controle · 11 s](/midia/cap87.mp4) | [9.6 · Controle em microcontrolador: PWM, prazos e watchdog](/robo-real/microcontrolador/) |
-| `Cap88` | [Distância de parada e atraso · 14 s](/midia/cap88.mp4) | [9.9 · A simulação funcionou. E agora?](/robo-real/robo-real/) |
+| `Cap87` | [Violação do prazo de controle · 11 s](/midia/cap87.mp4) | [9.7 · Controle em microcontrolador: PWM, prazos e watchdog](/robo-real/microcontrolador/) |
+| `Cap88` | [Distância de parada e atraso · 14 s](/midia/cap88.mp4) | [9.10 · A simulação funcionou. E agora?](/robo-real/robo-real/) |
 
 ## O que estes testes não dizem
 

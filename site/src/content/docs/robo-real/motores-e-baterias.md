@@ -1,5 +1,5 @@
 ---
-title: "9.4 · Motores, transmissões e baterias"
+title: "9.5 · Motores, transmissões e baterias"
 description: "Você manda o robô arrancar e o computador de bordo reinicia. Ninguém encostou nele. O motor puxou treze ampères por um instante, a tensão da bateria afundou e o…"
 ---
 
@@ -195,4 +195,4 @@ O modelo ignora aquecimento, e a resistência do cobre sobe perto de 0,4% por gr
 
 </details>
 
-**Próximo:** [9.5 · Tempo real, SIL e HIL](/robo-real/tempo-real/)
+**Próximo:** [9.6 · Tempo real, SIL e HIL](/robo-real/tempo-real/)

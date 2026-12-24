@@ -163,6 +163,7 @@
    "robo-real/ros2-e-gazebo",
    "robo-real/urdf",
    "robo-real/nav2",
+   "robo-real/gente-andando",
    "robo-real/motores-e-baterias",
    "robo-real/tempo-real",
    "robo-real/microcontrolador",

@@ -471,7 +471,7 @@ Código, resultados em CSV e fontes em [Controle-46-60.zip](/midia/controle-46-6
 - [5.2 · PID passo a passo e anti-windup](/controle/pid/) · [2D](/midia/p19.mp4): quanto do erro e do ruído passa pela malha. Verde é $|S|$, laranja é $|T|$.
 - [X10 · Fluidos, aerodinâmica e rajadas](/aprofundamentos/fluidos/) · [2D](/midia/p43.mp4): uma rajada com memória.
 - [X5 · Trajetórias linearizadas e sistemas híbridos](/aprofundamentos/sistemas-hibridos/) · [2D](/midia/p45-sjljo.mp4): duas partidas, o mesmo ápice de um metro.
-- [9.4 · Motores, transmissões e baterias](/robo-real/motores-e-baterias/) · [2D](/midia/p46.mp4): a corrente cai à medida que o motor acelera.
+- [9.5 · Motores, transmissões e baterias](/robo-real/motores-e-baterias/) · [2D](/midia/p46.mp4): a corrente cai à medida que o motor acelera.
 - [6.1 · Ruído e calibração](/estimacao/ruido-e-calibracao/) · [2D](/midia/p47.mp4): verde é a estimativa; laranja, a previsão para médias de $m$ amostras.
 - [5.5 · Amostragem, filtros e atraso](/controle/amostragem-e-atraso/) · [2D](/midia/p48.mp4): verde reduz a taxa direto; laranja filtra antes.
 - [6.7 · Identificação de parâmetros](/estimacao/identificacao/) · [2D](/midia/p49.mp4): verde estima o atrito viscoso; laranja, o seco.
@@ -484,7 +484,7 @@ Código, resultados em CSV e fontes em [Controle-46-60.zip](/midia/controle-46-6
 - [V5 · Trajetórias de mínimo snap](/voo/minimo-snap/) · [2D](/midia/p56.mp4) e [3D](/midia/t56.mp4): subida de um metro, simulada em laranja e pedida em verde.
 - [V14 · Aviões: controle lateral e navegação](/voo/navegacao-de-avioes/) · [2D](/midia/p57.mp4) e [3D](/midia/t57.mp4): o avião começa um metro a leste e volta à linha.
 - [V17 · VTOL: transição e voo longitudinal](/voo/vtol/) · [2D](/midia/p58.mp4) e [3D](/midia/t58.mp4): verde é a asa; laranja, a parcela vertical dos rotores.
-- [9.5 · Tempo real, SIL e HIL](/robo-real/tempo-real/) · [2D](/midia/p59.mp4): verde aplica o comando na hora; laranja espera três amostras.
+- [9.6 · Tempo real, SIL e HIL](/robo-real/tempo-real/) · [2D](/midia/p59.mp4): verde aplica o comando na hora; laranja espera três amostras.
 - [10.2 · Projeto · Veículo Ackermann](/projetos/projeto-ackermann/) · [2D](/midia/p60.mp4): verde usa a velocidade nominal; laranja tem ruído e velocidade menor.
 
 ## Missões e modelos
@@ -519,8 +519,8 @@ Modelos, testes e fontes em [Projetos-71-76.zip](/midia/projetos-71-76.zip).
 - [X9 · Tração, frenagem e direção integradas](/aprofundamentos/controle-integrado/) · [2D: velocidade e referência](/midia/p72.mp4) · [3D: veículo seguindo um arco](/midia/t72.mp4)
 - [V16 · Decolagem, aproximação e pouso](/voo/pouso/) · [2D: altura do Cessna, da partida à parada](/midia/p73.mp4) · [3D: a trajetória no JSBSim](/midia/t73.mp4)
 - [6.12 · Sensores imperfeitos e perda de posição](/estimacao/sensores-imperfeitos/) · [2D: erro com e sem rejeição da medida](/midia/p74.mp4) · [3D: posição estimada e verdadeira](/midia/t74.mp4)
-- [9.8 · Falhas de sensores e atuadores](/robo-real/falhas/) · [2D: altura com e sem redistribuição](/midia/p75.mp4) · [3D: forças após a falha de um rotor](/midia/t75.mp4)
-- [9.7 · Da simulação à bancada](/robo-real/identificar-e-validar/) · [2D: velocidade na bancada virtual e previsão](/midia/p76.mp4) · [3D: fases dos eixos](/midia/t76.mp4)
+- [9.9 · Falhas de sensores e atuadores](/robo-real/falhas/) · [2D: altura com e sem redistribuição](/midia/p75.mp4) · [3D: forças após a falha de um rotor](/midia/t75.mp4)
+- [9.8 · Da simulação à bancada](/robo-real/identificar-e-validar/) · [2D: velocidade na bancada virtual e previsão](/midia/p76.mp4) · [3D: fases dos eixos](/midia/t76.mp4)
 
 ## CFD, aprendizagem e navegação
 
@@ -530,8 +530,8 @@ Modelos, testes e fontes em [Projetos-77-82.zip](/midia/projetos-77-82.zip). Par
 - [X7 · Controle adaptativo](/aprofundamentos/controle-adaptativo/) · [2D: erro antes e depois da mudança de carga](/midia/p78.mp4) · [3D: respostas fixa, adaptativa e de referência](/midia/t78-yvuae.mp4)
 - [8.4 · Aprender sem modelo: Monte Carlo, TD e Q-learning](/rl/q-learning/) · [2D: a roda em dois níveis de atrito](/midia/p79.mp4) · [3D: rotação no MuJoCo e torque da política](/midia/t79.mp4)
 - [6.11 · SLAM visual-inercial em 3D](/estimacao/slam-3d/) · [2D: erro inercial e após o ajuste visual](/midia/p80.mp4) · [3D: marcos e trajetórias](/midia/t80.mp4)
-- [9.6 · Controle em microcontrolador: PWM, prazos e watchdog](/robo-real/microcontrolador/) · [2D: pulsos e atraso do ciclo](/midia/p81.mp4) · [3D: fase do encoder e PWM](/midia/t81.mp4)
-- [9.7 · Da simulação à bancada](/robo-real/identificar-e-validar/) · [2D: erros antes e depois da calibração](/midia/p82.mp4) · [3D: quadrado com duas geometrias](/midia/t82.mp4)
+- [9.7 · Controle em microcontrolador: PWM, prazos e watchdog](/robo-real/microcontrolador/) · [2D: pulsos e atraso do ciclo](/midia/p81.mp4) · [3D: fase do encoder e PWM](/midia/t81.mp4)
+- [9.8 · Da simulação à bancada](/robo-real/identificar-e-validar/) · [2D: erros antes e depois da calibração](/midia/p82.mp4) · [3D: quadrado com duas geometrias](/midia/t82.mp4)
 
 As seis cenas mais recentes, sobre CFD, PPO, fechamento de ciclo, degraus, prazos e frenagem, estão na tabela de vídeos do [Z3 · Caderno de verificação](/apendices/verificacao/).
 
