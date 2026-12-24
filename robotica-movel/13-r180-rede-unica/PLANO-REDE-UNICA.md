@@ -1,0 +1,205 @@
+# O caminho até a melhor rede única
+
+Este documento diz onde estamos, o que deu errado, o que falta e como saber se deu certo. Os números vêm dos cadernos 18 a 27 e de um teste novo, na seção 4. **Tudo é simulação: nada foi testado no robô.**
+
+Os caminhos `sim/` e os arquivos `.json` citados aqui ficam em [`robotica-movel/r180`](../r180/README.md).
+
+**A meta:** uma rede só, com PPO no treino, que não perca do melhor clássico em nada e ganhe em alguma coisa.
+
+## 1 · Onde estamos
+
+**A meta ainda não foi cumprida. Falta um item de catorze, e ele é pequeno.** A melhor rede é `../r180/politicas/corpo_imu_pernas_1.zip`, do [caderno 26](26-segurar-as-pernas.ipynb).
+
+| Contra o LQR ajustado | Quedas | Posição |
+|---|---|---|
+| Lombada, degrau, meia rampa | **ganha** | **ganha** |
+| Empurrão lateral, plano, robô 50% além da faixa | empata | **ganha** |
+| Rampa de 15° | empata | **perde** por 0,6 ± 0,6 mm, em 1.800 robôs |
+
+O MPC é mais preciso que ela em algumas cenas, mas cai mais em todas.
+
+### O PPO fez só uma parte do trabalho
+
+```mermaid
+flowchart LR
+  A["Imitação<br/>caderno 22"] --> B["Imitação, com as<br/>cenas perdidas<br/>caderno 23"]
+  B --> C["PPO, 500 mil decisões<br/>caderno 23"]
+  C --> D["Aula do torque<br/>caderno 25"]
+  D --> E["Aula das pernas<br/>caderno 26"]
+```
+
+A rede aprendeu quase tudo **imitando** um professor, um MPC que conhece o robô sorteado. O PPO entrou em uma etapa e trocou precisão por menos quedas. Isso ajudou, mas só em uma de três sementes. As quatro etapas de imitação foram repetidas em três sementes e funcionaram em todas.
+
+Dizer "treinada com PPO" sem essa explicação seria enganoso.
+
+## 2 · As dificuldades
+
+### Resolvidas
+
+| Dificuldade | Como apareceu | O que resolveu | Caderno |
+|---|---|---|---|
+| O ruído do PPO sacudia as pernas | a rede nunca descobria para que elas servem | suavizar em 0,1 s o pedido ao servo | [18](18-rede-unica.ipynb) |
+| Parava longe do ponto | 48 a 57 mm, contra 32 do LQR | soma do erro na entrada **e** um professor que a usa | [21](21-memoria-curriculo-professor.ipynb) |
+| O PPO estragava a rede já treinada | de 28 a 30 mm para 45 a 47 | treinar o crítico primeiro, passos menores, guardar versões | [21](21-memoria-curriculo-professor.ipynb) |
+| Caía no empurrão lateral | a roda patina e o encoder mente | acelerômetro da IMU junto com as rodas | [22](22-imu-e-professor.ipynb) |
+| Corpo torto para o lado | o professor respondia "a ação anterior mais um pouquinho" | ensinar o ângulo final, não o próximo passo | [22](22-imu-e-professor.ipynb) |
+| Errava as cenas raras | o erro médio de imitação não as mostra | repetir as cenas perdidas | [23](23-rampa-e-lombada.ipynb) |
+| Tombava no empurrão forte | 78 quedas em 600, contra 40 do LQR | trocar um comando por vez, achar o culpado e corrigir só ele | [25](25-empurrao-lateral.ipynb), [26](26-segurar-as-pernas.ipynb) |
+
+### Abertas
+
+**1. O PPO não é confiável.** Partindo de uma rede boa, ele só passou da nota inicial em **2 de 6 treinos**: uma semente no caderno 23 e uma no 24. No 24, encarecer a queda de 50 para 1000, usar quatro vezes mais dados por atualização e tirar as cenas impossíveis não resolveu. A causa **não é conhecida**. As suspeitas estão na etapa 4.
+
+**2. Precisão e segurança brigam na rampa.** Quem corrige a posição com força cai mais. A rede do [caderno 27](27-parar-na-rampa.ipynb) para 3,4 mm mais perto que o LQR, mas caiu 198 vezes em 1.800, contra 172 dele.
+
+**3. Correções vazam.** A aula do caderno 27 só mudava o comando com o robô parado, e a rede piorou **andando**. O que derruba são instantes raros antes da queda, que o erro médio esconde.
+
+**4. Todas as sementes recentes são parentes.** As redes dos cadernos 25 a 27 descendem de uma só, `corpo_imu_ppo_1`. Elas provam que as aulas se repetem, e não que o caminho inteiro se repete.
+
+**5. O robô do simulador é um palpite.** Motor, atraso, atrito e IMU são estimativas. A seção 4 mostra que isso pesa muito mais que 0,6 mm.
+
+### Erros de método, para não repetir
+
+- **Poucos robôs.** Com 50, a rede parecia perder na lombada. Com 300, empatava. Com 600, uma rede passou na prova. Com 1.800, ela caía mais.
+- **Validação sem uma das cenas da prova.** Foi assim que a fraqueza no empurrão passou despercebida.
+- **Tamanho sorteado.** Metade das cenas era fácil, e todos pareciam iguais. Hoje a prova usa o tamanho máximo.
+- **Adversário fraco.** O LQR precisa receber os mesmos sensores e o mesmo cuidado no ajuste.
+
+## 3 · O que já foi tentado e não ajudou
+
+| Tentativa | Resultado |
+|---|---|
+| memória e currículo, com PPO do zero | mais resistente, e menos precisa: 67 a 72 mm |
+| enxergar mais futuro, $\gamma$ de 0,995 e 0,998 | 57 a 65 mm, pior |
+| rede com 64 neurônios por camada | 51 a 65 mm, sem ganho |
+| crítico que conhece o robô e o terreno | sem ganho consistente, em duas tentativas |
+| professor mais suave, ou que conhece a inclinação | não compensou, em seis versões |
+| PPO somado ao LQR | empate com o LQR sozinho |
+| professor corrigindo a rampa também andando | mais quedas |
+| duas versões da aula `limpo` | as quedas a mais diminuíram, sem sumir |
+
+Uma rede com 256 neurônios por camada melhorou um pouco, de 43 a 47 mm, e é a usada desde o caderno 22. Várias dessas comparações tiveram só duas sementes: elas orientam, não provam.
+
+## 4 · O que o treino ainda não simula
+
+Peguei a melhor rede e o LQR, sem treinar de novo, e acrescentei **um defeito por vez**. São 100 robôs de validação por célula. Os tamanhos são hipóteses, não medidas.
+
+| Quedas em 100 | LQR, plano | Rede, plano | LQR, rampa 15° | Rede, rampa 15° |
+|---|---:|---:|---:|---:|
+| faixa normal, atraso de até 12 ms | 0 | 0 | 10 | 10 |
+| encoder com 617 contagens por volta | 0 | 0 | 10 | 10 |
+| uma roda 10% mais forte, a outra 10% mais fraca | 0 | 0 | 11 | 14 |
+| atraso de 20 ms | **7** | 1 | **27** | **21** |
+| atraso de 28 ms | **47** | **32** | **74** | **81** |
+| atrito seco de 2 mN·m por roda | 0 | 0 | **42** | **19** |
+| atrito seco de 5 mN·m por roda | 4 | 0 | **93** | **72** |
+| tensão no lugar de torque, sem compensar a velocidade | **100** | **83** | **100** | **98** |
+
+Em negrito, a diferença clara contra a primeira linha (p < 0,05). Para repetir: `python -m sim.imu_gaps`, uns 3 minutos.
+
+**O que isso muda:**
+
+1. **O comando do motor vem primeiro.** A ponte H aplica tensão, e o treino supõe torque. A força do motor cai quando a roda gira. Sem compensar isso no firmware, nenhum dos dois controles serve. A conta já existe em `sim/motor.py`.
+2. **O atraso precisa ser medido.** A faixa normal vai até 12 ms, e só alguns robôs do treino chegam a 20 ms. Com 28 ms, o robô cai até no plano.
+3. **O atrito seco nem existe no treino.** O simulador só tem o viscoso, que some com a roda parada. O redutor real também resiste parado.
+4. **Encoder e rodas um pouco diferentes podem esperar.**
+
+Faltam testar: folga do redutor, bateria descarregando, vibração na IMU, deriva do rumo e pneu macio.
+
+## 5 · O plano
+
+A ordem importa. Refinar a rede em um simulador errado ensina a coisa errada com mais precisão.
+
+### Etapa 1 · Medir o robô
+
+Quem liga o robô é você, com as rodas no ar sempre que der.
+
+| Medida | Como | Onde entra |
+|---|---|---|
+| Massa de cada conjunto | balança de 0,1 g | `r180.json` |
+| Centro de massa | equilibrar o corpo em um eixo, em duas posições | `r180.json` |
+| **Tensão, velocidade e torque do motor** | rodas no ar: degraus de tensão e leitura do encoder. Torque parado: braço preso e balança, em pulsos curtos | `r180.json`, em `motor` |
+| **Atrito seco** | menor tensão que faz a roda girar, nos dois sentidos | parâmetro novo no sorteio |
+| **Atraso total** | degrau de tensão e tempo até o encoder e a IMU reagirem, com o relógio do ESP32 | `delay`, em `sim/rl_env.py` |
+| Ruído e desvio da IMU | 10 minutos parada, depois com os motores girando | `ACCEL_NOISE` e `ACCEL_BIAS`, em `sim/imu_env.py`; `NOISE`, em `sim/rl_env.py` |
+| Servo | degrau de ângulo com o peso do robô, filmado | `etapa_b.json` |
+| Atrito do pneu | inclinar o piso até o robô, travado, escorregar | `etapa_a.json` |
+
+**Pronta quando** cada linha tiver um valor **e uma faixa**, com pelo menos cinco repetições.
+
+### Etapa 2 · Corrigir o simulador
+
+1. Colocar o motor comandado por tensão, com compensação, e o atrito seco no ambiente de treino.
+2. Trocar os sorteios pelas faixas medidas, com folga.
+3. Gravar o robô real com o LQR e repetir o mesmo trajeto no simulador.
+4. Reajustar PID, LQR e MPC no simulador novo. Sem isso, a comparação não vale.
+
+**Pronta quando** a gravação real couber dentro da faixa de respostas dos robôs sorteados.
+
+### Etapa 3 · Refazer a base, com três famílias
+
+Repetir a sequência inteira a partir de três sementes, sem escolher a melhor no meio: imitação, cenas perdidas, cenas novas e aulas do torque e das pernas. Metade dos ensaios em cenas fortes, porque a prova cobra o tamanho máximo.
+
+**Pronta quando** as três redes ficarem de pé tanto quanto o LQR, ou mais, em todas as cenas da validação.
+
+### Etapa 4 · Fazer o PPO funcionar
+
+Um teste por vez, em três sementes, partindo das redes da etapa 3. São **hipóteses**, na ordem em que eu tentaria:
+
+| | Mudança | A suspeita por trás |
+|---|---|---|
+| 1 | punir a rede por se afastar da rede inicial, com um peso que diminui | em cinco dos seis treinos, a primeira versão avaliada já era pior que a inicial |
+| 2 | começar parte dos ensaios 0,5 a 1 s antes de uma queda gravada | quedas são raras, e o PPO vê poucas por atualização |
+| 3 | um limite de quedas separado da nota, em vez de um preço fixo | com um preço só, a rede troca quedas por milímetros |
+| 4 | centenas de robôs ao mesmo tempo, em GPU | hoje são 24, e a nota varia muito com o sorteio |
+
+A 4 exige portar o ambiente, então vem por último.
+
+**Pronta quando** o PPO melhorar a nota inicial nas **três** sementes, sem piorar quedas em nenhuma cena. Se as quatro falharem, a resposta honesta é ficar com a imitação e dizer isso.
+
+### Etapa 5 · Prova final
+
+- Robôs nunca usados, os mesmos para todos, com o terreno no tamanho máximo.
+- **1.800 robôs** nas cenas em dúvida e 600 nas outras. Com 600, uma piora de 15% nas quedas passou despercebida.
+- Rede escolhida **antes** da prova, só com a validação.
+- **As três sementes** precisam passar, e não só a escolhida. É mais exigente que a regra de hoje e vale daqui para a frente.
+
+### Etapa 6 · O robô de verdade
+
+1. Rodar a rede no ESP32-S3 e medir o tempo. Ela tem 142.852 números: 571 kB em 32 bits, mais que os 512 kB de RAM interna do chip. Deve precisar de números de 8 bits, ou ficar na flash, que é mais lenta. A decisão tem de sair em menos de 8 ms, e esse tempo conta no atraso.
+2. Robô suspenso, com os sinais conferidos um a um.
+3. Preso por um cordão, só parado. Primeiro o LQR, depois a rede.
+4. Andar no plano. Rampas e empurrões só depois, começando pequenos.
+
+O LQR fica pronto para assumir, e o motor desliga se a inclinação passar do limite.
+
+## 6 · Regras do jogo
+
+**O critério**, escrito em `sim/imu_exam.py` antes das provas, sempre contra o LQR:
+
+- **Quedas:** teste do sinal nas cenas que só um dos dois perdeu. Há diferença se p < 0,05.
+- **Posição:** diferença média entre os robôs que ficaram de pé com os dois. Há diferença se o intervalo de 95% não tem o zero.
+- **"Melhor em tudo":** nenhuma diferença a favor do LQR e pelo menos uma a favor da rede.
+
+**Sementes já gastas.** Repetir robôs vistos favorece quem foi ajustado neles.
+
+| Uso | Gastas | Próxima livre |
+|---|---|---|
+| Prova final | 2.000.000 a 8.000.000, uma por milhão | **9.000.000** |
+| Validação | 1.000.000 a 1.004.999 | **1.005.000** |
+| Treino, em blocos de 10 milhões | blocos até 122 | **bloco 130** |
+
+## 7 · Repetir a rede atual
+
+Rode em `robotica-movel/r180`. Cada linha continua da anterior. A receita usa a semente 1 e substitui os arquivos em `../r180/politicas/`.
+
+```bash
+python -m sim.imu_train 1             # caderno 22, uns 35 min com três sementes ao mesmo tempo
+python -m sim.imu_train 1 reforco     # caderno 23, uns 50 min
+python -m sim.imu_polish 1            # caderno 23, o PPO
+python -m sim.imu_lateral 1           # caderno 25, uns 40 min
+python -m sim.imu_lateral 1 pernas    # caderno 26, uns 35 min
+python -m sim.imu_gaps                # seção 4 deste plano
+```
+
+A teoria está no [T12](../r180/teoria/T12-ppo.ipynb) (PPO), [T15](../r180/teoria/T15-rede-unica.ipynb) (rede única), [T16](../r180/teoria/T16-memoria-e-curriculo.ipynb) (memória e currículo) e [T17](../r180/teoria/T17-professor-e-fusao.ipynb) (professor e sensores).
