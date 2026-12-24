@@ -1,5 +1,5 @@
 ---
-title: "1.15 · Equações diferenciais ordinárias"
+title: "1.16 · Equações diferenciais ordinárias"
 description: "Solte um barquinho num rio. Em cada ponto, a correnteza diz para onde ir agora. Ela nunca diz onde ele vai parar, mas dá para descobrir. É isso que uma EDO faz."
 ---
 
@@ -7,7 +7,7 @@ Solte um barquinho de papel num rio. Em cada ponto, a correnteza diz para onde i
 
 Uma equação diferencial é a correnteza. A solução é a viagem. O robô inteiro é descrito desse jeito: a física diz como as coisas mudam agora, e você quer saber onde ele estará daqui a três segundos. Será que ele para no lugar certo, passa reto ou some no infinito? E dá para saber isso **sem** resolver a equação?
 
-**Antes de começar:** [Regras de derivação, máximos e mínimos](/matematica/regras-de-derivacao/), [Exponencial, logaritmo e aproximação de Taylor](/matematica/exponencial-e-taylor/), [Integrais: somar pequenos pedaços](/matematica/integrais/) e, para a parte de sistemas, [Autovalores, SVD e mínimos quadrados](/matematica/autovalores-e-svd/).
+**Antes de começar:** [Regras de derivação, máximos e mínimos](/matematica/regras-de-derivacao/), [Exponencial, logaritmo e aproximação de Taylor](/matematica/exponencial-e-taylor/), [Integrais: somar pequenos pedaços](/matematica/integrais/) e, para a parte de sistemas, [Autovalores](/matematica/autovalores-e-svd/).
 
 Este capítulo cuida da matemática. O carrinho com atrito e a massa com mola estão em [Equações diferenciais do movimento](/fisica/equacoes-diferenciais/), que usa o que você vai ver aqui.
 

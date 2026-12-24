@@ -7,7 +7,7 @@ Equilibre uma vassoura na palma da mão. Você olha o ângulo, sente a velocidad
 
 São quatro informações (ângulo, velocidade da queda, posição e velocidade da mão) e uma mão só. Como transformar isso em quatro números de ganho sem chutar? O caminho tem três paradas: trocar a física curva por uma reta, ler nos polos o que ela faz sozinha e escolher polos melhores.
 
-**Antes de começar:** [Estado: a memória do sistema](/fisica/estado/), autovalores em [Autovalores, SVD e mínimos quadrados](/matematica/autovalores-e-svd/) e as derivadas parciais de [Várias variáveis](/matematica/varias-variaveis/).
+**Antes de começar:** [Estado: a memória do sistema](/fisica/estado/), [autovalores](/matematica/autovalores-e-svd/) e as derivadas parciais de [Várias variáveis](/matematica/varias-variaveis/).
 
 ## Parada 1: trocar a curva pela reta
 

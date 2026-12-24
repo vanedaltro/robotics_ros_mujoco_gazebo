@@ -1,5 +1,5 @@
 ---
-title: "11.9 · Encostar sem quebrar: impedância e força"
+title: "11.10 · Encostar sem quebrar: impedância e força"
 description: "O robô acha que a mesa está em um lugar. Ela está meio centímetro acima. Um braço teimoso aperta com 23 N. Um braço esperto nem percebe a diferença. O que muda entre os dois?"
 ---
 
@@ -462,4 +462,4 @@ $v=F/\sqrt{MK_a}=20/111{,}8=0{,}18$ m/s. Com a capa, $20/55{,}9=0{,}36$ m/s: qua
 - Raibert e Craig, [Hybrid Position/Force Control of Manipulators](https://scispace.com/papers/hybrid-position-force-control-of-manipulators-3sgjq8y4h8), 1981.
 - [Impedância e corpo inteiro](/pernas-avancado/impedancia/), a mesma mola com pés no chão e juntas sobrando.
 
-**Próximo:** [11.10 · MoveIt: o braço que não bate na mesa](/visao/moveit/)
+**Próximo:** [11.11 · MoveIt: o braço que não bate na mesa](/visao/moveit/)

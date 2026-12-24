@@ -9,7 +9,7 @@ Agora falta traduzir. Um pixel não é um lugar, é uma **direção**: "o copo e
 
 Neste capítulo você faz a conta de ida, do mundo para a imagem, a conta de volta, da imagem para a mesa, e descobre como calibrar a câmera sem cair na pegadinha mais comum.
 
-**Antes de começar:** [Matrizes](/matematica/matrizes/), [Ângulos e triângulos](/matematica/triangulos-e-angulos/), [Rotações em 3D](/bracos/rotacoes-3d/) e a ideia de mínimos quadrados, de [Autovalores, SVD e mínimos quadrados](/matematica/autovalores-e-svd/).
+**Antes de começar:** [Matrizes](/matematica/matrizes/), [Ângulos e triângulos](/matematica/triangulos-e-angulos/), [Rotações em 3D](/bracos/rotacoes-3d/) e a ideia de mínimos quadrados, de [Mínimos quadrados e SVD](/matematica/minimos-quadrados/).
 
 ## Como o mundo vira pixel?
 

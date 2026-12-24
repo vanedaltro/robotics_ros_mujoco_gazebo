@@ -9,7 +9,7 @@ Não dá para saber. Ele pode estar parado, pode estar passando para a direita, 
 
 Essa anotação tem nome: **estado**.
 
-**Antes de começar:** [Equações diferenciais do movimento](/fisica/equacoes-diferenciais/) , [Matrizes e sistemas lineares](/matematica/matrizes/) e [Autovalores, SVD e mínimos quadrados](/matematica/autovalores-e-svd/).
+**Antes de começar:** [Equações diferenciais do movimento](/fisica/equacoes-diferenciais/) , [Matrizes e sistemas lineares](/matematica/matrizes/) e [Autovalores](/matematica/autovalores-e-svd/).
 
 ## O mínimo que você precisa lembrar
 

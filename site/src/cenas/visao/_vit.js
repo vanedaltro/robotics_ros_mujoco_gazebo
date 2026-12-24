@@ -1,4 +1,4 @@
-// As três redes do capítulo 11.4 em JavaScript, na tarefa "qual é o diferente?": CNN, ViT e híbrida.
+// As três redes do capítulo 11.5 em JavaScript, na tarefa "qual é o diferente?": CNN, ViT e híbrida.
 import { convoluir } from './_detector.js';
 import { FOTOS, PESOS } from './_dados-vit.js';
 

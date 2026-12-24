@@ -15,6 +15,7 @@
    "matematica/integrais",
    "matematica/varias-variaveis",
    "matematica/autovalores-e-svd",
+   "matematica/minimos-quadrados",
    "matematica/probabilidade",
    "matematica/estatistica",
    "matematica/edo"
@@ -197,6 +198,7 @@
    "visao/camera",
    "visao/redes-convolucionais",
    "visao/yolo",
+   "visao/yolo-moderno",
    "visao/vision-transformer",
    "visao/controle-visual",
    "visao/garra",

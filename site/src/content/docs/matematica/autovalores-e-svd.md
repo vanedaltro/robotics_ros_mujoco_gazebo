@@ -1,37 +1,94 @@
 ---
-title: "1.12 · Autovalores, SVD e mínimos quadrados"
-description: "Você mediu a velocidade do robô com quatro tensões diferentes. Os pontos quase formam uma reta, mas nenhuma reta passa pelos quatro. Qual delas você escolhe?"
+title: "1.12 · Autovalores: as direções que a matriz não entorta"
+description: "Empurre um robô e solte. Ele volta para o lugar, balança ou cai? A resposta está em dois ou três números escondidos na matriz. Aqui você aprende a achá-los."
 ---
 
-Você mediu a velocidade do robô com quatro tensões diferentes. Os pontos quase formam uma reta, mas nenhuma reta passa pelos quatro. Qual delas você escolhe?
+Empurre um robô de leve e solte. Um volta para o lugar sem drama. Outro balança e para. O terceiro cai. Nenhum deles se importa muito com a força do seu dedo: quem decide são dois ou três números, escondidos na matriz que descreve o robô.
 
-E outra: um sensor quase não enxerga certa direção. Você inverte a matriz mesmo assim, ela responde sem reclamar, e o comando sai cem vezes maior do que deveria. Como desconfiar **antes** de mandar para o motor?
+Esses números são os **autovalores**. O nome assusta mais que a ideia. Neste capítulo você acha os de uma matriz na mão, vê o que cada um faz e aprende a ler neles se um sistema volta, balança ou cai.
 
-As duas perguntas têm a mesma raiz: descobrir as direções em que uma matriz é forte, as em que é fraca e as que ela ignora.
+**Antes de começar:** produto de matriz por vetor e determinante, de [Matrizes e sistemas lineares](/matematica/matrizes/), e a exponencial, de [Exponencial, logaritmo e aproximação de Taylor](/matematica/exponencial-e-taylor/).
 
-**Antes de começar:** sistemas lineares, determinante, posto e núcleo, de [Matrizes e sistemas lineares](/matematica/matrizes/), exponencial, de [Exponencial, logaritmo e aproximação de Taylor](/matematica/exponencial-e-taylor/), e gradiente, de [Várias variáveis](/matematica/varias-variaveis/).
+## Quase todo vetor sai torto
 
-## Direções que a matriz não entorta
-
-Em geral, multiplicar por uma matriz gira e estica o vetor. Para algumas direções especiais, ela só estica:
+Pegue esta matriz e vá passando vetores por ela:
 
 $$
-A\mathbf v=\lambda\mathbf v,\qquad \mathbf v\ne0.
+M=\begin{bmatrix}2&1\\1&2\end{bmatrix}
 $$
 
-$\mathbf v$ é um **autovetor** e o número $\lambda$ (lambda) é seu **autovalor**, o fator de esticamento. Pegue
+| Entra | Sai | O que aconteceu |
+| --- | --- | --- |
+| $(1,\,0)$ | $(2,\,1)$ | esticou e **mudou de direção** |
+| $(0,\,1)$ | $(1,\,2)$ | esticou e **mudou de direção** |
+| $(1,\,1)$ | $(3,\,3)$ | ficou 3 vezes maior, na **mesma direção** |
+| $(1,\,-1)$ | $(1,\,-1)$ | saiu igualzinho |
+
+As duas últimas são especiais. Nelas, a matriz inteira se comporta como um número só: vezes 3 em uma, vezes 1 na outra.
+
+Gire a seta e procure essas direções com a mão. Elas aparecem quando a seta que entra e a que sai ficam na mesma linha:
+
+<cena-3d nome="seta-que-nao-entorta"></cena-3d>
+
+Agora os nomes. Se $A$ multiplicada por $\mathbf v$ só estica $\mathbf v$,
 
 $$
-A=\begin{bmatrix}-1&2\\0&-3\end{bmatrix}.
+A\mathbf v=\lambda\mathbf v,\qquad \mathbf v\ne0,
 $$
 
-Passe tudo para um lado: $(A-\lambda I)\mathbf v=0$. Se essa matriz tivesse inversa, a única resposta seria $\mathbf v=0$. Então ela não pode ter, e o determinante precisa ser zero:
+então $\mathbf v$ é um **autovetor** e o número $\lambda$ (lambda) é o **autovalor** dele, o fator de esticamento.
+
+Duas coisas para não se confundir:
+
+- **O tamanho do autovetor não importa.** $(1,1)$, $(5,5)$ e $(-2,-2)$ são a mesma direção, e todos ficam 3 vezes maiores.
+- **O autovalor pode ser negativo.** Aí a seta vira para o lado oposto, mas continua na mesma linha.
+
+## Como achar sem ficar girando seta
+
+Tudo sai de uma pergunta: para quais valores de $\lambda$ existe um $\mathbf v$ diferente de zero com $A\mathbf v=\lambda\mathbf v$?
+
+**Passo 1: leve tudo para um lado.** Como $\lambda\mathbf v$ é o mesmo que $\lambda I\mathbf v$, com $I$ a matriz identidade,
 
 $$
-(-1-\lambda)(-3-\lambda)-0=0\quad\Longrightarrow\quad\lambda=-1\ \text{ou}\ \lambda=-3.
+(A-\lambda I)\,\mathbf v=0.
 $$
 
-Para $\lambda=-1$, $(A+I)\mathbf v=0$ dá $2v_2=0$: $\mathbf v_1=(1,0)$. Para $\lambda=-3$, $2v_1+2v_2=0$: $\mathbf v_2=(1,-1)$. Confira a segunda: $A(1,-1)=(-3,\,3)=-3\,(1,-1)$.
+**Passo 2: use o determinante.** Se a matriz $A-\lambda I$ tivesse inversa, bastaria multiplicar pelos dois lados e daria $\mathbf v=0$, que não serve. Então ela **não pode** ter inversa. E matriz sem inversa é matriz com determinante zero:
+
+$$
+\det(A-\lambda I)=0.
+$$
+
+Na nossa $M$, é só tirar $\lambda$ da diagonal:
+
+$$
+\det\begin{bmatrix}2-\lambda&1\\1&2-\lambda\end{bmatrix}=(2-\lambda)^2-1=0.
+$$
+
+Então $2-\lambda=1$ ou $2-\lambda=-1$. Dá $\lambda=1$ ou $\lambda=3$, os dois números da tabela.
+
+**Passo 3: ache a direção de cada um.** Ponha o valor de volta. Com $\lambda=3$, a matriz $M-3I$ dá a equação $-v_1+v_2=0$, ou seja, $v_1=v_2$: a direção $(1,1)$. Com $\lambda=1$, dá $v_1+v_2=0$: a direção $(1,-1)$.
+
+As duas linhas do sistema sempre dizem a mesma coisa, porque o determinante é zero. Não é erro seu: sobra uma direção inteira de respostas.
+
+**Confira em cinco segundos.** Em matriz $2\times2$, a soma dos autovalores é a soma da diagonal, chamada **traço**, e o produto deles é o determinante. Aqui: $1+3=2+2$ e $1\times3=4-1$. Fechou.
+
+### Outra, agora com números negativos
+
+Esta matriz vai nos acompanhar até o fim do capítulo:
+
+$$
+A=\begin{bmatrix}-1&2\\0&-3\end{bmatrix}
+$$
+
+$$
+\det(A-\lambda I)=(-1-\lambda)(-3-\lambda)-2\cdot0=0\quad\Longrightarrow\quad\lambda=-1\ \text{ou}\ \lambda=-3.
+$$
+
+- Para $\lambda=-1$: $(A+I)\mathbf v=0$ dá $2v_2=0$. Direção $\mathbf v_1=(1,0)$.
+- Para $\lambda=-3$: $(A+3I)\mathbf v=0$ dá $2v_1+2v_2=0$. Direção $\mathbf v_2=(1,-1)$.
+
+Confira a segunda: $A(1,-1)=(-1-2,\;3)=(-3,\,3)=-3\,(1,-1)$. Agora deixe o computador fazer:
 
 ```python
 import numpy as np
@@ -55,17 +112,39 @@ A v:      [ 2.1213 -2.1213]
 lambda v: [ 2.1213 -2.1213]
 ```
 
-O NumPy entrega os autovetores em **colunas**, com módulo 1. O sinal pode vir trocado em relação ao seu, e continua certo.
+O NumPy entrega os autovetores em **colunas**, todos com tamanho 1. O segundo saiu $(-0{,}7071;\ 0{,}7071)$ e o nosso era $(1,-1)$. É a mesma direção, encolhida e com o sinal trocado. Os dois estão certos.
 
-### Para que serve: cada direção no seu ritmo
+## Para que serve: cada direção no seu ritmo
 
-Suponha que o estado de um sistema evolua com $\dot{\mathbf x}=A\mathbf x$. Se ele começa sobre um autovetor, a taxa é $\lambda\mathbf x$, e a gente já sabe o que isso dá: $\mathbf x(t)=e^{\lambda t}\mathbf x(0)$. Não sai da direção, só cresce ou encolhe. Cada par desses é um **modo**.
+Até aqui, geometria. Agora o robô.
 
-Para outra partida, decomponha nos autovetores e deixe cada parte seguir seu caminho. De $\mathbf x(0)=(0,1)=\mathbf v_1-\mathbf v_2$:
+Muito sistema, perto do ponto de equilíbrio, obedece a $\dot{\mathbf x}=A\mathbf x$: a matriz olha onde o estado está e diz para onde ele vai. O ponto em cima é a derivada no tempo. O vetor $\mathbf x$ guarda o quanto o sistema saiu do lugar, por exemplo inclinação e velocidade.
+
+Com um número só, você já conhece a resposta. Se $\dot x=\lambda x$, então $x(t)=e^{\lambda t}x(0)$: cresce ou encolhe sozinho.
+
+Com uma matriz, os números se misturam. A menos que você comece **em cima de um autovetor**. Ali $A\mathbf x=\lambda\mathbf x$, e a velocidade aponta na própria linha do estado. Ele não tem como sair dela:
+
+$$
+\mathbf x(t)=e^{\lambda t}\,\mathbf x(0).
+$$
+
+A matriz virou um número outra vez. Cada par desses, uma direção com o seu ritmo, se chama **modo**.
+
+### E se eu não começar em cima de um?
+
+Escreva a partida como soma de autovetores e deixe cada parcela seguir o seu caminho. Partindo de $(0,1)$:
+
+$$
+\begin{bmatrix}0\\1\end{bmatrix}=\begin{bmatrix}1\\0\end{bmatrix}-\begin{bmatrix}1\\-1\end{bmatrix}=\mathbf v_1-\mathbf v_2.
+$$
+
+A parcela $\mathbf v_1$ encolhe com $e^{-t}$ e a $\mathbf v_2$, com $e^{-3t}$:
 
 $$
 \mathbf x(t)=e^{-t}\begin{bmatrix}1\\0\end{bmatrix}-e^{-3t}\begin{bmatrix}1\\-1\end{bmatrix}.
 $$
+
+Um segundo depois, com $e^{-1}=0{,}368$ e $e^{-3}=0{,}050$, o estado é $(0{,}318;\ 0{,}050)$. O modo de $-3$ quase sumiu. O que sobrou está quase deitado sobre $\mathbf v_1$: **o modo mais lento fica por último**, e é ele que diz quanto tempo você espera.
 
 ```python
 import numpy as np
@@ -85,254 +164,178 @@ modos: [0.31809 0.04979]
 expm:  [0.31809 0.04979]
 ```
 
-`expm(A*t)` é a exponencial de matriz, $I+At+(At)^2/2+\cdots$. Não é `np.exp`, que só aplica a exponencial em cada elemento.
+`expm(A*t)` é a **exponencial de matriz**, a mesma série de Taylor com matriz no lugar do número: $I+At+(At)^2/2+\cdots$. Ela faz a conta dos modos por você. Cuidado: `np.exp` não serve, porque só aplica a exponencial em cada elemento.
 
 ![Dois modos: o de autovalor −3 some depressa e o de −1 fica por último. O ponto branco é a soma.](/midia/a02.png)
 
-[Animação aos 30 segundos](/midia/hd-01-matematica.mp4). Guarde a regra: autovalor negativo, o modo morre; positivo, cresce e derruba o robô. Se houver $n$ autovetores independentes, colocados nas colunas de $V$, a matriz se escreve $A=V\Lambda V^{-1}$, com os autovalores na diagonal de $\Lambda$. Isso é **diagonalizar**.
+[Veja a animação, aos 30 segundos](/midia/hd-01-matematica.mp4).
 
-Nem sempre dá. Uma rotação de 90° entorta todo vetor real, e seus autovalores são números complexos, aqueles em que se aceita a raiz de um número negativo. Por enquanto, guarde só o recado que eles dão: o sistema oscila. A explicação está em [Laplace](/fisica/laplace/). É o caso típico de uma massa presa a uma mola, assunto de [Equações diferenciais do movimento](/fisica/equacoes-diferenciais/).
+### O sinal manda
+
+Solte o estado em vários pontos e troque a matriz:
+
+<cena-3d nome="modos-no-plano"></cena-3d>
+
+| Autovalor | O modo | O robô |
+| --- | --- | --- |
+| negativo | encolhe | volta para o lugar |
+| zero | fica parado | não volta nem foge |
+| positivo | cresce | vai embora, ou cai |
+
+Basta **um** positivo para o conjunto ser instável. Os outros modos podem estar encolhendo à vontade: o que cresce acaba ganhando.
+
+O tamanho diz a pressa. Um modo de autovalor $-2$ por segundo tem constante de tempo $1/2$ s: a cada meio segundo, sobra 37% dele. Depois de cinco dessas, menos de 1%.
+
+### Passo a passo, a régua muda
+
+Um computador não vive em tempo contínuo. Ele calcula $\mathbf x_{k+1}=A\,\mathbf x_k$, uma vez por ciclo. Em cima de um autovetor, cada ciclo multiplica por $\lambda$, e depois de $k$ ciclos sobra $\lambda^k$. Agora o modo morre quando $|\lambda|<1$, e um $\lambda=-1{,}2$ cresce trocando de sinal. Guarde essa diferença para [Amostragem, filtros e atraso](/controle/amostragem-e-atraso/).
+
+## E quando nenhuma direção escapa?
+
+Gire o plano 90°. A seta que entra apontando para a direita sai apontando para cima. Nenhuma fica na mesma linha. O que a conta diz?
+
+$$
+\det\begin{bmatrix}-\lambda&-1\\1&-\lambda\end{bmatrix}=\lambda^2+1=0.
+$$
+
+Nenhum número ao quadrado dá $-1$, entre os que você usou até hoje. Existe um tipo de número em que isso vale, o **complexo**, e ele chega com calma em [Laplace](/fisica/laplace/). Por enquanto guarde só o recado:
+
+> Autovalor complexo quer dizer que o sistema **gira em torno do equilíbrio**, ou seja, oscila.
+
+É o caso da massa presa à mola, que você encontra em [Equações diferenciais do movimento](/fisica/equacoes-diferenciais/). Na cena acima, escolha a matriz que balança: o estado dá voltas enquanto encolhe.
 
 ![Massa, mola e amortecedor: os autovalores deste sistema dizem se ele oscila e quanto demora a parar. A numeração na imagem é de uma edição anterior.](/midia/b14.png)
 
-### O caso bem-comportado: matrizes simétricas
+## O caso bem-comportado: matriz simétrica
 
-Se $A=A^T$, os autovalores são reais e dá para escolher autovetores perpendiculares entre si. Hessianas, matrizes de massa e covariâncias são assim. Nesse caso $\mathbf x^TA\mathbf x$, com $\mathbf x\neq0$, é sempre positivo exatamente quando todos os autovalores são positivos, e a matriz se chama **definida positiva**. É o "fundo de tigela" em números.
+Volte à tabela do começo. As direções $(1,1)$ e $(1,-1)$ são perpendiculares. Não foi sorte. $M$ é **simétrica**, isto é, igual à própria transposta, e toda matriz simétrica tem duas garantias:
 
-Por exemplo, $M=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ tem autovalores 3 e 1, nas direções $(1,1)$ e $(1,-1)$. Tigela, sem dúvida.
+- os autovalores são números reais, sem complexo;
+- dá para escolher autovetores perpendiculares entre si.
 
-## SVD: o raio X de qualquer matriz
+Isso importa porque as matrizes simétricas aparecem o tempo todo: massa e inércia, incerteza de sensor, curvatura de uma função.
 
-Autovalores exigem matriz quadrada. Um sensor com 6 leituras e 3 incógnitas não tem. A **decomposição em valores singulares** funciona sempre:
+E ela responde a uma pergunta útil. Considere a função $f(\mathbf x)=\mathbf x^TM\mathbf x$, que entra com um vetor e sai com um número. Com $\mathbf x=(x,y)$, a nossa dá $2x^2+2xy+2y^2$. É uma tigela, com o fundo no zero? Aquele $2xy$ atrapalha a leitura.
 
-$$
-A=U\Sigma V^T.
-$$
-
-Leia da direita para a esquerda: gire (ou espelhe), estique em cada eixo, gire de novo. Os fatores de esticamento $\sigma_1\ge\sigma_2\ge\cdots\ge0$ são os **valores singulares**. Passe um círculo de raio 1 pela matriz e sai uma elipse, cujos semieixos são eles.
-
-![O círculo vira elipse. Nesta imagem os semieixos medem 1,6 e 0,55, os ganhos máximo e mínimo.](/midia/a03.png)
-
-Em três dimensões, o círculo é uma esfera e a elipse é um elipsoide. Percorra as três etapas.
-
-<cena-3d nome="esfera-vira-elipsoide"></cena-3d>
-
-De onde sai? $A^TA$ é simétrica e nunca dá valor negativo, porque $\mathbf x^TA^TA\mathbf x=\lVert A\mathbf x\rVert^2$. Logo tem autovetores perpendiculares $\mathbf v_i$ e autovalores $\lambda_i\ge0$. Tome $\sigma_i=\sqrt{\lambda_i}$ e, quando não for zero, $\mathbf u_i=A\mathbf v_i/\sigma_i$. Os $\mathbf u_i$ também saem perpendiculares e unitários:
+Troque os eixos: chame de $a$ e $b$ o quanto $\mathbf x$ anda em cada autovetor, com os autovetores de tamanho 1. O termo misturado some e a função vira
 
 $$
-\mathbf u_i^T\mathbf u_j=\frac{\mathbf v_i^TA^TA\mathbf v_j}{\sigma_i\sigma_j}=\frac{\lambda_j\,\mathbf v_i^T\mathbf v_j}{\sigma_i\sigma_j}.
+f=3a^2+1b^2.
 $$
 
-Essa é a explicação. Na hora de calcular, use `np.linalg.svd`, porque montar $A^TA$ perde precisão.
+Os coeficientes são os autovalores. Dois positivos, então $f>0$ em qualquer lugar fora do zero: é tigela. Uma matriz simétrica assim se chama **definida positiva**. Se um autovalor fosse negativo, haveria uma direção de descida, e a tigela viraria sela.
 
-### A direção fraca que estraga tudo
+O teste vale sempre: simétrica com todos os autovalores positivos, tigela. Você vai usá-lo em energia, em custo e em incerteza.
 
-Para inverter, cada $\sigma_i$ vira $1/\sigma_i$. Um $\sigma$ de 0,00001 multiplica por cem mil tudo o que houver naquela direção, inclusive o ruído. A razão $\sigma_1/\sigma_n$ é o **número de condição**: quanto maior, menos confiável a solução. O determinante não serve para isso. $0{,}001\,I$ em duas dimensões tem determinante de um milionésimo e condição 1, perfeita.
+## Guardar a matriz pelos modos
 
-A saída é a **pseudoinversa** com corte: inverta só os valores singulares que valem a pena e zere os outros.
-
-```python
-import numpy as np
-
-A = np.array([[1.0, 0.0], [0.0, 1e-5]])
-b = np.array([1.0, 0.001])
-
-print("valores singulares:", np.linalg.svd(A, compute_uv=False))
-print("condição:", round(np.linalg.cond(A)))
-print("sem corte:", np.linalg.solve(A, b))
-print("com corte:", np.linalg.pinv(A, rcond=1e-3) @ b)
-```
-
-```text
-valores singulares: [1.e+00 1.e-05]
-condição: 100000
-sem corte: [  1. 100.]
-com corte: [1. 0.]
-```
-
-Se aquele 0,001 for ruído, a solução "exata" pediu 100 à toa. A cortada aceita um resíduo de 0,001 e pede zero. O limiar é uma decisão de engenharia, baseada nas unidades e na incerteza dos dados. Se o 0,001 for sinal de verdade, você acabou de jogá-lo fora.
-
-**Mude e preveja.** Com `rcond=1e-6`, o que a última linha imprime?
-
-## Mínimos quadrados: a melhor reta que não passa por ninguém
-
-Quatro medições, inventadas para o exemplo: tensões de 2, 4, 6 e 8 V, velocidades de 0,31; 0,72; 1,09 e 1,52 m/s. O modelo é $v=aV+c$. São quatro equações para duas incógnitas:
+Ponha os autovetores nas colunas de uma matriz $V$ e os autovalores na diagonal de $\Lambda$ (lambda maiúsculo). Se há uma direção independente para cada dimensão,
 
 $$
-\begin{bmatrix}2&1\\4&1\\6&1\\8&1\end{bmatrix}\begin{bmatrix}a\\c\end{bmatrix}\approx\begin{bmatrix}0{,}31\\0{,}72\\1{,}09\\1{,}52\end{bmatrix},\qquad A\mathbf x\approx\mathbf b.
+A=V\Lambda V^{-1}.
 $$
 
-Não há solução exata. Escolha a que deixa menor a soma dos quadrados dos **resíduos** $\mathbf r=\mathbf b-A\mathbf x$.
+Leia da direita para a esquerda, que é a ordem em que age sobre um vetor: $V^{-1}$ separa o vetor nos modos, $\Lambda$ estica cada um, e $V$ junta tudo de volta. Isso é **diagonalizar**. É o que fizemos na mão com $(0,1)$.
 
-![Os traços verticais são os resíduos. A reta ajustada minimiza a soma dos quadrados deles.](/midia/mat-minimos.png)
-
-O custo é $J(\mathbf x)=\lVert A\mathbf x-\mathbf b\rVert^2$. De onde vem o gradiente? Chame de $e_i$ a linha $i$ de $A\mathbf x-\mathbf b$. O custo é $\sum e_i^2$. Pela regra da cadeia, a derivada em $x_j$ é $\sum_i 2e_iA_{ij}$: a coluna $j$ de $A$ vezes a lista de erros. Fazer isso para todas as colunas é multiplicar por $A^T$, e dá $2A^T(A\mathbf x-\mathbf b)$. Iguale a zero:
-
-$$
-A^TA\,\mathbf x=A^T\mathbf b.
-$$
-
-São as **equações normais**. Há uma leitura geométrica bonita em $A^T\mathbf r=0$: o resíduo é perpendicular a todas as colunas de $A$. É a mesma sobra da projeção de um vetor sobre uma reta. $A\mathbf x$ é a sombra de $\mathbf b$ sobre o que o modelo consegue produzir.
-
-À mão: $A^TA=\begin{bmatrix}120&20\\20&4\end{bmatrix}$ e $A^T\mathbf b=(22{,}2;\ 3{,}64)$. Multiplique a segunda equação por 5 e subtraia da primeira: $20a=4$, $a=0{,}2$. Depois $4c=3{,}64-4$, $c=-0{,}09$.
-
-```python
-import numpy as np
-
-tensao = np.array([2.0, 4.0, 6.0, 8.0])
-velocidade = np.array([0.31, 0.72, 1.09, 1.52])
-A = np.column_stack([tensao, np.ones(4)])
-
-normal = np.linalg.solve(A.T @ A, A.T @ velocidade)
-pronto, *_ = np.linalg.lstsq(A, velocidade, rcond=None)
-residuo = velocidade - A @ pronto
-
-print("equações normais:", normal.round(4))
-print("lstsq:           ", pronto.round(4))
-print("resíduo:", residuo.round(3))
-print("perpendicular às colunas:", (A.T @ residuo).round(10) + 0.0)
-```
-
-```text
-equações normais: [ 0.2  -0.09]
-lstsq:            [ 0.2  -0.09]
-resíduo: [ 0.    0.01 -0.02  0.01]
-perpendicular às colunas: [0. 0.]
-```
-
-O intercepto negativo sugere uma zona morta: a reta só cruza zero em 0,45 V. O ajuste não prova isso, mas indica o que medir em seguida. A continuação está em [Identificação de parâmetros](/estimacao/identificacao/).
-
-### QR, o jeito mais cuidadoso
-
-As equações normais elevam o número de condição ao quadrado. Para evitar isso, troque as colunas de $A$ por outras perpendiculares e unitárias. Normalize a primeira. Da segunda, retire a projeção na primeira e normalize o que sobrou. O resultado é $A=QR$, com $Q^TQ=I$ e $R$ triangular, isto é, só com zeros abaixo da diagonal. Resolva $R\mathbf x=Q^T\mathbf b$ de baixo para cima: a última linha tem uma incógnita só; ache-a e vá subindo.
-
-```python
-import numpy as np
-
-A = np.array([[1.0, 1.0], [0.0, 2.0], [1.0, 0.0]])
-b = np.array([2.0, 3.0, 1.0])
-Q, R = np.linalg.qr(A)
-x = np.linalg.solve(R, Q.T @ b)
-U, s, Vt = np.linalg.svd(A, full_matrices=False)
-print("x:", x.round(4))
-print("sigmas:", s.round(4))
-print("SVD remonta A?", np.allclose(U @ np.diag(s) @ Vt, A))
-```
-
-```text
-x: [0.7778 1.4444]
-sigmas: [2.3028 1.3028]
-SVD remonta A? True
-```
-
-`np.linalg.lstsq` já usa um método estável. Na dúvida, chame-o. O caderno [Derivacoes.ipynb](/midia/derivacoes.ipynb) desenvolve essas decomposições em SymPy.
-
-## Soluções de sobra
-
-Agora o contrário: três motores para duas tarefas. Há infinitas soluções, e a pseudoinversa escolhe a de **menor norma**, o menor esforço. As outras se obtêm somando algo do núcleo, que não altera a tarefa. A matriz $N=I-A^+A$, em que $A^+$ é a pseudoinversa, projeta qualquer desejo nesse espaço livre:
-
-```python
-import numpy as np
-
-A = np.array([[1.0, 0.0, 1.0], [0.0, 1.0, 1.0]])
-b = np.array([2.0, 1.0])
-
-minima = np.linalg.pinv(A) @ b
-N = np.eye(3) - np.linalg.pinv(A) @ A
-extra = N @ np.array([0.0, 0.0, 3.0])
-
-print("mínima:", minima.round(6) + 0.0, "norma²:", round(minima @ minima, 6))
-outra = minima + extra
-print("outra: ", outra.round(6) + 0.0, "norma²:", round(outra @ outra, 6))
-print("mesma tarefa?", np.allclose(A @ outra, b))
-```
-
-```text
-mínima: [1. 0. 1.] norma²: 2.0
-outra:  [ 0. -1.  2.] norma²: 5.0
-mesma tarefa? True
-```
-
-A solução mínima é perpendicular ao núcleo, então, por Pitágoras, qualquer acréscimo aumenta a norma. Um braço com juntas de sobra usa essa liberdade para desviar o cotovelo sem mexer a mão.
+A vantagem aparece quando a conta se repete. Aplicar $A$ dez vezes é separar uma vez, elevar cada autovalor à décima e juntar.
 
 ## Onde isso falha
 
-Elevar ao quadrado dá poder demais a quem erra muito. Uma única leitura absurda, daquelas em que o sensor enxergou o seu pé, puxa a reta inteira. Olhe os resíduos antes de acreditar nos parâmetros. E, se a condição depende de misturar metros com radianos, mude as unidades: o alarme pode ser só de escala.
+**Autovalor negativo garante o fim, não o meio.** Troque o 2 da nossa matriz por 10. Os autovalores continuam $-1$ e $-3$, e mesmo assim o estado cresce antes de sumir:
+
+```python
+import numpy as np
+from scipy.linalg import expm
+
+for mistura in (2.0, 10.0):
+    A = np.array([[-1.0, mistura], [0.0, -3.0]])
+    tamanhos = [np.linalg.norm(expm(A * t) @ [0.0, 1.0]) for t in np.linspace(0, 6, 601)]
+    print(f"mistura {mistura:4.0f}: autovalores {np.linalg.eigvals(A)}   maior tamanho {max(tamanhos):.2f}   depois de 6 s {tamanhos[-1]:.3f}")
+```
+
+```text
+mistura    2: autovalores [-1. -3.]   maior tamanho 1.00   depois de 6 s 0.002
+mistura   10: autovalores [-1. -3.]   maior tamanho 1.93   depois de 6 s 0.012
+```
+
+Começou com tamanho 1 e quase dobrou no caminho. Os dois autovetores apontam para lados parecidos, e a soma escondia duas parcelas grandes que se cancelavam. Quando a rápida some, a outra aparece. Se no meio do caminho havia uma parede, o "estável" não ajudou.
+
+**Às vezes faltam direções.** $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ tem o autovalor 1 repetido e só uma direção, $(1,0)$. Não dá para diagonalizar. A `expm` funciona do mesmo jeito.
+
+**Vale perto do equilíbrio.** Robô de verdade não é $\dot{\mathbf x}=A\mathbf x$. A matriz é uma aproximação em volta de um ponto. Longe dele, os autovalores não prometem nada.
 
 ## Treino rápido
 
-1. Autovalores de $\operatorname{diag}(4,-2)$
-2. Autovalores de $\begin{bmatrix}1&2\\2&1\end{bmatrix}$
-3. O sistema $\dot{\mathbf x}=A\mathbf x$ com a matriz do item 2 é estável?
-4. Valores singulares de $\operatorname{diag}(3,-2)$
-5. Condição de $\operatorname{diag}(1;\ 0{,}001)$
-6. Que constante melhor representa as leituras 2, 3 e 7, em mínimos quadrados?
+1. Autovalores de $\operatorname{diag}(4,-2)$, a matriz com 4 e −2 na diagonal e zero no resto
+2. $\begin{bmatrix}1&2\\2&1\end{bmatrix}$ vezes $(1,1)$. É autovetor? Com que autovalor?
+3. O outro autovalor da matriz do item 2, só com o traço
+4. O sistema $\dot{\mathbf x}=A\mathbf x$ com essa matriz é estável?
+5. Autovalor $-4$ por segundo. Qual é a constante de tempo?
+6. No computador, $\mathbf x_{k+1}=A\mathbf x_k$ com autovalores 0,9 e −0,5. O estado some?
 7. $\begin{bmatrix}1&2\\2&5\end{bmatrix}$ é definida positiva?
-8. O núcleo de $\begin{bmatrix}1&1\end{bmatrix}$
-9. A solução de menor norma de $x+y=4$
-10. Valores singulares de uma rotação
 
 <details>
 <summary>Respostas do treino</summary>
 
-1. 4 e −2
-2. $(1-\lambda)^2=4$, logo 3 e −1
-3. Não: o modo de autovalor 3 cresce
-4. 3 e 2, sempre sem sinal
-5. 1000
-6. A média, 4
-7. Sim: determinante 1 e traço (soma da diagonal) 6, os dois autovalores são positivos
-8. Múltiplos de $(1,-1)$
-9. $(2,2)$
-10. Todos iguais a 1: rotação não estica nada
+1. 4 e −2: a matriz só estica os eixos
+2. Dá $(3,3)$. Sim, com autovalor 3
+3. O traço é 2, então o outro é $2-3=-1$
+4. Não: o modo de autovalor 3 cresce
+5. $1/4=0{,}25$ s
+6. Sim: os dois têm módulo menor que 1
+7. Sim: o determinante é 1 e o traço é 6. Produto e soma positivos, então os dois são positivos
 
 </details>
 
 ## Exercícios
 
-**1.** Um sistema tem autovalores −0,5 e −20 por segundo. Quanto tempo leva para praticamente parar? Qual dos dois decide?
+**1.** Ache os autovalores e as direções de $\begin{bmatrix}4&1\\2&3\end{bmatrix}$. Confira com o traço e o determinante.
 
 <details>
 <summary>Resposta 1</summary>
+
+$(4-\lambda)(3-\lambda)-2=\lambda^2-7\lambda+10=0$, então $\lambda=5$ ou $\lambda=2$. Soma 7, produto 10: confere.
+
+Para 5: $-v_1+v_2=0$, direção $(1,1)$. Para 2: $2v_1+v_2=0$, direção $(1,-2)$. Não são perpendiculares, e nem precisavam ser: a matriz não é simétrica.
+
+</details>
+
+**2.** Um sistema tem autovalores −0,5 e −20 por segundo. Quanto tempo leva para praticamente parar? Qual dos dois decide?
+
+<details>
+<summary>Resposta 2</summary>
 
 O mais lento decide. A constante de tempo é $1/0{,}5=2$ s, e cinco delas dão 10 s. O outro modo some em 0,25 s e ninguém percebe.
 
 </details>
 
-**2.** Mostre que, numa matriz $2\times2$, a soma dos autovalores é o traço e o produto é o determinante.
-
-<details>
-<summary>Resposta 2</summary>
-
-$(a-\lambda)(d-\lambda)-bc=\lambda^2-(a+d)\lambda+(ad-bc)$. Um polinômio com raízes $\lambda_1,\lambda_2$ é $\lambda^2-(\lambda_1+\lambda_2)\lambda+\lambda_1\lambda_2$. Compare os coeficientes. Serve para checar contas de cabeça.
-
-</details>
-
-**3.** Acrescente às quatro medições uma leitura maluca: 10 V e 0 m/s. O que acontece com a reta? Como detectar?
+**3.** Mostre que, numa matriz $2\times2$, a soma dos autovalores é o traço e o produto é o determinante.
 
 <details>
 <summary>Resposta 3</summary>
 
-As equações normais ficam $220a+30c=22{,}2$ e $30a+5c=3{,}64$. Resolvendo, $a=0{,}009$ e $c=0{,}674$: a reta quase deita. Os resíduos deixam de ser centímetros por segundo e vão a quase 0,8 m/s. Investigue o ponto antes de descartá-lo, porque zero a 10 V pode ser um fio solto.
+$(a-\lambda)(d-\lambda)-bc=\lambda^2-(a+d)\lambda+(ad-bc)$. Um polinômio com raízes $\lambda_1,\lambda_2$ é $\lambda^2-(\lambda_1+\lambda_2)\lambda+\lambda_1\lambda_2$. Compare os coeficientes.
 
 </details>
 
-**4.** Ajuste $x(t)=x_0+v_0t+\tfrac12at^2$ a leituras de posição. Isso ainda é mínimos quadrados **lineares**? Monte uma linha da matriz.
+**4.** Um corpo que cai para longe do equilíbrio obedece a $\ddot\varphi=9\varphi$. Com o estado $\mathbf x=(\varphi,\dot\varphi)$, a matriz é $\begin{bmatrix}0&1\\9&0\end{bmatrix}$. Ache os autovalores. Existe alguma partida, fora do zero, em que ele **não** cai?
 
 <details>
 <summary>Resposta 4</summary>
 
-É. Linear se refere às incógnitas $x_0,v_0,a$, e não a $t$. Cada linha é $(1,\ t_i,\ t_i^2/2)$. Já $v_0e^{-t/\tau}$ não é linear em $\tau$: ou você tira o logaritmo, ou usa um método iterativo.
+$\lambda^2-9=0$, então $\lambda=3$ e $\lambda=-3$. Um positivo: instável.
+
+A direção de $-3$ é $(1,-3)$: inclinado para um lado, voltando com a velocidade exata. Partindo em cima dela, ele sobe e para em pé. Na prática, qualquer errinho põe um pouco do modo de $+3$, que cresce e derruba. É por isso que o robô precisa de controle.
 
 </details>
 
-**5.** Com $A=\operatorname{diag}(1;\ 0{,}01)$ e $\mathbf b=(1;\ 0{,}05)$, em que a incerteza de cada leitura é 0,001, você cortaria o segundo valor singular?
+**5.** Na matriz do exercício 4, o controle soma um termo e ela vira $\begin{bmatrix}0&1\\9-k&-d\end{bmatrix}$. Que valores de $k$ e $d$ põem os dois autovalores em $-3$?
 
 <details>
 <summary>Resposta 5</summary>
 
-Não. A solução é $(1,\,5)$ e a incerteza da segunda componente é $0{,}001/0{,}01=0{,}1$, bem menor que 5. A direção é fraca, mas o sinal ainda aparece. Se a incerteza fosse 0,05, a componente seria $5\pm5$, e o corte faria sentido.
+O traço é $-d$ e precisa dar $-6$: $d=6$. O determinante é $k-9$ e precisa dar $9$: $k=18$. Você acabou de projetar um controlador escolhendo autovalores. A [Parte 5](/controle/) faz isso com robôs inteiros.
 
 </details>
 
-**Próximo:** [1.13 · Probabilidade e estatística para robôs](/matematica/probabilidade/)
+**Próximo:** [1.13 · Mínimos quadrados e SVD](/matematica/minimos-quadrados/)

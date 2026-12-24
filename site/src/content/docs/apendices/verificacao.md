@@ -41,7 +41,7 @@ Deu negativo? Pergunte se pode. Uma força normal negativa num piso que não gru
 | M2 | [X1 · Integrais múltiplas e campos vetoriais](/aprofundamentos/campos-vetoriais/) | Média de $1-r^2$ no disco de raio 1, usando o Jacobiano polar. | 0,5 |
 | 03 | [2.2 · Rampa, atrito e mola](/fisica/rampa-atrito-e-mola/) | Viga em balanço com carga na ponta. Dobrou o comprimento: razão entre as flechas? | 8 |
 | 04 | [2.5 · Rolamento: da roda ao chão](/fisica/rolamento/) | Disco maciço rolando numa rampa de 30°. Aceleração em m/s²? | 3,27 |
-| 05 | [1.12 · Autovalores, SVD e mínimos quadrados](/matematica/autovalores-e-svd/) | Projete (1, 3) sobre (1, 1). Produto escalar do resíduo com a coluna? | 0 |
+| 05 | [1.13 · Mínimos quadrados e SVD](/matematica/minimos-quadrados/) | Projete (1, 3) sobre (1, 1). Produto escalar do resíduo com a coluna? | 0 |
 | D1 | [2.7 · Equações diferenciais do movimento](/fisica/equacoes-diferenciais/) | $m=4$ e $k=4$. Amortecimento crítico? | 8 |
 | D2 | [2.8 · Simulação numérica: Euler, RK4 e passo de tempo](/fisica/simulacao-numerica/) | Euler explícito com $h\lambda=-2{,}1$. Razão entre o segundo estado e o inicial? | 1,21 |
 | 06 | [2.10 · Números complexos, Laplace e função de transferência](/fisica/laplace/) | Teste a raiz mais lenta em $s^2+4s+3$. | 0 |

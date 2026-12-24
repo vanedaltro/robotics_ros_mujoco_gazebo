@@ -58,7 +58,7 @@ Olha a última linha. O peso está certo, e o torque ficou **pior** que antes de
 
 ## Redistribuir direito
 
-Queremos as forças dos sete rotores saudáveis, $f$, tais que $Af=y$, em que $A$ é $B$ sem a coluna do morto. São quatro equações e sete incógnitas: há infinitas soluções. Escolhemos a de menor soma de quadrados, a pseudoinversa de [Soluções de sobra](/matematica/autovalores-e-svd/). Lá ela veio pronta; aqui vai a dedução.
+Queremos as forças dos sete rotores saudáveis, $f$, tais que $Af=y$, em que $A$ é $B$ sem a coluna do morto. São quatro equações e sete incógnitas: há infinitas soluções. Escolhemos a de menor soma de quadrados, a pseudoinversa de [Soluções de sobra](/matematica/minimos-quadrados/). Lá ela veio pronta; aqui vai a dedução.
 
 Com o multiplicador de Lagrange $\lambda$:
 

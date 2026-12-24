@@ -7,6 +7,6 @@ Faz anos que você não resolve uma equação? Tranquilo. A gente começa nas fr
 
 **Antes de começar:** ler um programa curto em Python e lembrar das quatro operações. Só.
 
-**O caminho:** números, funções, ângulos, vetores e matrizes; depois [limites](/matematica/limites/), derivadas, exponencial e integrais; várias variáveis, autovalores, probabilidade e [estatística](/matematica/estatistica/); e, para fechar, as [equações diferenciais](/matematica/edo/).
+**O caminho:** números, funções, ângulos, vetores e matrizes; depois [limites](/matematica/limites/), derivadas, exponencial e integrais; várias variáveis, autovalores, [mínimos quadrados](/matematica/minimos-quadrados/), probabilidade e [estatística](/matematica/estatistica/); e, para fechar, as [equações diferenciais](/matematica/edo/).
 
-**No fim, você consegue** decompor uma força, derivar e integrar um movimento, resolver um sistema linear, aproximar uma função perto de um ponto, calcular média e variância de uma medida, saber se um robô melhorou ou só teve sorte e dizer para onde uma equação diferencial leva o robô.
+**No fim, você consegue** decompor uma força, derivar e integrar um movimento, resolver um sistema linear, ajustar uma reta a medidas, aproximar uma função perto de um ponto, calcular média e variância de uma medida, saber se um robô melhorou ou só teve sorte e dizer para onde uma equação diferencial leva o robô.

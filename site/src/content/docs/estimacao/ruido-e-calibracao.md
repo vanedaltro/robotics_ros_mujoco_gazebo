@@ -133,7 +133,7 @@ $$
 z_a=M_aR^T(a-g_{\text{vetor}})+b_a+n_a,\qquad z_g=M_g\,\omega+b_g+n_g
 $$
 
-$z_a$ é a leitura do acelerômetro, $z_g$ a do giroscópio $\omega$ é a velocidade angular e $n_a$ e $n_g$ são os ruídos. A diagonal de $M$ guarda as escalas. Os outros elementos guardam o desalinhamento entre os eixos. Se os eixos não forem perpendiculares, meça várias orientações conhecidas e ajuste $M$ e $b$ por mínimos quadrados, como em [Autovalores, SVD e mínimos quadrados](/matematica/autovalores-e-svd/). Guarde algumas orientações para validar.
+$z_a$ é a leitura do acelerômetro, $z_g$ a do giroscópio $\omega$ é a velocidade angular e $n_a$ e $n_g$ são os ruídos. A diagonal de $M$ guarda as escalas. Os outros elementos guardam o desalinhamento entre os eixos. Se os eixos não forem perpendiculares, meça várias orientações conhecidas e ajuste $M$ e $b$ por mínimos quadrados, como em [Mínimos quadrados e SVD](/matematica/minimos-quadrados/). Guarde algumas orientações para validar.
 
 ### 0,31 m/s² é pouco?
 

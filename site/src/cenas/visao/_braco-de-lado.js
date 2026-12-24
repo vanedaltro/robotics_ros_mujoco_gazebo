@@ -1,4 +1,4 @@
-// O braço do capítulo 11.9 visto de lado, tocado a partir de gravações do MuJoCo: 5 números a cada 0,05 s.
+// O braço do capítulo 11.10 visto de lado, tocado a partir de gravações do MuJoCo: 5 números a cada 0,05 s.
 const L1 = 0.3, L2 = 0.3, PULSO = 0.14, N = 5, ESCALA = [1e4, 1e4, 1e4, 1e5, 50];
 export const abrir = (t) => { const b = Uint8Array.from(atob(t), (c) => c.charCodeAt(0)); return Float32Array.from(new Int16Array(b.buffer), (v, i) => v / ESCALA[i % N]); };
 /** Valores no instante t, em s: três juntas (rad), esponja (m) e força (N). */

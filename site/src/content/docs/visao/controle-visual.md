@@ -1,5 +1,5 @@
 ---
-title: "11.5 · Guiar o braço pela imagem"
+title: "11.6 · Guiar o braço pela imagem"
 description: "A câmera achou o copo, a conta deu 30 cm, o braço andou 30 cm e a garra fechou no ar, do lado do copo. Quem errou?"
 ---
 
@@ -362,4 +362,4 @@ $0{,}5\times0{,}2/600\approx0{,}17$ mm. Não é. O que sobra é folga do braço,
 
 </details>
 
-**Próximo:** [11.6 · A garra: segurar sem derrubar](/visao/garra/)
+**Próximo:** [11.7 · A garra: segurar sem derrubar](/visao/garra/)

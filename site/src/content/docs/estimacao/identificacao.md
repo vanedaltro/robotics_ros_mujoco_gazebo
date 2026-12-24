@@ -7,7 +7,7 @@ O modelo do seu motor acerta tudo quando ele gira para um lado. Na hora de inver
 
 Identificar parâmetros é responder a isso com dados: você mexe no robô, mede, e pergunta quais números fazem a equação combinar com o que aconteceu. Aqui vamos do ajuste de um número só até seis de uma vez, e aprender a desconfiar de um ajuste bonito demais.
 
-**Antes de começar:** [mínimos quadrados](/matematica/autovalores-e-svd/), [motor de corrente contínua](/fisica/eletricidade-e-motor/), [ruído e calibração](/estimacao/ruido-e-calibracao/) e [derivadas](/matematica/regras-de-derivacao/).
+**Antes de começar:** [mínimos quadrados](/matematica/minimos-quadrados/), [motor de corrente contínua](/fisica/eletricidade-e-motor/), [ruído e calibração](/estimacao/ruido-e-calibracao/) e [derivadas](/matematica/regras-de-derivacao/).
 
 ## Um parâmetro, três medições
 
@@ -185,7 +185,7 @@ ajuste com torque constante: [ 0.  -0.   0.3]
 
 O ajuste jurou que o motor não tem inércia nem atrito viscoso, só 0,3 N·m de atrito seco. E o resíduo é praticamente zero! Com velocidade constante, 0,05 · 3,6 + 0,12 também dá 0,3. Infinitas combinações explicam os mesmos dados, e a conta escolheu uma.
 
-O sinal de alarme está nos [valores singulares](/matematica/autovalores-e-svd/): 0,008 no menor quer dizer que há uma direção no espaço dos parâmetros que os dados quase não enxergam. Divida cada coluna pela sua norma antes de olhar, senão você compara rad/s com rad/s².
+O sinal de alarme está nos [valores singulares](/matematica/minimos-quadrados/): 0,008 no menor quer dizer que há uma direção no espaço dos parâmetros que os dados quase não enxergam. Divida cada coluna pela sua norma antes de olhar, senão você compara rad/s com rad/s².
 
 Inverter o sentido basta? Não, se o módulo for o mesmo. Com ±1 rad/s, a coluna do sinal é igual à coluna da velocidade:
 

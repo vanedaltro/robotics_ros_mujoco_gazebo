@@ -110,7 +110,7 @@ Os três primeiros são versões do algoritmo **REINFORCE**. O quarto usa um seg
 
 Esse peso tem nome: **vantagem**, $A$. É o quanto a ação foi melhor do que a média do que essa política costuma conseguir ali.
 
-No pêndulo, o crítico será uma parábola nas duas grandezas, a mesma forma do custo do LQR, ajustada por [mínimos quadrados](/matematica/autovalores-e-svd/). Com dois ganhos e quatro coeficientes, tudo cabe em NumPy.
+No pêndulo, o crítico será uma parábola nas duas grandezas, a mesma forma do custo do LQR, ajustada por [mínimos quadrados](/matematica/minimos-quadrados/). Com dois ganhos e quatro coeficientes, tudo cabe em NumPy.
 
 ```python
 from pendulo import ESCALA, PASSOS, QUEDA, avancar, recompensa, sortear, testar

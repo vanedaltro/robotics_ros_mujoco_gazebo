@@ -1,5 +1,5 @@
 ---
-title: "1.13 · Probabilidade e estatística para robôs"
+title: "1.14 · Probabilidade e estatística para robôs"
 description: "O robô está parado a dois metros da parede. O sensor diz 2,03. Depois 1,98. Depois 2,05. A parede não se mexeu. Em qual leitura acreditar?"
 ---
 
@@ -7,7 +7,7 @@ O robô está parado a dois metros da parede. O sensor diz 2,03. Depois 1,98. De
 
 Em nenhuma sozinha, e um pouco em todas. Probabilidade é a linguagem para dizer "quanto" se acredita. Com ela a gente junta sensores que discordam, base do filtro de Kalman, e ensina um robô a repetir as tentativas que deram certo, base da aprendizagem por reforço.
 
-**Antes de começar:** integrais, de [Integrais: somar pequenos pedaços](/matematica/integrais/), logaritmo, de [Exponencial, logaritmo e aproximação de Taylor](/matematica/exponencial-e-taylor/), e matrizes e autovalores, de [Autovalores, SVD e mínimos quadrados](/matematica/autovalores-e-svd/).
+**Antes de começar:** integrais, de [Integrais: somar pequenos pedaços](/matematica/integrais/), logaritmo, de [Exponencial, logaritmo e aproximação de Taylor](/matematica/exponencial-e-taylor/), e [autovalores](/matematica/autovalores-e-svd/).
 
 ## Média e espalhamento
 
@@ -410,4 +410,4 @@ $E[\partial_\mu\ln p]=\int p\,\frac{\partial_\mu p}{p}\,dx=\partial_\mu\int p\,d
 
 </details>
 
-**Próximo:** [1.14 · Estatística: melhorou ou foi sorte?](/matematica/estatistica/)
+**Próximo:** [1.15 · Estatística: melhorou ou foi sorte?](/matematica/estatistica/)

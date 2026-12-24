@@ -7,7 +7,7 @@ No simulador, o motor obedece como um anjo. Na bancada, ele responde mais devaga
 
 Segura a chave de fenda. Primeiro descubra se o seu **modelo** prevê medições que ele nunca viu. Neste capítulo você ajusta um motor a partir de um registro, testa a previsão do jeito difícil e depois mede um robô inteiro andando em quadrado. Os dados do motor são de uma bancada **virtual**; os do quadrado vêm de um experimento físico publicado.
 
-**Antes de começar:** [Identificação de parâmetros](/estimacao/identificacao/), [Autovalores, SVD e mínimos quadrados](/matematica/autovalores-e-svd/), [Odometria e o erro que se acumula](/robos-moveis/odometria/) e [Tempo real, SIL e HIL](/robo-real/tempo-real/).
+**Antes de começar:** [Identificação de parâmetros](/estimacao/identificacao/), [Mínimos quadrados e SVD](/matematica/minimos-quadrados/), [Odometria e o erro que se acumula](/robos-moveis/odometria/) e [Tempo real, SIL e HIL](/robo-real/tempo-real/).
 
 ## Um motor em dois números
 

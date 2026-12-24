@@ -7,7 +7,7 @@ Estique o braço todo para a frente, cotovelo travado. Agora tente empurrar a m�
 
 **Que velocidade cada motor dá para a ponta?** O **Jacobiano** é a tabela que responde: uma coluna por junta. Quando as colunas ficam alinhadas, o robô perde uma direção de movimento. Isso é uma **singularidade**, e perto dela um controlador ingênuo manda os motores girarem feito loucos.
 
-**Antes de começar:** a [cinemática direta](/bracos/braco-de-dois-elos/) (mesmos ângulos: $a$ da horizontal, $b$ do prolongamento do primeiro elo), [derivadas parciais](/matematica/varias-variaveis/) e, para as elipses, [valores singulares](/matematica/autovalores-e-svd/).
+**Antes de começar:** a [cinemática direta](/bracos/braco-de-dois-elos/) (mesmos ângulos: $a$ da horizontal, $b$ do prolongamento do primeiro elo), [derivadas parciais](/matematica/varias-variaveis/) e, para as elipses, [valores singulares](/matematica/minimos-quadrados/).
 
 ## Uma junta de cada vez
 

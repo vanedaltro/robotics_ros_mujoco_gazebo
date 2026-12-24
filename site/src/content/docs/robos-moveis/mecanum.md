@@ -7,7 +7,7 @@ Você já tentou encaixar o carro numa vaga apertada e pensou: "era só ele anda
 
 O segredo está na borda da roda. Ela é coberta de **roletes** inclinados a 45°, que giram livres. Como quatro rodas que só giram para a frente e para trás empurram um robô para o lado?
 
-**Antes de começar:** [Base diferencial](/robos-moveis/base-diferencial/), [Matrizes e sistemas lineares](/matematica/matrizes/) e a pseudoinversa de [Autovalores, SVD e mínimos quadrados](/matematica/autovalores-e-svd/).
+**Antes de começar:** [Base diferencial](/robos-moveis/base-diferencial/), [Matrizes e sistemas lineares](/matematica/matrizes/) e a pseudoinversa de [Mínimos quadrados e SVD](/matematica/minimos-quadrados/).
 
 ## A força sai na diagonal
 

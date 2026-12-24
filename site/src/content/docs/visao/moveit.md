@@ -1,5 +1,5 @@
 ---
-title: "11.10 · MoveIt: o braço que não bate na mesa"
+title: "11.11 · MoveIt: o braço que não bate na mesa"
 description: "Tem uma parede entre o braço e a bandeja. A reta bate. Aqui o robô acha outro caminho sorteando posturas, e você descobre por que um plano aprovado ainda pode raspar na quina."
 ---
 
@@ -194,7 +194,7 @@ A caixa do tempo é o assunto das [trajetórias suaves](/bracos/trajetorias/): o
 
 ## Apresente o braço
 
-O braço é o de cinco juntas do [11.7](/visao/projeto-braco-que-ve/), agora em [URDF](/robo-real/urdf/). A novidade é o **SRDF**, que conta o que o URDF não sabe:
+O braço é o de cinco juntas do [11.8](/visao/projeto-braco-que-ve/), agora em [URDF](/robo-real/urdf/). A novidade é o **SRDF**, que conta o que o URDF não sabe:
 
 ```xml
 <?xml version="1.0"?>
@@ -395,7 +395,7 @@ MESA = ("mesa", (0.35, 0, -0.03), (1.0, 1.4, 0.05))                # nome, centr
 PAREDE = ("parede", (0.38, 0, 0.175), (0.50, 0.04, 0.35))
 
 def juntas(x, y, z):
-    """A cinemática inversa do projeto 11.7: garra apontando para baixo."""
+    """A cinemática inversa do projeto 11.8: garra apontando para baixo."""
     r, h = np.hypot(x, y), z + PULSO - BASE
     dobra = np.arccos((r * r + h * h - L1 ** 2 - L2 ** 2) / (2 * L1 * L2))
     ombro = -np.arctan2(h, r) - np.arctan2(L2 * np.sin(dobra), L1 + L2 * np.cos(dobra))
@@ -526,7 +526,7 @@ Isso explica até as 7 falhas da primeira linha. O MoveIt confere o plano pronto
 
 ### E 0,0 mm está bom?
 
-No papel, está. Toquei os mesmos planos no braço do 11.7, no MuJoCo, com motores que atrasam até 6,4° atrás do plano:
+No papel, está. Toquei os mesmos planos no braço do 11.8, no MuJoCo, com motores que atrasam até 6,4° atrás do plano:
 
 | Planos | Folga no papel | Folga no braço | Batem |
 | --- | --- | --- | --- |

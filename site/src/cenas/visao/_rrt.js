@@ -1,4 +1,4 @@
-// O braço de duas juntas do capítulo 11.10 e a árvore que o planeja, com os mesmos números do rrt.py.
+// O braço de duas juntas do capítulo 11.11 e a árvore que o planeja, com os mesmos números do rrt.py.
 export const L = 0.3, RAIO = 0.03, OBSTACULOS = [[0.36, 0.2, 0.07], [-0.02, 0.42, 0.07], [0.1, -0.3, 0.08]], G = Math.PI / 180, MAX = [180 * G, 150 * G];
 export const PARTIDA = [-20 * G, 40 * G], META = [95 * G, 50 * G];
 export const pontos = ([a, b]) => { const x = L * Math.cos(a), y = L * Math.sin(a); return [[0, 0], [x, y], [x + L * Math.cos(a + b), y + L * Math.sin(a + b)]]; };
