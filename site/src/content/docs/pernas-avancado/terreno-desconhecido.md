@@ -7,7 +7,7 @@ O robô chega ao pé de uma escada que nunca viu. A câmera enxerga bem a quina 
 
 E se metade do pé ficar no vazio? **Como escolher onde pisar quando você não vê tudo, e quando se recusar a pisar?**
 
-**Antes daqui:** [P4 · Troca de apoio, salto e degraus](/pernas-avancado/locomocao-hibrida/), [6.1 · Ruído e calibração](/estimacao/ruido-e-calibracao/), para o desvio-padrão $\sigma$, e [4.14 · Trajetórias suaves: Bézier, splines e jerk](/bracos/trajetorias/).
+**Antes de começar:** [P4 · Troca de apoio, salto e degraus](/pernas-avancado/locomocao-hibrida/), [6.1 · Ruído e calibração](/estimacao/ruido-e-calibracao/), para o desvio-padrão $\sigma$, e [4.14 · Trajetórias suaves: Bézier, splines e jerk](/bracos/trajetorias/).
 
 ## Do que a câmera viu ao que dá para pisar
 

@@ -7,7 +7,7 @@ No estacionamento, você vira o volante e o carro faz exatamente aquela curva. A
 
 **Por que a mesma esterçada faz curvas diferentes conforme a velocidade?** Porque fazer curva exige uma força lateral que cresce com o quadrado da velocidade, e o pneu só produz essa força andando um pouquinho de lado. Neste capítulo a gente mede esse pouquinho e descobre quando o carro fica preguiçoso ou nervoso.
 
-Pré-requisitos: o [modelo bicicleta](/robos-moveis/ackermann/), o [limite de aderência](/robos-moveis/forcas-na-base/) e, para ler o resultado final, [autovalores](/matematica/autovalores-e-svd/).
+**Antes de começar:** o [modelo bicicleta](/robos-moveis/ackermann/), o [limite de aderência](/robos-moveis/forcas-na-base/) e, para ler o resultado final, [autovalores](/matematica/autovalores-e-svd/).
 
 ## O pneu anda para onde não aponta
 
@@ -96,7 +96,13 @@ O modelo bicicleta prometia 1,80 m/s². Com pneus, saem 1,41: o carro vira 22% m
 
 ## Preguiçoso ou nervoso?
 
-Faça as derivadas zero e resolva no papel. A guinada por esterço fica
+Faça as derivadas zero e resolva no papel. As duas equações viram $F_f+F_r=mU\omega$ e $aF_f=bF_r$, ou seja:
+
+$$
+F_f=mU\omega\,\frac{b}{a+b},\qquad F_r=mU\omega\,\frac{a}{a+b}
+$$
+
+Agora subtraia as duas derivas: o $v_y$ some e fica $\alpha_f-\alpha_r=\delta-(a+b)\,\omega/U$. Troque $\alpha_f$ por $F_f/C_f$ e $\alpha_r$ por $F_r/C_r$ e isole $\omega/\delta$:
 
 $$
 \frac{\omega}{\delta}=\frac{U}{(a+b)+KU^2},\qquad K=\frac{m}{a+b}\left(\frac{b}{C_f}-\frac{a}{C_r}\right)

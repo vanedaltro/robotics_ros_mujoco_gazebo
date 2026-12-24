@@ -84,7 +84,7 @@ $$
 \dot H_c=\sum_i\left[(r_i-c)\times f_i+\tau_i\right]
 $$
 
-Essas seis equações são a **dinâmica centroidal**. As velocidades dos elos dependem linearmente das velocidades das juntas, então existe uma matriz $A_G(q)$, a matriz de momento centroidal, que dá $(m\dot c,\ H_c)=A_G(q)\,v$.
+Essas seis equações são a **dinâmica centroidal**. As velocidades dos elos dependem linearmente das velocidades das juntas, então existe uma matriz $A_G(q)$, a matriz de momento centroidal, que dá $(m\dot c,\ H_c)=A_G(q)\,v$, com $v$ juntando as velocidades da base e das juntas.
 
 ![Centro de massa sobre uma base com quatro contatos](/midia/t41.png)
 

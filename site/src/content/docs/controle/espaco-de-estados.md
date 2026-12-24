@@ -47,7 +47,7 @@ A velocidade lateral de um robô com rodas é $v\operatorname{sen}\psi$. Em volt
 
 Mas ele consegue: gira um pouco **e** avança um pouco. O efeito é o produto $\delta v\,\delta\psi$. Com $\delta v = 0{,}1$ m/s e $\delta\psi = 0{,}1$ rad, dá cerca de 0,01 m/s. Produto de dois desvios é termo de segunda ordem, justo o que a reta descarta.
 
-Quem guarda esses termos é a **Hessiana**, a tabela das segundas derivadas:
+Quem guarda esses termos é a **Hessiana**, a tabela das segundas derivadas que você viu em [Várias variáveis](/matematica/varias-variaveis/):
 
 $$
 f(x_0 + d) \approx f(x_0) + \nabla f^{\,T} d + \tfrac12\, d^{\,T} H\, d
@@ -129,7 +129,7 @@ Sem comando, $\dot x = A x$. Procure um movimento que mantém a forma e só muda
 
 Na haste, $\ddot\theta = 32{,}7\,\theta$ dá $\lambda^2 = 32{,}7$ e $\lambda = \pm 5{,}72$ s⁻¹. O positivo é a queda. No modo puro de queda, em meio segundo o desvio é multiplicado por $e^{5{,}72 \times 0{,}5} \approx 17{,}4$: um grau vira dezessete. Na prática a conta para de valer antes disso, porque o ângulo deixou de ser pequeno.
 
-Isso também diz quanto tempo você tem: o desvio dobra a cada $\ln 2/5{,}72 = 0{,}12$ s. Uma malha que lê o sensor 5 vezes por segundo já perdeu.
+Isso também diz quanto tempo você tem: o desvio dobra a cada $\ln 2/5{,}72 = 0{,}12$ s. Uma malha que lê o sensor 5 vezes por segundo deixa o desvio triplicar entre uma leitura e outra. No papel ainda dá para segurar; com um pouco de atraso ou um empurrão, vira sorte.
 
 ### O motor alcança tudo?
 

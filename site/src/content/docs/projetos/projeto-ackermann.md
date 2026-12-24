@@ -98,7 +98,7 @@ Para ficar na pista sem deslizar, o volante precisa de $\delta_0=\arctan(L\kappa
 
 ## Etapa 2 · O carro de 1.200 kg
 
-Agora $V=8$ m/s num círculo de 32 m. A aceleração lateral é $64/32=2$ m/s², e os pneus precisam fazer 2.400 N de lado.
+Agora a velocidade para a frente, que nesta etapa se chama $U$, é de 8 m/s, num círculo de 32 m. A aceleração lateral é $64/32=2$ m/s², e os pneus precisam fazer 2.400 N de lado.
 
 Pneu só faz força lateral se apontar um pouco para fora da direção em que anda. Esse ângulo é a **deriva**, $\alpha$. Com $a=1{,}1$ m e $b=1{,}4$ m do centro de massa aos eixos, $v$ a velocidade lateral e $r$ a taxa de giro:
 
@@ -128,7 +128,7 @@ Esse carro é **subesterçante**: quanto mais rápido, mais volante pede. Guarde
 
 ### A lei de controle
 
-Com $e$ o desvio, positivo para dentro da curva, e $i$ a integral dele:
+Com $e$ o desvio, positivo para dentro da curva, $i$ a integral dele e $\psi$ o erro de rumo (o $e_\psi$ da etapa 1):
 
 $$
 \delta_c=\arctan\frac{a+b}{R}-0{,}18\,e-1{,}25\,\psi-0{,}10\left(r-\frac UR\right)-0{,}055\,i

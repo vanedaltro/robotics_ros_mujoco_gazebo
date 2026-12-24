@@ -109,6 +109,8 @@ $$
 T_1+T_2=ma,\qquad N_1+N_2=mg,\qquad d(N_1-N_2)=hma
 $$
 
+($N_1$ e $N_2$ são as forças normais, não o projetor de antes.)
+
 Some e subtraia as duas últimas:
 
 $$

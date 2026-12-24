@@ -7,7 +7,7 @@ O PPO derrubou o pêndulo mais de 300 vezes até aprender. No simulador, tudo be
 
 Dá, guardando **todas** as experiências, como o DQN, mas com ações contínuas, como o PPO. E com uma ideia nova: pagar o robô para continuar em dúvida enquanto a dúvida for útil. É o SAC, de *soft actor-critic*.
 
-**Antes daqui:** [DQN](/rl/dqn/), [Gradiente de política e ator-crítico](/rl/gradiente-de-politica/), [PPO por dentro](/rl/ppo/) e o `pendulo.py` de [Do controle ao aprendizado](/rl/do-controle-ao-aprendizado/).
+**Antes de começar:** [DQN](/rl/dqn/), [Gradiente de política e ator-crítico](/rl/gradiente-de-politica/), [PPO por dentro](/rl/ppo/) e o `pendulo.py` de [Do controle ao aprendizado](/rl/do-controle-ao-aprendizado/).
 
 ## Quanto vale ficar em dúvida?
 
@@ -324,7 +324,7 @@ O menor é 3. O termo de entropia é $-0{,}2\times1=-0{,}2$: a ação foi muito 
 
 <summary>Resposta 2</summary>
 
-De **probabilidade**, não, porque ela não passa de 1. De **densidade**, sim. Uma ação contínua concentrada num intervalo de largura 0,1 tem densidade perto de 10, e $\log10=2{,}3$.
+De **probabilidade**, não, porque ela não passa de 1. De **densidade**, sim. Uma ação contínua concentrada num intervalo de largura 0,1 tem densidade perto de 10, e $\ln10=2{,}3$.
 
 </details>
 

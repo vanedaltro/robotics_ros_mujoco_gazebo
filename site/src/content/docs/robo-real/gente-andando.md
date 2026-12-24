@@ -52,7 +52,7 @@ $$
 
 ## O cone das velocidades ruins
 
-Faça essa conta para todas as velocidades que o robô pode ter e pinte as que batem. Sai um **cone**, o obstáculo de velocidade. É o mesmo truque do [MoveIt](/visao/moveit/), que pintava posturas. Agora a gente pinta velocidades.
+Faça essa conta para todas as velocidades que o robô pode ter e pinte as que batem. Sai um **cone**, o obstáculo de velocidade. É o mesmo truque que o [MoveIt](/visao/moveit/) vai usar na Parte 11, pintando posturas. Aqui a gente pinta velocidades.
 
 <cena-3d nome="cone-da-velocidade"></cena-3d>
 

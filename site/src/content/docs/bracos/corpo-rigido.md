@@ -219,10 +219,10 @@ $$
 Derive a primeira e substitua a segunda:
 
 $$
-\ddot\omega_1=\underbrace{\frac{(I_2-I_3)(I_1-I_2)}{I_1I_3}\Omega^2}_{\lambda^2}\ \omega_1
+\ddot\omega_1=\underbrace{\frac{(I_2-I_3)(I_1-I_2)}{I_1I_3}\Omega^2}_{\sigma^2}\ \omega_1
 $$
 
-Se $I_1<I_2<I_3$, os dois parênteses são negativos e o produto é positivo. O desvio alimenta a si mesmo e cresce como [exponencial](/matematica/exponencial-e-taylor/). Com os nossos números, λ = 1,06 por segundo: o empurrãozinho dobra a cada 0,65 s. Para o eixo menor ou o maior, os parênteses têm sinais opostos, a conta fica negativa e o desvio só oscila, como uma [mola](/fisica/rampa-atrito-e-mola/).
+Se $I_1<I_2<I_3$, os dois parênteses são negativos e o produto é positivo. O desvio alimenta a si mesmo e cresce como [exponencial](/matematica/exponencial-e-taylor/). Com os nossos números, σ = 1,06 por segundo: o empurrãozinho dobra a cada 0,65 s. Para o eixo menor ou o maior, os parênteses têm sinais opostos, a conta fica negativa e o desvio só oscila, como uma [mola](/fisica/rampa-atrito-e-mola/).
 
 A energia e |H| continuam constantes durante a cambalhota inteira. Nenhuma lei foi quebrada, só a sua intuição.
 

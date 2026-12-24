@@ -243,7 +243,7 @@ Para simular, o computador anda em passos de tempo. Com o método errado, um sis
 
 ![Euler explícito ganha energia e o simplético oscila perto do valor certo](/midia/p10.png)
 
-Nesse teste, um oscilador é simulado de dois jeitos. O Euler explícito usa só os valores antigos e a energia cresce por um fator 1 + h² a cada passo h. O simplético atualiza a velocidade primeiro, usa a nova para andar, e a energia só balança em torno do valor certo. [Veja a animação de 8 segundos](/midia/p10.mp4); o código está no pacote [Controle-46-60.zip](/midia/controle-46-60.zip). O assunto completo está em [Simulação numérica: Euler, RK4 e passo de tempo](/fisica/simulacao-numerica/). Nos próximos capítulos vamos usar a versão simplética com passo de 1 ms.
+Nesse teste, um oscilador é simulado de dois jeitos. O Euler explícito usa só os valores antigos e a energia cresce por um fator 1 + (ωh)² a cada passo h, em que ω é a frequência do oscilador. O simplético atualiza a velocidade primeiro, usa a nova para andar, e a energia só balança em torno do valor certo. [Veja a animação de 8 segundos](/midia/p10.mp4); o código está no pacote [Controle-46-60.zip](/midia/controle-46-60.zip). O assunto completo está em [Simulação numérica: Euler, RK4 e passo de tempo](/fisica/simulacao-numerica/). Nos próximos capítulos vamos usar a versão simplética com passo de 1 ms.
 
 ## Onde isso falha
 

@@ -7,7 +7,7 @@ Um robozinho está num corredor. Dois passos para um lado tem uma escada; três 
 
 Este capítulo monta a linguagem para responder. Você vai escrever um problema de decisão completo, com cinco ingredientes, e calcular o valor de uma tentativa inteira.
 
-**Antes daqui:** [Do controle ao aprendizado](/rl/do-controle-ao-aprendizado/), [Estado: a memória do sistema](/fisica/estado/) e [média e probabilidade](/matematica/probabilidade/).
+**Antes de começar:** [Do controle ao aprendizado](/rl/do-controle-ao-aprendizado/), [Estado: a memória do sistema](/fisica/estado/) e [média e probabilidade](/matematica/probabilidade/).
 
 ## O corredor
 

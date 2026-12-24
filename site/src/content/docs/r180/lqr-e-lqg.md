@@ -21,7 +21,7 @@ _Leonardo Araujo dos Santos, CC BY 4.0._
 
 Como a posição entra direto na conta, o robô sabe voltar ao ponto. Não precisa mais da malha em cascata.
 
-E se faltar um dos quatro? Uma foto do robô mostra só onde está a base: os outros três ficam escondidos.
+E se faltar um dos quatro? Uma foto do robô mostra onde está a base e quanto o corpo está torto, mas esconde as duas velocidades. Um sensor que mede só a posição da base é pior: esconde os outros três.
 
 ![A base reage à inclinação e à velocidade ao mesmo tempo](/midia/b32.png)
 
@@ -79,7 +79,7 @@ Quanto mais pressa, maior o recuo antes de avançar: 1,2, 2,6 e 6,9 mm. Lembra d
 
 Com um motor só, dá para mexer nos quatro números? Aplicar o torque muda v e ω (coluna B). Um instante depois isso muda x e φ (coluna AB), e assim por diante. Se as colunas B, AB, A²B e A³B apontam para quatro direções diferentes, o torque alcança tudo. O posto da matriz é 4 e o sistema é **controlável**.
 
-Para o carrinho com haste do capítulo do modelo, o determinante dessa matriz é −g²/(M⁴ℓ⁴). Nunca é zero enquanto houver gravidade.
+Para o carrinho com haste do capítulo do modelo, o determinante dessa matriz é g²/(M⁴ℓ⁴), com os estados na ordem x, v, φ, ω. (Outra ordem pode trocar o sinal; o que importa é não ser zero.) Nunca é zero enquanto houver gravidade.
 
 Nesse carrinho (M = 3 kg, m = 2 kg, ℓ = 0,5 m), um LQR com pesos 10, 80, 2 e 3 para posição, ângulo, velocidade e taxa, e peso 1 na força, dá um ganho de −121,5 N por radiano no ângulo. A 3° (0,0524 rad) ele pede 6,4 N. A 15°, 31,8 N. Só que com atrito μ = 0,6 e 5 kg, o chão segura no máximo 0,6 × 5 × 9,81 = 29,4 N. **A conta linear nem desconfia que a roda vai patinar.**
 

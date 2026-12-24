@@ -7,7 +7,7 @@ Quanto vale estar no meio do corredor? No capítulo anterior gastamos 10 000 ten
 
 O truque: o valor de um lugar depende do valor dos vizinhos. Quem mora perto da tomada vale muito. Quem mora perto de quem mora perto da tomada também vale. Vamos espalhar essa fofoca pelo corredor até ela parar de mudar.
 
-**Antes daqui:** [MDP e retorno](/rl/mdp-e-retorno/), [LQR](/controle/lqr/) e, para a roda, [Equações diferenciais do movimento](/fisica/equacoes-diferenciais/).
+**Antes de começar:** [MDP e retorno](/rl/mdp-e-retorno/), [LQR](/controle/lqr/) e, para a roda, [Equações diferenciais do movimento](/fisica/equacoes-diferenciais/).
 
 ## A equação de Bellman, em uma linha de raciocínio
 

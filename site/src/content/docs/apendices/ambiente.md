@@ -329,4 +329,4 @@ Mais ou menos à metade, uns 1,5 mm. O integrador padrão tem erro proporcional 
 
 </details>
 
-**Próximo:** [Z2 · Símbolos, unidades e convenções](/apendices/simbolos/)
+**Próximo:** [Experimentos em Python](/apendices/experimentos-python/)

@@ -78,9 +78,9 @@ print(f"zero no lado direito: {np.sqrt(c + p * d / q):.2f} rad/s")
 def ganhos_pi(w_malha, zeta=0.9):
     return 2 * zeta * w_malha / Gv, w_malha**2 / Gv
 
-def simular(Kv, Ki, pitch_inicial=0.0, alvo=lambda t: 0.0, duracao=30.0):
+def simular(Kv, Ki, phi_inicial=0.0, alvo=lambda t: 0.0, duracao=30.0):
     x = v = w = soma = referencia = torque = 0.0
-    phi = np.radians(pitch_inicial)
+    phi = np.radians(phi_inicial)                   # inclinação em relação ao equilíbrio
     trajeto = []
     for k in range(round(duracao * 1000)):
         if k % 20 == 0:                                      # velocidade a 50 Hz
@@ -225,7 +225,7 @@ A roda gira a 0,30/0,030 = 10 rad/s. V = (0,010 + 0,0137)/0,01406 = 1,69 V. Mais
 
 </details>
 
-**4.** Tire o anti-windup (sempre faça `soma = nova_soma`) e solte com −12° em `pitch_inicial`. Onde o robô estaciona com e sem ele?
+**4.** Tire o anti-windup (sempre faça `soma = nova_soma`) e solte com −12° em `phi_inicial`. Onde o robô estaciona com e sem ele?
 
 <details>
 <summary>Resposta 4</summary>

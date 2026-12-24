@@ -9,7 +9,7 @@ Não dá para saber. Ele pode estar parado, pode estar passando para a direita, 
 
 Essa anotação tem nome: **estado**.
 
-**Antes de começar:** [Equações diferenciais do movimento](/fisica/equacoes-diferenciais/) e [Matrizes e sistemas lineares](/matematica/matrizes/).
+**Antes de começar:** [Equações diferenciais do movimento](/fisica/equacoes-diferenciais/) , [Matrizes e sistemas lineares](/matematica/matrizes/) e [Autovalores, SVD e mínimos quadrados](/matematica/autovalores-e-svd/).
 
 ## O mínimo que você precisa lembrar
 
@@ -122,7 +122,7 @@ Mude a velocidade escondida na foto e veja os dois futuros se separarem.
 
 ## O que é esse `expm`?
 
-Para um número só, $\dot x=ax$ tem solução $x(t)=e^{at}x_0$. Com matriz é igual:
+Você já viu essa função em [Autovalores](/matematica/autovalores-e-svd/). Relembrando: para um número só, $\dot x=ax$ tem solução $x(t)=e^{at}x_0$. Com matriz é igual:
 
 $$
 x(t)=e^{At}x_0,\qquad e^{At}=I+At+\frac{(At)^2}{2}+\frac{(At)^3}{6}+\dots

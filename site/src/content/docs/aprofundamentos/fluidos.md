@@ -141,7 +141,7 @@ A velocidade no ar **caiu** 2,88 m/s, quase todo o vento: o avião é pesado e n
 
 :::note
 
-Aeronáutica costuma usar eixos norte, leste e **baixo** (NED). O resto do livro usa z para cima. Confira o sinal antes de comparar códigos.
+Aeronáutica costuma usar eixos norte, leste e **baixo** (NED), como nos nossos capítulos de avião. Robôs de chão, braços e drones do livro usam z para cima. Confira o sinal antes de comparar códigos.
 
 :::
 

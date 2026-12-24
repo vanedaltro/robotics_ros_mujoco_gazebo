@@ -110,7 +110,7 @@ Com vento lateral, o avião anda de caranguejo: o nariz aponta para um lado e el
 
 ### Quanto inclinar
 
-Numa curva nivelada, a sustentação $L$ faz dois serviços: $L\cos\phi=mg$ segura o peso e $L\,\text{sen}\,\phi=mV^2/R$ faz a curva. Divida uma pela outra:
+Já fizemos essa conta em [Equilíbrio de voo](/voo/asa-equilibrio/). Relembrando: numa curva nivelada, a sustentação $L$ faz dois serviços: $L\cos\phi=mg$ segura o peso e $L\,\text{sen}\,\phi=mV^2/R$ faz a curva. Divida uma pela outra:
 
 $$
 \tan\phi=\frac{V^2}{gR}

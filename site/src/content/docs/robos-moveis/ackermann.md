@@ -7,7 +7,7 @@ Empurre um carrinho de brinquedo com as rodas da frente viradas exatamente iguai
 
 **Por que a roda de dentro vira mais que a de fora?** Porque as duas precisam girar em torno do mesmo centro, e a de dentro está mais perto dele. Resolvida essa geometria, dá para trocar o carro inteiro por uma bicicleta de duas rodas e simular tudo com uma linha de tangente.
 
-Você vai usar [tangente e triângulos](/matematica/triangulos-e-angulos/), o [centro de giro](/robos-moveis/base-diferencial/) e, na última parte, [linearização](/matematica/varias-variaveis/).
+**Antes de começar:** [tangente e triângulos](/matematica/triangulos-e-angulos/), o [centro de giro](/robos-moveis/base-diferencial/) e, na última parte, [linearização](/matematica/varias-variaveis/).
 
 ## Todo mundo gira em torno do mesmo ponto
 

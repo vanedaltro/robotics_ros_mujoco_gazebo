@@ -247,7 +247,7 @@ def para_matriz(q):
     cruz = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]])
     return (w**2 - v @ v) * np.eye(3) + 2 * np.outer(v, v) + 2 * w * cruz
 
-print(para_matriz(q))
+print(para_matriz(de_eixo_angulo([0, 0, 1], 90)))
 ```
 
 ```text

@@ -7,7 +7,7 @@ A roda gira a 60 pulsos por ciclo, tudo certo. De repente o sensor diz 121. A ro
 
 Se o programa acreditar nesse número, vai frear uma roda que estava boa. Num microcontrolador, a conta certa na hora errada é uma conta errada. Vamos escrever um PI pequeno em C, ensiná-lo a desconfiar do relógio e decidir o que fazer quando o prazo estoura.
 
-**Antes daqui:** [PID passo a passo e anti-windup](/controle/pid/), [Amostragem, filtros e atraso](/controle/amostragem-e-atraso/) e [Tempo real, SIL e HIL](/robo-real/tempo-real/).
+**Antes de começar:** [PID passo a passo e anti-windup](/controle/pid/), [Amostragem, filtros e atraso](/controle/amostragem-e-atraso/) e [Tempo real, SIL e HIL](/robo-real/tempo-real/).
 
 ## O elenco
 
@@ -259,7 +259,7 @@ Confira o equilíbrio na mão: para manter 60 pulsos com ganho 0,12 são preciso
 
 ## O prazo termina no pino
 
-O PI leva 100 µs e o ciclo tem 1 ms. Sobra tempo? Some o caminho inteiro:
+Agora imagine uma malha mais rápida, com ciclo de 1 ms. O PI leva 100 µs. Sobra tempo? Some o caminho inteiro:
 
 | Etapa | Tempo (µs) |
 |---|---:|

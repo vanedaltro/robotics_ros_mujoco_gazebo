@@ -353,7 +353,7 @@ Volte à saída do treino. Com IoU acima de 0,5, quase perfeito. Exigindo 0,75, 
 
 ## E se a loss cobrasse a IoU?
 
-Parece óbvio: use $1-\text{IoU}$ como loss. Solte uma caixa e deixe o gradiente levar até a certa:
+Parece óbvio: use $1-\text{IoU}$ como loss. Solte uma caixa e deixe o gradiente levar até a certa. (Este bloco usa o `moderna.py`, que aparece mais abaixo. Salve aquele primeiro.)
 
 ```python
 import torch
@@ -397,7 +397,7 @@ $$
 L_\text{caixa}=1-\text{IoU}+\underbrace{\frac{d^2}{c^2}}_{\text{centros longe}}+\underbrace{\alpha v}_{\text{formato diferente}}
 $$
 
-$d$ é a distância entre os centros, $c$ é a diagonal do menor retângulo que cobre as duas caixas, e $v$ compara as proporções. Agora há ladeira em qualquer lugar.
+$d$ é a distância entre os centros, $c$ é a diagonal do menor retângulo que cobre as duas caixas, e $v$ (que aqui não é a linha do pixel) compara as proporções das duas. O peso $\alpha=v/(1-\text{IoU}+v)$ cresce quando as caixas já se encaixam bem. Agora há ladeira em qualquer lugar.
 
 <cena-3d nome="loss-da-caixa"></cena-3d>
 

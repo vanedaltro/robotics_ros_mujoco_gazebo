@@ -91,7 +91,7 @@ expm:  [0.31809 0.04979]
 
 [Animação aos 30 segundos](/midia/hd-01-matematica.mp4). Guarde a regra: autovalor negativo, o modo morre; positivo, cresce e derruba o robô. Se houver $n$ autovetores independentes, colocados nas colunas de $V$, a matriz se escreve $A=V\Lambda V^{-1}$, com os autovalores na diagonal de $\Lambda$. Isso é **diagonalizar**.
 
-Nem sempre dá. Uma rotação de 90° entorta todo vetor real, e seus autovalores são números complexos, que significam oscilação. É o caso típico de uma massa presa a uma mola, assunto de [Equações diferenciais do movimento](/fisica/equacoes-diferenciais/).
+Nem sempre dá. Uma rotação de 90° entorta todo vetor real, e seus autovalores são números complexos, aqueles em que se aceita a raiz de um número negativo. Por enquanto, guarde só o recado que eles dão: o sistema oscila. A explicação está em [Laplace](/fisica/laplace/). É o caso típico de uma massa presa a uma mola, assunto de [Equações diferenciais do movimento](/fisica/equacoes-diferenciais/).
 
 ![Massa, mola e amortecedor: os autovalores deste sistema dizem se ele oscila e quanto demora a parar. A numeração na imagem é de uma edição anterior.](/midia/b14.png)
 
@@ -166,7 +166,7 @@ Não há solução exata. Escolha a que deixa menor a soma dos quadrados dos **r
 
 ![Os traços verticais são os resíduos. A reta ajustada minimiza a soma dos quadrados deles.](/midia/mat-minimos.png)
 
-O custo é $J(\mathbf x)=\lVert A\mathbf x-\mathbf b\rVert^2$. Seu gradiente é $2A^T(A\mathbf x-\mathbf b)$. Iguale a zero:
+O custo é $J(\mathbf x)=\lVert A\mathbf x-\mathbf b\rVert^2$. De onde vem o gradiente? Chame de $e_i$ a linha $i$ de $A\mathbf x-\mathbf b$. O custo é $\sum e_i^2$. Pela regra da cadeia, a derivada em $x_j$ é $\sum_i 2e_iA_{ij}$: a coluna $j$ de $A$ vezes a lista de erros. Fazer isso para todas as colunas é multiplicar por $A^T$, e dá $2A^T(A\mathbf x-\mathbf b)$. Iguale a zero:
 
 $$
 A^TA\,\mathbf x=A^T\mathbf b.
@@ -204,7 +204,7 @@ O intercepto negativo sugere uma zona morta: a reta só cruza zero em 0,45 V. O 
 
 ### QR, o jeito mais cuidadoso
 
-As equações normais elevam o número de condição ao quadrado. Para evitar isso, troque as colunas de $A$ por outras perpendiculares e unitárias. Normalize a primeira. Da segunda, retire a projeção na primeira e normalize o que sobrou. O resultado é $A=QR$, com $Q^TQ=I$ e $R$ triangular. Então basta resolver $R\mathbf x=Q^T\mathbf b$, de baixo para cima.
+As equações normais elevam o número de condição ao quadrado. Para evitar isso, troque as colunas de $A$ por outras perpendiculares e unitárias. Normalize a primeira. Da segunda, retire a projeção na primeira e normalize o que sobrou. O resultado é $A=QR$, com $Q^TQ=I$ e $R$ triangular, isto é, só com zeros abaixo da diagonal. Resolva $R\mathbf x=Q^T\mathbf b$ de baixo para cima: a última linha tem uma incógnita só; ache-a e vá subindo.
 
 ```python
 import numpy as np
@@ -229,7 +229,7 @@ SVD remonta A? True
 
 ## Soluções de sobra
 
-Agora o contrário: três motores para duas tarefas. Há infinitas soluções, e a pseudoinversa escolhe a de **menor norma**, o menor esforço. As outras se obtêm somando algo do núcleo, que não altera a tarefa. A matriz $N=I-A^+A$ projeta qualquer desejo nesse espaço livre:
+Agora o contrário: três motores para duas tarefas. Há infinitas soluções, e a pseudoinversa escolhe a de **menor norma**, o menor esforço. As outras se obtêm somando algo do núcleo, que não altera a tarefa. A matriz $N=I-A^+A$, em que $A^+$ é a pseudoinversa, projeta qualquer desejo nesse espaço livre:
 
 ```python
 import numpy as np

@@ -41,7 +41,7 @@ $$
 J\,a+\dot J\,v=0\quad\Rightarrow\quad J\,a=-(\dot x^2+\dot y^2)
 $$
 
-Cuidado com a tentação de escrever $Ja=0$. O termo da direita é a aceleração centrípeta. Sem ele, a massa sairia pela tangente.
+Cuidado com a tentação de escrever $Ja=0$. O termo da direita é a aceleração centrípeta (vezes $L$, que aqui vale 1 m). Sem ele, a massa sairia pela tangente.
 
 ![A velocidade é tangente ao círculo](/midia/a25.png)
 
@@ -59,7 +59,7 @@ $$
 \begin{bmatrix}F\\-\dot Jv\end{bmatrix}
 $$
 
-$M$ é a matriz de massa e $F$ reúne as forças conhecidas. Você já viu esse formato: é o das condições de ótimo com igualdade em [Restrições e programação quadrática](/controle/programacao-quadratica/).
+$M$ é a matriz de massa e $F$ reúne as forças conhecidas. Guarde esse formato: ele volta na Parte 5, nas condições de ótimo com igualdade, em [Restrições e programação quadrática](/controle/programacao-quadratica/).
 
 No ponto mais baixo, $q=(0,-1)$ e $J=[0\ -1]$. A segunda linha dá $-a_y=-4$, ou $a_y=4$. A primeira dá $a_y+\lambda=-9{,}81$, então $\lambda=-13{,}81$ e a força $J^T\lambda$ é (0; 13,81) N, para cima.
 
@@ -184,7 +184,9 @@ O comprimento ficou perfeito e a energia **piorou oito vezes**. Corrigir a geome
 
 *Normalizar q e retirar a parte radial de v restaura o vínculo. A numeração na imagem é de uma edição anterior. ▶ [Vídeo · Multicorpos, trecho de 01:30 a 02:00](/midia/hd-02-multicorpos.mp4).*
 
-Em um mecanismo geral, a menor correção de posição, medida pela massa, é $\delta q=-M^{-1}J^T(JM^{-1}J^T)^{-1}\phi$. Outra saída é a **estabilização de Baumgarte**: em vez de exigir $\ddot\phi=0$, peça $\ddot\phi+2\zeta\omega\dot\phi+\omega^2\phi=0$, como se uma mola com amortecedor trouxesse o erro de volta. Mola dura demais obriga o simulador a usar passos minúsculos.
+Para guardar, não para decorar: em um mecanismo geral, a mesma ideia de "pôr de volta no círculo" vira a menor correção de posição, medida pela massa, $\delta q=-M^{-1}J^T(JM^{-1}J^T)^{-1}\phi$.
+
+Outra saída é a **estabilização de Baumgarte**: em vez de exigir $\ddot\phi=0$, peça $\ddot\phi+2\zeta\omega\dot\phi+\omega^2\phi=0$, como se uma mola com amortecedor trouxesse o erro de volta ($\zeta$ é o amortecimento dela e $\omega$, a rapidez). Mola dura demais obriga o simulador a usar passos minúsculos.
 
 Nem todo vínculo vem de uma posição. Uma roda não anda de lado, $-\dot x\sin\theta+\dot y\cos\theta=0$, mas com manobras ela chega a qualquer vaga. Esse tipo é **não holonômico**: limita a velocidade, não o lugar. O da haste é **holonômico**.
 

@@ -506,4 +506,4 @@ As contas com ângulos usam a ordem ZYX e quebram com arfagem de 90°, em que `n
 
 Escolha um experimento e resolva o mesmo problema com SymPy e com MuJoCo, na mesma largada e nos mesmos instantes. O 4 é o melhor para começar. Quando dois jeitos independentes concordam, você pode confiar um pouco mais nos dois.
 
-**Próximo:** [Como modelar um sistema físico](/fisica/como-modelar/)
+**Próximo:** [Derivações com SymPy](/apendices/derivacoes-sympy/)

@@ -3,11 +3,11 @@ title: "P4 · Troca de apoio, salto e degraus"
 description: "Fique em pé e levante o pé esquerdo. Antes de ele sair do chão, seu corpo inteiro foi para a direita. Você nem reparou. Agora tente levantar o pé sem se inclinar: o…"
 ---
 
-Fique em pé e levante o pé esquerdo. Antes de ele sair do chão, seu corpo inteiro foi para a direita. Você nem reparou. Agora tente levantar o pé **sem** se inclinar: o tombo começa na hora.
+No capítulo anterior você levantou um pé e viu o corpo escorregar para o outro lado. Agora tente levantar o pé **sem** se inclinar: o tombo começa na hora.
 
 Um robô de duas pernas com rodas tem o mesmo problema. **O que ele ainda pode pedir ao chão quando uma das rodas sobe?** E quanto tempo tem antes de cair?
 
-**Antes daqui:** [10.3 · Projeto · Equilíbrio sobre duas pernas telescópicas](/projetos/projeto-equilibrio/), que constrói o robô e o LQR usados aqui; [P3 · Corpo inteiro e troca de apoio](/pernas-avancado/troca-de-apoio/); e [4.10 · Vínculos, reações e forças de contato](/bracos/vinculos/).
+**Antes de começar:** [10.3 · Projeto · Equilíbrio sobre duas pernas telescópicas](/projetos/projeto-equilibrio/), que constrói o robô e o LQR usados aqui; [P3 · Corpo inteiro e troca de apoio](/pernas-avancado/troca-de-apoio/); e [4.10 · Vínculos, reações e forças de contato](/bracos/vinculos/).
 
 ## O chão empurra, mas não puxa
 
@@ -183,10 +183,10 @@ $J_n$ guarda só as linhas verticais dos contatos, que precisam ser independente
 
 ## Dois degraus e um empurrão
 
-Agora dois ressaltos de 15 mm. A roda, de raio $R=0{,}10$ m, toca a quina **antes** de o eixo chegar nela. Do triângulo retângulo entre eixo, quina e chão:
+Agora dois ressaltos de 15 mm. A roda, de raio $R=0{,}10$ m, toca a quina **antes** de o eixo chegar nela. Do triângulo retângulo entre eixo, quina e chão, com $h_d$ a altura do ressalto:
 
 $$
-d=\sqrt{R^2-(R-h)^2}=\sqrt{2Rh-h^2}
+d=\sqrt{R^2-(R-h_d)^2}=\sqrt{2Rh_d-h_d^2}
 $$
 
 **Na mão:** $\sqrt{0{,}003-0{,}000225}=0{,}0527$ m. O controle deste ensaio só sobe a referência de altura quando o centro cruza a borda, 5 cm atrasado. Daí parte do solavanco.

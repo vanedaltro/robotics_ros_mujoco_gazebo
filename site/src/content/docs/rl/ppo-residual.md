@@ -78,11 +78,11 @@ _Leonardo Araujo dos Santos, CC BY 4.0._
 
 Massa ±20%, centro de massa até 2 mm para a frente ou para trás e até 8 mm na altura, atrito de 0,4 a 1,0, motor entregando de 75 a 100%, atraso de até 12 ms, erro fixo de inclinação de até 0,7° e dois empurrões de até 3 N. O robô pesa 3,1 N. É um tranco respeitável.
 
-Antes de treinar, vale perguntar o que incomoda o LQR sozinho. Mudei uma coisa de cada vez, soltando a 6°. Massa, atrito e motor fraco ele nem percebe. Centro de massa deslocado o faz parar a 37,5 mm do ponto, e o erro de inclinação, a 16 mm. Com atraso ele treme. Agora a tarefa da rede está clara: **voltar ao ponto com suavidade, sem estragar o equilíbrio**.
+Antes de treinar, vale perguntar o que incomoda o LQR sozinho. Mudei uma coisa de cada vez, soltando a 6°. Massa, atrito e motor fraco ele nem percebe. Na média de 30 robôs sorteados, o centro de massa deslocado o faz parar a 37,5 mm do ponto, e o erro de inclinação, a 16 mm. Com atraso ele treme. Agora a tarefa da rede está clara: **voltar ao ponto com suavidade, sem estragar o equilíbrio**.
 
 ## A mesma ideia, pequena o bastante para rodar aqui
 
-O treino do projeto usa PPO e o MuJoCo. Para você sentir o princípio só com NumPy, este programa aprende uma correção de cinco números. **Não é PPO:** ele sorteia candidatos, guarda os melhores e repete em volta deles. A soma e o limite são os mesmos. Leva cerca de um minuto.
+O treino do projeto usa PPO e o MuJoCo. Para você sentir o princípio só com NumPy, este programa aprende uma correção de cinco números. **Não é PPO:** é a [entropia cruzada do 8.1](/rl/do-controle-ao-aprendizado/), que sorteia candidatos, guarda os melhores e repete em volta deles. A soma e o limite são os mesmos. Leva cerca de um minuto.
 
 ```python
 import numpy as np

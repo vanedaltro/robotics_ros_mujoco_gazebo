@@ -180,10 +180,10 @@ Veja quem segura o peso em cada momento, com o nariz corrigido e com o ingênuo.
 
 ## Os comandos mudam de mão
 
-A baixa velocidade, as superfícies de controle da asa quase não têm ar para trabalhar. Em cruzeiro, elas mandam e os rotores estão parados. No meio, os dois ajudam. Para repartir um pedido de força e momento $\Delta w$ entre atuadores com limites, resolve-se
+A baixa velocidade, as superfícies de controle da asa quase não têm ar para trabalhar. Em cruzeiro, elas mandam e os rotores estão parados. No meio, os dois ajudam. Para repartir um pedido de força e momento $\Delta f$ entre atuadores com limites, resolve-se
 
 $$
-\min_{\Delta u}\ \lVert W(J_u\Delta u-\Delta w)\rVert^2+\rho_u\lVert\Delta u\rVert^2,\qquad u_{\min}\le u+\Delta u\le u_{\max}
+\min_{\Delta u}\ \lVert W(J_u\Delta u-\Delta f)\rVert^2+\rho_u\lVert\Delta u\rVert^2,\qquad u_{\min}\le u+\Delta u\le u_{\max}
 $$
 
 $J_u$ diz quanto cada atuador consegue mudar cada força, e muda com a velocidade. Vale limitar também o quanto cada atuador anda por ciclo.
@@ -192,7 +192,7 @@ Dois cuidados. Ganhos bons em 0, 6 e 12 m/s não garantem nada **entre** esses p
 
 ## Onde isso falha
 
-O modelo ignora o ar dos rotores batendo na asa e o estol de verdade; a sustentação só para de crescer. O momento $M$ também vem de graça, sem dizer que atuador o produz. O próximo capítulo cobra essa conta e acrescenta curva, rolagem e motores individuais.
+O modelo ignora o ar dos rotores batendo na asa e o estol de verdade; a sustentação só para de crescer. O momento de arfagem também vem de graça, sem dizer que atuador o produz. O próximo capítulo cobra essa conta e acrescenta curva, rolagem e motores individuais.
 
 ## Exercícios
 

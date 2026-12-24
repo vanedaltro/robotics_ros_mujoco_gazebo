@@ -7,7 +7,7 @@ Temos o Q-learning, que aprende sozinho, e a rede neural, que adivinha entre um 
 
 Este capítulo mostra os dois remendos que transformam esse desastre em um algoritmo que equilibra o pêndulo: a **memória** e a **rede-alvo**. O resultado se chama DQN, de *deep Q-network*.
 
-**Antes daqui:** [Q-learning](/rl/q-learning/), [Redes neurais do zero](/rl/redes-neurais/) e o arquivo `pendulo.py` de [Do controle ao aprendizado](/rl/do-controle-ao-aprendizado/).
+**Antes de começar:** [Q-learning](/rl/q-learning/), [Redes neurais do zero](/rl/redes-neurais/) e o arquivo `pendulo.py` de [Do controle ao aprendizado](/rl/do-controle-ao-aprendizado/).
 
 ## Trocar a tabela pela rede
 

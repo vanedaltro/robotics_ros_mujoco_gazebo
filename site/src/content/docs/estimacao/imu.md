@@ -199,7 +199,7 @@ tau 1.0 s: 0.48
 tau 10.0 s: 3.02
 ```
 
-O melhor caso caiu de 1,25° para 0,37°, e agora é o $\tau$ **curto** que ganha: sem a mentira da aceleração, dá para ouvir mais o acelerômetro e segurar o viés. Com 10 s nada melhora, porque ali quem manda é o viés do giroscópio. O erro que ficou no começo e no fim do empurrão é o preço da janela, que percebe a aceleração com 0,1 s de atraso.
+O melhor caso caiu de 1,25° para 0,37°, e agora é o $\tau$ **curto** que ganha: sem a mentira da aceleração, dá para ouvir mais o acelerômetro e segurar o viés. Com 10 s até piora um pouco, porque ali quem manda é o viés do giroscópio. O erro que ficou no começo e no fim do empurrão é o preço da janela, que percebe a aceleração com 0,1 s de atraso.
 
 Isso confia nas rodas. Se uma patinar, o filtro desconta uma aceleração que não existiu. É a história de [O acelerômetro e o professor](/rl/acelerometro-e-professor/).
 

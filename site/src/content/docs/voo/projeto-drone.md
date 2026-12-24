@@ -7,7 +7,7 @@ O piloto automático voou perfeito na simulação. Aí alguém pergunta: "de ond
 
 Neste projeto a gente põe uma parede no meio: de um lado a física, do outro o controlador, e pela parede só passam leituras de sensores com ruído. A velocidade precisa ser **reconstruída**.
 
-**Antes de começar:** [estimação de atitude](/estimacao/atitude/), [controle geométrico](/voo/atitude-geometrica/) e [corpo rígido](/bracos/corpo-rigido/).
+**Antes de começar:** [filtro de Kalman](/estimacao/kalman/), [estimação de atitude](/estimacao/atitude/), [controle geométrico](/voo/atitude-geometrica/) e [corpo rígido](/bracos/corpo-rigido/).
 
 ```mermaid
 flowchart LR

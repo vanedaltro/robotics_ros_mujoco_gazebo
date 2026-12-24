@@ -65,7 +65,7 @@ $$
 P=\frac{(P+Q)R}{P+Q+R}\quad\Rightarrow\quad P^2+QP-QR=0
 $$
 
-Com os nossos números, $P=(-0{,}25+\sqrt{0{,}0625+1})/2\approx0{,}390$ m². Essa é uma **equação de Riccati** em miniatura. Ela volta, com outra roupa, em [LQR](/controle/lqr/).
+Com os nossos números, $P=(-0{,}25+\sqrt{0{,}0625+1})/2\approx0{,}390$ m². Essa é uma **equação de Riccati** em miniatura. É a mesma família da equação que você resolveu em [LQR](/controle/lqr/), com outra roupa.
 
 **Experimente:** faça $Q=0$ e rode 50 passos com leituras de sua escolha. O que acontece com $K$?
 
@@ -108,7 +108,7 @@ Refaça essa conta apertando o botão: um "prever", um "medir". Depois continue.
 
 Chame de $e$ o erro, verdade menos estimativa. $P$ é a média de $ee^T$.
 
-**Prever.** O erro passa pelo modelo e ganha ruído novo: $e^-=Ae+w$. Faça a média de $e^-e^{-T}$. Como $w$ é independente de $e$, os termos cruzados somem:
+**Prever.** O erro passa pelo modelo e ganha ruído novo: $e^-=Ae+w$. Faça a média de $e^-(e^-)^T$. Como $w$ é independente de $e$, os termos cruzados somem:
 
 $$
 P^-=APA^T+Q

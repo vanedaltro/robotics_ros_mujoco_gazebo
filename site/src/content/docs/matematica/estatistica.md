@@ -130,7 +130,7 @@ $$
 \bar x\pm t\,\frac{s}{\sqrt n}
 $$
 
-É o **intervalo de confiança** de 95%. **Na mão**, com $s=0{,}51$ e $t=2{,}78$: a folga é $2{,}78\times0{,}51/\sqrt5\approx0{,}64$ cm, e o intervalo vai de 2,46 a 3,74 cm.
+É o **intervalo de confiança** de 95%. **Na mão**, com $s=0{,}515$ e $t=2{,}78$: a folga é $2{,}78\times0{,}515/\sqrt5\approx0{,}64$ cm, e o intervalo vai de 2,46 a 3,74 cm.
 
 ```python
 import numpy as np
@@ -351,7 +351,7 @@ No último programa, troque o passo da espiada de 10 para 5 empurrões. O alarme
 2. Média e desvio do número de quedas em 100 empurrões, com $p=0{,}2$
 3. Em média, 3 mensagens perdidas por minuto. Chance de um minuto sem perda?
 4. O intervalo tem folga de 2 cm com 25 ensaios. Quantos ensaios para 1 cm?
-5. Zero quedas em 300 ensaios. Até quanto a taxa pode chegar, pela regra dos três?
+5. Zero quedas em 300 ensaios. Até quanto a taxa pode chegar? Use a regra dos três: com zero quedas em $n$ ensaios, o teto de 95% é cerca de $3/n$ (o exercício 1 mostra de onde ela vem)
 6. Valor-p de 0,40. Os robôs são iguais?
 
 <details>

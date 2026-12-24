@@ -167,7 +167,11 @@ Uma **base** é um conjunto de setas que serve de régua: todo vetor do plano se
 
 [A animação está no começo do filme](/midia/hd-01-matematica.mp4).
 
-Com base de setas unitárias e perpendiculares (**ortonormal**), cada coordenada é um produto escalar. Com base torta, isso falha. Nossos atuadores são exatamente uma base torta: colunas $(1,0)$ e $(1,2)$. Para $\mathbf p=(3,4)$, os produtos escalares com elas são 3 e 11, mas os coeficientes certos são 1 e 2.
+Com base de setas unitárias e perpendiculares (**ortonormal**), cada coordenada é um produto escalar.
+
+O resto desta seção é um extra. Na primeira leitura, pode pular: nada adiante depende dele.
+
+Com base torta, isso falha. Nossos atuadores são exatamente uma base torta: colunas $(1,0)$ e $(1,2)$. Para $\mathbf p=(3,4)$, os produtos escalares com elas são 3 e 11, mas os coeficientes certos são 1 e 2.
 
 O conserto sai em uma linha. De $\mathbf p=B\mathbf c$, multiplique por $B^T$: $B^T\mathbf p=(B^TB)\mathbf c$. Logo
 

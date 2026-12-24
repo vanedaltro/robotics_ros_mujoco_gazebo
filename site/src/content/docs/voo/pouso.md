@@ -7,7 +7,7 @@ Parado na cabeceira da pista, o avião tem um profundor que não faz nada: sem a
 
 Nenhum controlador serve para a missão inteira. A pergunta deste capítulo é: **quando trocar de controlador, e como saber que a hora chegou?**
 
-**Antes daqui:** [V8 · Aerodinâmica da asa fixa](/voo/asa-aerodinamica/), para sustentação e arrasto; [V13 · Piloto automático](/voo/asa-piloto/), para as malhas; e [V15 · Projeto · Piloto automático no JSBSim](/voo/projeto-asa-fixa/), para o simulador.
+**Antes de começar:** [V8 · Aerodinâmica da asa fixa](/voo/asa-aerodinamica/), para sustentação e arrasto; [V13 · Piloto automático](/voo/asa-piloto/), para as malhas; e [V15 · Projeto · Piloto automático no JSBSim](/voo/projeto-asa-fixa/), para o simulador.
 
 :::caution
 
@@ -58,7 +58,7 @@ $T$ é a tração, $D$ o arrasto e $\mu_r$ o coeficiente de rolamento.
 
 ## Subir gasta energia
 
-Apontar o nariz para cima não garante subida. Com $\gamma$ sendo o ângulo da **trajetória**, a segunda lei ao longo do caminho é $m\dot V=T-D-mg\sin\gamma$. Multiplique por $V$ e lembre que $\dot H=V\sin\gamma$:
+Lembra do dinheiro dividido entre altura e velocidade, em [Aviões: navegação](/voo/navegacao-de-avioes/)? Aqui ele paga a subida. Apontar o nariz para cima não garante nada. Com $\gamma$ sendo o ângulo da **trajetória**, a segunda lei ao longo do caminho é $m\dot V=T-D-mg\sin\gamma$. Multiplique por $V$ e lembre que $\dot H=V\sin\gamma$:
 
 $$
 \frac{d}{dt}\left(gH+\frac{V^2}{2}\right)=\frac{V(T-D)}{m}

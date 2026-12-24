@@ -37,7 +37,7 @@ Teste: $q = (90°, 0, 90°)$. O primeiro elo está deitado, o segundo em pé. $r
 
 ## Uma caixa que gira e desloca
 
-Para juntas em sequência, o que a gente quer é empilhar movimentos: gire, ande, gire, ande. Uma rotação é uma matriz 3 × 3 e um deslocamento é um vetor somado. Para tratar os dois com um só produto, junta-se tudo numa matriz 4 × 4:
+Para juntas em sequência, o que a gente quer é empilhar movimentos: gire, ande, gire, ande. A ferramenta é a matriz 4 × 4 de [Rotações em 3D](/bracos/rotacoes-3d/), que gira e desloca num produto só:
 
 $$
 T = \begin{bmatrix} R & p \\ 0\;0\;0 & 1 \end{bmatrix}
@@ -60,6 +60,8 @@ Com isso, para ir de um referencial ao seguinte, faça quatro movimentos, nesta 
 | 2 | $d$ | ande ao longo de $z$ | quanto subiu pelo eixo da junta? |
 | 3 | $a$ | ande ao longo do novo $x$ | qual o comprimento do elo? |
 | 4 | $\alpha$ | gire em torno do novo $x$ | quanto o próximo eixo está torcido? |
+
+Atenção: aqui $a$ é um **comprimento**, letra tradicional desta receita. O ângulo do ombro, que nos outros capítulos se chama $a$, aqui é $q_2$.
 
 Multiplique as quatro matrizes, com $c = \cos$ e $s = \operatorname{sen}$:
 

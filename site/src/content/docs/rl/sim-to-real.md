@@ -7,7 +7,7 @@ Ajustei um controle no simulador até ele errar só 1,4 mm. Perfeito! Depois mud
 
 Não. Ele respondeu direitinho à pergunta errada. Eu perguntei "qual o melhor controle para **este** robô?" e queria saber qual o melhor para **o meu**, que ninguém mediu ainda.
 
-**Antes de começar:** [LQR: escolher ganhos por custo](/controle/lqr/) e [Identificação de parâmetros](/estimacao/identificacao/).
+**Antes de começar:** [LQR: escolher ganhos por custo](/controle/lqr/), o modelo do R180 em [O modelo: por que ele cai](/r180/modelo/) e [Identificação de parâmetros](/estimacao/identificacao/).
 
 ## Treine para uma família, não para um robô
 
@@ -21,7 +21,7 @@ $$
 
 **À mão:** o controle A custa 1 no robô do projeto e 100 num robô com atraso, porque cai. O controle B custa 3 e 5. Olhando só o projeto, A vence de 1 a 3. Na média, A marca 50,5 e B marca 4. Mudou a pergunta, mudou o vencedor.
 
-Isso serve para treinar rede, como vamos fazer nos próximos capítulos, e também para escolher dois numerozinhos de um LQR. Vou usar o LQR, que roda em segundos.
+Isso serve para treinar rede, como vamos fazer nos próximos capítulos, e também para escolher dois numerozinhos de um LQR. Vou usar o LQR, que roda em segundos. O robô do código é o R180 visto de lado: rodas de raio `r` e massa `M`, corpo de massa `m` com o centro a uma altura `l` e inércia `I`. Os quatro estados são posição, velocidade, inclinação e taxa.
 
 ## Três gavetas que não se misturam
 

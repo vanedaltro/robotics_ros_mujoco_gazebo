@@ -20,7 +20,7 @@ Posição e rumo ficam de fora: para o ar, tanto faz onde você está. Na matriz
 
 ## Como ler um autovalor
 
-Se $Av=\lambda v$, a combinação de estados v evolui como $e^{\lambda t}v$, sem mudar de forma. Quando λ = σ + jω:
+Se $A\xi=\lambda\xi$, a combinação de estados ξ evolui como $e^{\lambda t}\xi$, sem mudar de forma. Quando λ = σ + jω:
 
 * σ negativo: some, com constante de tempo −1/σ. Positivo: cresce, corra;
 * ω diferente de zero: balança, com período 2π/ω.
@@ -91,7 +91,7 @@ participacao(lateral, [14, 1, 1, 1], ["beta", "p", "r", "phi"])
 
 Agora dá para dar nome aos bois.
 
-### Os dois de lado
+### Os dois longitudinais: o avião visto de perfil
 
 **Período curto** (primeira linha). Só ângulo de ataque e arfagem; a velocidade nem fica sabendo. É a cauda trazendo o nariz de volta. Some em 0,13 s, antes de completar um ciclo.
 

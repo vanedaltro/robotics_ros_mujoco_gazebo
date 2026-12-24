@@ -7,7 +7,7 @@ Peça a um robô de duas rodas para andar 36 centímetros. Ele vai a 44, pensa m
 
 Depende do que você pediu a ele. Neste projeto a gente monta o robô no MuJoCo, calcula os ganhos com LQR, empurra e lê o resultado sem maquiagem.
 
-Um aviso logo de saída: este é **outro robô**. Ele tem pernas telescópicas com mola, e não os braços articulados do R180 da [Parte 7](/r180/modelo/). Os números daqui não valem lá.
+Um aviso logo de saída: este é **outro robô**. Ele tem pernas telescópicas com mola, e não as pernas articuladas do R180 da [Parte 7](/r180/modelo/). Os números daqui não valem lá.
 
 **Antes de começar:** [LQR](/controle/lqr/), [MuJoCo](/robo-real/mujoco/) e [linearização](/controle/espaco-de-estados/).
 

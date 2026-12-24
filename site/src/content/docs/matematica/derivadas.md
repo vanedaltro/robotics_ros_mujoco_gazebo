@@ -177,7 +177,7 @@ $$
 \lim_{h\to0}\frac{\cos h-1}{h}=0,\qquad \lim_{h\to0}\frac{\operatorname{sen}h}{h}=1.
 $$
 
-O segundo tem uma leitura simples: num arco bem pequeno, a altura do ponto no círculo quase não se distingue do próprio arco. Para $h=0{,}1$ rad, $\operatorname{sen}h=0{,}09983$.
+O segundo foi provado em [Limites](/matematica/limites/). O primeiro sai do exercício 3 de lá, em que $(1-\cos h)/h^2$ vai para $\tfrac12$: multiplique por $-h$ e sobra zero. O segundo tem uma leitura simples: num arco bem pequeno, a altura do ponto no círculo quase não se distingue do próprio arco. Para $h=0{,}1$ rad, $\operatorname{sen}h=0{,}09983$.
 
 ![Aproximação pela direita: a velocidade média tende à tangente.](/midia/c04.png)
 

@@ -28,13 +28,13 @@ Uma leitura sozinha explica quase tudo. O empurrão de lado tira o peso de uma r
 
 _Mesmo robô, mesmo empurrão. À direita, o pior erro cai para 76 mm/s. Leonardo Araujo dos Santos, CC BY 4.0._
 
-Uma ressalva sobre a coluna do meio: a velocidade "perfeita" desse teste era a do quadril, que já traz um pouco do giro do corpo. Boa parte da diferença entre 14 e 26% vem daí, e não da mentira do encoder. No empurrão de lado, a explicação é mesmo a patinada.
+Uma ressalva: na coluna do meio, a velocidade "perfeita" foi medida no quadril, que se mexe quando o corpo balança. Boa parte da diferença entre 14 e 26% é desse detalhe, não do encoder. Confie mais na coluna do empurrão de lado: ali a culpa é mesmo da roda que patina.
 
 ## Por que o giroscópio não resolve?
 
 Porque ele responde a outra pergunta. O giroscópio diz a que velocidade o corpo **gira**. Se o robô inteiro escorrega para a frente sem girar, ele marca zero, com toda a sinceridade. Para saber se o corpo ganhou velocidade, precisamos de alguém que sinta **aceleração**. A IMU do R180 já traz esse sensor. Até aqui o simulador o ignorava.
 
-O acelerômetro não olha para o chão, então roda patinando não o engana. Só que ele também tem defeito: a leitura vem com um desvio fixo, e somar aceleração soma o desvio junto. **À mão:** 0,3 m/s² (uns 30 mg) durante 2 s viram 0,6 m/s. O robô parado juraria que está correndo.
+O acelerômetro não olha para o chão, então roda patinando não o engana. Só que ele também tem defeito: a leitura vem com um desvio fixo, e somar aceleração soma o desvio junto. **À mão:** 0,3 m/s² (uns 30 mg: milésimos da gravidade, não miligramas) durante 2 s viram 0,6 m/s. O robô parado juraria que está correndo.
 
 | Sensor | Bom em | Defeito |
 | --- | --- | --- |
@@ -298,7 +298,7 @@ E o PPO? Ficou de fora desta rodada. A rede aprendeu só por imitação.
 
 ## A prova final
 
-Cem robôs inéditos, com as versões escolhidas antes de olhar. O acelerômetro é do robô, não da rede, então PID, LQR e MPC também o ganharam e foram reajustados. A rede do capítulo 8.15 roda com o sensor antigo, porque foi treinada assim.
+Cem robôs inéditos, com as versões escolhidas antes de olhar. O acelerômetro é do robô, não da rede, então PID, LQR e MPC também o ganharam e foram reajustados. ("LQR" continua sendo o clássico ajustado do 8.14.) A rede do capítulo 8.15 roda com o sensor antigo, porque foi treinada assim.
 
 | Controle | Posição | Rumo | Perdas | Perdas com sorteio 50% mais largo |
 | --- | --- | --- | --- | --- |
@@ -332,7 +332,7 @@ _O MPC cai. O LQR termina a 11 mm do ponto, a rede nova a 3 e a do capítulo 8.1
 
 ## E nos terrenos, ela ganha?
 
-Na posição, sim, nos seis. Em ficar de pé, **não**. São 50 robôs por terreno, então cada um vale 2%:
+Na posição, sim, nos seis terrenos que testei. Em ficar de pé, **não**. A tabela mostra três deles. São 50 robôs por terreno, então cada um vale 2%:
 
 | Perdas | Rampa | Lombada | Empurrão de lado |
 | --- | --- | --- | --- |
@@ -345,9 +345,9 @@ Na posição, sim, nos seis. Em ficar de pé, **não**. São 50 robôs por terre
 
 O empurrão de lado, que parecia sem solução, caiu para 2% até no LQR. Ninguém precisava de uma rede para isso. Precisava de um sensor.
 
-Na rampa e na lombada, a rede **perde do LQR**. Na rampa são 2 a 4 robôs contra nenhum; na lombada, 4 a 6 contra 3. É pouco para dizer de quanto é a derrota, mas as três sementes apontam para o mesmo lado. O LQR suave aceita ficar a 28 mm do ponto e se arrisca menos. A rede fica a uns 15 e paga por isso. O professor também perde 2 e 4% ali, e o aluno raramente passa do professor.
+Na rampa e na lombada, a rede **perde do LQR**. Na rampa são 2 a 4 robôs contra nenhum; na lombada, 4 a 6 contra 3. É pouco para dizer de quanto é a derrota, mas as três sementes apontam para o mesmo lado. O LQR com soma e mais peso no giro, que daqui em diante chamo de **LQR suave**, aceita ficar a 28 mm do ponto e se arrisca menos. A rede fica a uns 15 e paga por isso. O professor também perde 2 e 4% ali, e o aluno raramente passa do professor.
 
-O placar honesto: a rede ganha em posição e em corpo reto, empata no empurrão de lado, empata com o LQR nos robôs muito diferentes e perde para ele na rampa e na lombada. Se o seu robô vai viver em rampa, leve o LQR.
+O placar honesto: a rede ganha em posição e em corpo reto, empata no empurrão de lado, empata com o LQR nos robôs muito diferentes e, nestes 50 robôs, perde para ele na rampa e na lombada. (A próxima seção repete com 300: a derrota na rampa fica, a da lombada some.) Se o seu robô vai viver em rampa, leve o LQR.
 
 O código está em `sim/imu_env.py`, `sim/imu_teacher.py` e `sim/imu_train.py`, na [pasta do R180](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/tree/main/robotica-movel/r180).
 

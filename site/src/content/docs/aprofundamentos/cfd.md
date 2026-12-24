@@ -7,11 +7,11 @@ A haste de um drone fica bem no caminho do ar que chega à asa. Que velocidade v
 
 Para responder, é preciso calcular o ar ponto a ponto. Isso se chama CFD, dinâmica dos fluidos computacional. O computador sempre devolve um desenho colorido e bonito. **Como saber se ele é verdade?**
 
-**Antes daqui:** [X10 · Fluidos, aerodinâmica e rajadas](/aprofundamentos/fluidos/), [X1 · Integrais múltiplas e campos vetoriais](/aprofundamentos/campos-vetoriais/), para fluxo e divergência, e [2.8 · Simulação numérica: Euler, RK4 e passo de tempo](/fisica/simulacao-numerica/).
+**Antes de começar:** [X10 · Fluidos, aerodinâmica e rajadas](/aprofundamentos/fluidos/), [X1 · Integrais múltiplas e campos vetoriais](/aprofundamentos/campos-vetoriais/), para fluxo e divergência, e [2.8 · Simulação numérica: Euler, RK4 e passo de tempo](/fisica/simulacao-numerica/).
 
 ## Uma caixinha no ar
 
-Imagine uma caixa fixa no espaço. O ar entra por uma face e sai por outra. Se a densidade não muda, tudo o que entra sai:
+Um resumo do [capítulo anterior](/aprofundamentos/fluidos/), porque são estas as contas que o computador vai fazer. Imagine uma caixa fixa no espaço. O ar entra por uma face e sai por outra. Se a densidade não muda, tudo o que entra sai:
 
 $$
 \oint_{\partial V}\mathbf u\cdot\mathbf n\,dA=0\quad\Longrightarrow\quad\nabla\cdot\mathbf u=0
@@ -171,11 +171,13 @@ médias das flutuações: 0.0 0.0
 média do produto:      -0.4
 ```
 
-Não some. Perto de uma parede, o ar que sobe vem de uma região lenta, e as duas flutuações andam juntas. O resultado é uma força extra nas equações da média:
+Não some. Perto de uma parede, o ar que sobe vem de uma região lenta, e as duas flutuações estão ligadas: quando uma é positiva, a outra tende a ser negativa. O resultado é uma força extra nas equações da média:
 
 $$
 \rho(\partial_tU_i+U_j\partial_jU_i)=-\partial_iP+\mu\nabla^2U_i-\rho\,\partial_j\overline{u'_iu'_j}
 $$
+
+Aqui $i$ é a direção da conta (x, y ou z). O $j$ aparece repetido, e isso quer dizer: some as três direções. A barra é a média no tempo.
 
 Esse último termo é desconhecido. Existem dois caminhos:
 

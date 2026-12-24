@@ -7,7 +7,7 @@ Segure uma sacola de compras com o braço esticado para o lado. O ombro reclama 
 
 **Uma força age na ponta do braço. Que torque chega a cada motor?** A resposta cabe em uma linha, $\tau=J^TF$: a transposta da mesma tabela que transformava taxas em velocidade. O difícil não é a conta, é o sinal. Por isso vamos dizer sempre quem empurra quem.
 
-Este capítulo usa o [Jacobiano](/bracos/jacobiano/), com os mesmos ângulos ($a$ da horizontal, $b$ do prolongamento do primeiro elo), e a ideia de [trabalho e potência](/fisica/energia-e-impulso/).
+**Antes de começar:** o [Jacobiano](/bracos/jacobiano/), com os mesmos ângulos ($a$ da horizontal, $b$ do prolongamento do primeiro elo), e a ideia de [trabalho e potência](/fisica/energia-e-impulso/).
 
 ## Alavanca, para começar
 

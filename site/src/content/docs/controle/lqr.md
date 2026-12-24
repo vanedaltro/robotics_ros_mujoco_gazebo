@@ -237,7 +237,7 @@ Escolha o preço e assista à corrida:
 
 ## No robô que cai
 
-No [R180](/r180/conheca-o-r180/), o estado tem quatro números: posição, velocidade, inclinação e taxa de inclinação. Junte este trecho ao código anterior, que tem `discretizar` e `lqr`. As massas e medidas vêm do projeto do robô e o resultado é de simulação.
+No [R180](/r180/conheca-o-r180/), o estado tem quatro números: posição, velocidade, inclinação e taxa de inclinação. Junte este trecho ao código anterior, que tem `discretizar` e `lqr`. As massas e medidas vêm do projeto do robô e o resultado é de simulação. As linhas até `B_r` montam o modelo; de onde elas saem está em [O modelo: por que ele cai](/r180/modelo/). Por ora, trate-as como dado de entrada: o que interessa são `aceitavel`, `Q` e `R`.
 
 ```python
 m, M, I, r, l, g = 0.29332, 0.02268, 4.70073e-4, 0.03, 0.081759, 9.81

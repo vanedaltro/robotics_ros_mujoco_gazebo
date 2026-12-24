@@ -97,7 +97,7 @@ $$
 L\frac{di}{dt}=V-Ri-k_e\omega
 $$
 
-**Lado mecânico.** Segunda lei do giro, com inércia $J$ do rotor e da carga, atrito viscoso $b\omega$ e torque da carga $\tau_c$.
+**Lado mecânico.** Segunda lei do giro, com inércia $J$ do rotor e da carga (o momento de inércia que antes chamamos de $I$; a letra muda para não confundir com a corrente), atrito viscoso $b\omega$ e torque da carga $\tau_c$.
 
 $$
 J\frac{d\omega}{dt}=k_ti-b\omega-\tau_c
@@ -300,7 +300,7 @@ amortecimento elétrico: 1.37e-03 N·m·s/rad
 tensão necessária: 2.43 V
 ```
 
-A contra-eletromotriz age como um freio viscoso, com coeficiente $b_e$: quanto mais rápido, menos torque por volt.
+A contra-eletromotriz age como um freio viscoso, com coeficiente $b_e$: com a mesma tensão, quanto mais rápido, menos torque.
 
 E isso derruba robô. O controlador do R180 foi projetado para receber *torque*. Quando a gente passou a mandar *tensão* proporcional, sem compensar o freio elétrico, o modelo ficou instável, e no MuJoCo ele caiu em cerca de 7 s. A correção é a última linha de conta do código: ler a rotação no encoder e somar os volts que a contra-eletromotriz vai comer. Com ela, o robô simulado voltou a ficar de pé por 20 s.
 

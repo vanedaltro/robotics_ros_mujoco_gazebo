@@ -7,7 +7,7 @@ Ponha o dedo em um ponto da mesa. Agora, sem tirar o dedo, levante o cotovelo. O
 
 **Quero a ponta ali. Que ângulos eu mando para os motores?** A **cinemática inversa** responde com um triângulo: a distância até o alvo fixa o cotovelo, e a direção do alvo fixa o ombro. Quase sempre saem duas respostas, uma com o cotovelo para cada lado.
 
-Você vai usar a [cinemática direta](/bracos/braco-de-dois-elos/), com as mesmas convenções: $a$ parte da horizontal e $b$ parte do prolongamento do primeiro elo. Também ajuda lembrar do [arco tangente](/matematica/triangulos-e-angulos/).
+**Antes de começar:** a [cinemática direta](/bracos/braco-de-dois-elos/), com as mesmas convenções: $a$ parte da horizontal e $b$ parte do prolongamento do primeiro elo. Também ajuda lembrar do [arco tangente](/matematica/triangulos-e-angulos/).
 
 ## Primeiro o cotovelo
 
@@ -27,7 +27,7 @@ $$
 
 É a lei dos cossenos disfarçada. Se o resultado for menor que −1 ou maior que 1, o alvo está fora do alcance: não existe ângulo com aquele cosseno.
 
-Dois ângulos têm o mesmo cosseno, um positivo e um negativo. São os dois cotovelos. O seno é $\pm\sqrt{1-\cos^2b}$ e o ângulo sai de $b=\operatorname{atan2}(\operatorname{sen}b,\cos b)$. A função `atan2` recebe os dois e acerta o quadrante sozinha.
+Dois ângulos têm o mesmo cosseno, um positivo e um negativo. São os dois cotovelos. (Em [Triângulos e ângulos](/matematica/triangulos-e-angulos/) medimos por dentro do cotovelo, e esticado valia 180°. Aqui esticado vale 0°, e por isso o cosseno troca de sinal.) O seno é $\pm\sqrt{1-\cos^2b}$ e o ângulo sai de $b=\operatorname{atan2}(\operatorname{sen}b,\cos b)$. A função `atan2` recebe os dois e acerta o quadrante sozinha.
 
 ## Depois o ombro
 

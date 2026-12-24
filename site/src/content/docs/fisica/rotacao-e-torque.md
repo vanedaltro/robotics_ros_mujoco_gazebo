@@ -113,7 +113,7 @@ $$
 
 Confira cada termo com o dedo. Uma força para cima, à direita do eixo, gira no anti-horário: positivo. Uma força para a direita, acima do eixo, gira no horário: negativo.
 
-Esse é um pedaço do **produto vetorial** $\vec\tau=\vec r\times\vec F$, uma operação que pega dois vetores e devolve um terceiro, perpendicular aos dois. A direção dele é o eixo de giro. Se você trocar a ordem, o sinal troca:
+Esse é um pedaço do **produto vetorial** $\vec\tau=\vec r\times\vec F$, que você conheceu em [Vetores](/matematica/vetores/): entram dois vetores e sai um terceiro, perpendicular aos dois. A direção dele é o eixo de giro. Se você trocar a ordem, o sinal troca:
 
 ```python
 import numpy as np
@@ -180,7 +180,7 @@ $$
 \bar x=\frac{\int x\,dm}{\int dm}.
 $$
 
-Exemplo: um bloco de base quadrada de 1 m por 1 m, com o topo inclinado, de altura $h=1+x+y$ metros e densidade uniforme. Onde a altura é maior há mais massa, então o centro deve fugir do meio.
+Exemplo, e este bloco você já conhece de [Integrais](/matematica/integrais/): base quadrada de 1 m por 1 m, topo inclinado, altura $h=1+x+y$ metros e densidade uniforme. Onde a altura é maior há mais massa, então o centro deve fugir do meio.
 
 ![Prismas de base quadrada preenchendo o volume sob uma superfície inclinada](/midia/c19.png)
 
@@ -303,7 +303,7 @@ $$
 
 O disco de $I=0{,}01$ kg·m² a 20 rad/s guarda $\tfrac12\times0{,}01\times400=2$ J. A potência de um torque é $\tau\omega$, irmã gêmea de $Fv$.
 
-E a quantidade de movimento também tem versão giratória, o **momento angular** $L=I\omega$, que só muda se houver torque externo: $\tau=\dot L$. É o truque da patinadora. Ela fecha os braços, $I$ diminui, e $\omega$ sobe para manter o produto. Pernas de robô em salto fazem o mesmo, querendo ou não.
+E a quantidade de movimento também tem versão giratória, o **momento angular** $L=I\omega$ (este $L$ não é o comprimento da vareta), que só muda se houver torque externo: $\tau=\dot L$. É o truque da patinadora. Ela fecha os braços, $I$ diminui, e $\omega$ sobe para manter o produto. Pernas de robô em salto fazem o mesmo, querendo ou não.
 
 | Andar em linha | Girar |
 | --- | --- |

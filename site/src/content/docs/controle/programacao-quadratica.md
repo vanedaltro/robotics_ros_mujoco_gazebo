@@ -79,7 +79,7 @@ Para a quadrática, basta que $H$ não tenha autovalor negativo. Aí todo mínim
 
 Como saber se um ponto encostado no limite é mesmo o ótimo? Pense em forças. O custo empurra a solução morro abaixo. A parede, se estiver encostada, empurra de volta. No ótimo, os empurrões se cancelam.
 
-Dê um número à força de cada parede: $\lambda$ para igualdades e $\mu$ para desigualdades. São os **multiplicadores**. As condições de **Karush–Kuhn–Tucker**, ou KKT, dizem:
+Dê um número à força de cada parede: $\lambda$ para igualdades e $\mu$ para desigualdades. São os **multiplicadores**. (Não confunda este $\lambda$ com o do Levenberg–Marquardt.) As condições de **Karush–Kuhn–Tucker**, ou KKT, dizem:
 
 $$
 Hz+g+A^T\lambda+G^T\mu=0,\qquad Az=b,\qquad Gz\le c,\qquad \mu\ge0,\qquad \mu_i\,(Gz-c)_i=0
@@ -149,7 +149,7 @@ $$
 
 ## Onde isso falha
 
-Restrição precisa ser reta para caber no QP. O atrito em 3D, $\sqrt{F_x^2+F_y^2}\le\mu N$, é um cone. Troca-se o cone por uma pirâmide, com alguma perda, ou usa-se um solver de cones.
+Restrição precisa ser reta para caber no QP. O atrito em 3D, $\sqrt{F_x^2+F_y^2}\le\mu N$ (este $\mu$ é o coeficiente de atrito, não o multiplicador), é um cone. Troca-se o cone por uma pirâmide, com alguma perda, ou usa-se um solver de cones.
 
 ## Exercícios
 

@@ -16,7 +16,7 @@ Uma trajetória de referência diz, a cada instante, onde o alvo está e para on
 A primeira medida de erro é a distância até o alvo **no mesmo instante**. Se faltam 0,3 m em x e 0,4 m em y, Pitágoras dá
 
 $$
-d = \sqrt{0{,}3^2 + 0{,}4^2} = 0{,}5 \text{ m}
+D = \sqrt{0{,}3^2 + 0{,}4^2} = 0{,}5 \text{ m}
 $$
 
 Para julgar uma volta inteira, guarde o **maior** valor, não só o último. O robô pode ter passeado pela sala e voltado a tempo da foto.
@@ -94,7 +94,7 @@ A velocidade sumiu do amortecimento. Foi por isso que a lei multiplica a correç
 
 ## Bora rodar
 
-O caminho é um círculo de 1 m de raio a 0,4 m/s. O robô começa 30 cm para fora. No segundo par de ensaios, as rodas estão gastas e o robô anda 5% menos do que pensa. **Preveja:** a correção de pose zera o erro nos dois casos?
+O caminho é um círculo de 1 m de raio a 0,4 m/s. O robô começa 30 cm para fora. No segundo par de ensaios, o robô anda 5% menos do que pensa, como se a roda estivesse gasta. (Roda gasta de verdade também tiraria 5% do giro. Aqui a gente estraga só o avanço, para ver um efeito de cada vez.) **Preveja:** a correção de pose zera o erro nos dois casos?
 
 ```python
 import numpy as np
@@ -125,7 +125,7 @@ def seguir(corrigir, inicio=(0.0, -0.3, 0.0), T=16, perda=0.0, **ganhos):
         ref = referencia(i*h)
         v, w = comando(pose, ref, **ganhos) if corrigir else (ref[3], ref[4])
         v, w = np.clip(v, 0, 0.8), np.clip(w, -2, 2)
-        v, w = v*(1 - perda), w                 # roda gasta: anda menos que o pedido
+        v, w = v*(1 - perda), w                 # anda menos que o pedido; o giro fica intacto de propósito
         dados.append((i*h, *pose, *erros(pose, ref), v, w))
         meio = pose[2] + h*w/2
         pose += h*np.array([v*np.cos(meio), v*np.sin(meio), w])
@@ -150,7 +150,7 @@ com pose, roda -5%        pico 0.300  final 0.021 m  rumo +0.85°
 
 ![Trajetórias no plano e distância até o alvo no tempo, com e sem correção de pose](/midia/seguir-circulo.png)
 
-Sem medir a pose, o erro fica nos 30 cm para sempre. Com a correção, some em uns 6 s. Com a roda gasta sobram 2 cm, e dá para prever: para compensar os 5%, o termo $k_x e_x$ precisa manter um pedido extra de $0{,}4/0{,}95 - 0{,}4 = 0{,}021$ m/s. Com $k_x = 1$, isso exige $e_x = 0{,}021$ m. É o erro de regime do controle proporcional, de roupa nova.
+Sem medir a pose, o erro nunca some: fica nos 30 cm com a roda boa e passeia até 40 cm quando o robô anda menos do que pensa. Com a correção, some em uns 6 s. Com a roda gasta sobram 2 cm, e dá para prever: para compensar os 5%, o termo $k_x e_x$ precisa manter um pedido extra de $0{,}4/0{,}95 - 0{,}4 = 0{,}021$ m/s. Com $k_x = 1$, isso exige $e_x = 0{,}021$ m. É o erro de regime do controle proporcional, de roupa nova.
 
 :::note
 
@@ -235,7 +235,7 @@ A segunda metade conta a história. Controlar bem a velocidade melhora a largada
 
 ### Confira o modelo
 
-Em volta da reta a 1 m/s, a linearização desse robô tem estas entradas diferentes de zero: $A_{14} = A_{23} = A_{35} = 1$, $A_{44} = -b_v/m = -0{,}25$ e $A_{55} = -b_\omega/I_z = -0{,}6$. As duas últimas linhas de $B$ são $(1{,}25;\ 1{,}25)$ e $(4;\ -4)$. Perturbe cada variável por ±h, divida a diferença por 2h e compare. O que essas matrizes significam está em [Linearização, polos e realimentação de estado](/controle/espaco-de-estados/).
+Em volta da reta a 1 m/s, a linearização desse robô tem estas entradas diferentes de zero: $A_{14} = A_{23} = A_{35} = 1$, $A_{44} = -b_v/m = -0{,}25$ e $A_{55} = -b_\omega/I_z = -0{,}6$. As duas últimas linhas de $B$ são $(1{,}25;\ 1{,}25)$ e $(4;\ -4)$. (A ordem do estado é $x, y, \psi, v, \omega$.) Perturbe cada variável por um valor pequeno ±ε, divida a diferença por 2ε e compare. Se matrizes $A$ e $B$ ainda parecem grego, pule este trecho e volte depois do 5.7. O que essas matrizes significam está em [Linearização, polos e realimentação de estado](/controle/espaco-de-estados/).
 
 ## Outro jeito: perseguir um ponto à frente
 
@@ -359,7 +359,7 @@ Na simulação em MuJoCo, numa semicircunferência de 22 cm de raio, o erro fina
 
 Tudo aqui supõe que a pose está certa. E se ela vier dos encoders, com as rodas patinando?
 
-Este ensaio usa um modelo mais completo em MuJoCo. Cada motor recebe no máximo 12 V e o torque é proporcional à corrente, com 0,12 N·m/A. Os encoders dão 2048 pulsos por volta, lidos a 100 Hz, com física a cada 1 ms. As rodas têm 8 cm de raio e pedem 5 e 8 rad/s, partindo do repouso. A única diferença entre os dois ensaios é o atrito do chão.
+Você já viu esse filme em [Odometria e o erro que se acumula](/robos-moveis/odometria/). Vale rever agora, com o seguidor de caminho na cabeça. Cada motor recebe no máximo 12 V e o torque é proporcional à corrente, com 0,12 N·m/A. Os encoders dão 2048 pulsos por volta, lidos a 100 Hz, com física a cada 1 ms. As rodas têm 8 cm de raio e pedem 5 e 8 rad/s, partindo do repouso. A única diferença entre os dois ensaios é o atrito do chão.
 
 **Antes de rodar**, responda: um encoder com mais pulsos resolveria o piso liso?
 

@@ -7,7 +7,7 @@ Equilibre um cabo de vassoura na palma da mão. Agora ponha uma dobradiça no me
 
 É este o projeto: uma perna com joelho, em pé sobre uma roda motorizada. Dois motores, três coisas para controlar, e tudo querendo cair. Você vai montar o modelo, provar que dá para equilibrar, projetar o controle e descobrir quanto motor precisa comprar.
 
-**Antes daqui:** [Dinâmica do braço de dois elos](/bracos/dinamica-de-dois-elos/), [Rolamento: da roda ao chão](/fisica/rolamento/), [Linearização, polos e realimentação de estado](/controle/espaco-de-estados/) e [LQR: escolher ganhos por custo](/controle/lqr/).
+**Antes de começar:** [Dinâmica do braço de dois elos](/bracos/dinamica-de-dois-elos/), [Rolamento: da roda ao chão](/fisica/rolamento/), [Linearização, polos e realimentação de estado](/controle/espaco-de-estados/) e [LQR: escolher ganhos por custo](/controle/lqr/).
 
 ## O robô
 

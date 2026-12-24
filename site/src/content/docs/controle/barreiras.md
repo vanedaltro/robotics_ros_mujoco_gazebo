@@ -19,7 +19,7 @@ Tudo aqui é simulação em Python, com um ponto que tem inércia. Nenhum robô 
 
 Lyapunov prova que você **chega**. A barreira prova que você **não sai**.
 
-Escolha um número $h$ que diz quanta segurança sobra. Positivo é seguro, zero é o limite, negativo é tarde demais. Para um carrinho na frente da parede, serve a distância: $h=d$.
+Escolha um número $h$ que diz quanta segurança sobra. (Até aqui $h$ era o passo de tempo. Neste capítulo, e em quase todo texto sobre barreiras, é a segurança que sobra.) Positivo é seguro, zero é o limite, negativo é tarde demais. Para um carrinho na frente da parede, serve a distância: $h=d$.
 
 Agora a regra. O $h$ pode cair, mas não depressa demais:
 

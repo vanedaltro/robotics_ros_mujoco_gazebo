@@ -7,7 +7,7 @@ Agora o carrinho precisa parar numa marca no chão, 1 metro à frente. Você usa
 
 O que falta para ele chegar e ficar? Faltam duas ideias: frear antes de chegar e lembrar do erro que insiste. Uma se chama D, a outra se chama I. Junto com o P, viram o controlador mais usado do planeta.
 
-**Antes de começar:** [O que é uma malha de controle](/controle/malha-de-controle/), a massa com mola e amortecedor de [Equações diferenciais do movimento](/fisica/equacoes-diferenciais/) e a ideia de soma de pedacinhos de [Integrais](/matematica/integrais/).
+**Antes de começar:** [O que é uma malha de controle](/controle/malha-de-controle/), a massa com mola e amortecedor de [Equações diferenciais do movimento](/fisica/equacoes-diferenciais/) e a ideia de soma de pedacinhos de [Integrais](/matematica/integrais/). A seção sobre o limite do I usa [Laplace](/fisica/laplace/).
 
 ## O carrinho, agora em posição
 
@@ -126,7 +126,7 @@ Agora é com você. Pare o carrinho na marca, primeiro no plano e depois na subi
 
 ## Quanto I a malha aguenta?
 
-Substitua o PID na equação e derive uma vez, para a integral virar erro. Sobra uma equação de terceira ordem, com polinômio característico
+Substitua o PID na equação e derive uma vez, para a integral virar erro. Sobra uma equação de terceira ordem. Chute $e^{st}$, como nas [equações diferenciais](/matematica/edo/), e aparece o **polinômio característico**:
 
 $$
 m\,s^3 + (b + K_d)\,s^2 + K_p\,s + K_i
@@ -142,21 +142,7 @@ $$
 
 Passe disso e o carrinho oscila cada vez mais.
 
-Um segundo exemplo, com números que vale decorar: a malha de ganho $K/[s(s+1)(s+2)]$ tem polinômio $s^3 + 3s^2 + 2s + K$. Routh pede $3 \times 2 > K$, então $0 < K < 6$. Na fronteira $K = 6$, o polinômio fatora em $(s+3)(s^2+2)$ e sobra uma oscilação eterna de $\sqrt 2$ rad/s.
-
-```python
-import numpy as np
-for K in (3, 6, 7):
-    print(K, np.roots([1, 3, 2, K]).round(3))
-```
-
-```text
-3 [-2.672+0.j    -0.164+1.047j -0.164-1.047j]
-6 [-3.+0.j     0.+1.414j  0.-1.414j]
-7 [-3.087+0.j     0.043+1.505j  0.043-1.505j]
-```
-
-Com 7, dois polos passam para o lado positivo. A dedução dos polos continua em [Linearização, polos e realimentação de estado](/controle/espaco-de-estados/), e a de Routh dá para conferir em [Derivacoes.ipynb](/midia/derivacoes.ipynb), junto com outras contas do livro.
+O que são esses polos, e como achar o limite de outras malhas, volta em [Resposta em frequência e margens](/controle/resposta-em-frequencia/) e em [Linearização, polos e realimentação de estado](/controle/espaco-de-estados/). A dedução de Routh dá para conferir em [Derivacoes.ipynb](/midia/derivacoes.ipynb), junto com outras contas do livro.
 
 ## Sintonia: de onde saem os ganhos
 
@@ -172,23 +158,23 @@ Um botão só: $\lambda$, em 1/s. Dobrar $\lambda$ deixa tudo duas vezes mais r�
 
 ```python
 # continua o programa do carrinho
-for p in (0.5, 1.0, 2.0):
-    Kp, Kd, Ki = 3*m*p**2, 3*m*p - b, m*p**3
+for lam in (0.5, 1.0, 2.0):
+    Kp, Kd, Ki = 3*m*lam**2, 3*m*lam - b, m*lam**3
     d = simular(Kp, Kd=Kd, Ki=Ki, rampa=2)
-    resumo(f"p={p} na rampa", d)
+    resumo(f"λ={lam} na rampa", d)
     print(f"   Kp={Kp:.0f} Kd={Kd:.0f} Ki={Ki:.0f}  maior pedido {abs(d[2]).max():.0f} N")
 ```
 
 ```text
-p=0.5 na rampa pico 1.055  final 1.000 m  acomoda 13.1 s
+λ=0.5 na rampa pico 1.055  final 1.000 m  acomoda 13.1 s
    Kp=6 Kd=10 Ki=1  maior pedido 6 N
-p=1.0 na rampa pico 1.193  final 1.000 m  acomoda 7.7 s
+λ=1.0 na rampa pico 1.193  final 1.000 m  acomoda 7.7 s
    Kp=24 Kd=22 Ki=8  maior pedido 24 N
-p=2.0 na rampa pico 1.232  final 1.000 m  acomoda 3.9 s
+λ=2.0 na rampa pico 1.232  final 1.000 m  acomoda 3.9 s
    Kp=96 Kd=46 Ki=64  maior pedido 96 N
 ```
 
-(No código, `p` é o $\lambda$.) Metade do tempo custa o quádruplo da força. Se o seu motor faz 3 N, os três projetos pedem o impossível logo na largada.
+Metade do tempo custa o quádruplo da força. Se o seu motor faz 3 N, os três projetos pedem o impossível logo na largada.
 
 Na bancada, sem modelo confiável, a ordem que costuma dar menos dor de cabeça é a mesma deste capítulo:
 
@@ -247,7 +233,7 @@ Mesmos ganhos, mesmo motor. Sem proteção, o carrinho passou 1,6 m do alvo; com
 
 Falta um detalhe de vida real. A velocidade costuma sair da diferença entre duas leituras de posição. Se o encoder enxerga degraus de 1 mm e o passo é 0,01 s, um único degrau vira 0,1 m/s. Com $K_d = 22$, são 2,2 N de tranco vindos do nada. Por isso o D quase sempre passa por um filtro, que suaviza a medida ao custo de um pequeno atraso.
 
-O programa abaixo controla outra planta, com atraso maior, $\ddot y + 2\dot y + y = u$ (a função de transferência $1/(s+1)^2$). O comando é limitado a ±1,5 e o filtro tem constante de tempo de 0,05 s.
+O programa abaixo controla outra planta, com mola própria e bastante amortecimento, $\ddot y + 2\dot y + y = u$ (a função de transferência $1/(s+1)^2$). O comando é limitado a ±1,5 e o filtro tem constante de tempo de 0,05 s.
 
 ```python
 import numpy as np
@@ -306,40 +292,9 @@ O robô R180, da [Parte 7](/r180/pi-de-velocidade/), usa as duas receitas ao mes
 
 ## Dá para ter tudo?
 
-Você pode achar que, com paciência, existe um ganho que corrige qualquer erro e ignora qualquer ruído. Não existe, e a conta cabe em uma linha.
+Você pode achar que, com paciência, existe um ganho que corrige qualquer erro e ignora qualquer ruído. Não existe: a malha que obedece ao sensor também obedece ao ruído dele.
 
-Chame de $L$ o que o sinal ganha numa volta completa da malha (controlador vezes planta). A fração do erro que sobra é $S = 1/(1+L)$. A fração do ruído do sensor que vaza para a saída é $T = L/(1+L)$. Some:
-
-$$
-S + T = \frac{1}{1+L} + \frac{L}{1+L} = 1
-$$
-
-Na mesma frequência, diminuir um empurra o outro para cima. O que dá para fazer é escolher **onde** cada um é pequeno: $S$ pequeno no que muda devagar (alvo, rampa) e $T$ pequeno no que muda depressa (ruído).
-
-```python
-import numpy as np
-w = np.array([0, 1, 3, 10, 20.])      # rad/s
-L = 4 / (1j*w + 1)                    # planta 1/(s+1), ganho 4
-S = 1 / (1 + L)
-T = L * S
-print(abs(S).round(3), abs(T).round(3), abs(S + T))
-```
-
-```text
-[0.2   0.277 0.542 0.899 0.971] [0.8   0.784 0.686 0.358 0.194] [1. 1. 1. 1. 1.]
-```
-
-O que soma 1 são os números complexos. Os módulos não: 0,542 + 0,686 passa de 1.
-
-![Módulo de S em verde e de T em laranja, de 0 a 20 rad/s](/midia/p19.png)
-
-*Verde mostra |S| e laranja mostra |T|. A numeração na imagem é de uma edição anterior. [Assistir à animação 2D em Manim · 8 s](/midia/p19.mp4). O código das figuras está em [Controle-46-60.zip](/midia/controle-46-60.zip).*
-
-Olhar a malha por frequência também diz quanto atraso ela aguenta antes de desandar. Para o PID de cima, a folga é de 64,6 graus de fase, no cruzamento em 1,79 rad/s. O que isso significa está em [Resposta em frequência e margens](/controle/resposta-em-frequencia/); por ora, fique com a figura:
-
-![Traçado de Nyquist do mesmo PID, com o ponto de ganho unitário marcado](/midia/d21.png)
-
-*A mesma malha vista no plano complexo. O ponto branco à esquerda é o −1: quanto mais longe dele a curva passa, mais folga.*
+O que dá para fazer é repartir. Obedeça ao sensor no que muda devagar (alvo, rampa) e desconfie dele no que muda depressa (ruído). A conta que prova isso, e que diz quanto atraso este PID aguenta, está em [Resposta em frequência e margens](/controle/resposta-em-frequencia/).
 
 ## Onde isso falha
 
@@ -384,18 +339,6 @@ Não. Somar um erro negativo reduz o pedido e ajuda o motor a sair do teto. Cong
 <summary>Resposta 4</summary>
 
 Os picos são 1,0104 com proteção e 1,3518 sem. Com teto de 10, o maior pedido (4, na largada) cabe na faixa, a condição nunca dispara e os dois ensaios ficam idênticos. A proteção só muda alguma coisa quando há saturação.
-
-</details>
-
-**5.** (Desafio) A planta é $1/(s+1)$ com ganho $k$, então $S = (s+1)/(s+1+k)$ e $T = k/(s+1+k)$. Você quer erro de no máximo 20% com alvo parado. Seu modelo pode estar errado em 30% em qualquer frequência, e a garantia de estabilidade pede $0{,}3\,|T| < 1$ sempre. Serve $k = 4$? E se o modelo puder errar 130%?
-
-<details>
-
-<summary>Resposta 5</summary>
-
-Com alvo parado, $S(0) = 1/(1+k) \le 0{,}2$ pede $k \ge 4$. O maior $|T|$ está em frequência zero e vale $k/(1+k) = 0{,}8$; vezes 0,3 dá 0,24, bem abaixo de 1. Serve.
-
-Com 1,3 no lugar de 0,3, a condição vira $1{,}3k < 1 + k$, ou $k < 10/3$. Isso briga com $k \ge 4$: nenhum ganho satisfaz os dois pedidos com essa garantia. A saída é melhorar o modelo ou aceitar mais erro.
 
 </details>
 

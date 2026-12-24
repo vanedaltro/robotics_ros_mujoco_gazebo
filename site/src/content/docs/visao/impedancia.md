@@ -39,7 +39,7 @@ Quer 5 N na mesa? Use 200 N/m na vertical e ponha o alvo 2,5 cm **dentro** da me
 
 Agora, se a mesa subir 5 mm, a força muda $200\times0{,}005=1$ N. E só.
 
-O $B$ é o freio, no ponto que não balança: $B=2\sqrt{KM}$. E o $M$ é a massa que a ponta **parece** ter, que muda com a postura:
+O $B$ é o freio, no ponto que não balança: $B=2\sqrt{KM}$. E o $M$ é a massa que a ponta **parece** ter, que muda com a postura. (Este bloco usa o `braco_mole.py`, que está em [Esfregue a mesa](#esfregue-a-mesa). Salve aquele primeiro.)
 
 ```python
 import numpy as np
@@ -77,7 +77,7 @@ $$
 
 ## Esfregue a mesa
 
-Primeiro o braço. É o do projeto, visto de lado, com três juntas comandadas por **torque**:
+Primeiro o braço. É o do projeto, visto de lado, com três juntas comandadas por **torque**. Salve como `braco_mole.py`:
 
 ```python
 """O braço do projeto visto de lado: três juntas comandadas por TORQUE, uma ponta e algo duro na frente."""
@@ -153,7 +153,7 @@ class Braco:
         return total
 ```
 
-E a mesa no lugar errado, de 1 cm abaixo a 1 cm acima. "Bem limpo" é a parte do caminho com força entre 2 e 10 N:
+E a mesa no lugar errado, de 1 cm abaixo a 1 cm acima. "Bem limpo" é a parte do caminho com força entre 2 e 10 N. Salve como `esfregar.py`:
 
 ```python
 """Esfregar 25 cm de mesa. O robô acha que ela está em z = 0. Ela não está."""

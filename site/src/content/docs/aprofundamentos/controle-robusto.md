@@ -26,7 +26,7 @@ B_r=\begin{bmatrix}0\\r\end{bmatrix},\quad
 E=\begin{bmatrix}0\\1\end{bmatrix}
 $$
 
-Com $u=Kx$, a malha é $F_r=A_r+B_rK$. Procure uma única energia $V=x^{\mathsf T}Px$ que caia nos dois extremos:
+A partir daqui o sinal vai dentro do ganho: $u=Kx$, em vez do $u=-Kx$ do LQR. Por isso o $K$ que o programa imprime sai negativo. A malha é $F_r=A_r+B_rK$. Procure uma única energia $V=x^{\mathsf T}Px$ que caia nos dois extremos:
 
 $$
 F_r^{\mathsf T}P+PF_r\prec0\quad\text{para }r=0{,}5\text{ e }r=1

@@ -23,7 +23,7 @@ E o obstáculo? Pinte de cinza todas as posturas em que alguma parte do braço e
 
 <cena-3d nome="postura-vira-ponto"></cena-3d>
 
-Esse mapa se chama **espaço de configuração**. Nele, planejar um braço é o mesmo que atravessar uma casa: ande de um ponto a outro sem pisar no cinza. Nesta mesa, 32% das posturas são proibidas, e a reta entre a partida e a meta passa por elas.
+É o **espaço de configuração** do [planejamento de caminho](/robos-moveis/planejamento/), agora com ângulos no lugar de $x$ e $y$. Nele, planejar um braço é o mesmo que atravessar uma casa: ande de um ponto a outro sem pisar no cinza. Nesta mesa, 32% das posturas são proibidas, e a reta entre a partida e a meta passa por elas.
 
 Então é só usar [Dijkstra](/robos-moveis/planejamento/)? Com duas juntas, dá. Com seis juntas e 100 divisões em cada uma, são $100^6=10^{12}$ quadradinhos. Um trilhão. Não cabe nem o mapa.
 

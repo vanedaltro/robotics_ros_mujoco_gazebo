@@ -134,7 +134,7 @@ Na primeira versão, a cobertura era de 12%: o filtro jurava saber tudo. Fazer a
 
 _+12°/s falsos durante 0,2 s. À direita, com proteção. Leonardo Araujo dos Santos, CC BY 4.0._
 
-O robô "sente" uma queda que não existe e corre para se salvar: 105 mm fora do caminho. A proteção olha o degrau. Um corpo com inércia não muda 8°/s em 4 ms, então aquilo é defeito, e o salto é descontado. O pico cai para 10 mm.
+O robô "sente" uma queda que não existe e corre para se salvar: 105 mm fora do caminho. A proteção olha o degrau. Um salto de 8°/s em 4 ms, sem um torque forte que o explique, é suspeito, e é descontado. Guarde o "sem um torque que o explique": no próximo capítulo, esquecer isso derruba o robô. O pico cai para 10 mm.
 
 Parecia resolvido. Aí testei uma falha lenta: o viés do giro vertical crescendo 3°/s ao longo de quatro segundos. A proteção **piorou** tudo. Em três ensaios, nenhum dentro da meta, e num deles o erro de rumo foi de 4,27° para 28,57°. O motivo: sem degrau para detectar, o filtro via as rodas discordarem do giroscópio e jogava fora... as rodas, que estavam certas.
 

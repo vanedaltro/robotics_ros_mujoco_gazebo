@@ -11,7 +11,7 @@ $$
 M(q)\,\ddot q+h(q,\dot q)+G(q)=\tau
 $$
 
-Vamos montar cada peça com a [receita de Lagrange](/bracos/lagrange/) e o [Jacobiano](/bracos/jacobiano/). [Matrizes e sistemas lineares](/matematica/matrizes/) ajudam a ler o resultado.
+**Antes de começar:** a [receita de Lagrange](/bracos/lagrange/) e o [Jacobiano](/bracos/jacobiano/). [Matrizes e sistemas lineares](/matematica/matrizes/) ajudam a ler o resultado.
 
 ## O braço e o zero dos ângulos
 

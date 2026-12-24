@@ -5,7 +5,7 @@ description: "Já temos PID em cascata, LQR, MPC linear e MPC não linear. Cada 
 
 Já temos PID em cascata, LQR, MPC linear e MPC não linear. Cada um venceu no próprio capítulo, com o robô e o teste que lhe convinham. Isso não é comparação, é propaganda. Então botei todos para fazer a mesma prova, e o favorito mudou no meio do caminho. Qual deles você põe no robô?
 
-**Antes de começar:** [Parar de derivar: PI de velocidade](/r180/pi-de-velocidade/), [MPC linear e não linear no R180](/r180/mpc-no-r180/), [Pernas articuladas e quatro barras](/r180/pernas/) e [Probabilidade e estatística para robôs](/matematica/probabilidade/).
+**Antes de começar:** [Parar de derivar: PI de velocidade](/r180/pi-de-velocidade/), [MPC linear e não linear no R180](/r180/mpc-no-r180/), [Pernas articuladas e quatro barras](/r180/pernas/) e [Estatística: melhorou ou foi sorte?](/matematica/estatistica/).
 
 ## O que é uma prova justa?
 
@@ -53,7 +53,7 @@ Virou de cabeça para baixo! Os dois mais precisos perdem quase metade dos robô
 
 ### Isso é diferença ou sorte?
 
-Se eu sorteasse outros 100 robôs, os números mudariam. Quanto? Jogue uma moeda honesta 100 vezes e veja que raramente dá 50 exatos. Para uma chance p medida em n ensaios, o tamanho típico do erro é
+Se eu sorteasse outros 100 robôs, os números mudariam. Quanto? Jogue uma moeda honesta 100 vezes e veja que raramente dá 50 exatos. Você já viu a conta em [Estatística](/matematica/estatistica/): para uma chance p medida em n ensaios, o tamanho típico do erro é
 
 $$
 \sqrt{\frac{p(1-p)}{n}} .

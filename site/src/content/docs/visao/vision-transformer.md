@@ -33,7 +33,7 @@ Cada pedaço tem 64 pixels. Uma multiplicação por matriz troca esses 64 por 32
 
 ### Falta o endereço
 
-A fila tem um problema: para a atenção, ordem não existe. Embaralhe as fichas e saem as mesmas respostas, embaralhadas. A rede não saberia se o copo está em cima ou embaixo. Confira:
+A fila tem um problema: para a atenção, ordem não existe. Embaralhe as fichas e saem as mesmas respostas, embaralhadas. A rede não saberia se o copo está em cima ou embaixo. Confira (este bloco usa o `mini_vit.py`, que você salva em [Monte o seu](#monte-o-seu); pode só ler agora e rodar depois):
 
 ```python
 import torch

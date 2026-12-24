@@ -237,7 +237,7 @@ comando -> aceleração de guinada: [ 0.0071 -0.0071  0.0071 -0.0071]
 
 O comando não acelera o drone na mesma hora: primeiro a rotação precisa mudar. A exceção é a guinada, por causa da reação das hélices ao serem aceleradas. Se as saídas forem posição e ângulos, C escolhe esses seis estados e D é zero.
 
-O arrasto sumiu de A. A derivada de |s|s em zero é zero, e no pairado sem vento a velocidade é zero. Voando a uma velocidade $s_0$ aparece um termo $-2k_D|s_0|$, e é preciso linearizar de novo naquele ponto.
+O arrasto sumiu de A. A derivada de |s|s em zero é zero, e no pairado sem vento a velocidade é zero. Voando a uma velocidade $s_0$ aparece em A um termo $-2k_D|s_0|/m$, e é preciso linearizar de novo naquele ponto.
 
 ## Até onde o modelo simples presta?
 
