@@ -180,6 +180,7 @@ python -m sim.imu_lateral 1 parado        # caderno 27, aula do robô parado
 python -m sim.imu_lateral 1 limpo         # caderno 27, tentativa de tirar as quedas a mais
 python -m sim.imu_exam 27                 # caderno 27, prova final
 python -m sim.imu_gaps                    # plano, defeitos que o treino ainda não simula
+python -m sim.drive                       # plano, motor por tensão com a compensação do firmware
 ```
 
 ## Teoria, se faltar base
