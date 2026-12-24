@@ -15,7 +15,7 @@ No [projeto do braço](/visao/projeto-braco-que-ve/), você escreveu cada etapa:
 
 Dá para usar. Mas pense no copo. Um robô que mexe as juntas ao acaso quase nunca levanta um copo, e sem copo levantado não há recompensa para seguir. Você teria que inventar [recompensas](/rl/recompensa-e-ambiente/) para cada pedacinho do caminho.
 
-Mostrar é mais fácil que dar nota. Quem já ensinou alguém a dirigir sabe.
+Mostrar é mais fácil que dar nota. Quem já ensinou alguém a dirigir sabe. E se as aulas gravadas misturam gente boa e gente ruim, o [RL offline](/rl/offline/) separa.
 
 | | RL | Imitação |
 | --- | --- | --- |

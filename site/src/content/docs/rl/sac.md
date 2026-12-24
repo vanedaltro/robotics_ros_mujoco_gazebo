@@ -296,6 +296,7 @@ A crista mostra o melhor comando para cada inclinação. No automático, a tempe
 
 ## Onde isso falha
 
+- **Só memória, sem robô.** Se ele não puder mais ir conferir, a rede sonha. É o assunto de [RL offline](/rl/offline/).
 - **Memória velha em robô mudado.** Se a bateria descarregou ou você trocou a roda, as lembranças antigas descrevem outro robô.
 - **A escala da recompensa mexe na temperatura.** Multiplicar as notas por 10 é como dividir $\alpha$ por 10. O ajuste automático ajuda.
 - **Muitas peças, muitos erros silenciosos.** Sinal da entropia, correção do $\tanh$, indicador de queda: teste cada fórmula com números feitos à mão, como fizemos com o 6,059.
