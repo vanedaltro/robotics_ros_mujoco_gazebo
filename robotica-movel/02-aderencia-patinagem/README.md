@@ -21,7 +21,7 @@ A geometria é importada do laboratório diferencial do repositório. Trocamos o
 
 ## 3. Gazebo Harmonic
 
-[Implementação e instruções de execução](../02-patinagem-gazebo/). A compilação e os testes de análise passaram. A simulação de contato no Gazebo ainda não foi validada: o runtime local interrompeu a inicialização antes da física.
+[Implementação e instruções de execução](../02-patinagem-gazebo/). No mesmo torque, o robô avançou 58,52 cm no piso aderente e 27,39 cm no liso, com as rodas do liso girando quase três vezes mais rápido do que o avanço pede.
 
 ## 4. Regenere as ilustrações
 

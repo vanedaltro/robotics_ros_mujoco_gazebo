@@ -11,6 +11,23 @@ import xml.etree.ElementTree as ET
 
 DEFAULT_MODEL = Path(__file__).resolve().parents[1] / "simuladores" / "diferencial.sdf"
 FLOORS = {"aderente": 1.0, "liso": 0.05}
+WHEELS = "motor_esq", "motor_dir"
+WHEEL_DAMPING = 0.005  # N·m·s/rad, a mesma perda viscosa das rodas no MuJoCo (mujoco_diferencial.py)
+
+
+def add_wheel_damping(robot: ET.Element) -> None:
+    """Sem esta perda, a roda que patina dispara (33 m/s na borda) e o robô gira."""
+    for name in WHEELS:
+        axis = robot.find(f"joint[@name='{name}']/axis")
+        if axis is None:
+            raise ValueError(f"Junta {name} não encontrada")
+        dynamics = axis.find("dynamics")
+        if dynamics is None:
+            dynamics = ET.SubElement(axis, "dynamics")
+        damping = dynamics.find("damping")
+        if damping is None:
+            damping = ET.SubElement(dynamics, "damping")
+        damping.text = str(WHEEL_DAMPING)
 
 
 def model_source(base: Path, outdir: Path) -> None:
@@ -27,6 +44,7 @@ def model_source(base: Path, outdir: Path) -> None:
         for plugin in list(robot.findall("plugin")):
             robot.remove(plugin)
         ET.SubElement(robot, "plugin", filename="libPatinagem.so", name="Patinagem")
+        add_wheel_damping(robot)
         # Mantenha o apoio passivo como veio no modelo; só mu/mu2 no piso variam.
         floor = world.find("model[@name='piso']/link/collision")
         if floor is None:

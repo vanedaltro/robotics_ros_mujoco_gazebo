@@ -59,7 +59,7 @@ As duas rodas deram o mesmo resultado na precisão mostrada. No piso liso, a vel
 
 ![Velocidade medida na borda e no centro da roda em cada piso no MuJoCo](assets/ep02-mujoco-medicoes.png)
 
-**Gazebo Harmonic:** existe um [laboratório separado](../02-patinagem-gazebo/). O plugin C++ compila, mas a execução local parou na inicialização do transporte do Gazebo. Portanto, os valores da tabela são exclusivamente do MuJoCo.
+**Gazebo Harmonic:** um [laboratório separado](../02-patinagem-gazebo/) repete a ideia em outro motor de física. O robô avançou 58,52 cm no piso aderente e 27,39 cm no liso. No liso, a borda da roda ia a 0,85 m/s e o chassi a 0,30 m/s. A conclusão é a mesma, mas os números não se comparam com a tabela: a inércia do motor, os coeficientes e a janela de medição são outros.
 
 ## 6. Do papel ao código
 

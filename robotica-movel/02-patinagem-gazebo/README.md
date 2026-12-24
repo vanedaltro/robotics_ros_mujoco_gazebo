@@ -50,13 +50,26 @@ A API de [Joint](https://gazebosim.org/api/sim/8/classgz_1_1sim_1_1Joint.html)
 é usada para ler velocidade e aplicar torque. O simulador só é confirmado
 quando o mundo foi executado e os dois CSVs reais foram conferidos.
 
-### Estado da validação inicial
+## Resultados
 
-O plugin C++ foi compilado com Gazebo Sim **8.16.0**. `bash -n executar.sh`
-e os três testes de `python3 -m unittest test_comparar` passaram.
-Esses testes usam XML e CSVs **sintéticos**, sem simulação física.
-No ambiente Linux de preparação, Gazebo Transport/ZeroMQ encerrou a
-inicialização com `Operation not permitted (src/ip_resolver.cpp:542)`,
-inclusive em loopback. Nenhum CSV físico foi produzido nessa execução.
-Rode em um host Ubuntu com acesso normal às interfaces locais ou em CI
-antes de divulgar números de patinagem obtidos no Gazebo.
+Gazebo Sim **8.16.0**, medianas entre 0,65 e 1,55 s:
+
+| Piso | Avanço na janela | Borda da roda | Chassi | Diferença |
+| --- | ---: | ---: | ---: | ---: |
+| Aderente (1,0) | 58,52 cm | 0,6754 m/s | 0,6732 m/s | 0,0022 m/s |
+| Liso (0,05) | 27,39 cm | 0,8542 m/s | 0,3020 m/s | 0,5521 m/s |
+
+As duas rodas deram o mesmo resultado na precisão mostrada, e o desvio de yaw ficou
+abaixo de 0,001° nos dois pisos.
+
+**Por que as rodas têm perda viscosa.** A primeira versão não tinha nenhuma perda na
+junta. No piso liso, a roda disparou até 33 m/s na borda, o robô girou 23,8° e o
+verificador recusou o ensaio. `comparar.py` agora dá a cada roda **0,005 N·m·s/rad**,
+o mesmo valor do modelo do MuJoCo. O limite de 5° não mudou.
+
+**Não compare os números com os do MuJoCo.** Lá, cada junta também tem 0,002 kg·m² de
+inércia de motor, que o SDF não tem. Por isso o robô do Gazebo acelera mais. Os
+coeficientes de atrito e as janelas de medição também são outros.
+
+Os testes de `python3 -m unittest test_comparar` usam XML e CSVs **sintéticos**, sem
+simulação física. Nenhum destes números veio de um robô real.
