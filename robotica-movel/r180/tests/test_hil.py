@@ -1,0 +1,148 @@
+import shutil
+import socket
+import threading
+import unittest
+
+import numpy as np
+
+from sim.export_c import finalist, header, robot_header
+from sim.hil import scenario, trial
+from sim.legs import LONG, SHORT
+from sim.pilotar import DEAD, Drive, Pilot, soften
+from sim.placa import STEP, Local, Wifi, frame, parse
+
+INPUTS = np.random.default_rng(0).normal(0, 1, (300, 296)).astype(np.float32)
+
+
+class FrameTest(unittest.TestCase):
+    def test_frame_survives_noise_and_arrives_in_pieces(self):
+        message = frame(STEP, b"abc")
+        found, rest = parse(b"boot\xa5" + message[:4])
+        self.assertIsNone(found)
+        found, rest = parse(rest + message[4:] + b"resto")
+        self.assertEqual((found, rest), ((STEP, b"abc"), b"resto"))
+
+    def test_damaged_frame_is_ignored(self):
+        broken = bytearray(frame(STEP, b"abc"))
+        broken[5] ^= 1
+        found, _ = parse(bytes(broken) + frame(STEP, b"xyz"))
+        self.assertEqual(found, (STEP, b"xyz"))
+
+
+class PilotTest(unittest.TestCase):
+    def test_wish_arrives_after_the_look_ahead_and_with_the_training_ramp(self):
+        pilot = Pilot()
+        pilot.wish.speed = 1.0
+        for _ in range(pilot.ROWS - 1):
+            pilot.advance()
+        self.assertEqual(pilot.rows[0][3], 0)
+        pilot.advance()
+        self.assertAlmostEqual(pilot.rows[0][3], 0.5 * 0.008)
+        for _ in range(200):
+            pilot.advance()
+        self.assertAlmostEqual(pilot.rows[0][3], 0.25)
+
+    def test_legs_stay_in_range(self):
+        pilot = Pilot()
+        for legs, limit in ((1, LONG), (-1, SHORT)):
+            pilot.wish.legs = legs
+            for _ in range(400):
+                pilot.advance()
+            self.assertAlmostEqual(pilot.rows[0][5], limit)
+
+    def test_stick_has_no_step_at_the_dead_zone(self):
+        self.assertEqual(soften(DEAD), 0)
+        self.assertAlmostEqual(soften(DEAD + 0.01), 0.01 / (1 - DEAD))
+        self.assertAlmostEqual(soften(-1), -1)
+
+
+@unittest.skipUnless(shutil.which("cc"), "sem compilador C")
+class ControllerTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # Em pasta temporária: estes passos vêm de ruído e não devem chegar à placa
+        cls.data = {"rede_dados.h": header(finalist(INPUTS)), "controle_dados.h": robot_header()}
+        cls.board = Local(cls.data)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.board.close()
+
+    def test_c_builds_the_same_inputs_as_the_training(self):
+        for scene, seed in (("plano", 3), ("rampa", 4), ("lateral", 6)):
+            env, options = scenario(scene, seed)
+            seen, _ = env.reset(seed=seed, options=options)
+            reply = self.board.start(env.readings[-1], env.request(), env.command[0])
+            for _ in range(400):
+                np.testing.assert_allclose(self.board.inputs(), seen, atol=0.01, err_msg=scene)
+                env.orders, env.readings = reply, []
+                seen, _, fell, _, _ = env.step(reply.action)
+                self.assertFalse(fell)
+                reply = self.board.advance(env.readings, env.request())
+
+    def test_repeated_step_returns_the_same_answer_and_a_skipped_one_fails(self):
+        env, options = scenario("plano", 3)
+        env.reset(seed=3, options=options)
+        reading, request = env.readings[-1], env.request()
+        self.board.start(reading, request, env.command[0])
+        first = self.board.advance([reading, reading], request)
+        self.board.step -= 1  # como se a resposta tivesse se perdido
+        again = self.board.advance([reading, reading], request)
+        np.testing.assert_array_equal(first.torque, again.torque)
+        np.testing.assert_array_equal(first.servo, again.servo)
+        self.board.step += 1
+        with self.assertRaises(RuntimeError):
+            self.board.advance([reading, reading], request)
+
+    def test_same_trial_through_the_network(self):
+        """Um servidor UDP no lugar da placa, com o mesmo C atrás dele."""
+        server = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        server.bind(("127.0.0.1", 0))
+        server.settimeout(0.2)
+        stop, remote = threading.Event(), Local(self.data)
+
+        def serve():
+            while not stop.is_set():
+                try:
+                    message, origin = server.recvfrom(512)
+                except TimeoutError:
+                    continue
+                remote._send(message)
+                server.sendto(remote._receive(), origin)
+
+        task = threading.Thread(target=serve)
+        task.start()
+        board = Wifi("127.0.0.1", server.getsockname()[1])
+        try:
+            self.assertEqual(trial(board, "plano", 3), trial(self.board, "plano", 3))
+        finally:
+            stop.set()
+            task.join()
+            for item in (board, remote, server):
+                item.close()
+
+    def test_driven_robot_follows_the_pilot_and_survives_a_push(self):
+        drive = Drive(self.board, "plano", fast=True)
+        self.addCleanup(drive.panel.line.close)
+        steps = 0
+
+        def script(env, *_):
+            nonlocal steps
+            steps += 1
+            drive.wish.speed, drive.wish.turn = float(steps < 300), float(200 < steps < 400) / 2
+            if steps == 600:
+                drive.wish.push = (2.0, 0.0)
+            if steps == 1000:
+                drive.stop.set()
+
+        drive.panel = type("Quiet", (), {"falls": 0, "late": 0, "__call__": lambda self, *a: script(*a)})()
+        drive.run()
+        self.assertIsNone(drive.error)
+        now = drive.look()
+        self.assertFalse(now.fell)
+        self.assertGreater(np.hypot(*now.target[:2]), 0.4)
+        self.assertLess(np.hypot(*(now.pose[:2] - now.target[:2])), 0.05)
+
+
+if __name__ == "__main__":
+    unittest.main()

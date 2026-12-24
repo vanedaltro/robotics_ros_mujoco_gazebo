@@ -1,0 +1,5 @@
+.pio/
+src/rede_dados.h
+src/controle_dados.h
+src/wifi_segredo.h
+sdkconfig.esp32dev

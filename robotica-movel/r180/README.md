@@ -109,6 +109,7 @@ Os vídeos dos cadernos precisam de FFmpeg com H.264.
 | [sim/](sim) | modelo do MuJoCo, controladores, filtros, ambientes de treino e vídeos |
 | [teoria/](teoria/README.md) | cadernos curtos de teoria, com animações |
 | [politicas/](politicas) | redes treinadas e curvas de treino |
+| [firmware/](firmware) | controlador do ESP32 em C, painel de terminal em Rust e teste de tempo da rede |
 | [visual/](visual) | malhas do CAD simplificadas (desvio de até 0,11 mm), **só para exibição** |
 | [imagens/](imagens) | figuras deste README |
 | [referencias/](referencias) | montagem no FreeCAD e guia visual, sob [CC BY 4.0](referencias/LICENCA.md) |
@@ -117,6 +118,15 @@ Os vídeos dos cadernos precisam de FFmpeg com H.264.
 ## Imprimir as peças
 
 Exporte STL ou STEP a partir de [R180-V7-Embutido.FCStd](referencias/R180-V7-Embutido.FCStd), que guarda a geometria exata. Não imprima os OBJ de `visual/`: eles estão em metros, agrupam várias peças por elo e foram simplificados para a tela.
+
+## Pilotar com o ESP32 no controle
+
+```bash
+python -m sim.export_c            # gera os pesos em C
+python -m sim.pilotar --usb       # sem placa, tire o --usb
+```
+
+A placa equilibra o robô simulado enquanto você dirige com um controle de videogame ou com o teclado. A pasta [firmware/](firmware) tem o controlador em C, o painel de terminal em Rust e o passo a passo.
 
 ## Treinar de novo
 

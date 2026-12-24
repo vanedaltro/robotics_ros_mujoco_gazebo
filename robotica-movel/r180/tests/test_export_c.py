@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-from sim.export_c import FOLDER, OFFSET, finalist, header
+from sim.export_c import FOLDER, OFFSET, TIMING, finalist, header, real_header
 from sim.quantize import forward, layers
 
 INPUTS = np.random.default_rng(0).normal(0, 1, (300, 296)).astype(np.float32)
@@ -20,12 +20,13 @@ class Net(ctypes.Structure):
 
 def compiled(net, folder):
     """Compila rede.c com esta rede e devolve as versões inteira e real como funções de Python."""
-    for name in ("rede.c", "rede.h"):
-        shutil.copy(FOLDER / name, folder)
-    (Path(folder) / "rede_dados.h").write_text(header(net, INPUTS[:2]))
+    for path in (FOLDER / "rede.c", FOLDER / "rede.h", TIMING / "rede_real.c", TIMING / "rede_real.h"):
+        shutil.copy(path, folder)
+    (Path(folder) / "rede_dados.h").write_text(header(net))
+    (Path(folder) / "rede_real_dados.h").write_text(real_header(net, INPUTS[:2]))
     library = Path(folder) / "rede.so"
-    source = str(Path(folder) / "rede.c")
-    subprocess.run(["cc", "-O2", "-shared", "-fPIC", source, "-o", str(library), "-lm"], check=True)
+    sources = [str(Path(folder) / name) for name in ("rede.c", "rede_real.c")]
+    subprocess.run(["cc", "-O2", "-shared", "-fPIC", *sources, "-o", str(library), "-lm"], check=True)
     code = ctypes.CDLL(str(library))
     whole = [(np.round(w / 2.0**step) + OFFSET).astype(np.uint8) for (w, _), step in zip(net.weights[:2], net.steps)]
     weights = Net(*(w.ctypes.data for w in whole))
