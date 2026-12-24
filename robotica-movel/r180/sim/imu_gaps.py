@@ -70,17 +70,19 @@ def flawed(env, gaps):
     return type(f"Gaps{kind.__name__}", (Gaps, kind), {"gaps": gaps})()
 
 
+def trial(env, make, scene, seed):
+    """Um ensaio: se caiu e a distância média até o ponto pedido, em mm."""
+    rng = np.random.default_rng(seed)
+    options = (dict(robot=draw_body(rng), plan=draw_plan(rng, env.duration)) if scene == "plano"
+               else toughest(seed, 1.0, scene))
+    log = episode(env, make, seed, **options)
+    return bool(log["fell"]), 1000 * float(np.mean(np.hypot(log["ahead"], log["left"])))
+
+
 def run(job):
     name, scene, case, first = job
     env, make = flawed(world(name, scene != "plano"), CASES[case]), controller(name)
-    runs = []
-    for seed in range(first, first + PART):
-        rng = np.random.default_rng(seed)
-        options = (dict(robot=draw_body(rng), plan=draw_plan(rng, env.duration)) if scene == "plano"
-                   else toughest(seed, 1.0, scene))
-        log = episode(env, make, seed, **options)
-        runs.append((bool(log["fell"]), 1000 * float(np.mean(np.hypot(log["ahead"], log["left"])))))
-    return runs
+    return [trial(env, make, scene, seed) for seed in range(first, first + PART)]
 
 
 def report(results):

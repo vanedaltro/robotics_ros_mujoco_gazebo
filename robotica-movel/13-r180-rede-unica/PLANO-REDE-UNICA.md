@@ -104,7 +104,34 @@ Em negrito, a diferença clara contra a primeira linha (p < 0,05). Para repetir:
 3. **O atrito seco nem existe no treino.** O simulador só tem o viscoso, que some com a roda parada. O redutor real também resiste parado.
 4. **Encoder e rodas um pouco diferentes podem esperar.**
 
-Faltam testar: folga do redutor, bateria descarregando, vibração na IMU, deriva do rumo e pneu macio.
+### O motor por tensão, com a compensação do firmware
+
+O firmware pode somar ao pedido a força que o motor perde ao girar. Testei essa conta em `sim/drive.py`, com os mesmos 100 robôs e as constantes de catálogo do motor:
+
+| Quedas em 100 | LQR, plano | Rede, plano | LQR, rampa 15° | Rede, rampa 15° |
+|---|---:|---:|---:|---:|
+| torque perfeito, como no treino | 0 | 0 | 10 | 10 |
+| compensação ideal | 0 | 0 | 12 | 12 |
+| velocidade pelo encoder, sem filtro | 0 | 0 | 11 | 13 |
+| encoder com filtro de 10 ms | 0 | 0 | **20** | **18** |
+| compensação atrasada junto com o comando | 0 | 0 | **19** | **16** |
+| bateria fraca, sem o firmware saber | 1 | 0 | **30** | 15 |
+| atrito seco de 2 mN·m por roda | 0 | 0 | **47** | **20** |
+| o mesmo atrito, compensado | 0 | 0 | **33** | 9 |
+
+As três últimas linhas usam o encoder sem filtro. Para repetir: `python -m sim.drive`, uns 5 minutos.
+
+**O que o firmware precisa fazer:**
+
+1. **Compensar a velocidade da roda.** Com o encoder, isso basta para voltar ao nível do treino.
+2. **Não filtrar essa velocidade.** O encoder dá saltos de 2,5 rad/s, mas o atraso do filtro derruba mais que os saltos.
+3. **Fazer a conta na hora de aplicar a tensão**, com a leitura mais nova, e não junto com a decisão do controle.
+4. **Medir a tensão da bateria** e corrigir o PWM por ela.
+5. **Somar o atrito seco medido.** Aqui o firmware sabia o valor exato. No robô ele será aproximado.
+
+O LQR não foi reajustado para esses defeitos, então a vantagem da rede nas últimas linhas ainda não conta como vitória.
+
+Faltam testar: folga do redutor, vibração na IMU, deriva do rumo e pneu macio.
 
 ## 5 · O plano
 
@@ -119,6 +146,7 @@ Quem liga o robô é você, com as rodas no ar sempre que der.
 | Massa de cada conjunto | balança de 0,1 g | `r180.json` |
 | Centro de massa | equilibrar o corpo em um eixo, em duas posições | `r180.json` |
 | **Tensão, velocidade e torque do motor** | rodas no ar: degraus de tensão e leitura do encoder. Torque parado: braço preso e balança, em pulsos curtos | `r180.json`, em `motor` |
+| **Tensão da bateria** | multímetro e leitura do ESP32, cheia e quase vazia, com os motores puxando | faixa de `motor`, em `sim/rl_env.py` |
 | **Atrito seco** | menor tensão que faz a roda girar, nos dois sentidos | parâmetro novo no sorteio |
 | **Atraso total** | degrau de tensão e tempo até o encoder e a IMU reagirem, com o relógio do ESP32 | `delay`, em `sim/rl_env.py` |
 | Ruído e desvio da IMU | 10 minutos parada, depois com os motores girando | `ACCEL_NOISE` e `ACCEL_BIAS`, em `sim/imu_env.py`; `NOISE`, em `sim/rl_env.py` |
@@ -129,7 +157,7 @@ Quem liga o robô é você, com as rodas no ar sempre que der.
 
 ### Etapa 2 · Corrigir o simulador
 
-1. Colocar o motor comandado por tensão, com compensação, e o atrito seco no ambiente de treino.
+1. Colocar o motor comandado por tensão, com compensação, e o atrito seco no ambiente de treino. O modelo já existe em `sim/drive.py`; falta sortear os valores e treinar com ele.
 2. Trocar os sorteios pelas faixas medidas, com folga.
 3. Gravar o robô real com o LQR e repetir o mesmo trajeto no simulador.
 4. Reajustar PID, LQR e MPC no simulador novo. Sem isso, a comparação não vale.
@@ -200,6 +228,7 @@ python -m sim.imu_polish 1            # caderno 23, o PPO
 python -m sim.imu_lateral 1           # caderno 25, uns 40 min
 python -m sim.imu_lateral 1 pernas    # caderno 26, uns 35 min
 python -m sim.imu_gaps                # seção 4 deste plano
+python -m sim.drive                   # seção 4, o motor por tensão; lê o resultado do anterior
 ```
 
 A teoria está no [T12](../r180/teoria/T12-ppo.ipynb) (PPO), [T15](../r180/teoria/T15-rede-unica.ipynb) (rede única), [T16](../r180/teoria/T16-memoria-e-curriculo.ipynb) (memória e currículo) e [T17](../r180/teoria/T17-professor-e-fusao.ipynb) (professor e sensores).
