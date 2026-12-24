@@ -37,6 +37,7 @@
    "fisica/estado",
    "fisica/laplace",
    "fisica/equacoes-de-movimento",
+   "fisica/quadrotor-por-etapas",
    "fisica/como-modelar"
   ],
   "pergunta": "Por que ele acelera, escorrega e para?"

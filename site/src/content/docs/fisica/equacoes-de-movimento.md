@@ -375,7 +375,7 @@ Com $\theta$ um pouco positivo, a aceleração seria positiva, e a bola se afast
 <details>
 <summary>Resposta 4</summary>
 
-O giro é $\dot x/r$, então $T=\tfrac12\left(m+I/r^2\right)\dot x^2$ e $V=0$. Para um passinho $\Delta x$, a roda gira $\Delta x/r$ e o motor faz $\tau\,\Delta x/r$ de trabalho: $Q=\tau/r$. Sai $(m+I/r^2)\,\ddot x=\tau/r$. A inércia virou massa extra. Você vai reencontrar esta conta, por Newton, no próximo capítulo.
+O giro é $\dot x/r$, então $T=\tfrac12\left(m+I/r^2\right)\dot x^2$ e $V=0$. Para um passinho $\Delta x$, a roda gira $\Delta x/r$ e o motor faz $\tau\,\Delta x/r$ de trabalho: $Q=\tau/r$. Sai $(m+I/r^2)\,\ddot x=\tau/r$. A inércia virou massa extra. Você vai reencontrar esta conta, por Newton, em [Como modelar](/fisica/como-modelar/).
 
 </details>
 
@@ -388,4 +388,4 @@ Parecida com a do pêndulo de haste, porque a mola quase não estica. O programa
 
 </details>
 
-**Próximo:** [2.12 · Como modelar um sistema físico](/fisica/como-modelar/)
+**Próximo:** [2.12 · Quadrotor por etapas: Newton e Lagrange](/fisica/quadrotor-por-etapas/)

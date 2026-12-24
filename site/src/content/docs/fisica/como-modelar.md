@@ -1,5 +1,5 @@
 ---
-title: "2.12 · Como modelar um sistema físico"
+title: "2.13 · Como modelar um sistema físico"
 description: "Uma roda gira a dez radianos por segundo. Quanto o robô avança no próximo segundo?"
 ---
 

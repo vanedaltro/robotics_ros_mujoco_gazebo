@@ -7,7 +7,7 @@ Um quadricóptero não tem nenhum motor apontado para a frente. Mesmo assim ele 
 
 Ele rouba do que tem: inclina o corpo inteiro e usa um pedaço do empuxo que sustentava o peso. Neste capítulo a gente escreve essa ideia como equações, do comando do motor até a posição no mapa, e monta um simulador em que dá para confiar.
 
-**Antes de começar:** [empuxo e mistura](/voo/empuxo-e-mistura/), [rotações em 3D](/bracos/rotacoes-3d/), [rotação de um corpo rígido](/bracos/corpo-rigido/) e [estado](/fisica/estado/). Eixos: x à frente, y à esquerda, z para cima.
+**Antes de começar:** [quadrotor por etapas](/fisica/quadrotor-por-etapas/), que chega a este modelo soltando um movimento de cada vez, [empuxo e mistura](/voo/empuxo-e-mistura/), [rotações em 3D](/bracos/rotacoes-3d/), [rotação de um corpo rígido](/bracos/corpo-rigido/) e [estado](/fisica/estado/). Eixos: x à frente, y à esquerda, z para cima.
 
 ## Inclinar para acelerar
 
