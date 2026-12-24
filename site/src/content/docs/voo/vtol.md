@@ -236,4 +236,4 @@ Perto do valor bom: a máxima vai a 10,29 m. A correção por erro de altura con
 
 </details>
 
-**Próximo:** [V18 · Projeto · VTOL em seis graus de liberdade](/voo/projeto-vtol/)
+**Próximo:** [V18 · Projeto · VTOL que faz curva: monte o avião](/voo/projeto-vtol/)

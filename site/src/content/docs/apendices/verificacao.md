@@ -140,7 +140,7 @@ Deu negativo? Pergunte se pode. Uma força normal negativa num piso que não gru
 | 69 | [V15 · Projeto · Piloto automático no JSBSim](/voo/projeto-asa-fixa/) | Curva coordenada a 51 m/s, inclinação 0,25 rad. Raio em m? | 1038,363044 |
 | 73 | [V16 · Decolagem, aproximação e pouso](/voo/pouso/) | Na lei de aproximação, razão vertical de −1,65 m/s. Atitude pedida em rad? | 0,025 |
 | 58 | [V17 · VTOL: transição e voo longitudinal](/voo/vtol/) | 6 m/s, densidade 1,225, área 0,55, $C_L=0{,}7$, 2 kg. Empuxo que falta em N? | 11,13075 |
-| 70 | [V18 · Projeto · VTOL em seis graus de liberdade](/voo/projeto-vtol/) | Empuxo de base 4,905 N, momento 0,8 N·m, coeficiente 0,035 m. Menor força pedida em N? (Negativa: inviável.) | −0,809286 |
+| 70 | [V18 · Projeto · VTOL que faz curva: monte o avião](/voo/projeto-vtol/) | Empuxo de base 4,905 N, momento 0,8 N·m, coeficiente 0,035 m. Menor força pedida em N? (Negativa: inviável.) | −0,809286 |
 
 ## Aprofundamentos
 

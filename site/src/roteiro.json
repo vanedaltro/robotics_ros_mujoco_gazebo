@@ -242,7 +242,8 @@
    "voo/projeto-asa-fixa",
    "voo/pouso",
    "voo/vtol",
-   "voo/projeto-vtol"
+   "voo/projeto-vtol",
+   "voo/projeto-vtol-piloto"
   ],
   "pergunta": "Como ficar no ar sem chão para segurar o erro?"
  },
