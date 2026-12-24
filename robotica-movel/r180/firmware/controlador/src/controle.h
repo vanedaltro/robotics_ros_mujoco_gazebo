@@ -6,7 +6,7 @@
 //   controle_sente  (a cada 4 ms)  estima velocidade e posição
 //   controle_pede                  recebe o próximo pedido e guarda a leitura no histórico
 //   controle_entrada               monta as 296 entradas da rede
-//   controle_age                   guarda a ação que a rede escolheu
+//   controle_age                   guarda a ação que o controlador escolheu
 //   controle_atua   (a cada 4 ms)  transforma a ação em comandos para rodas e servos
 #pragma once
 
@@ -70,6 +70,9 @@ void controle_pede(Controle *c, const Pedido *pedido);
 void controle_entrada(const Controle *c, float entrada[CONTROLE_ENTRADAS]);
 void controle_age(Controle *c, const float acao[CONTROLE_ACOES]);
 void controle_atua(Controle *c, Comando *comando);
+
+float controle_perna(const Controle *c); // comprimento médio das pernas, pelo ângulo pedido aos servos
+float controle_servo(float perna);       // ângulo do servo para um comprimento de perna
 
 #ifdef __cplusplus
 }

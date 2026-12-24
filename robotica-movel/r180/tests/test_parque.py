@@ -4,7 +4,7 @@ import unittest
 import mujoco as mj
 import numpy as np
 
-from sim.export_c import finalist, header, robot_header
+from sim.export_c import classic_header, finalist, header, robot_header
 from sim.parque import OBSTACLES, PIXELS, TOP, XS, YS, heights, paint, park_model, under
 from sim.pilotar import DECISION, PARK, WORLDS, Drive
 from sim.placa import Local
@@ -68,7 +68,8 @@ class CrossingTest(unittest.TestCase):
 
     def test_robot_crosses_the_first_ramp(self):
         inputs = np.random.default_rng(0).normal(0, 1, (300, 296)).astype(np.float32)
-        board = Local({"rede_dados.h": header(finalist(inputs)), "controle_dados.h": robot_header()})
+        board = Local({"rede_dados.h": header(finalist(inputs)), "controle_dados.h": robot_header(),
+                       "classicos_dados.h": classic_header()})
         self.addCleanup(board.close)
         drive, places = Drive(board, PARK, fast=True), []
         self.addCleanup(drive.panel.line.close)
@@ -79,7 +80,7 @@ class CrossingTest(unittest.TestCase):
             if len(places) * DECISION > 12:
                 drive.stop.set()
 
-        drive.panel = type("Quiet", (), {"falls": 0, "late": 0, "__call__": lambda self, *a: script(*a)})()
+        drive.panel = type("Quiet", (), {"falls": [0] * 3, "late": 0, "__call__": lambda self, *a: script(*a)})()
         drive.trial()
         self.assertIn(PARK, WORLDS)
         self.assertFalse(drive.look().fell)

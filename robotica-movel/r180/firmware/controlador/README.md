@@ -1,23 +1,27 @@
 # Controlador do ESP32
 
-Recebe as leituras dos sensores e devolve o torque de cada roda e o ângulo de cada servo, 125 vezes por segundo. **Nenhum pino é acionado além da serial**: os comandos voltam para o simulador.
+Recebe as leituras dos sensores e devolve o torque de cada roda e o ângulo de cada servo. Quem decide é a rede, o LQR ou o PID, e dá para trocar com o robô andando. **Nenhum pino é acionado além da serial**: os comandos voltam para o simulador.
 
 Para instalar e usar, veja o [README de cima](../README.md).
 
 ## Os arquivos
 
+Comece por `sessao.c`: ele mostra o ciclo inteiro em poucas linhas.
+
 | Arquivo | Responsabilidade | Depende do ESP32? |
 |---|---|---|
-| `controle.c` | velocidade, posição, histórico, as 296 entradas e os comandos | não |
+| `controle.c` | velocidade, posição, histórico, as 296 entradas e os comandos. Vale para os três controladores | não |
+| `classicos.c` | o LQR e o PID | não |
 | `rede.c` | a rede quantizada, só com inteiros | não; usa a instrução MAC16 se ela existir |
 | `protocolo.c` | quadros, CRC e formato das mensagens | não |
-| `sessao.c` | junta os três: uma mensagem entra, uma resposta sai | não |
+| `sessao.c` | junta tudo: uma mensagem entra, o controlador escolhido decide, uma resposta sai | não |
+| `conta.h` | a função `limita` | não |
 | `ligacao_usb.c` | a serial da USB | sim |
 | `ligacao_wifi.c` | Wi-Fi e UDP | sim |
 | `main.c` | copia os pesos para a RAM e liga as tarefas | sim |
 | `../computador.c` | o mesmo controlador como biblioteca do computador, para os testes | não |
 
-`rede_dados.h` e `controle_dados.h` são gerados por `python -m sim.export_c`, a partir da rede treinada e das medidas do simulador. Não edite: mude o Python e gere de novo.
+`rede_dados.h`, `controle_dados.h` e `classicos_dados.h` são gerados por `python -m sim.export_c`, a partir da rede treinada, das medidas do simulador e dos ganhos usados nas provas. Não edite: mude o Python e gere de novo.
 
 ## O que acontece em cada decisão
 
@@ -26,6 +30,25 @@ Para instalar e usar, veja o [README de cima](../README.md).
 3. **`controle_entrada`**. Monta os 296 números: três leituras inteiras, o erro acumulado, 256 ms de passado fino, 0,96 s de passado grosso e os próximos 120 ms do pedido.
 4. **`rede_inteira`**. Escolhe quatro ações de -1 a 1: torque comum, giro, pernas juntas e pernas opostas.
 5. **`controle_atua`**, duas vezes. Transforma as ações em torque e em ângulo dos servos, com os limites de torque e de velocidade.
+
+## Os clássicos
+
+`sessao.c` troca os passos 3 e 4 por uma chamada de `classicos.c`. O resto é igual.
+
+- **LQR:** quatro ganhos, sobre posição, velocidade, inclinação e giro, que mudam com o comprimento da perna. Soma um termo do erro acumulado.
+- **PID:** a posição pede velocidade, a velocidade pede inclinação e a inclinação pede torque. O laço de velocidade anda a cada 20 ms.
+- **Rumo e pernas** são iguais nos dois: um PD para o rumo, e o servo no ângulo do comprimento pedido.
+
+Eles decidem a cada 4 ms, com uma leitura nova. Por isso há uma mensagem a mais no meio de cada passo de 8 ms:
+
+```
+rede       PASSO ─ decide 4 + 4 ms ───────────── PASSO
+clássicos  PASSO ─ decide 4 ms ─ MEIO ─ decide 4 ms ─ PASSO
+```
+
+Na troca, quem assume começa sem erro acumulado. A estimativa e o histórico continuam, então a rede não perde a memória enquanto um clássico dirige.
+
+**Para incluir outro controlador:** escreva uma função que recebe o `Controle` e devolve as quatro ações, dê um número a ela em `protocolo.h` e uma linha em `pensa`, em `sessao.c`. No Python, acrescente o nome em `CONTROLLERS`, em `sim/placa.py`, e uma tecla em `sim/pilotar.py`. No painel, aumente a lista de quedas.
 
 ## O protocolo
 
@@ -37,10 +60,11 @@ Os mesmos bytes pela USB e por UDP, em *little-endian*, com `float` de 32 bits:
 
 | Tipo | Direção | Conteúdo |
 |---|---|---|
-| 1 `INICIO` | computador → placa | leitura, pedido e ângulo inicial dos servos |
-| 2 `PASSO` | computador → placa | número do passo, duas leituras e o próximo pedido |
-| 3 `SAIDA` | placa → computador | número do passo, 4 ações, comandos dos próximos dois períodos e tempo gasto |
+| 1 `INICIO` | computador → placa | controlador, leitura, pedido e ângulo inicial dos servos |
+| 2 `PASSO` | computador → placa | número do passo, controlador, duas leituras e o próximo pedido |
+| 3 `SAIDA` | placa → computador | número do passo, quem decidiu, 4 ações, comandos dos próximos dois períodos e tempo gasto |
 | 4 `ERRO` | placa → computador | o último passo aceito |
+| 5 `MEIO` | computador → placa | número do passo e a leitura do meio, só para os clássicos |
 
 Os campos estão em [`protocolo.h`](src/protocolo.h) e [`controle.h`](src/controle.h). Repetir um `PASSO` é seguro: a placa devolve a mesma resposta sem andar de novo. Se um passo for pulado, ela responde `ERRO`.
 
@@ -58,7 +82,7 @@ Sem o arquivo, o Wi-Fi nem liga. A senha fica gravada dentro do programa, na mem
 python -m unittest tests.test_hil tests.test_export_c   # na pasta do projeto
 ```
 
-Eles compilam estes arquivos no computador e conferem que as 296 entradas batem com as do treino, que as ações batem com as do Python, e que mensagem estragada, repetida ou pulada é tratada certo.
+Eles compilam estes arquivos no computador e conferem que as 296 entradas batem com as do treino, que a rede, o LQR e o PID agem como os do Python, e que mensagem estragada, repetida ou pulada é tratada certo. Também trocam de controlador a cada meio segundo com o robô andando.
 
 ## Antes de ligar motores de verdade
 

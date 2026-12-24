@@ -126,7 +126,7 @@ python -m sim.export_c            # gera os pesos em C
 python -m sim.pilotar --usb       # sem placa, tire o --usb
 ```
 
-A placa equilibra o robô simulado enquanto você dirige com um controle de videogame ou com o teclado. A pasta [firmware/](firmware) tem o controlador em C, o painel de terminal em Rust e o passo a passo.
+A placa equilibra o robô simulado enquanto você dirige com um controle de videogame ou com o teclado. A rede, o LQR e o PID estão na placa, e o botão Y troca entre eles. A pasta [firmware/](firmware) tem o controlador em C, o painel de terminal em Rust e o passo a passo.
 
 ## Treinar de novo
 

@@ -6,13 +6,13 @@ A placa decide, e o MuJoCo faz o papel do robô. É um teste *hardware-in-the-lo
   controle de videogame                          painel no terminal
           │                                              ▲
           ▼                                              │ UDP 5180
-  ┌─────────────────┐   leituras e pedido, 154 bytes   ┌─┴───────────────┐
+  ┌─────────────────┐   leituras e pedido, 158 bytes   ┌─┴───────────────┐
   │ MuJoCo no Mac   │ ───────────────────────────────▶ │ (mesmo programa)│
   │ sim/pilotar.py  │                                  └─────────────────┘
   │ sim/hil.py      │        USB ou Wi-Fi        ┌─────────────────────────┐
   │                 │ ◀────────────────────────▶ │ ESP32                   │
-  └─────────────────┘   torques e servos, 62 B   │ estima, monta a entrada,│
-                                                 │ roda a rede e comanda   │
+  └─────────────────┘   torques e servos, 66 B   │ estima, monta a entrada,│
+                                                 │ decide e comanda        │
                                                  └─────────────────────────┘
 ```
 
@@ -55,6 +55,7 @@ python -m sim.pilotar --usb
 | direcional esquerdo | W S A D | anda e gira |
 | gatilhos | E Q | sobe e desce as pernas |
 | direcional direito | | gira a câmera |
+| Y | 1, 2 ou 3 | troca o controlador: rede, LQR ou PID |
 | A | R | recomeça |
 | X | espaço | empurra por trás, 2 N por 0,1 s |
 | B | | empurra para a esquerda |
@@ -81,19 +82,40 @@ O controle só vale depois de passar com os direcionais no centro. Testado com o
 
 **Sem pilotar**, `python -m sim.hil --usb --cena rampa --ensaios 5` repete os ensaios sorteados das provas. Com `--rapido`, sem esperar o relógio.
 
+## Rede, LQR ou PID
+
+Os três estão gravados na placa e recebem as mesmas leituras, a mesma velocidade e a mesma posição estimadas. Dá para trocar com o robô andando. O LQR e o PID têm os ajustes das provas e decidem a cada 4 ms; a rede, a cada 8 ms. O nome no painel vem da resposta da placa.
+
+Quedas em 10 travessias do parque com cada um, no acelerador máximo, com o C no computador:
+
+| Obstáculo | rede | LQR | PID |
+|---|---:|---:|---:|
+| rampas de 10° e 15° | 0 | 0 | 0 |
+| piso irregular | 0 | 0 | 0 |
+| lombadas, de ré | 0 | 0 | **10** |
+| degrau, de ré | 0 | 0 | 0 |
+| meia rampa e piso inclinado, de ré | 0 | 0 | 0 |
+
+O PID cai na lombada de 12 mm, e a versão em Python cai no mesmo lugar. **Isto não é uma prova:** é sempre o robô do projeto, e só o ruído dos sensores muda. O PID também foi ajustado sem o acelerômetro, e o LQR, com ele. A comparação de verdade, com centenas de robôs diferentes, está no [caderno 26](../../13-r180-rede-unica/26-segurar-as-pernas.ipynb) e só tem a rede, o LQR e o MPC.
+
+Para começar já com um deles: `--controlador LQR`.
+
 ## O que já foi medido
 
 Em um ESP32 WROOM-32, pela USB a 921.600 bps:
 
 | | |
 |---|---:|
-| controlador inteiro: estimativa, entrada, rede e comandos | 2,5 ms |
-| ida e volta, contando a USB | 5,7 ms |
-| limite por decisão | 8 ms |
+| conta da rede, com estimativa e comandos | 2,6 ms |
+| conta do LQR ou do PID | 0,07 ms |
+| espera pela placa em 8 ms de simulação, com a rede | 5,8 ms |
+| espera em 8 ms com o LQR ou o PID, que conversam duas vezes | 5,1 ms |
+
+De vez em quando uma espera passa de 8 ms: foram 6 em 1.000 decisões da rede, com a pior em 9,7 ms. A causa ainda não foi investigada. Aqui o simulador espera; no robô real, seria um atraso.
 
 Com a placa no comando e o acelerador no máximo, o robô atravessou os dez obstáculos do parque sem cair, **uma vez cada um**. É uma demonstração, e não uma prova: as provas usam centenas de robôs diferentes.
 
-O robô termina o ensaio com o mesmo erro com a placa e com o C no computador.
+Com as mesmas mensagens, a placa e o computador dão a mesma resposta, até a sexta casa, com os três controladores. Um ensaio inteiro do LQR na rampa ainda pode terminar alguns milímetros diferente: mudar o torque em um milionésimo já faz isso.
 
 ## O que este teste não prova
 

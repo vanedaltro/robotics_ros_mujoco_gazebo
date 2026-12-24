@@ -19,9 +19,13 @@ enum {
     MSG_PASSO = 2,  // computador -> placa: duas leituras e o próximo pedido
     MSG_SAIDA = 3,  // placa -> computador: ação e comandos
     MSG_ERRO = 4,   // placa -> computador: passo fora de ordem
+    MSG_MEIO = 5,   // computador -> placa: a leitura no meio do passo, só para os clássicos
 };
 
+enum { CONTROLADOR_REDE, CONTROLADOR_LQR, CONTROLADOR_PID, CONTROLADORES };
+
 typedef struct {
+    uint32_t controlador;
     Leitura leitura;
     Pedido pedido;
     float servo;
@@ -29,14 +33,23 @@ typedef struct {
 
 typedef struct {
     uint32_t passo; // 1, 2, 3... Repetir o mesmo número pede a mesma resposta
+    uint32_t controlador; // pode mudar a qualquer passo
     Leitura leituras[2];
     Pedido pedido;
 } MsgPasso;
 
+// A rede decide a cada 8 ms, e os clássicos a cada 4. Esta mensagem fica entre dois passos e conta como um deles.
+// O passo seguinte repete esta leitura, e a placa não a usa duas vezes.
 typedef struct {
     uint32_t passo;
+    Leitura leitura;
+} MsgMeio;
+
+typedef struct {
+    uint32_t passo;
+    uint32_t controlador; // quem decidiu
     float acao[CONTROLE_ACOES];
-    Comando comandos[2]; // para os próximos dois períodos de 4 ms
+    Comando comandos[2]; // para os dois períodos de 4 ms. Com um clássico, o segundo só vale depois de MSG_MEIO
     uint32_t tempo_us;   // do quadro completo até a resposta pronta
 } MsgSaida;
 

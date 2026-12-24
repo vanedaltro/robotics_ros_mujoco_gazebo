@@ -18,6 +18,7 @@ pub const CSS: &str = "
     }
     .linha { height: 1; color: #c5d3ea; }
     .saida { color: #ffc978; }
+    #controlador { color: #67e8c0; bold: true; }
     #graficos { height: 1fr; margin-top: 1; }
     .grafico {
         width: 1fr; height: 1fr; margin-right: 1; padding: 0 1;
@@ -26,13 +27,15 @@ pub const CSS: &str = "
     #ajuda { height: 1; color: #8298b8; }
 ";
 
-const TITULO: &str = "R180 · a rede no controle do robô simulado";
+const TITULO: &str = "R180 · o ESP32 no controle do robô simulado";
 pub const ESPERANDO: &str = "Esperando a simulação. Em outro terminal: python -m sim.hil --usb";
 
 const ESTADO: u64 = 10;
 const ENTRADAS: u64 = 100;
 const SAIDAS: u64 = 200;
 const LIGACAO: u64 = 300;
+/// A primeira linha do quadro da placa, em destaque.
+const CONTROLADOR: u64 = LIGACAO + 1;
 const CORPO: u64 = 400;
 const TORQUES: u64 = 401;
 
@@ -90,14 +93,15 @@ fn saidas(e: &Estado) -> Vec<String> {
 
 fn ligacao(e: &Estado) -> Vec<String> {
     vec![
+        format!("CONTROLADOR    {:>6}", e.controlador),
         e.placa.clone(),
-        String::new(),
-        format!("controlador    {:>6.2} ms", e.rede_ms),
-        format!("ida e volta    {:>6.2} ms", e.ida_volta_ms),
-        format!("pior recente   {:>6.2} ms", e.pior_ms),
+        format!("ciclo medido   {:>6.2} ms", e.ciclo_ms),
+        format!("ciclo previsto {:>6.2} ms, {:.0} Hz", e.periodo_ms, 1000.0 / e.periodo_ms),
+        format!("conta na placa {:>6.2} ms", e.rede_ms),
+        format!("espera, em 8 ms{:>6.2} ms", e.espera_ms),
+        format!("pior espera    {:>6.2} ms", e.pior_ms),
         format!("acima de 8 ms  {:>6}", e.atrasadas),
         format!("repetidas      {:>6}", e.repetidas),
-        String::new(),
         format!("pedido: {:+.0}% anda, {:+.0}% gira", 100.0 * e.pedido.velocidade, 100.0 * e.pedido.giro),
         format!("perna: {:.1} de {:.1} mm", e.perna, e.pedido.perna),
     ]
@@ -110,12 +114,16 @@ fn resumo(e: &Estado) -> String {
     } else {
         format!("semente {}  ·  ensaio {} de {}  ·  {:.1} de {:.1} s", e.semente, e.ensaio, e.ensaios, e.tempo, e.duracao)
     };
-    format!("{}  ·  {andamento}  ·  quedas: {}", e.cena, e.quedas)
+    let [rede, lqr, pid] = e.quedas;
+    format!("{}  ·  {}  ·  {andamento}  ·  quedas: rede {rede}, LQR {lqr}, PID {pid}", e.controlador, e.cena)
 }
 
 fn quadro(chave: u64, titulo: &str, linhas: usize, classe: &str) -> Node {
     let linhas = (1..=linhas as u64)
-        .map(|i| Node::label(chave + i, "").with_class("linha").with_class(classe))
+        .map(|i| {
+            let linha = Node::label(chave + i, "").with_class("linha").with_class(classe);
+            if chave + i == CONTROLADOR { linha.with_id("controlador") } else { linha }
+        })
         .collect();
     Node::column(chave, linhas)
         .with_class("quadro")
@@ -158,8 +166,8 @@ fn grafico(chave: u64, titulo: &str, limite: f64, unidade: &str, series: [(&str,
 pub fn monta() -> Node {
     let quadros = vec![
         quadro(ENTRADAS, " Entradas: o que o robô sente ", 10, "entrada"),
-        quadro(SAIDAS, " Saídas: o que a rede decide ", 9, "saida"),
-        quadro(LIGACAO, " Placa ", 10, "ligacao"),
+        quadro(SAIDAS, " Saídas: o que o controlador decide ", 9, "saida"),
+        quadro(LIGACAO, " Placa ", 11, "ligacao"),
     ];
     let (verde, laranja) = (cor(103, 232, 192), cor(255, 201, 120));
     let graficos = vec![
@@ -224,7 +232,7 @@ mod tests {
             mostra(&mut session, &estado, 0.03 * f64::from(i))?;
         }
         let texto = session.draw()?.snapshot_text();
-        for esperado in ["rampa", "ensaio 2 de 5", "inclinação", "2.50 °", "torque comum", "0.50", "2.49 ms", "15.00 mN·m"] {
+        for esperado in ["rampa", "ensaio 2 de 5", "inclinação", "2.50 °", "torque comum", "0.50", "2.49 ms", "15.00 mN·m", "LQR", "4.01 ms", "250 Hz", "81.0 mm"] {
             assert!(texto.contains(esperado), "faltou {esperado:?} em:\n{texto}");
         }
         session.close()
@@ -234,6 +242,6 @@ mod tests {
     fn pilotando_o_resumo_nao_fala_em_total() {
         let mut estado: Estado = serde_json::from_str(EXEMPLO).expect("o exemplo é um JSON válido");
         estado.ensaios = 0;
-        assert_eq!(resumo(&estado), "rampa  ·  tentativa 2  ·  3.2 s  ·  quedas: 1");
+        assert_eq!(resumo(&estado), "LQR  ·  rampa  ·  tentativa 2  ·  3.2 s  ·  quedas: rede 1, LQR 0, PID 2");
     }
 }

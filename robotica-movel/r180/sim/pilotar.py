@@ -4,13 +4,13 @@ python -m sim.pilotar --usb                 # placa na USB, no parque de obstác
 python -m sim.pilotar                       # sem placa: o mesmo controlador em C, no computador
 python -m sim.pilotar --usb --cena plano    # ou uma cena das provas: a pista tem 2,8 m por 0,8 m
 
-Direcional esquerdo anda e gira, gatilhos sobem e descem as pernas, direcional direito gira a câmera, A recomeça,
-X empurra por trás e B empurra de lado. No teclado: W S A D, E e Q para as pernas, R recomeça, espaço empurra, Esc sai.
+Direcional esquerdo anda e gira, gatilhos sobem e descem as pernas, direcional direito gira a câmera, Y troca entre
+rede, LQR e PID, A recomeça, X empurra por trás e B empurra de lado. No teclado: W S A D, E e Q para as pernas,
+1 2 3 escolhem o controlador, R recomeça, espaço empurra, Esc sai.
 """
 
 import argparse
 import threading
-import time
 from collections import deque
 from dataclasses import dataclass, replace
 
@@ -26,6 +26,7 @@ from .imu_env import StudentEnv, StudentTerrainEnv
 from .imu_exam import toughest
 from .legs import LONG, SHORT, Legs, leg_xml
 from .parque import park_model, under
+from .placa import CONTROLLERS, NETWORK
 from .rl_env import PUSH_TIME, period
 from .sensor_bench import radius
 from .terrain_env import fill, with_terrain
@@ -46,6 +47,7 @@ class Wish:
     legs: float = 0.0
     push: tuple = (0.0, 0.0)  # N, para a frente e para a esquerda; vale uma vez
     restart: bool = False
+    controller: int = NETWORK  # posição em CONTROLLERS
 
 
 class Pilot:
@@ -57,8 +59,8 @@ class Pilot:
 
     ROWS = int(max(StudentEnv.AHEAD)) + 1
 
-    def __init__(self, length=(SHORT + LONG) / 2):
-        self.wish = Wish()
+    def __init__(self, length=(SHORT + LONG) / 2, controller=NETWORK):
+        self.wish = Wish(controller=controller)
         self.last = np.array([0, 0, 0, 0, 0, length])  # x, y, rumo, velocidade, giro e perna
         self.rows = deque([self.last] * self.ROWS, maxlen=self.ROWS)
 
@@ -145,7 +147,7 @@ class Drive:
         self.scene = None if scene in WORLDS else replace(toughest(3, 1.0, scene)["scene"], robot=robot)
         self.options = dict(robot=robot) if self.scene is None else dict(scene=self.scene)
         self.panel, self.attempt, self.error = Panel(board, scene, 0), 0, None
-        self.wish, self.stop, self.lock = Wish(), threading.Event(), threading.Lock()
+        self.wish, self.stop, self.lock = Wish(controller=board.choice), threading.Event(), threading.Lock()
         self.now = None
 
     def run(self):
@@ -159,27 +161,26 @@ class Drive:
             self.stop.set()
 
     def trial(self):
-        pilot = Pilot()
+        pilot = Pilot(controller=self.wish.controller)  # quem controla continua o mesmo depois da queda
         self.wish = pilot.wish
         env = WORLDS.get(self.name, DrivenTerrainEnv)(pilot)
         env.reset(seed=self.attempt, options=dict(self.options, plan=np.array(pilot.rows)))
         reply, clock, fell = self.board.start(env.readings[-1], env.request(), env.command[0]), Clock(self.fast), False
         while not (fell or self.stop.is_set() or self.wish.restart):
-            env.orders, env.readings = reply, []
-            env.step(reply.action)
+            self.board.choice, self.board.waited = self.wish.controller, 0.0
+            reply = env.obey(self.board, reply)
             fell = env.fallen()
-            before = time.perf_counter()
-            reply = self.board.advance(env.readings, env.request())
-            self.panel(env, reply, 1000 * (time.perf_counter() - before), self.attempt, self.attempt)
-            self.share(env, fell)
+            self.panel.falls[reply.controller] += fell
+            self.panel(env, reply, 1000 * self.board.waited, self.attempt, self.attempt)
+            self.share(env, reply, fell)
             clock()
-        self.panel.falls += fell
         if fell and not self.fast:
             self.stop.wait(PAUSE)
 
-    def share(self, env, fell):
+    def share(self, env, reply, fell):
         x, y = env.true_pose()[:2]
-        now = Now(env.data.qpos.copy(), env.target().copy(), env.marker(), fell, self.place(x, y))
+        now = Now(env.data.qpos.copy(), env.target().copy(), env.marker(), fell, self.place(x, y),
+                  CONTROLLERS[reply.controller])
         with self.lock:
             self.now = now
 
@@ -200,12 +201,16 @@ class Now:
     marker: np.ndarray
     fell: bool
     place: str
+    controller: str  # o que a placa disse que usou
 
 
 class Hands:
     """Lê o controle e o teclado."""
 
     KEYS = {"speed": (glfw.KEY_W, glfw.KEY_S), "turn": (glfw.KEY_A, glfw.KEY_D), "legs": (glfw.KEY_E, glfw.KEY_Q)}
+    BUTTONS = {"restart": glfw.GAMEPAD_BUTTON_A, "ahead": glfw.GAMEPAD_BUTTON_X, "side": glfw.GAMEPAD_BUTTON_B,
+               "next": glfw.GAMEPAD_BUTTON_Y}
+    NUMBERS = glfw.KEY_1, glfw.KEY_2, glfw.KEY_3  # na ordem de CONTROLLERS
 
     def __init__(self, window):
         self.window, self.ready, self.before = window, False, set()
@@ -239,14 +244,17 @@ class Hands:
             moves["speed"] += -left_y
             moves["turn"] += -left_x
             moves["legs"] += (axes[5] - axes[4]) / 2
-            now |= {name for name, button in (("restart", glfw.GAMEPAD_BUTTON_A), ("ahead", glfw.GAMEPAD_BUTTON_X),
-                                              ("side", glfw.GAMEPAD_BUTTON_B)) if buttons[button]}
+            now |= {name for name, button in self.BUTTONS.items() if buttons[button]}
         for name, value in moves.items():
             setattr(wish, name, float(np.clip(value, -1, 1)))
         new = self.pressed(now)
         if "ahead" in new or "side" in new:
             wish.push = (PUSH * ("ahead" in new), PUSH * ("side" in new))
         wish.restart = wish.restart or "restart" in new
+        wish.controller = (wish.controller + ("next" in new)) % len(CONTROLLERS)
+        for number, key in enumerate(self.NUMBERS):
+            if down(key):
+                wish.controller = number
         return camera
 
 
@@ -318,18 +326,24 @@ class Window:
         glfw.terminate()
 
 
-HELP = ("anda e gira\npernas\ncamera\nrecomeca\nempurra\nsai",
-        "direcional esquerdo ou W S A D\ngatilhos ou E Q\ndirecional direito\nA ou R\nX, B ou espaco\nEsc")
+HELP = tuple("\n".join(column) for column in zip(
+    ("anda e gira", "direcional esquerdo ou W S A D"), ("pernas", "gatilhos ou E Q"),
+    ("camera", "direcional direito"), ("controlador", "Y, ou 1 rede, 2 LQR, 3 PID"),
+    ("recomeca", "A ou R"), ("empurra", "X, B ou espaco"), ("sai", "Esc")))
+
+
+def falls(panel):
+    return ", ".join(f"{name} {count}" for name, count in zip(CONTROLLERS, panel.falls))
 
 
 def texts(drive, hands, now):
     """A letra do MuJoCo não tem acentos."""
     state = "CAIU" if now.fell else "controle pronto" if hands.ready else "centre os direcionais, ou use o teclado"
-    return {
-        mj.mjtGridPos.mjGRID_TOPLEFT: ("quem controla\nestado\npiso\nvelocidade pedida\nperna\nquedas",
-                                       f"{drive.board.name.replace('ç', 'c')}\n{state}\n{now.place}\n"
-                                       f"{now.target[3]:+.2f} m/s\n{1000 * now.target[5]:.0f} mm\n{drive.panel.falls}"),
-        mj.mjtGridPos.mjGRID_BOTTOMLEFT: HELP}
+    status = (("controlador", now.controller), ("placa", drive.board.name), ("estado", state), ("piso", now.place),
+              ("velocidade pedida", f"{now.target[3]:+.2f} m/s"), ("perna", f"{1000 * now.target[5]:.0f} mm"),
+              ("quedas", falls(drive.panel)))
+    return {mj.mjtGridPos.mjGRID_TOPLEFT: tuple("\n".join(column) for column in zip(*status)),
+            mj.mjtGridPos.mjGRID_BOTTOMLEFT: HELP}
 
 
 def arguments():
@@ -358,7 +372,8 @@ def main():
         drive.board.close()
     if drive.error:
         raise SystemExit(f"Parou: {drive.error}")
-    print(f"{drive.panel.falls} quedas, {drive.panel.late} decisões acima de 8 ms, {drive.board.retries} repetidas.")
+    print(f"Quedas: {falls(drive.panel)}. "
+          f"{drive.panel.late} decisões acima de 8 ms, {drive.board.retries} repetidas.")
 
 
 if __name__ == "__main__":

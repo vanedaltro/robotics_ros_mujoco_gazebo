@@ -18,14 +18,16 @@ import numpy as np
 
 from .export_c import FOLDER
 
-START, STEP, OUTPUT, ERROR = 1, 2, 3, 4
+START, STEP, OUTPUT, ERROR, HALF = 1, 2, 3, 4, 5
+NETWORK, CONTROLLERS = 0, ("rede", "LQR", "PID")  # na ordem de protocolo.h
 MARK = b"\xa5\x5a"
 BAUD, PORT = 921_600, 5179
 BOOT = 0.8  # segundos até o controlador responder depois de ligar
-PORTABLE = "controle.c", "rede.c", "protocolo.c", "sessao.c"  # o que também roda no computador
+DATA = "rede_dados.h", "controle_dados.h", "classicos_dados.h"  # gerados por sim.export_c
+PORTABLE = "classicos.c", "controle.c", "rede.c", "protocolo.c", "sessao.c"  # o que também roda no computador
 TRIES, WAIT = 5, 0.05  # tentativas por passo e segundos de espera em cada uma
 
-Reply = namedtuple("Reply", "step action torque servo micros")
+Reply = namedtuple("Reply", "step controller action torque servo micros")
 
 
 def frame(kind, content):
@@ -54,21 +56,30 @@ class Board:
 
     def __init__(self):
         self.step, self.retries, self.pending = 0, 0, b""
+        self.choice = NETWORK  # quem deve decidir. Pode mudar no meio do ensaio
+        self.waited = 0.0  # segundos esperando a placa. Quem mede zera
 
     def start(self, reading, request, servo):
         self.step = 0
-        return self._ask(frame(START, floats(reading, request, servo)))
+        return self._ask(frame(START, struct.pack("<I", self.choice) + floats(reading, request, servo)))
 
     def advance(self, readings, request):
         self.step += 1
-        return self._ask(frame(STEP, struct.pack("<I", self.step) + floats(readings, request)))
+        return self._ask(frame(STEP, struct.pack("<2I", self.step, self.choice) + floats(readings, request)))
+
+    def half(self, reading):
+        """A leitura do meio do passo. Só os clássicos usam: eles decidem a cada 4 ms."""
+        self.step += 1
+        return self._ask(frame(HALF, struct.pack("<I", self.step) + floats(reading)))
 
     def _ask(self, message):
         """Repetir é seguro: a placa reconhece o número do passo e manda a mesma resposta."""
+        before = time.perf_counter()
         for attempt in range(TRIES):
             self.retries += attempt > 0
             self._send(message)
             if reply := self._listen(time.perf_counter() + WAIT):
+                self.waited += time.perf_counter() - before
                 return reply
         raise TimeoutError(f"{self.name} não respondeu ao passo {self.step}. O controlador está gravado nela?")
 
@@ -91,9 +102,9 @@ class Board:
 
 
 def decode(content):
-    step, *values, micros = struct.unpack("<I12fI", content)
+    step, controller, *values, micros = struct.unpack("<2I12fI", content)
     commands = np.reshape(values[4:], (2, 4))  # uma linha por período de 4 ms
-    return Reply(step, np.array(values[:4]), commands[:, :2], commands[:, 2:], micros)
+    return Reply(step, controller, np.array(values[:4]), commands[:, :2], commands[:, 2:], micros)
 
 
 class Usb(Board):
@@ -144,9 +155,9 @@ def build(folder, data):
     here = Path(folder)
     (here / "src").mkdir()
     shutil.copy(FOLDER.parent / "computador.c", here)
-    for name in (*PORTABLE, *(n.replace(".c", ".h") for n in PORTABLE)):
+    for name in (*PORTABLE, *(n.replace(".c", ".h") for n in PORTABLE), "conta.h"):
         shutil.copy(FOLDER / name, here / "src")
-    for name in ("rede_dados.h", "controle_dados.h"):
+    for name in DATA:
         if name not in data and not (FOLDER / name).exists():
             raise SystemExit(f"Falta {name}. Rode antes: python -m sim.export_c")
         (here / "src" / name).write_text(data.get(name) or (FOLDER / name).read_text())

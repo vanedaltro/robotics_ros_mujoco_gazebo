@@ -1,6 +1,7 @@
-// Um ensaio com o simulador: recebe uma mensagem, roda o controlador e monta a resposta.
+// Um ensaio com o simulador: recebe uma mensagem, roda o controlador escolhido e monta a resposta.
 #pragma once
 
+#include "classicos.h"
 #include "protocolo.h"
 #include "rede.h"
 
@@ -8,7 +9,9 @@ typedef struct {
     Rede rede;
     uint32_t (*relogio_us)(void);
     Controle controle;
+    Classicos classicos;
     bool ativa;
+    bool no_meio;   // a primeira leitura do próximo passo já foi usada
     MsgSaida saida; // a última, para repetir se a resposta se perder
 } Sessao;
 

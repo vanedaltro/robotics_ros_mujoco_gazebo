@@ -3,11 +3,10 @@
 #include <math.h>
 #include <string.h>
 
+#include "conta.h"
 #include "controle_dados.h"
 
 static const float PI_F = 3.14159265358979f;
-
-static float limita(float x, float menor, float maior) { return x < menor ? menor : x > maior ? maior : x; }
 
 static float volta(float angulo) { return angulo - 2 * PI_F * floorf((angulo + PI_F) / (2 * PI_F)); }
 
@@ -45,13 +44,25 @@ static float filtra(FiltroVelocidade *f, float rodas, float aceleracao) {
     return f->velocidade;
 }
 
+float controle_perna(const Controle *c) {
+    return (tabela(TABELA_PERNA, c->servo[0]) + tabela(TABELA_PERNA, c->servo[1])) / 2;
+}
+
+// TABELA_PERNA ao contrário. O comprimento diminui quando o servo aumenta.
+float controle_servo(float perna) {
+    perna = limita(perna, PERNA_CURTA, PERNA_LONGA);
+    int i = TABELA - 2;
+    while (i > 0 && TABELA_PERNA[i] < perna) i--;
+    float parte = (TABELA_PERNA[i] - perna) / (TABELA_PERNA[i] - TABELA_PERNA[i + 1]);
+    return SERVO_MIN + (SERVO_MAX - SERVO_MIN) * ((float)i + parte) / (TABELA - 1);
+}
+
 // A placa da IMU anda mais que o eixo quando o corpo balança. Desconta isso antes e depois do filtro.
 static float combina(Controle *c, float rodas) {
     const Leitura *l = &c->leitura;
     float cp = cosf(l->inclinacao), sp = sinf(l->inclinacao), cr = cosf(l->rolagem), sr = sinf(l->rolagem);
     float frente = l->aceleracao[0] * cp + (l->aceleracao[1] * sr + l->aceleracao[2] * cr) * sp;
-    float altura = (tabela(TABELA_PERNA, c->servo[0]) + tabela(TABELA_PERNA, c->servo[1])) / 2 + IMU_ALTURA;
-    float balanco = altura * l->giro;
+    float balanco = (controle_perna(c) + IMU_ALTURA) * l->giro;
     return filtra(&c->filtro, rodas + balanco, frente) - balanco;
 }
 

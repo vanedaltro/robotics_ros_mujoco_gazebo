@@ -5,11 +5,17 @@ use serde::Deserialize;
 #[derive(Clone, Debug, Deserialize)]
 pub struct Estado {
     pub placa: String,
+    /// Quem a placa disse que decidiu: rede, LQR ou PID.
+    pub controlador: String,
+    /// Tempo medido entre duas decisões, e o previsto.
+    pub ciclo_ms: f64,
+    pub periodo_ms: f64,
     pub cena: String,
     pub semente: u64,
     pub ensaio: u32,
     pub ensaios: u32,
-    pub quedas: u32,
+    /// De cada controlador: rede, LQR e PID.
+    pub quedas: [u32; 3],
     /// Segundos desde o começo do ensaio.
     pub tempo: f64,
     pub duracao: f64,
@@ -24,7 +30,8 @@ pub struct Estado {
     /// Comprimento médio das pernas em mm.
     pub perna: f64,
     pub rede_ms: f64,
-    pub ida_volta_ms: f64,
+    /// Espera pela placa em 8 ms de simulação. Os clássicos conversam duas vezes nesse tempo.
+    pub espera_ms: f64,
     pub pior_ms: f64,
     pub atrasadas: u64,
     pub repetidas: u64,
@@ -55,11 +62,12 @@ pub struct Pedido {
 
 #[cfg(test)]
 pub const EXEMPLO: &str = r#"{
-    "placa": "USB /dev/cu.usbserial-0001", "cena": "rampa", "semente": 7, "ensaio": 2, "ensaios": 5, "quedas": 1,
+    "placa": "USB /dev/cu.usbserial-0001", "controlador": "LQR", "ciclo_ms": 4.01, "periodo_ms": 4.0,
+    "cena": "rampa", "semente": 7, "ensaio": 2, "ensaios": 5, "quedas": [1, 0, 2],
     "tempo": 3.2, "duracao": 8.0,
     "entradas": {"inclinacao": 2.5, "giro": -11.0, "rolagem": 0.4, "giro_rolagem": 1.0, "rumo": -3.0,
                  "giro_rumo": 5.0, "velocidade": 0.21, "frente": 14.0, "lado": -6.0, "erro_rumo": 1.5},
     "pedido": {"velocidade": 0.8, "giro": 0.0, "perna": 81.0},
     "acao": [0.5, -0.25, 0.1, -1.0], "torque": [15.0, 10.0], "servo": [1.6, 27.4], "perna": 80.2,
-    "rede_ms": 2.49, "ida_volta_ms": 5.8, "pior_ms": 7.1, "atrasadas": 0, "repetidas": 0
+    "rede_ms": 2.49, "espera_ms": 5.8, "pior_ms": 7.1, "atrasadas": 0, "repetidas": 0
 }"#;

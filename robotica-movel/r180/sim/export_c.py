@@ -2,7 +2,8 @@
 
 python -m sim.export_c     # menos de 1 minuto
 
-Grava em firmware/controlador/src os pesos (rede_dados.h) e as medidas do robô que o controlador usa (controle_dados.h).
+Grava em firmware/controlador/src os pesos (rede_dados.h) as medidas do robô (controle_dados.h) e
+os ganhos do LQR e do PID (classicos_dados.h).
 Em firmware/rede_esp32/src vai a rede original em 32 bits, com entradas e respostas certas, para o teste de tempo.
 """
 
@@ -11,17 +12,20 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 
 from . import imu_env, legs
+from .body_bench import controller
 from .body_env import HALF, MAX_SPEED, MAX_TURN, MIDDLE, SAFE, SLEW, SMOOTH, TURN
+from .imu_exam import LQR
 from .memory_env import SPAN
 from .model import ROOT
 from .quantize import CASES, FINALIST, Quantized, exponents, layers, recordings, signals
 from .rl_env import LIMIT, TICKS
-from .sensor_bench import period, radius, theta_eq, track
+from .sensor_bench import kd, kp, period, radius, theta_eq, track
 from .single_env import NEAR
 from .terrain_env import SLIP
 
 FOLDER = ROOT / "firmware" / "controlador" / "src"
 TIMING = ROOT / "firmware" / "rede_esp32" / "src"
+PID = "imu pid 24 2 3 8"  # o melhor de politicas/arena.json
 SAMPLES = 8
 OFFSET = 128  # somado aos pesos de 8 bits. rede.c desconta
 
@@ -59,6 +63,24 @@ def robot_header():
     return (TOP + defines({name: float(value) for name, value in numbers.items()}) + defines(counts)
             + array("float", "SOMA_MAX", SPAN) + array("float", "PERTO", NEAR)
             + array("float", "TABELA_CANELA", legs.TABLE_SHIN) + array("float", "TABELA_PERNA", legs.TABLE_LENGTH))
+
+
+def classic_header():
+    """Os ganhos do LQR e do PID das provas, tirados dos próprios controladores em Python."""
+    env = imu_env.ImuEnv()
+    lqr, pid = controller(LQR)(env), controller(PID)(env)
+    schedule, loop = lqr.base.schedule, pid.loop.cfg
+    numbers = dict(
+        PERIODO=period, TORQUE_MAX=LIMIT, TORQUE_GIRO=TURN, SERVO_MEIO=MIDDLE, SERVO_METADE=HALF,
+        PERNA_CURTA=legs.SHORT, PERNA_LONGA=legs.LONG, RUMO_KP=kp, RUMO_KD=kd,
+        LQR_ALAVANCA=lqr.base.lever, LQR_KI=lqr.gain, LQR_SOMA_MAX=SPAN[0],
+        PID_POSICAO=pid.position, PID_VELOCIDADE_MAX=0.35, PID_VELOCIDADE_KP=loop["speed_kp_rad_s_m"],
+        PID_VELOCIDADE_KI=loop["speed_ki_rad_m"], PID_INCLINA_MAX=np.radians(loop["pitch_offset_limit_deg"]),
+        PID_KP=loop["pitch_kp_Nm_rad"], PID_KD=loop["pitch_kd_Nm_s_rad"],
+        PID_FILTRO=-np.expm1(-loop["pitch_period_s"] / loop["gyro_filter_s"]))
+    return (TOP + defines({name: float(value) for name, value in numbers.items()})
+            + defines(dict(PERNAS=len(schedule.lengths), PID_CADA=pid.every))
+            + array("float", "EQUILIBRIOS", schedule.equilibria) + array("float", "LQR_GANHOS", schedule.gains))
 
 
 def real_header(net, inputs):
@@ -100,6 +122,7 @@ def main():
     net = finalist(tuning)
     (FOLDER / "rede_dados.h").write_text(header(net))
     (FOLDER / "controle_dados.h").write_text(robot_header())
+    (FOLDER / "classicos_dados.h").write_text(classic_header())
     (TIMING / "rede_real_dados.h").write_text(real_header(net, inputs))
 
 

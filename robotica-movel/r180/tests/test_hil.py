@@ -5,8 +5,10 @@ import unittest
 
 import numpy as np
 
-from sim.export_c import finalist, header, robot_header
+from sim.body_bench import controller
+from sim.export_c import PID, classic_header, finalist, header, robot_header
 from sim.hil import scenario, trial
+from sim.imu_exam import LQR
 from sim.legs import LONG, SHORT
 from sim.pilotar import DEAD, Drive, Pilot, soften
 from sim.placa import STEP, Local, Wifi, frame, parse
@@ -61,7 +63,8 @@ class ControllerTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         # Em pasta temporária: estes passos vêm de ruído e não devem chegar à placa
-        cls.data = {"rede_dados.h": header(finalist(INPUTS)), "controle_dados.h": robot_header()}
+        cls.data = {"rede_dados.h": header(finalist(INPUTS)), "controle_dados.h": robot_header(),
+                    "classicos_dados.h": classic_header()}
         cls.board = Local(cls.data)
 
     @classmethod
@@ -75,10 +78,68 @@ class ControllerTest(unittest.TestCase):
             reply = self.board.start(env.readings[-1], env.request(), env.command[0])
             for _ in range(400):
                 np.testing.assert_allclose(self.board.inputs(), seen, atol=0.01, err_msg=scene)
-                env.orders, env.readings = reply, []
-                seen, _, fell, _, _ = env.step(reply.action)
+                reply = env.obey(self.board, reply)
+                seen, _, fell, _, _ = env.outcome
                 self.assertFalse(fell)
-                reply = self.board.advance(env.readings, env.request())
+
+    def test_c_classics_act_like_the_python_ones_of_the_exams(self):
+        """Mesmos sensores, decisão a decisão, a cada 4 ms."""
+        for choice, name in ((1, LQR), (2, PID)):
+            for scene, seed in (("plano", 3), ("rampa", 4)):
+                env, options = scenario(scene, seed)
+                env.reset(seed=seed, options=options)
+                python, wrong = controller(name)(env), []
+                move = env._actuate
+
+                def compare(action):
+                    wrong.append(np.abs(np.clip(python(env), -1, 1) - action).max())
+                    move(action)
+
+                env._actuate, self.board.choice = compare, choice
+                self.addCleanup(setattr, self.board, "choice", 0)
+                reply = self.board.start(env.readings[-1], env.request(), env.command[0])
+                for _ in range(300):
+                    self.assertEqual(reply.controller, choice)
+                    reply = env.obey(self.board, reply)
+                    if env.outcome[2]:
+                        break
+                self.assertGreater(len(wrong), 200, (name, scene))
+                self.assertLess(max(wrong), 0.01, (name, scene))
+
+    def test_controllers_can_change_while_the_robot_moves(self):
+        env, options = scenario("plano", 3)
+        env.reset(seed=3, options=options)
+        self.addCleanup(setattr, self.board, "choice", 0)
+        reply = self.board.start(env.readings[-1], env.request(), env.command[0])
+        for step in range(900):
+            self.board.choice = step // 60 % 3
+            reply = env.obey(self.board, reply)
+            self.assertEqual(reply.controller, self.board.choice)
+            self.assertFalse(env.outcome[2], step)
+
+    def test_middle_reading_only_exists_for_the_classics_and_once_per_step(self):
+        env, options = scenario("plano", 3)
+        env.reset(seed=3, options=options)
+        reading, request = env.readings[-1], env.request()
+        self.addCleanup(setattr, self.board, "choice", 0)
+        self.board.start(reading, request, env.command[0])
+        with self.assertRaises(RuntimeError):
+            self.board.half(reading)
+        self.board.choice = 1
+        self.board.start(reading, request, env.command[0])
+        first = self.board.half(reading)
+        self.board.step -= 1  # a resposta se perdeu: repetir não anda de novo
+        np.testing.assert_array_equal(first.torque, self.board.half(reading).torque)
+        with self.assertRaises(RuntimeError):
+            self.board.half(reading)
+
+    def test_unknown_controller_gets_no_answer(self):
+        env, options = scenario("plano", 3)
+        env.reset(seed=3, options=options)
+        self.addCleanup(setattr, self.board, "choice", 0)
+        self.board.choice = 9
+        with self.assertRaises(TimeoutError):
+            self.board.start(env.readings[-1], env.request(), env.command[0])
 
     def test_repeated_step_returns_the_same_answer_and_a_skipped_one_fails(self):
         env, options = scenario("plano", 3)
@@ -135,7 +196,7 @@ class ControllerTest(unittest.TestCase):
             if steps == 1000:
                 drive.stop.set()
 
-        drive.panel = type("Quiet", (), {"falls": 0, "late": 0, "__call__": lambda self, *a: script(*a)})()
+        drive.panel = type("Quiet", (), {"falls": [0] * 3, "late": 0, "__call__": lambda self, *a: script(*a)})()
         drive.run()
         self.assertIsNone(drive.error)
         now = drive.look()
