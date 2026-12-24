@@ -17,7 +17,13 @@ Uma rede treinada para ficar no ponto zero fica no ponto zero. Você pode gritar
 
 _Leonardo Araujo dos Santos, CC BY 4.0._
 
-Teste com um carrinho. A "rede" aqui tem três pesos e aprende sorteando candidatos e guardando os melhores, a [entropia cruzada do 8.1](/rl/do-controle-ao-aprendizado/). Não é PPO, mas o princípio do pedido é o mesmo:
+Mova a bandeira e veja quem obedece:
+
+<cena-3d nome="pedido-na-entrada"></cena-3d>
+
+**Na mão.** O carrinho está no zero e o pedido é 0,8 m. A rede que vê o pedido soma $-4\times0+4\times0{,}8=3{,}2$ e empurra para a frente com quase toda a força. Quando ele chega em 0,8, a soma dá $-3{,}2+3{,}2=0$ e ele para. A que não vê calcula só $-2\times0=0$. Para ela, já chegou.
+
+O programa abaixo acha esses pesos sozinho. A "rede" aqui tem três pesos e aprende sorteando candidatos e guardando os melhores, a [entropia cruzada do 8.1](/rl/do-controle-ao-aprendizado/). Não é PPO, mas o princípio do pedido é o mesmo:
 
 ```python
 import numpy as np
@@ -73,6 +79,8 @@ gama 0.99: olha cerca de 100 decisões à frente, 0.80 s no R180
 gama 0.995: olha cerca de 200 decisões à frente, 1.60 s no R180
 ```
 
+As três últimas linhas são outra conta, sobre $\gamma$, o [desconto](/rl/mdp-e-retorno/) do PPO. Uma recompensa daqui a $1/(1-\gamma)$ decisões já vale só um terço, e é até ali que a rede enxerga de verdade. Com 0,99 e uma decisão a cada 8 ms, são 0,8 s. É pouco para quem precisa atravessar a sala, e muito para quem precisa não cair.
+
 Olhe os pesos: −4,12 na posição e +4,08 no pedido. Ela descobriu sozinha que o que importa é a **diferença** entre os dois. Reinventou o erro, como todo mundo que faz controle. No R180 eu já entrego o erro pronto, visto do robô: quanto falta para a frente, para o lado e de rumo.
 
 **Mude e preveja:** peça 3,0 na prova, bem fora da faixa de treino. Ela chega? (Chega, a 2,98. Com só três pesos, a regra que ela achou vale longe também. Com uma rede grande, não conte com isso.)
@@ -85,6 +93,8 @@ Olhe os pesos: −4,12 na posição e +4,08 no pedido. Ela descobriu sozinha que
 | quanto falta à frente, ao lado e de rumo | torque oposto: girar |
 | velocidade, giro e altura pedidos | servos juntos: subir e descer |
 | duas ações de torque anteriores e os dois ângulos já suavizados dos servos | servos em oposição: inclinar de lado |
+
+A segunda coluna é o truque do capítulo. Em vez de mandar em cada motor, a rede manda em **somas e diferenças**. Um torque comum de 3 e um oposto de 1 viram 4 em uma roda e 2 na outra: ele anda e vira. Com os servos é igual: juntos, o corpo sobe; em oposição, ele inclina de lado. É a mesma ideia da mistura do [quadrotor](/fisica/quadrotor-por-etapas/).
 
 São 16 números por leitura, 48 no total. Da primeira à última leitura passam 16 ms. A rede tem duas camadas de 128 e decide 125 vezes por segundo. Ela não recebe a posição verdadeira, nem o ângulo real do servo, nem os defeitos do robô sorteado. Aqui não há LQR embaixo: se errar, cai.
 
@@ -140,7 +150,7 @@ Por pior que esteja, ficar em pé rende. (A nota completa tem mais descontos, e 
 
 O PPO aprende somando ruído às próprias ações: tenta um pouco diferente e vê no que dá. Nas rodas, tudo bem. Nos servos, um ângulo novo a cada 8 ms sacode o robô inteiro. Com muito ruído ele se perdia. Com pouco, a rede nunca descobria para que servem as pernas.
 
-A solução não foi de inteligência artificial, foi de oficina: passar o pedido do servo por uma suavização de 0,1 s. O tremor vira um movimento lento, que ensina. Com a rede já treinada:
+A solução não foi de inteligência artificial, foi de oficina: passar o pedido do servo por uma suavização de 0,1 s. A cada decisão de 8 ms, o servo anda só 8% do que falta. Um tranco para cima e outro para baixo quase se cancelam, e um pedido que insiste passa inteiro. O tremor vira um movimento lento, que ensina. Com a rede já treinada:
 
 | Ruído | Retorno | Perdas |
 | --- | --- | --- |
@@ -189,7 +199,11 @@ Uma rede só dá conta do robô inteiro, o que já é notícia boa. A ruim: ela 
 
 ## Finalmente, as pernas trabalham
 
-Em piso inclinado para o lado, encolher uma perna e esticar a outra deixa o corpo reto. O limite é geometria: com 13,2 mm de curso e 121 mm entre as rodas, arctan(13,2/121) = 6,2°. Quem gasta todo o curso nivelando não tem mais altura para ajustar.
+Em piso inclinado para o lado, encolher uma perna e esticar a outra deixa o corpo reto. Experimente até onde vai:
+
+<cena-3d nome="r180-pernas-nivelam"></cena-3d>
+
+O limite é geometria: com 13,2 mm de curso e 121 mm entre as rodas, arctan(13,2/121) = 6,2°. E só na altura do meio. Quem está todo agachado ou todo esticado não tem mais curso para nivelar, e quem gasta o curso nivelando não tem mais altura para ajustar.
 
 No lado clássico, a mesma ideia é uma integral que move uma perna contra a outra: é o "clássico que nivela" da tabela abaixo. A rede continuou o treino nos terrenos. Três em cada oito robôs seguiram no piso plano, para ela não esquecer o que já sabia. Funcionou: no plano, continuou sem perdas.
 
@@ -219,6 +233,25 @@ _No empurrão de lado, ela cai. Leonardo Araujo dos Santos, CC BY 4.0._
 No empurrão lateral, e feio: 24 a 30% de perdas contra 12%. E atenção, essa rede **treinou** com empurrões laterais. Do jeito que foi feito, não bastou. Meu palpite é tempo: o tranco dura 0,1 s, e o servo suavizado leva mais ou menos isso para reagir. Errei: quando testei em separado, a culpa era de uma roda que patinava e mentia a velocidade. A história está no [8.16](/rl/acelerometro-e-professor/).
 
 Sobrou também a posição. A rede vê que está a 5 cm do ponto, decisão após decisão, e não se incomoda. Parece alguém sem memória. E é exatamente isso.
+
+## Treino rápido
+
+1. Quantos números entram na rede, e quantos saem?
+2. O torque comum é 2 mN·m e o oposto é 2 mN·m. O que cada roda faz?
+3. O piso inclina 4° para o lado. As pernas dão conta? Que diferença de comprimento precisam?
+4. A rede tira 0,38 por decisão fazendo tudo errado em pé. Por que essa nota não pode ser negativa?
+5. Com o pedido fora da entrada, onde a rede estaciona?
+
+<details>
+<summary>Respostas do treino</summary>
+
+1. Entram 48, que são 16 em cada uma das três leituras. Saem 4
+2. Uma recebe 4 e a outra, 0. O robô gira em torno da roda parada
+3. Dão. $121\times\tan4^\circ=8{,}5$ mm, menos que os 13,2 do curso
+4. Porque cair logo encerraria o sofrimento, e a rede aprenderia a cair. Em pé tem de valer mais que no chão
+5. No meio dos pedidos do treino. É o lugar que erra menos, em média, para quem não sabe o que foi pedido
+
+</details>
 
 ## Exercícios
 
