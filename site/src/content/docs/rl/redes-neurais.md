@@ -254,7 +254,7 @@ O **Adam** é uma descida do gradiente que ajusta o tamanho do passo de cada pes
 - **Passo grande demais explode; pequeno demais não anda.** Se a perda virar `nan`, comece diminuindo o passo.
 - **Entradas com escalas muito diferentes** atrapalham. Dividir por uma escala antes, como fizemos, resolve boa parte.
 - **Uma rede boa em imitar** nunca foi obrigada a ser estável. O teste em malha fechada é que manda.
-- **Rede maior não é grátis.** Num microcontrolador, cada peso custa memória e tempo.
+- **Rede maior não é grátis.** Num microcontrolador, cada peso custa memória e tempo. A [quantização](/robo-real/quantizacao/) faz a rede caber.
 
 ## Experimento
 
