@@ -1,0 +1,10 @@
+No piso liso, as rodas do meu carrinho giraram quase duas vezes mais rápido. Ele andou só 3 cm. No piso aderente, andou 25,67 cm. O torque era o mesmo.
+
+No episódio 2 de Robótica Móvel do Zero, eu começo desenhando as forças no papel: peso, apoio do chão e tração. Depois mostro por que o mesmo pedido de 4 N cabe em um piso, mas estoura o limite no outro.
+
+No MuJoCo, comparei a velocidade que o encoder sugeria com a velocidade medida pela pose. Esse é o ponto que eu mais queria mostrar: a roda pode contar uma distância que o robô nunca percorreu.
+
+📘 Artigo: [inserir o link do artigo publicado]
+💻 Código, medições e animação: https://github.com/vanedaltro/robotics_ros_mujoco_gazebo/tree/main/robotica-movel/02-aderencia-patinagem
+
+#Robótica #RoboticaMovel #MuJoCo #Engenharia #Python

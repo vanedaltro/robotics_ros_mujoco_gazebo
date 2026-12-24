@@ -1,0 +1,39 @@
+name: Gazebo móvel episódio 2
+on:
+  push:
+    branches: [robotica-movel-ep02]
+  pull_request:
+    paths:
+      - 'robotica-movel/02-patinagem-gazebo/**'
+      - 'robotica-movel/simuladores/diferencial.sdf'
+      - '.github/workflows/gazebo-movel-ep02.yml'
+permissions:
+  contents: read
+jobs:
+  patinagem:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    container: public.ecr.aws/docker/library/ros:jazzy-ros-base-noble
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Instalar Gazebo Harmonic e compilador
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends build-essential cmake ros-jazzy-ros-gz-sim ros-jazzy-gz-sim-vendor ros-jazzy-gz-plugin-vendor
+      - name: Conferir unidade e executar os dois pisos
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          cd robotica-movel/02-patinagem-gazebo
+          python3 -m unittest -v test_comparar
+          bash executar.sh /tmp/patinagem
+      - name: Mostrar diagnóstico da simulação
+        if: always()
+        shell: bash
+        run: |
+          for path in /tmp/patinagem/{aderente,liso}.log /tmp/patinagem/resumo.json; do
+            if test -f "$path"; then
+              echo "=== $path ==="
+              tail -60 "$path"
+            fi
+          done

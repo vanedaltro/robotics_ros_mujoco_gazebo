@@ -4,6 +4,9 @@ for i in (1, 2):
     print(f"normal,{i},{nf:.6f},{nt:.6f},{.5*nt:.6f}")
 for f in (4, 8):
     print(f"tracao,{f},{int(f <= .5*12)}")
+for mu in (.50, .25):
+    limite = mu * 12
+    print(f"mesmo_pedido,{mu:.2f},4,{limite:.6f},{int(4 <= limite)}")
 x = v = 0.0
 for n in (1, 2):
     x += .1*v

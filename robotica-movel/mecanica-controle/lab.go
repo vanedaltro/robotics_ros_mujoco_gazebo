@@ -3,6 +3,7 @@ import ("fmt";"math")
 func main(){
  for i:=1;i<=2;i++{nf:=30*(.2*float64(i))/.6;nt:=30-nf;fmt.Printf("normal,%d,%.6f,%.6f,%.6f\n",i,nf,nt,.5*nt)}
  for _,f:=range []int{4,8}{ok:=0;if f<=6{ok=1};fmt.Printf("tracao,%d,%d\n",f,ok)}
+ for _,mu:=range []float64{.50,.25}{limite:=mu*12;ok:=0;if 4<=limite{ok=1};fmt.Printf("mesmo_pedido,%.2f,4,%.6f,%d\n",mu,limite,ok)}
  x,v:=0.,0.
  for n:=1;n<=2;n++{x+=.1*v;v+=.1*(1-.5*v);fmt.Printf("euler,%d,%.6f,%.6f\n",n,x,v)}
  for mode:=0;mode<5;mode++{
