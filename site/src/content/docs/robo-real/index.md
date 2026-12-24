@@ -7,4 +7,4 @@ No simulador, a bateria está sempre cheia, a mensagem chega na hora e nenhum fi
 
 **Antes de começar:** controle e estimação, nas Partes 5 e 6, e o [MuJoCo](/robo-real/mujoco/), que abre a Parte 7.
 
-**No fim, você consegue** organizar nós em ROS 2, descrever o corpo do robô, mandar ele sozinho até a cozinha, desviar de gente andando, cumprir prazos em um microcontrolador e planejar um ensaio seguro.
+**No fim, você consegue** organizar nós em ROS 2, descrever o corpo do robô, mandar ele sozinho até a cozinha, desviar de gente andando, cumprir prazos em um microcontrolador, encolher uma rede neural até ela caber em um ESP32, ligar sensores e motores nos pinos dele e planejar um ensaio seguro.

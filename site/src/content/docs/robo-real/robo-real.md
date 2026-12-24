@@ -1,5 +1,5 @@
 ---
-title: "9.10 · A simulação funcionou. E agora?"
+title: "9.13 · A simulação funcionou. E agora?"
 description: "O robô parou a 50 cm no simulador. No chão, passou da marca e só parou a 62,3 cm. Você mexeria no ganho do controlador?"
 ---
 

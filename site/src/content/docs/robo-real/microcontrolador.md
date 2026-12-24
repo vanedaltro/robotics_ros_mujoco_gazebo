@@ -422,4 +422,4 @@ Ele compara resultados de contas. O tempo real depende de interrupções, memór
 
 Mais ensaios em [Caderno de verificação](/apendices/verificacao/).
 
-**Próximo:** [9.8 · Da simulação à bancada](/robo-real/identificar-e-validar/)
+**Próximo:** [9.8 · Quantização: fazer a rede caber no chip](/robo-real/quantizacao/)
