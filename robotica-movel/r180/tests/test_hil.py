@@ -10,10 +10,24 @@ from sim.export_c import PID, classic_header, finalist, header, robot_header
 from sim.hil import scenario, trial
 from sim.imu_exam import LQR
 from sim.legs import LONG, SHORT
-from sim.pilotar import DEAD, Drive, Pilot, soften
+from sim.pilotar import DEAD, PUSHES, Drive, Pilot, soften
 from sim.placa import STEP, Local, Wifi, frame, parse
 
 INPUTS = np.random.default_rng(0).normal(0, 1, (300, 296)).astype(np.float32)
+
+
+def quiet(script):
+    """No lugar do painel: chama script a cada decisão e não manda nada pela rede."""
+    class Quiet:
+        falls = [0] * 3
+
+        def __call__(self, *args):
+            script(*args)
+
+        def commands(self):
+            return []
+
+    return Quiet()
 
 
 class FrameTest(unittest.TestCase):
@@ -182,6 +196,51 @@ class ControllerTest(unittest.TestCase):
             for item in (board, remote, server):
                 item.close()
 
+    def test_simulation_goes_on_without_the_board_and_recovers(self):
+        """Cabo solto: o robô cai sem controlador, a queda não conta para ninguém e a placa reassume ao voltar."""
+        class Unplugged(Local):
+            plugged = True
+
+            def _send(self, message):
+                if not self.plugged:
+                    raise OSError("cabo solto")
+                super()._send(message)
+
+        board = Unplugged(self.data)
+        self.addCleanup(board.close)
+        board.choice, seen = 1, []
+        drive = Drive(board, "plano", fast=True)
+        self.addCleanup(drive.panel.line.close)
+
+        def script(env, reply, *_):
+            seen.append((reply.controller, env.fallen(), drive.attempt))
+            missing = sum(controller is None for controller, *_ in seen)
+            board.plugged = len(seen) < 100 or missing > 400
+            if drive.attempt == 2 and len(seen) > 900 + missing:
+                drive.stop.set()
+
+        drive.panel = quiet(script)
+        drive.run()
+        self.assertIsNone(drive.error)
+        alone = [fallen for controller, fallen, _ in seen if controller is None]
+        self.assertGreater(len(alone), 400)
+        self.assertTrue(alone[-1])
+        self.assertEqual(drive.panel.falls, [0, 0, 0])
+        self.assertEqual(seen[-1], (1, False, 2))  # o mesmo LQR, em pé, na tentativa seguinte
+
+    def test_dashboard_commands_reach_the_pilot_and_noise_does_not(self):
+        drive = Drive(self.board, fast=True)
+        self.addCleanup(drive.panel.line.close)
+        remote = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        self.addCleanup(remote.close)
+        for word in ("PID", "empurra", "recomeça", "qualquer coisa"):
+            remote.sendto(word.encode(), drive.panel.line.getsockname())
+        remote.sendto(b"\xff\xfe", drive.panel.line.getsockname())
+        for word in drive.panel.commands():
+            drive.heed(word)
+        self.assertEqual((drive.wish.controller, drive.wish.push, drive.wish.restart), (2, PUSHES["empurra"], True))
+        self.assertEqual(drive.panel.line.getsockname()[0], "127.0.0.1")
+
     def test_driven_robot_follows_the_pilot_and_survives_a_push(self):
         drive = Drive(self.board, "plano", fast=True)
         self.addCleanup(drive.panel.line.close)
@@ -196,7 +255,7 @@ class ControllerTest(unittest.TestCase):
             if steps == 1000:
                 drive.stop.set()
 
-        drive.panel = type("Quiet", (), {"falls": [0] * 3, "late": 0, "__call__": lambda self, *a: script(*a)})()
+        drive.panel = quiet(script)
         drive.run()
         self.assertIsNone(drive.error)
         now = drive.look()

@@ -21,12 +21,12 @@ import numpy as np
 from .body_bench import mark
 from .body_env import FALL, MAX_SPEED, MAX_TURN, Body
 from .body_terrain import HARDEST, surface
-from .hil import DECISION, Clock, Commanded, Panel, add_link, connect
+from .hil import DECISION, Clock, Commanded, Panel, add_link, connect, who
 from .imu_env import StudentEnv, StudentTerrainEnv
 from .imu_exam import toughest
 from .legs import LONG, SHORT, Legs, leg_xml
-from .parque import park_model, under
-from .placa import CONTROLLERS, NETWORK
+from .parque import OBSTACLES, park_model, under
+from .placa import CONTROLLERS, LOST, NETWORK, silence
 from .rl_env import PUSH_TIME, period
 from .sensor_bench import radius
 from .terrain_env import fill, with_terrain
@@ -34,7 +34,9 @@ from .terrain_env import fill, with_terrain
 DEAD = 0.12  # folga no centro dos direcionais
 LIFT = 0.010  # m/s, velocidade das pernas, como no treino
 PUSH = 2.0  # N, por 0,1 s
+PUSHES = {"empurra": (PUSH, 0.0), "lado": (0.0, PUSH)}
 LEASH = 0.15  # m; com o robô mais longe que isto, o alvo espera
+RETRY = 0.5  # s entre duas buscas pela placa
 PAUSE = 1.0  # s caído antes de recomeçar
 
 
@@ -146,13 +148,14 @@ class Drive:
         robot = Body(noise=1.0)  # o robô do projeto, com ruído nos sensores
         self.scene = None if scene in WORLDS else replace(toughest(3, 1.0, scene)["scene"], robot=robot)
         self.options = dict(robot=robot) if self.scene is None else dict(scene=self.scene)
-        self.panel, self.attempt, self.error = Panel(board, scene, 0), 0, None
+        self.panel, self.attempt, self.error = Panel(board, scene, 0, OBSTACLES if scene == PARK else ()), 0, None
         self.wish, self.stop, self.lock = Wish(controller=board.choice), threading.Event(), threading.Lock()
         self.now = None
 
     def run(self):
-        """A tarefa. Um erro da placa fica guardado para a janela mostrar."""
+        """A tarefa. A falta da placa não a encerra. Outro erro fica guardado para a janela mostrar."""
         try:
+            self.board.alive()  # abre a ligação. Sem placa, a primeira tentativa já começa à deriva
             while not self.stop.is_set():
                 self.attempt += 1
                 self.trial()
@@ -163,24 +166,57 @@ class Drive:
     def trial(self):
         pilot = Pilot(controller=self.wish.controller)  # quem controla continua o mesmo depois da queda
         self.wish = pilot.wish
-        env = WORLDS.get(self.name, DrivenTerrainEnv)(pilot)
+        env, clock, fell = WORLDS.get(self.name, DrivenTerrainEnv)(pilot), Clock(self.fast), False
         env.reset(seed=self.attempt, options=dict(self.options, plan=np.array(pilot.rows)))
-        reply, clock, fell = self.board.start(env.readings[-1], env.request(), env.command[0]), Clock(self.fast), False
-        while not (fell or self.stop.is_set() or self.wish.restart):
-            self.board.choice, self.board.waited = self.wish.controller, 0.0
-            reply = env.obey(self.board, reply)
-            fell = env.fallen()
-            self.panel.falls[reply.controller] += fell
-            self.panel(env, reply, 1000 * self.board.waited, self.attempt, self.attempt)
-            self.share(env, reply, fell)
-            clock()
+        self.board.choice = self.wish.controller
+        try:
+            reply = self.board.start(env.readings[-1], env.request(), env.command[0])
+            while not (fell or self.stop.is_set() or self.wish.restart):
+                self.board.choice, self.board.waited = self.wish.controller, 0.0
+                reply = env.obey(self.board, reply)
+                fell = env.fallen()
+                self.panel.falls[reply.controller] += fell
+                self.show(env, reply, fell)
+                clock()
+        except LOST:
+            return self.drift(env)
         if fell and not self.fast:
             self.stop.wait(PAUSE)
+
+    def drift(self, env):
+        """Sem placa, a simulação segue com as rodas sem força. Acaba quando a placa volta, e vem outra tentativa."""
+        search, clock = threading.Thread(target=self.search, daemon=True), Clock(self.fast)
+        search.start()
+        while search.is_alive() and not self.stop.is_set():
+            env.orders, env.readings, self.board.waited = silence(env.command), [], 0.0
+            env.step(env.orders.action)
+            self.show(env, env.orders, env.fallen())
+            clock()
+        search.join()
+
+    def search(self):
+        while not (self.stop.is_set() or self.board.alive()):
+            self.stop.wait(RETRY)
+
+    def show(self, env, reply, fell):
+        self.panel(env, reply, 1000 * self.board.waited, self.attempt, self.attempt)
+        self.share(env, reply, fell)
+        for word in self.panel.commands():
+            self.heed(word)
+
+    def heed(self, word):
+        """Um comando do painel. Palavra desconhecida não faz nada."""
+        if word in CONTROLLERS:
+            self.wish.controller = CONTROLLERS.index(word)
+        elif word in PUSHES:
+            self.wish.push = PUSHES[word]
+        elif word == "recomeça":
+            self.wish.restart = True
 
     def share(self, env, reply, fell):
         x, y = env.true_pose()[:2]
         now = Now(env.data.qpos.copy(), env.target().copy(), env.marker(), fell, self.place(x, y),
-                  CONTROLLERS[reply.controller])
+                  who(reply), reply.controller is not None)
         with self.lock:
             self.now = now
 
@@ -202,6 +238,7 @@ class Now:
     fell: bool
     place: str
     controller: str  # o que a placa disse que usou
+    connected: bool
 
 
 class Hands:
@@ -251,7 +288,8 @@ class Hands:
         if "ahead" in new or "side" in new:
             wish.push = (PUSH * ("ahead" in new), PUSH * ("side" in new))
         wish.restart = wish.restart or "restart" in new
-        wish.controller = (wish.controller + ("next" in new)) % len(CONTROLLERS)
+        if "next" in new:  # só escreve quando muda: o painel também escolhe
+            wish.controller = (wish.controller + 1) % len(CONTROLLERS)
         for number, key in enumerate(self.NUMBERS):
             if down(key):
                 wish.controller = number
@@ -311,8 +349,9 @@ class Window:
             geom.pos[2] += now.marker[3]
         area = mj.MjrRect(0, 0, *glfw.get_framebuffer_size(self.window))
         mj.mjr_render(area, self.view, self.context)
+        fonts = {mj.mjtGridPos.mjGRID_TOP: mj.mjtFont.mjFONT_BIG}  # o aviso
         for place, (left, right) in texts.items():
-            mj.mjr_overlay(mj.mjtFont.mjFONT_NORMAL, place, area, left, right, self.context)
+            mj.mjr_overlay(fonts.get(place, mj.mjtFont.mjFONT_NORMAL), place, area, left, right, self.context)
 
     def show(self):
         glfw.swap_buffers(self.window)
@@ -332,6 +371,9 @@ HELP = tuple("\n".join(column) for column in zip(
     ("recomeca", "A ou R"), ("empurra", "X, B ou espaco"), ("sai", "Esc")))
 
 
+MISSING = "PLACA NAO ENCONTRADA\nSimulando sem controlador. Volta sozinho quando a placa ligar.", ""
+
+
 def falls(panel):
     return ", ".join(f"{name} {count}" for name, count in zip(CONTROLLERS, panel.falls))
 
@@ -339,11 +381,13 @@ def falls(panel):
 def texts(drive, hands, now):
     """A letra do MuJoCo não tem acentos."""
     state = "CAIU" if now.fell else "controle pronto" if hands.ready else "centre os direcionais, ou use o teclado"
-    status = (("controlador", now.controller), ("placa", drive.board.name), ("estado", state), ("piso", now.place),
+    status = (("controlador", now.controller), ("placa", drive.board.name if now.connected else "nao encontrada"),
+              ("estado", state), ("piso", now.place),
               ("velocidade pedida", f"{now.target[3]:+.2f} m/s"), ("perna", f"{1000 * now.target[5]:.0f} mm"),
               ("quedas", falls(drive.panel)))
     return {mj.mjtGridPos.mjGRID_TOPLEFT: tuple("\n".join(column) for column in zip(*status)),
-            mj.mjtGridPos.mjGRID_BOTTOMLEFT: HELP}
+            mj.mjtGridPos.mjGRID_BOTTOMLEFT: HELP,
+            mj.mjtGridPos.mjGRID_TOP: ("", "") if now.connected else MISSING}
 
 
 def arguments():

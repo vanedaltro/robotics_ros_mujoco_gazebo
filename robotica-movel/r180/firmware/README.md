@@ -11,6 +11,7 @@ flowchart LR
         mujoco["MuJoCo<br/>sim/pilotar.py"]
         painel["Painel no terminal<br/>firmware/painel, em Rust"]
         mujoco -- "estado, 31 vezes por segundo" --> painel
+        painel -- "comandos" --> mujoco
     end
     subgraph esp32["ESP32, em C"]
         estima["Estima velocidade<br/>e posição"] --> decide{"Rede, LQR<br/>ou PID"} --> comanda["Limita e comanda"]
@@ -49,7 +50,9 @@ cd firmware/controlador && pio run -t upload && cd ../..
 cd firmware/painel && cargo run --release
 ```
 
-![O painel com as entradas, as saídas e os tempos da placa](imagens/painel.png)
+![O painel com as entradas, as saídas, o mapa do parque e o placar](imagens/painel.png)
+
+O painel também manda: troca o controlador, recomeça e empurra o robô, com o mouse ou o teclado. Veja o [guia do painel](painel/).
 
 **4. Pilote**, com um controle de videogame ou com o teclado:
 
@@ -84,6 +87,8 @@ O robô começa no centro, olhando para a rampa verde. A janela diz em qual piso
 As laterais das rampas são paredes: sair pelo lado é uma queda de até 13 cm. Os obstáculos estão em `sim/parque.py`, uma linha para cada um. As cenas das provas continuam disponíveis, por exemplo com `--cena lombada`, e `--cena plano` tira os obstáculos.
 
 O controle só vale depois de passar com os direcionais no centro. Testado com o controle da Stadia. A velocidade máxima é 0,25 m/s, a do treino.
+
+**Se a placa desligar**, as janelas continuam abertas com o aviso "placa não encontrada", e a simulação segue sem controlador: o robô cai. Ao ligar a placa de novo, uma tentativa nova começa sozinha com o mesmo controlador. Também dá para abrir o simulador antes de ligar a placa.
 
 **Sem placa**, tire o `--usb`: o mesmo código em C roda no computador.
 

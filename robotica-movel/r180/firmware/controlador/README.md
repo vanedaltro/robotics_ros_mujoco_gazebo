@@ -48,7 +48,7 @@ clássicos  PASSO ─ decide 4 ms ─ MEIO ─ decide 4 ms ─ PASSO
 
 Na troca, quem assume começa sem erro acumulado. A estimativa e o histórico continuam, então a rede não perde a memória enquanto um clássico dirige.
 
-**Para incluir outro controlador:** escreva uma função que recebe o `Controle` e devolve as quatro ações, dê um número a ela em `protocolo.h` e uma linha em `pensa`, em `sessao.c`. No Python, acrescente o nome em `CONTROLLERS`, em `sim/placa.py`, e uma tecla em `sim/pilotar.py`. No painel, aumente a lista de quedas.
+**Para incluir outro controlador:** escreva uma função que recebe o `Controle` e devolve as quatro ações, dê um número a ela em `protocolo.h` e uma linha em `pensa`, em `sessao.c`. No Python, acrescente o nome em `CONTROLLERS`, em `sim/placa.py`, e uma tecla em `sim/pilotar.py`. No painel, acrescente o nome em `CONTROLADORES` e em `COMANDOS`, em `tela.rs`, e aumente o `placar` em `estado.rs`.
 
 ## O protocolo
 

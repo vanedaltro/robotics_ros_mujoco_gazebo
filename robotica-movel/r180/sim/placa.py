@@ -12,6 +12,7 @@ import tempfile
 import time
 from binascii import crc_hqx
 from collections import namedtuple
+from glob import glob
 from pathlib import Path
 
 import numpy as np
@@ -25,9 +26,15 @@ BAUD, PORT = 921_600, 5179
 BOOT = 0.8  # segundos até o controlador responder depois de ligar
 DATA = "rede_dados.h", "controle_dados.h", "classicos_dados.h"  # gerados por sim.export_c
 PORTABLE = "classicos.c", "controle.c", "rede.c", "protocolo.c", "sessao.c"  # o que também roda no computador
-TRIES, WAIT = 5, 0.05  # tentativas por passo e segundos de espera em cada uma
+TRIES, WAIT = 10, 0.05  # tentativas por passo e segundos de espera em cada uma
 
 Reply = namedtuple("Reply", "step controller action torque servo micros")
+LOST = OSError, RuntimeError  # sem resposta, cabo solto ou placa que reiniciou no meio do ensaio
+
+
+def silence(servo):
+    """O que o robô recebe sem placa: rodas sem força e servos parados onde estavam."""
+    return Reply(0, None, np.zeros(4), np.zeros((2, 2)), np.tile(servo, (2, 1)), 0)
 
 
 def frame(kind, content):
@@ -58,6 +65,18 @@ class Board:
         self.step, self.retries, self.pending = 0, 0, b""
         self.choice = NETWORK  # quem deve decidir. Pode mudar no meio do ensaio
         self.waited = 0.0  # segundos esperando a placa. Quem mede zera
+
+    def open(self):
+        """Abre a ligação, ou abre de novo. Levanta OSError se a placa não estiver lá."""
+
+    def alive(self):
+        """Tenta abrir e conversar. O ensaio de mentira que isto começa é trocado pelo próximo start."""
+        try:
+            self.open()
+            self.start(np.zeros(11), np.zeros(14), 0.0)
+            return True
+        except LOST:
+            return False
 
     def start(self, reading, request, servo):
         self.step = 0
@@ -107,17 +126,32 @@ def decode(content):
     return Reply(step, controller, np.array(values[:4]), commands[:, :2], commands[:, 2:], micros)
 
 
+def usb_port():
+    names = "/dev/cu.usbserial*", "/dev/cu.wchusbserial*", "/dev/ttyUSB*", "/dev/ttyACM*"
+    ports = [port for name in names for port in glob(name)]
+    if not ports:
+        raise ConnectionError("Nenhuma placa na USB. Ligue o cabo ou passe a porta: --usb /dev/...")
+    return ports[0]
+
+
 class Usb(Board):
-    def __init__(self, port):
+    def __init__(self, port=None):
+        """Sem port, procura a placa a cada open: o nome pode mudar quando o cabo volta."""
         import serial  # só quem usa a placa precisa do pyserial
 
         super().__init__()
-        self.name, self.line = f"USB {port}", serial.Serial()
-        self.line.port, self.line.baudrate, self.line.timeout = port, BAUD, 0.002
+        self.name, self.port, self.line = "USB", port, serial.Serial()
+        self.line.baudrate, self.line.timeout = BAUD, 0.002
         self.line.dtr = self.line.rts = False
+
+    def open(self):
+        self.line.close()
+        self.line.port = self.port or usb_port()
         self.line.open()
+        self.name = f"USB {self.line.port}"
         time.sleep(BOOT)  # abrir a porta pode reiniciar a placa
-        self.line.reset_input_buffer()
+        self.line.read(self.line.in_waiting)
+        self.pending = b""
 
     def _send(self, message):
         self.line.write(message)

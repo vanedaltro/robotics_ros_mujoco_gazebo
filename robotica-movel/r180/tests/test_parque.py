@@ -9,6 +9,8 @@ from sim.parque import OBSTACLES, PIXELS, TOP, XS, YS, heights, paint, park_mode
 from sim.pilotar import DECISION, PARK, WORLDS, Drive
 from sim.placa import Local
 
+from .test_hil import quiet
+
 
 class ParkTest(unittest.TestCase):
     def test_heights_fit_the_map_and_the_start_is_flat(self):
@@ -80,7 +82,7 @@ class CrossingTest(unittest.TestCase):
             if len(places) * DECISION > 12:
                 drive.stop.set()
 
-        drive.panel = type("Quiet", (), {"falls": [0] * 3, "late": 0, "__call__": lambda self, *a: script(*a)})()
+        drive.panel = quiet(script)
         drive.trial()
         self.assertIn(PARK, WORLDS)
         self.assertFalse(drive.look().fell)

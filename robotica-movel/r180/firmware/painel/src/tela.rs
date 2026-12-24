@@ -1,48 +1,87 @@
-//! A tela: rótulos que mudam a cada mensagem e dois gráficos que rolam.
+//! A tela inteira é montada de novo a cada mensagem. Só os gráficos passam de uma montagem para a outra.
 
-use crate::estado::Estado;
+use crate::estado::{Estado, Pontos};
+use crate::mapa::{self, Rastro};
 use termite::{
-    ChartAlignment, ChartAxis, ChartDataset, ChartDatasetKind, ChartLegend, ChartLegendLimit,
-    ChartLegendPosition, ChartLive, ChartPresentation, ChartTimeLabels, Color, Error, MarkerMode,
-    Node, Property, RichText, Session, TextStyle, Update,
+    BindingScope, ChartAlignment, ChartAxis, ChartDataset, ChartDatasetKind, ChartLegend, ChartLegendLimit,
+    ChartLegendPosition, ChartLive, ChartPresentation, ChartTimeLabels, Color, Error, KeyBinding, KeySymbol,
+    MarkerMode, Modifiers, Node, RichText, Session, Shortcut, TextStyle,
 };
 
 pub const CSS: &str = "
     #tela { background: #0a1020; padding: 0 1; }
     #titulo { height: 1; color: #67e8c0; bold: true; }
     #estado { height: 1; color: #e6eefb; }
-    #quadros { height: 13; margin-top: 1; }
+    #quadros { height: 14; margin-top: 1; }
+    #embaixo { height: 1fr; }
+    #direita { width: 1fr; height: 1fr; }
+    #graficos { height: 1fr; }
+    #mapa { width: 41; height: 22; }
+    #desenho { height: 20; width: 37; }
+    #placar { width: 1fr; height: 8; }
+    #comandos { height: 1; margin-top: 1; }
     .quadro {
-        width: 1fr; height: 13; padding: 0 1; margin-right: 1;
+        width: 1fr; height: 14; padding: 0 1; margin-right: 1;
         border: round #32476b; border-title-color: #e6eefb;
     }
     .linha { height: 1; color: #c5d3ea; }
     .saida { color: #ffc978; }
-    #controlador { color: #67e8c0; bold: true; }
-    #graficos { height: 1fr; margin-top: 1; }
+    .fraca { color: #8298b8; }
+    .boa { color: #67e8c0; bold: true; }
+    .ruim { color: #ff6060; bold: true; }
     .grafico {
         width: 1fr; height: 1fr; margin-right: 1; padding: 0 1;
         border: round #32476b; border-title-color: #e6eefb; color: #8298b8;
     }
-    #ajuda { height: 1; color: #8298b8; }
+    Button { height: 1; min-width: 6; border: none; padding: 0 1; margin-right: 1; background: #1d2c4a; color: #e6eefb; }
+    Button:hover { background: #32476b; }
+    Button.ativo { background: #67e8c0; color: #0a1020; bold: true; }
 ";
 
 const TITULO: &str = "R180 · o ESP32 no controle do robô simulado";
-pub const ESPERANDO: &str = "Esperando a simulação. Em outro terminal: python -m sim.hil --usb";
+const ESPERANDO: &str = "Esperando a simulação. Em outro terminal: python -m sim.pilotar --usb";
+const CONTROLADORES: [&str; 3] = ["rede", "LQR", "PID"];
 
-const ESTADO: u64 = 10;
 const ENTRADAS: u64 = 100;
 const SAIDAS: u64 = 200;
 const LIGACAO: u64 = 300;
-/// A primeira linha do quadro da placa, em destaque.
-const CONTROLADOR: u64 = LIGACAO + 1;
 const CORPO: u64 = 400;
 const TORQUES: u64 = 401;
+const PLACAR: u64 = 500;
+const BOTOES: u64 = 600;
 
 /// Segundos que os gráficos mostram.
 const JANELA: f64 = 10.0;
 /// Metade da largura das barras, em caracteres.
 const MEIA_BARRA: usize = 8;
+/// O tempo de uma decisão da rede, em ms.
+const LIMITE: f64 = 8.0;
+
+/// Ação que fecha o painel. As outras são posições de COMANDOS.
+pub const SAIR: u64 = 99;
+
+/// Um botão, a tecla dele e a palavra que `sim/pilotar.py` entende.
+pub struct Comando {
+    rotulo: &'static str,
+    tecla: char,
+    pub palavra: &'static str,
+}
+
+const fn comando(rotulo: &'static str, tecla: char, palavra: &'static str) -> Comando {
+    Comando { rotulo, tecla, palavra }
+}
+
+/// Os três primeiros seguem a ordem de CONTROLADORES.
+pub const COMANDOS: [Comando; 6] = [
+    comando("1 rede", '1', "rede"),
+    comando("2 LQR", '2', "LQR"),
+    comando("3 PID", '3', "PID"),
+    comando("R recomeça", 'r', "recomeça"),
+    comando("E empurra", 'e', "empurra"),
+    comando("L de lado", 'l', "lado"),
+];
+
+type Linha = (String, &'static str);
 
 /// Uma barra que sai do meio: para a esquerda se negativo, para a direita se positivo.
 pub fn barra(fracao: f64) -> String {
@@ -91,19 +130,22 @@ fn saidas(e: &Estado) -> Vec<String> {
     ]
 }
 
-fn ligacao(e: &Estado) -> Vec<String> {
+fn ligacao(e: &Estado) -> Vec<Linha> {
+    let farol = |ruim: bool| if ruim { "ruim" } else { "" };
+    let (placa, saude) = if e.conectada { (e.placa.clone(), "boa") } else { ("PLACA NÃO ENCONTRADA".into(), "ruim") };
     vec![
-        format!("CONTROLADOR    {:>6}", e.controlador),
-        e.placa.clone(),
-        format!("ciclo medido   {:>6.2} ms", e.ciclo_ms),
-        format!("ciclo previsto {:>6.2} ms, {:.0} Hz", e.periodo_ms, 1000.0 / e.periodo_ms),
-        format!("conta na placa {:>6.2} ms", e.rede_ms),
-        format!("espera, em 8 ms{:>6.2} ms", e.espera_ms),
-        format!("pior espera    {:>6.2} ms", e.pior_ms),
-        format!("acima de 8 ms  {:>6}", e.atrasadas),
-        format!("repetidas      {:>6}", e.repetidas),
-        format!("pedido: {:+.0}% anda, {:+.0}% gira", 100.0 * e.pedido.velocidade, 100.0 * e.pedido.giro),
-        format!("perna: {:.1} de {:.1} mm", e.perna, e.pedido.perna),
+        (format!("CONTROLADOR    {:>6}", e.controlador), saude),
+        (placa, saude),
+        (format!("ciclo medido   {:>6.2} ms", e.ciclo_ms), ""),
+        (format!("ciclo previsto {:>6.2} ms, {:.0} Hz", e.periodo_ms, 1000.0 / e.periodo_ms), ""),
+        (format!("tempo real     {:>6.0} %", 100.0 * e.periodo_ms / e.ciclo_ms.max(0.01)), farol(e.ciclo_ms > 1.1 * e.periodo_ms)),
+        (format!("conta na placa {:>6.2} ms", e.rede_ms), ""),
+        (format!("espera, em 8 ms{:>6.2} ms", e.espera_ms), farol(e.espera_ms > LIMITE)),
+        (format!("pior espera    {:>6.2} ms", e.pior_ms), farol(e.pior_ms > LIMITE)),
+        (format!("acima de 8 ms  {:>6}", e.atrasadas), ""),
+        (format!("repetidas      {:>6}", e.repetidas), ""),
+        (format!("pedido: {:+.0}% anda, {:+.0}% gira", 100.0 * e.pedido.velocidade, 100.0 * e.pedido.giro), ""),
+        (format!("perna: {:.1} de {:.1} mm", e.perna, e.pedido.perna), ""),
     ]
 }
 
@@ -114,26 +156,51 @@ fn resumo(e: &Estado) -> String {
     } else {
         format!("semente {}  ·  ensaio {} de {}  ·  {:.1} de {:.1} s", e.semente, e.ensaio, e.ensaios, e.tempo, e.duracao)
     };
-    let [rede, lqr, pid] = e.quedas;
-    format!("{}  ·  {}  ·  {andamento}  ·  quedas: rede {rede}, LQR {lqr}, PID {pid}", e.controlador, e.cena)
+    let aviso = if e.conectada { "" } else { "PLACA NÃO ENCONTRADA, simulando sem controlador  ·  " };
+    format!("{aviso}{}  ·  {}  ·  {andamento}", e.controlador, e.cena)
 }
 
-fn quadro(chave: u64, titulo: &str, linhas: usize, classe: &str) -> Node {
-    let linhas = (1..=linhas as u64)
-        .map(|i| {
-            let linha = Node::label(chave + i, "").with_class("linha").with_class(classe);
-            if chave + i == CONTROLADOR { linha.with_id("controlador") } else { linha }
-        })
-        .collect();
-    Node::column(chave, linhas)
+fn placar(e: &Estado) -> Vec<Linha> {
+    let cabeca = (format!("{:<8}{:>10}{:>9}{:>13}{:>15}", "", "no comando", "quedas", "erro médio", "esforço"), "fraca");
+    let uma = |(nome, p): (&&str, &Pontos)| {
+        let atual = if e.controlador == **nome { "boa" } else { "" };
+        if p.tempo == 0.0 {
+            return (format!("{nome:<8}{:>10}{:>9}{:>13}{:>15}", "-", p.quedas, "-", "-"), atual);
+        }
+        (format!("{nome:<8}{:>8.0} s{:>9}{:>10.1} mm{:>10.2} mN·m", p.tempo, p.quedas, p.erro, p.esforco), atual)
+    };
+    std::iter::once(cabeca).chain(CONTROLADORES.iter().zip(&e.placar).map(uma)).collect()
+}
+
+fn botoes(e: &Estado) -> Node {
+    let botao = |(i, c): (usize, &Comando)| {
+        let botao = Node::button(BOTOES + 1 + i as u64, c.rotulo, i as u64);
+        if c.palavra == e.controlador { botao.with_class("ativo") } else { botao }
+    };
+    // Nas provas ninguém dirige, então não há o que mandar
+    let botoes = if e.ensaios == 0 { COMANDOS.iter().enumerate().map(botao).collect() } else { vec![] };
+    Node::row(BOTOES, botoes).with_id("comandos")
+}
+
+fn quadro(chave: u64, titulo: &str, linhas: Vec<Linha>, classe: &str) -> Node {
+    let linhas = linhas.into_iter().zip(chave + 1..).map(|((texto, extra), chave)| {
+        let linha = Node::label(chave, texto).with_class("linha").with_class(classe);
+        if extra.is_empty() { linha } else { linha.with_class(extra) }
+    });
+    Node::column(chave, linhas.collect())
         .with_class("quadro")
         .with_border_title(RichText::plain(titulo))
+}
+
+fn simples(linhas: Vec<String>) -> Vec<Linha> {
+    linhas.into_iter().map(|texto| (texto, "")).collect()
 }
 
 fn cor(r: u8, g: u8, b: u8) -> TextStyle {
     TextStyle::new().with_foreground(Color::Rgb(r, g, b))
 }
 
+/// Um gráfico vazio. Depois de montado, a Termite guarda os pontos.
 fn grafico(chave: u64, titulo: &str, limite: f64, unidade: &str, series: [(&str, TextStyle); 2]) -> Node {
     let fraco = cor(130, 152, 184);
     let marcas = [format!("-{limite}"), "0".into(), format!("{limite} {unidade}")];
@@ -163,43 +230,94 @@ fn grafico(chave: u64, titulo: &str, limite: f64, unidade: &str, series: [(&str,
         .with_border_title(RichText::plain(titulo))
 }
 
-pub fn monta() -> Node {
-    let quadros = vec![
-        quadro(ENTRADAS, " Entradas: o que o robô sente ", 10, "entrada"),
-        quadro(SAIDAS, " Saídas: o que o controlador decide ", 9, "saida"),
-        quadro(LIGACAO, " Placa ", 11, "ligacao"),
-    ];
+/// O gráfico que já está na tela, com os pontos dele, ou um vazio.
+fn continua(session: &Session, chave: u64, vazio: Node) -> Node {
+    match session.chart_presentation(chave) {
+        Some(atual) => Node::chart_presentation(chave, atual.clone())
+            .with_class("grafico")
+            .with_border_title(RichText::plain(if chave == CORPO { CORPO_TITULO } else { TORQUES_TITULO })),
+        None => vazio,
+    }
+}
+
+const CORPO_TITULO: &str = " Corpo ";
+const TORQUES_TITULO: &str = " Torque das rodas ";
+
+fn graficos(session: &Session) -> Node {
     let (verde, laranja) = (cor(103, 232, 192), cor(255, 201, 120));
-    let graficos = vec![
-        grafico(CORPO, " Corpo ", 10.0, "°", [("inclinação", verde), ("rolagem", laranja)]),
-        grafico(TORQUES, " Torque das rodas ", 25.0, "mN·m", [("esquerda", verde), ("direita", laranja)]),
+    let corpo = grafico(CORPO, CORPO_TITULO, 10.0, "°", [("inclinação", verde), ("rolagem", laranja)]);
+    let torques = grafico(TORQUES, TORQUES_TITULO, 25.0, "mN·m", [("esquerda", verde), ("direita", laranja)]);
+    let nos = vec![continua(session, CORPO, corpo), continua(session, TORQUES, torques)];
+    Node::row(4, nos).with_id("graficos")
+}
+
+/// A tela de uma mensagem.
+fn monta(session: &Session, e: &Estado, rastro: &Rastro) -> Node {
+    let quadros = vec![
+        quadro(ENTRADAS, " Entradas: o que o robô sente ", simples(entradas(e)), "entrada"),
+        quadro(SAIDAS, " Saídas: o que o controlador decide ", simples(saidas(e)), "saida"),
+        quadro(LIGACAO, " Placa ", ligacao(e), "ligacao"),
     ];
+    let mapa = Node::column(6, vec![Node::canvas(7, mapa::desenha(e, rastro)).with_id("desenho")])
+        .with_class("quadro")
+        .with_id("mapa")
+        .with_border_title(RichText::plain(" Mapa "));
+    let mut linhas = placar(e).into_iter().zip(PLACAR + 1..).map(|((texto, classe), chave)| {
+        let linha = Node::label(chave, texto).with_class("linha");
+        if classe.is_empty() { linha } else { linha.with_class(classe) }
+    }).collect::<Vec<_>>();
+    linhas.push(botoes(e));
+    let placar = Node::column(PLACAR, linhas)
+        .with_class("quadro")
+        .with_id("placar")
+        .with_border_title(RichText::plain(" Placar e comandos · q sai "));
+    let direita = Node::column(8, vec![graficos(session), placar]).with_id("direita");
+    let estado = Node::label(10, resumo(e)).with_id("estado");
     Node::column(
         1,
         vec![
             Node::label(2, TITULO).with_id("titulo"),
-            Node::label(ESTADO, ESPERANDO).with_id("estado"),
+            if e.conectada { estado } else { estado.with_class("ruim") },
             Node::row(3, quadros).with_id("quadros"),
-            Node::row(4, graficos).with_id("graficos"),
-            Node::label(5, "q ou Esc fecha o painel. A simulação continua.").with_id("ajuda"),
+            Node::row(5, vec![mapa, direita]).with_id("embaixo"),
         ],
     )
     .with_id("tela")
 }
 
-pub fn avisa(session: &mut Session, texto: &str) -> Result<(), Error> {
-    session.update(&[Update { key: ESTADO, property: Property::Text(texto.into()) }])?;
+fn espera() -> Node {
+    let linhas = vec![Node::label(2, TITULO).with_id("titulo"), Node::label(10, ESPERANDO).with_id("estado")];
+    Node::column(1, linhas).with_id("tela")
+}
+
+/// Sem mensagens: só o título e o comando que abre a simulação.
+pub fn descansa(session: &mut Session) -> Result<(), Error> {
+    session.submit(espera())
+}
+
+pub fn prepara(session: &mut Session) -> Result<(), Error> {
+    session.set_stylesheet(CSS)?;
+    descansa(session)?;
+    let teclas = COMANDOS.iter().zip(0..).map(|(c, acao)| (c.tecla, acao, c.rotulo));
+    for (tecla, action, label) in teclas.chain([('q', SAIR, "sair")]) {
+        session.bind_key(
+            BindingScope::Global,
+            KeyBinding {
+                shortcut: Shortcut { key: KeySymbol::Character(tecla), modifiers: Modifiers::default() },
+                action,
+                label: label.into(),
+                priority: 0,
+                repeat: false,
+                id: None,
+            },
+        )?;
+    }
     Ok(())
 }
 
 /// Mostra uma mensagem. `instante` é o tempo dos gráficos, que nunca volta entre um ensaio e outro.
-pub fn mostra(session: &mut Session, e: &Estado, instante: f64) -> Result<(), Error> {
-    let blocos = [(ENTRADAS, entradas(e)), (SAIDAS, saidas(e)), (LIGACAO, ligacao(e))];
-    let linhas = blocos.into_iter().flat_map(|(chave, linhas)| {
-        linhas.into_iter().zip(chave + 1..).map(|(texto, key)| Update { key, property: Property::Text(texto) })
-    });
-    session.update(&linhas.collect::<Vec<_>>())?;
-    avisa(session, &resumo(e))?;
+pub fn mostra(session: &mut Session, e: &Estado, rastro: &Rastro, instante: f64) -> Result<(), Error> {
+    session.submit(monta(session, e, rastro))?;
     session.append_chart_points(CORPO, "inclinação", &[(instante, e.entradas.inclinacao)])?;
     session.append_chart_points(CORPO, "rolagem", &[(instante, e.entradas.rolagem)])?;
     session.append_chart_points(TORQUES, "esquerda", &[(instante, e.torque[0])])?;
@@ -213,6 +331,24 @@ mod tests {
     use crate::estado::EXEMPLO;
     use termite::{Size, Theme};
 
+    fn exemplo() -> Estado {
+        serde_json::from_str(EXEMPLO).expect("o exemplo é um JSON válido")
+    }
+
+    fn retrato(estado: &Estado) -> Result<String, Error> {
+        let mut session = Session::headless(Size::new(150, 40), Theme::default())?;
+        prepara(&mut session)?;
+        assert!(session.draw()?.snapshot_text().contains("Esperando a simulação"));
+        for i in 0..20 {
+            mostra(&mut session, estado, &Rastro::default(), 0.03 * f64::from(i))?;
+        }
+        let pontos = &session.chart_presentation(CORPO).expect("o gráfico está na tela").datasets[0].points;
+        assert_eq!(pontos.len(), 20, "o gráfico perdeu pontos entre uma mensagem e outra");
+        let texto = session.draw()?.snapshot_text();
+        session.close()?;
+        Ok(texto)
+    }
+
     #[test]
     fn a_barra_sai_do_meio_e_nao_passa_da_ponta() {
         assert_eq!(barra(0.0), "········│········");
@@ -222,26 +358,42 @@ mod tests {
     }
 
     #[test]
-    fn a_tela_mostra_entradas_saidas_e_tempos() -> Result<(), Error> {
-        let mut session = Session::headless(Size::new(150, 40), Theme::default())?;
-        session.set_stylesheet(CSS)?;
-        session.submit(monta())?;
-        assert!(session.draw()?.snapshot_text().contains("Esperando a simulação"));
-        let estado: Estado = serde_json::from_str(EXEMPLO).expect("o exemplo é um JSON válido");
-        for i in 0..20 {
-            mostra(&mut session, &estado, 0.03 * f64::from(i))?;
-        }
-        let texto = session.draw()?.snapshot_text();
-        for esperado in ["rampa", "ensaio 2 de 5", "inclinação", "2.50 °", "torque comum", "0.50", "2.49 ms", "15.00 mN·m", "LQR", "4.01 ms", "250 Hz", "81.0 mm"] {
+    fn a_tela_mostra_entradas_saidas_tempos_mapa_e_placar() -> Result<(), Error> {
+        let mut estado = exemplo();
+        let texto = retrato(&estado)?;
+        for esperado in [
+            "rampa", "ensaio 2 de 5", "inclinação", "2.50 °", "torque comum", "0.50", "2.49 ms", "15.00 mN·m", "LQR",
+            "4.01 ms", "250 Hz", "81.0 mm", "↑", "12.5 mm", "4.00 mN·m",
+        ] {
             assert!(texto.contains(esperado), "faltou {esperado:?} em:\n{texto}");
         }
-        session.close()
+        assert!(!texto.contains("R recomeça"));
+        estado.ensaios = 0;
+        let texto = retrato(&estado)?;
+        for comando in &COMANDOS {
+            assert!(texto.contains(comando.rotulo), "faltou {:?} em:\n{texto}", comando.rotulo);
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn os_primeiros_comandos_escolhem_os_controladores() {
+        assert!(CONTROLADORES.iter().zip(&COMANDOS).all(|(nome, comando)| *nome == comando.palavra));
+    }
+
+    #[test]
+    fn sem_a_placa_aparece_o_aviso() {
+        let mut estado = exemplo();
+        assert!(!resumo(&estado).contains("NÃO ENCONTRADA"));
+        estado.conectada = false;
+        assert!(resumo(&estado).starts_with("PLACA NÃO ENCONTRADA"));
+        assert_eq!(ligacao(&estado)[1], ("PLACA NÃO ENCONTRADA".to_string(), "ruim"));
     }
 
     #[test]
     fn pilotando_o_resumo_nao_fala_em_total() {
-        let mut estado: Estado = serde_json::from_str(EXEMPLO).expect("o exemplo é um JSON válido");
+        let mut estado = exemplo();
         estado.ensaios = 0;
-        assert_eq!(resumo(&estado), "LQR  ·  rampa  ·  tentativa 2  ·  3.2 s  ·  quedas: rede 1, LQR 0, PID 2");
+        assert_eq!(resumo(&estado), "LQR  ·  rampa  ·  tentativa 2  ·  3.2 s");
     }
 }
