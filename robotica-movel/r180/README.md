@@ -129,6 +129,6 @@ O segundo argumento é a semente. O treino **substitui** o arquivo em `politicas
 
 ## O que ainda é hipótese
 
-As massas vêm do volume das peças, não de uma balança. Atrito, atraso, torque contínuo do motor e todo o comportamento do servo são estimativas. Nada foi testado em hardware.
+As massas vêm do volume das peças, não de uma balança. Atrito, atraso, torque contínuo do motor e todo o comportamento do servo são estimativas. Nada foi testado em hardware. Um teste no simulador mostra que o atraso, o atrito seco e o comando do motor por tensão são os que mais derrubam o robô: veja o [plano da rede única](../13-r180-rede-unica/PLANO-REDE-UNICA.md#4--o-que-o-treino-ainda-não-simula).
 
 [Roteiro da trilha](../README.md)
