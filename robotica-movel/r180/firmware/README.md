@@ -1,0 +1,132 @@
+# O ESP32 no controle do R180
+
+A placa decide, e o MuJoCo faz o papel do robô. É um teste *hardware-in-the-loop*: o código que equilibra o robô simulado é o mesmo que vai para o robô real.
+
+![O robô no parque, com o LQR no comando](imagens/pilotar.png)
+
+```mermaid
+flowchart LR
+    joystick["Controle de videogame<br/>ou teclado"] --> mujoco
+    subgraph computador["Computador"]
+        mujoco["MuJoCo<br/>sim/pilotar.py"]
+        painel["Painel no terminal<br/>firmware/painel, em Rust"]
+        mujoco -- "estado, 31 vezes por segundo" --> painel
+    end
+    subgraph esp32["ESP32, em C"]
+        estima["Estima velocidade<br/>e posição"] --> decide{"Rede, LQR<br/>ou PID"} --> comanda["Limita e comanda"]
+    end
+    mujoco -- "sensores e pedido<br/>USB ou Wi-Fi" --> estima
+    comanda -- "torque das rodas<br/>e ângulo dos servos" --> mujoco
+```
+
+| Pasta | O que é |
+|---|---|
+| [controlador](controlador/) | o controlador do ESP32, em C |
+| [painel](painel/) | o painel de terminal, em Rust, com a [Termite](https://github.com/vanedaltro/termite) |
+| [rede_esp32](rede_esp32/) | o teste que mediu o tempo de cada versão da rede |
+
+## Do zero ao robô andando
+
+Os comandos partem da pasta do projeto, a de cima. Em cada terminal novo, ative o Python com `source .venv/bin/activate`.
+
+**1. Prepare o Python e gere os pesos e as medidas do robô.** A segunda parte leva menos de 1 minuto:
+
+```bash
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python -m sim.export_c
+```
+
+**2. Grave a placa.** Precisa do [PlatformIO](https://platformio.org/). Isto apaga o programa que estiver nela:
+
+```bash
+cd firmware/controlador && pio run -t upload && cd ../..
+```
+
+**3. Abra o painel** em outro terminal. Precisa do [Rust](https://rustup.rs/) 1.88 ou mais novo:
+
+```bash
+cd firmware/painel && cargo run --release
+```
+
+![O painel com as entradas, as saídas e os tempos da placa](imagens/painel.png)
+
+**4. Pilote**, com um controle de videogame ou com o teclado:
+
+```bash
+python -m sim.pilotar --usb
+```
+
+| Controle | Teclado | O que faz |
+|---|---|---|
+| direcional esquerdo | W S A D | anda e gira |
+| gatilhos | E Q | sobe e desce as pernas |
+| direcional direito | | gira a câmera |
+| Y | 1, 2 ou 3 | troca o controlador: rede, LQR ou PID |
+| A | R | recomeça |
+| X | espaço | empurra por trás, 2 N por 0,1 s |
+| B | | empurra para a esquerda |
+
+![Parque de obstáculos visto de cima](imagens/parque.png)
+
+O robô começa no centro, olhando para a rampa verde. A janela diz em qual piso ele está:
+
+| Cor | Obstáculo |
+|---|---|
+| verde | rampa de 10°, sobe e desce |
+| vermelho | rampa de 15°, sobe e desce |
+| marrom claro e escuro | piso irregular de 10 e de 20 mm |
+| amarelo, do claro ao escuro | lombadas de 4, 8 e 12 mm |
+| laranja | sobe devagar 30 mm e cai de uma vez, vindo do centro |
+| roxo | meia rampa de 30 mm: passe só com uma roda em cima |
+| azul | piso inclinado de 8° para o lado |
+
+As laterais das rampas são paredes: sair pelo lado é uma queda de até 13 cm. Os obstáculos estão em `sim/parque.py`, uma linha para cada um. As cenas das provas continuam disponíveis, por exemplo com `--cena lombada`, e `--cena plano` tira os obstáculos.
+
+O controle só vale depois de passar com os direcionais no centro. Testado com o controle da Stadia. A velocidade máxima é 0,25 m/s, a do treino.
+
+**Sem placa**, tire o `--usb`: o mesmo código em C roda no computador.
+
+**Sem pilotar**, `python -m sim.hil --usb --cena rampa --ensaios 5` repete os ensaios sorteados das provas. Com `--rapido`, sem esperar o relógio.
+
+## Rede, LQR ou PID
+
+Os três estão gravados na placa e recebem as mesmas leituras, a mesma velocidade e a mesma posição estimadas. Dá para trocar com o robô andando. O LQR e o PID têm os ajustes das provas e decidem a cada 4 ms; a rede, a cada 8 ms. O nome no painel vem da resposta da placa.
+
+Quedas em 10 travessias do parque com cada um, no acelerador máximo, com o C no computador:
+
+| Obstáculo | rede | LQR | PID |
+|---|---:|---:|---:|
+| rampas de 10° e 15° | 0 | 0 | 0 |
+| piso irregular | 0 | 0 | 0 |
+| lombadas, de ré | 0 | 0 | **10** |
+| degrau, de ré | 0 | 0 | 0 |
+| meia rampa e piso inclinado, de ré | 0 | 0 | 0 |
+
+O PID cai na lombada de 12 mm, e a versão em Python cai no mesmo lugar. **Isto não é uma prova:** é sempre o robô do projeto, e só o ruído dos sensores muda. O PID também foi ajustado sem o acelerômetro, e o LQR, com ele. A comparação de verdade, com centenas de robôs diferentes, está no [caderno 26](../../13-r180-rede-unica/26-segurar-as-pernas.ipynb) e só tem a rede, o LQR e o MPC.
+
+Para começar já com um deles: `--controlador LQR`.
+
+## O que já foi medido
+
+Em um ESP32 WROOM-32, pela USB a 921.600 bps:
+
+| | |
+|---|---:|
+| conta da rede, com estimativa e comandos | 2,6 ms |
+| conta do LQR ou do PID | 0,07 ms |
+| espera pela placa em 8 ms de simulação, com a rede | 5,8 ms |
+| espera em 8 ms com o LQR ou o PID, que conversam duas vezes | 5,1 ms |
+
+De vez em quando uma espera passa de 8 ms: foram 6 em 1.000 decisões da rede, com a pior em 9,7 ms. A causa ainda não foi investigada. Aqui o simulador espera; no robô real, seria um atraso.
+
+Com a placa no comando e o acelerador no máximo, o robô atravessou os dez obstáculos do parque sem cair, **uma vez cada um**. É uma demonstração, e não uma prova: as provas usam centenas de robôs diferentes.
+
+Com as mesmas mensagens, a placa e o computador dão a mesma resposta, até a sexta casa, com os três controladores. Um ensaio inteiro do LQR na rampa ainda pode terminar alguns milímetros diferente: mudar o torque em um milionésimo já faz isso.
+
+## O que este teste não prova
+
+- **O simulador espera a placa.** Uma resposta atrasada segura o tempo da simulação. No robô real, o mundo não espera.
+- **Os sensores são simulados.** Ler a IMU e os encoders também vai gastar tempo.
+- **O motor é ideal**, como no treino. A ponte H aplica tensão, e o firmware vai precisar compensar isso: veja `sim/drive.py`.
+- **O Wi-Fi foi compilado, e não usado.** O protocolo pela rede só foi testado dentro do computador.

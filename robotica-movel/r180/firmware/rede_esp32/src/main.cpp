@@ -3,6 +3,8 @@
 
 #include "rede.h"
 #include "rede_dados.h"
+#include "rede_real.h"
+#include "rede_real_dados.h"
 
 static const int REPETICOES = 200;
 

@@ -242,9 +242,24 @@ Medido em um ESP32 WROOM-32 (ESP32-D0WD-V3, 240 MHz), com o programa de [firmwar
 - **A rede precisa ficar na RAM.** Na flash, só ler os pesos já passa dos 8 ms. A versão de 32 bits não cabe na RAM.
 - **As contas batem.** O mesmo código em C, no computador, difere do Python em até 0,1% em 29.531 decisões. No chip, 8 exemplos diferem em até 0,05%.
 - **Sobra RAM:** 186 kB livres, já com os pesos copiados.
-- **Esse tempo é parte do atraso.** Ainda faltam somar a leitura da IMU e dos encoders, a montagem das 296 entradas e o PWM.
+- **Esse tempo é parte do atraso.** Ainda faltam somar a leitura da IMU e dos encoders e o PWM.
 
-**O que falta:** medir no S3, que tem instruções vetoriais e deve ser mais rápido, e com a IMU, os encoders e o Wi-Fi funcionando. Também não testei a rede quantizada com os defeitos da seção 4.
+#### A placa no controle do simulador
+
+O controlador inteiro já roda no ESP32, em C: ele recebe as leituras dos sensores simulados, estima a velocidade e a posição, monta as 296 entradas, roda a rede e devolve o torque e os servos. O MuJoCo faz o papel do robô. Dá para pilotar com um controle de videogame em um parque de obstáculos e ver tudo em um painel no terminal: veja [firmware](../r180/firmware/).
+
+| Pela USB, no WROOM-32 | Tempo |
+|---|---:|
+| controlador inteiro | 2,5 ms |
+| ida e volta com a USB | 5,7 ms |
+| limite | 8 ms |
+
+- **O C repete o Python.** As 296 entradas batem com as do treino, e o robô termina com o mesmo erro com a placa e com o C no computador.
+- **O LQR e o PID também estão na placa**, com os ajustes das provas. Dá para trocar com o robô andando.
+- **O simulador espera a placa.** Este teste prova as contas e o tempo delas, e não o que acontece quando uma resposta atrasa.
+- **O Wi-Fi só foi compilado.** Falta testar na rede de verdade.
+
+**O que falta:** medir no S3, que tem instruções vetoriais e deve ser mais rápido, e com a IMU e os encoders ligados. Também não testei a rede quantizada com os defeitos da seção 4.
 
 Para repetir: `python -m sim.quantize` mostra o erro das ações em segundos. Com `quedas` leva uns 7 minutos e com `confirma`, uns 4. Os dois só rodam o que falta em `politicas/quantizacao*.json`.
 

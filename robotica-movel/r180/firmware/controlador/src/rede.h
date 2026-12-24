@@ -1,4 +1,4 @@
-// A rede do R180 em C. Sem Arduino aqui, para o mesmo código rodar e ser testado no computador.
+// A rede quantizada: pesos de 8 bits, sinais de 16 e última camada de 16. Só usa inteiros por dentro.
 #pragma once
 #include <stdint.h>
 
@@ -12,8 +12,8 @@ typedef struct {
     const uint8_t *pesos1, *pesos2;
 } Rede;
 
+// 296 entradas e 4 ações, de -1 a 1. Usa memória estática: chame de uma tarefa por vez.
 void rede_inteira(const Rede *rede, const float *entrada, float *acao);
-void rede_real(const float *entrada, float *acao);
 
 #ifdef __cplusplus
 }

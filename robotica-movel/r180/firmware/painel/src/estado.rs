@@ -1,0 +1,73 @@
+//! O que chega da simulação: um JSON por pacote UDP, uns 31 por segundo. Quem manda é `sim/hil.py`.
+
+use serde::Deserialize;
+
+#[derive(Clone, Debug, Deserialize)]
+pub struct Estado {
+    pub placa: String,
+    /// Quem a placa disse que decidiu: rede, LQR ou PID.
+    pub controlador: String,
+    /// Tempo medido entre duas decisões, e o previsto.
+    pub ciclo_ms: f64,
+    pub periodo_ms: f64,
+    pub cena: String,
+    pub semente: u64,
+    pub ensaio: u32,
+    pub ensaios: u32,
+    /// De cada controlador: rede, LQR e PID.
+    pub quedas: [u32; 3],
+    /// Segundos desde o começo do ensaio.
+    pub tempo: f64,
+    pub duracao: f64,
+    pub entradas: Entradas,
+    pub pedido: Pedido,
+    /// Torque comum, giro, servos juntos e servos opostos, de -1 a 1.
+    pub acao: [f64; 4],
+    /// mN·m, esquerda e direita.
+    pub torque: [f64; 2],
+    /// Graus, esquerda e direita.
+    pub servo: [f64; 2],
+    /// Comprimento médio das pernas em mm.
+    pub perna: f64,
+    pub rede_ms: f64,
+    /// Espera pela placa em 8 ms de simulação. Os clássicos conversam duas vezes nesse tempo.
+    pub espera_ms: f64,
+    pub pior_ms: f64,
+    pub atrasadas: u64,
+    pub repetidas: u64,
+}
+
+/// Ângulos em graus, giros em graus/s, velocidade em m/s e distâncias em mm.
+#[derive(Clone, Debug, Deserialize)]
+pub struct Entradas {
+    pub inclinacao: f64,
+    pub giro: f64,
+    pub rolagem: f64,
+    pub giro_rolagem: f64,
+    pub rumo: f64,
+    pub giro_rumo: f64,
+    pub velocidade: f64,
+    pub frente: f64,
+    pub lado: f64,
+    pub erro_rumo: f64,
+}
+
+/// Velocidade e giro como fração do máximo; perna em mm.
+#[derive(Clone, Debug, Deserialize)]
+pub struct Pedido {
+    pub velocidade: f64,
+    pub giro: f64,
+    pub perna: f64,
+}
+
+#[cfg(test)]
+pub const EXEMPLO: &str = r#"{
+    "placa": "USB /dev/cu.usbserial-0001", "controlador": "LQR", "ciclo_ms": 4.01, "periodo_ms": 4.0,
+    "cena": "rampa", "semente": 7, "ensaio": 2, "ensaios": 5, "quedas": [1, 0, 2],
+    "tempo": 3.2, "duracao": 8.0,
+    "entradas": {"inclinacao": 2.5, "giro": -11.0, "rolagem": 0.4, "giro_rolagem": 1.0, "rumo": -3.0,
+                 "giro_rumo": 5.0, "velocidade": 0.21, "frente": 14.0, "lado": -6.0, "erro_rumo": 1.5},
+    "pedido": {"velocidade": 0.8, "giro": 0.0, "perna": 81.0},
+    "acao": [0.5, -0.25, 0.1, -1.0], "torque": [15.0, 10.0], "servo": [1.6, 27.4], "perna": 80.2,
+    "rede_ms": 2.49, "espera_ms": 5.8, "pior_ms": 7.1, "atrasadas": 0, "repetidas": 0
+}"#;
