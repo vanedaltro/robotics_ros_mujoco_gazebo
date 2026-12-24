@@ -10,8 +10,8 @@ class Cena3D extends HTMLElement {
     this.innerHTML = '<div class="cena-tela" role="img"><p class="cena-aviso">Carregando a cena…</p></div><div class="cena-barra"><div class="cena-geral"></div><div class="cena-painel"></div></div><p class="cena-dica"></p>';
     [this.tela, this.barra, this.dica] = this.children;
     this.barra.hidden = true;
-    this.vigia = new IntersectionObserver(([e]) => {
-      this.visivel = e.isIntersecting;
+    this.vigia = new IntersectionObserver((avisos) => {
+      this.visivel = avisos.at(-1).isIntersecting; // podem chegar vários juntos; vale o mais novo
       if (this.visivel && !this.palco && !this.abrindo) this.abrir();
       this.girar();
     }, { rootMargin: '150px' });

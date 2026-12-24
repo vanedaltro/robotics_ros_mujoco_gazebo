@@ -1,5 +1,5 @@
 ---
-title: "9.9 · ESP32: qual placa e o que ela aguenta"
+title: "9.12 · ESP32: qual placa e o que ela aguenta"
 description: "Você procura ESP32 na loja e aparecem quarenta placas. Algumas têm câmera, algumas têm um núcleo só, uma nem tem Wi-Fi. Todas se chamam ESP32. Qual delas segura o…"
 ---
 
@@ -41,7 +41,7 @@ E existem três memórias, que muita loja mistura em um número só:
 Duas colunas escondidas mudam a vida de quem faz robô:
 
 - **Conta com vírgula no hardware (FPU).** ESP32, S3 e P4 têm. S2, C3 e C6 não têm, e cada `float` vira uma pequena sub-rotina. O LQR ainda roda neles; uma rede em `float` sofre.
-- **Contador de pulsos (PCNT).** É o periférico que lê encoder sem incomodar o processador. O C3 **não tem**. Dá para usar interrupções, como no capítulo 9.7, mas cada pulso custa tempo.
+- **Contador de pulsos (PCNT).** É o periférico que lê encoder sem incomodar o processador. O C3 **não tem**. Dá para usar interrupções, como no capítulo 9.10, mas cada pulso custa tempo.
 
 ## As placas que você vai encontrar
 
@@ -134,7 +134,7 @@ A estimativa serve para redes de camadas cheias, como as nossas. Em redes muito 
 | ROS 2 inteiro, Nav2, SLAM denso | nenhum | não cabe | use um computador |
 | Treinar a rede do R180 | nenhum | não cabe | treine no computador |
 
-Os tempos das redes de imagem são os publicados pela Espressif, com redes em 8 bits. Eu não os repeti. A exceção é o YOLO de pessoas, que eu medi e a gente monta no [capítulo 9.11](/robo-real/yolo-no-esp32/).
+Os tempos das redes de imagem são os publicados pela Espressif, com redes em 8 bits. Eu não os repeti. A exceção é o YOLO de pessoas, que eu medi e a gente monta no [capítulo 9.14](/robo-real/yolo-no-esp32/).
 
 Olhe a diferença do "tem gente na foto?": 54 contra 380 ms, no mesmo relógio. O S3 tem instruções que fazem várias multiplicações de 8 bits de uma vez. **Sem quantizar, você não usa essas instruções**, e a mesma rede leva 2,3 s.
 
@@ -152,7 +152,7 @@ Se o computador sumir, o ESP32 para o robô. Essa regra fica no ESP32, claro.
 
 ## Dois núcleos, muitas tarefas
 
-O ESP32 roda o **FreeRTOS**, um sistema operacional pequeno. Você escreve tarefas, dá uma prioridade a cada uma e, nos chips de dois núcleos, escolhe onde ela mora. Em cada núcleo, roda a tarefa pronta de maior prioridade. As outras esperam.
+O ESP32 roda o **FreeRTOS**, um sistema operacional pequeno. Filas, mutex e interrupções estão em [Várias tarefas](/robo-real/cpp-tarefas/). Você escreve tarefas, dá uma prioridade a cada uma e, nos chips de dois núcleos, escolhe onde ela mora. Em cada núcleo, roda a tarefa pronta de maior prioridade. As outras esperam.
 
 O rádio trabalha com prioridade alta no núcleo 0. No Arduino, o seu `loop()` fica no núcleo 1, com prioridade 1, quase a mais baixa. Agora ponha o controle no lugar errado:
 
@@ -311,4 +311,4 @@ A alimentação. O rádio puxa um pico e a tensão afunda. Procure `Brownout det
 
 </details>
 
-**Próximo:** [9.10 · Os pinos: GPIO, PWM, I2C, SPI e UART](/robo-real/pinos-e-barramentos/)
+**Próximo:** [9.13 · Os pinos: GPIO, PWM, I2C, SPI e UART](/robo-real/pinos-e-barramentos/)

@@ -1,5 +1,5 @@
 ---
-title: "9.10 · Os pinos: GPIO, PWM, I2C, SPI e UART"
+title: "9.13 · Os pinos: GPIO, PWM, I2C, SPI e UART"
 description: "O fio está certo, o programa compila e o sensor responde 255 para tudo. Ele não está dizendo 255: ele não está dizendo nada. Aqui você aprende a falar com cada peça…"
 ---
 
@@ -75,7 +75,7 @@ E há um detalhe de segurança. Enquanto o chip liga ou reinicia, os pinos ficam
 
 ## PWM: ligar e desligar rápido
 
-O capítulo 9.7 já mostrou por que um pino que pisca rápido faz o papel de uma tensão intermediária. No ESP32, quem pisca é o **LEDC**, um periférico que trabalha sozinho.
+O capítulo 9.10 já mostrou por que um pino que pisca rápido faz o papel de uma tensão intermediária. No ESP32, quem pisca é o **LEDC**, um periférico que trabalha sozinho.
 
 Você escolhe duas coisas, a **frequência** e o **número de bits**, e elas brigam. O relógio do LEDC é de 80 MHz. Em um período, só cabem tantas batidas:
 
@@ -407,7 +407,7 @@ Os dois primeiros bytes marcam o começo. O **CRC** é uma conta feita com o con
 
 ## Encoder: deixe o hardware contar
 
-O **PCNT** conta os pulsos sozinho, nos dois sentidos, e filtra ruído. O processador só pergunta o total. O [capítulo 9.7](/robo-real/microcontrolador/) explica a quadratura. A ligação fica assim:
+O **PCNT** conta os pulsos sozinho, nos dois sentidos, e filtra ruído. O processador só pergunta o total. O [capítulo 9.10](/robo-real/microcontrolador/) explica a quadratura. A ligação fica assim:
 
 ```cpp
 #include <Arduino.h>
@@ -559,4 +559,4 @@ Porque o tranco vem **antes** do programa. Enquanto o chip liga, o pino está so
 
 </details>
 
-**Próximo:** [9.11 · YOLO no ESP32](/robo-real/yolo-no-esp32/)
+**Próximo:** [9.14 · YOLO no ESP32](/robo-real/yolo-no-esp32/)

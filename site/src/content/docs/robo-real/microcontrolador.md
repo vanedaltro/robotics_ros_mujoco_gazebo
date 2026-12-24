@@ -1,5 +1,5 @@
 ---
-title: "9.7 · Controle em microcontrolador: PWM, prazos e watchdog"
+title: "9.10 · Controle em microcontrolador: PWM, prazos e watchdog"
 description: "A roda gira a 60 pulsos por ciclo, tudo certo. De repente o sensor diz 121. A roda dobrou de velocidade em 10 ms? Não. Foi o processador que chegou atrasado e contou…"
 ---
 
@@ -7,7 +7,7 @@ A roda gira a 60 pulsos por ciclo, tudo certo. De repente o sensor diz 121. A ro
 
 Se o programa acreditar nesse número, vai frear uma roda que estava boa. Num microcontrolador, a conta certa na hora errada é uma conta errada. Vamos escrever um PI pequeno em C, ensiná-lo a desconfiar do relógio e decidir o que fazer quando o prazo estoura.
 
-**Antes de começar:** [PID passo a passo e anti-windup](/controle/pid/), [Amostragem, filtros e atraso](/controle/amostragem-e-atraso/) e [Tempo real, SIL e HIL](/robo-real/tempo-real/).
+**Antes de começar:** [PID passo a passo e anti-windup](/controle/pid/), [Amostragem, filtros e atraso](/controle/amostragem-e-atraso/) e [Tempo real, SIL e HIL](/robo-real/tempo-real/). Os programas em C usam o que está em [C++ do zero](/robo-real/cpp-do-zero/).
 
 ## O elenco
 
@@ -422,4 +422,4 @@ Ele compara resultados de contas. O tempo real depende de interrupções, memór
 
 Mais ensaios em [Caderno de verificação](/apendices/verificacao/).
 
-**Próximo:** [9.8 · Quantização: fazer a rede caber no chip](/robo-real/quantizacao/)
+**Próximo:** [9.11 · Quantização: fazer a rede caber no chip](/robo-real/quantizacao/)
