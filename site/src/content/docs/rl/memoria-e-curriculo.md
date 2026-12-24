@@ -33,17 +33,23 @@ Puxe o piso para um lado e para o outro. Depois segure os dois carrinhos fora do
 
 ### Quantas leituras a memória precisa?
 
+*Pode pular na primeira leitura.*
+
 Somar o erro é o jeito preguiçoso. O jeito esperto é **deduzir** o empurrão. Se apliquei a aceleração $u$ e a velocidade mudou de um jeito que $u$ não explica, a sobra é o piso:
 
 $$
 \hat d=\frac{v_{t+1}-v_t}{\Delta t}-u_t
 $$
 
+**Na mão.** Apliquei 0,5 m/s² durante 0,02 s, então a velocidade devia subir 0,010 m/s. Subiu 0,018. Sobrou 0,008, e $0{,}008/0{,}02=0{,}4$ m/s²: é o piso.
+
 Uma sobra só não presta, porque a velocidade medida tem ruído, e dividir por $\Delta t$ aumenta esse ruído. Tire a média de $N$ sobras seguidas e acontece uma coisa bonita: as velocidades do meio se cancelam, e ficam só a primeira e a última. Com ruído $\sigma$ em cada uma, o erro típico é
 
 $$
 \frac{\sqrt2\,\sigma}{N\,\Delta t}
 $$
+
+Com ruído de 0,02 m/s, um passo de 0,02 s erra por 1,41 m/s². Cinquenta passos erram por 0,028. O programa confere:
 
 ```python
 import numpy as np
@@ -86,13 +92,19 @@ _Leonardo Araujo dos Santos, CC BY 4.0._
 
 Currículo é começar fácil e apertar aos poucos. Cada robô simulado tem um nível, que multiplica o tamanho dos sorteios. Deu certo, sobe 0,03. Caiu, desce 0,10.
 
-Onde isso para? Seja p a chance de sucesso. O nível sobe em média 0,03p e desce 0,10(1 − p). Empate quando 0,03p = 0,10(1 − p), ou
+Onde isso para? Pense em quatro tentativas: três acertos sobem 0,09, e um tombo desce 0,10. Quase empata. Então o robô vai morar perto de três acertos em quatro.
+
+Com letras, seja p a chance de sucesso. O nível sobe em média 0,03p e desce 0,10(1 − p). Empate quando 0,03p = 0,10(1 − p), ou
 
 $$
 p=\frac{0{,}10}{0{,}03+0{,}10}=77\% .
 $$
 
 O robô passa o treino acertando três em cada quatro. Difícil o bastante para ensinar, fácil o bastante para não desistir.
+
+<cena-3d nome="escada-do-curriculo"></cena-3d>
+
+A curva é o aluno: quanto mais difícil, menos ele acerta. As barras embaixo mostram onde a bolinha passa o tempo. Ninguém programou o nível 1,1. Ele sai do preço do acerto e do preço do tombo.
 
 ```python
 import numpy as np
@@ -223,6 +235,8 @@ Copiar vídeo de motorista perfeito tem uma armadilha. O aluno nunca vê o carro
 3. o aluno estuda todas as anotações, novas e antigas;
 4. repita. Aqui foram 12 voltas de 100 ensaios.
 
+No [próximo capítulo](/rl/acelerometro-e-professor/) tem uma cena em que você dá as aulas e vê o aluno voltar para a pista.
+
 ![O aluno dirige e o professor comenta](/midia/r180-aluno-e-professor.png)
 
 _Diferença típica de 1,25 mN·m num torque típico de 3,53. Leonardo Araujo dos Santos, CC BY 4.0._
@@ -272,6 +286,25 @@ O código está em `sim/single_env.py`, no projeto.
 ## Onde isso falha
 
 O aluno raramente passa muito do professor. E o empurrão lateral ainda não se resolveu aqui: a rede nova, treinada só no plano, perde de 20 a 32%, contra 12% do LQR. A que treinou com esse empurrão, no capítulo anterior, também perdia de 24 a 30%. Meu palpite na época era mecânica ou tempo de reação. Era outra coisa: a roda patina e o encoder mente. O [8.16](/rl/acelerometro-e-professor/) mostra a prova e o conserto. Também não testei se um treino mais longo resolveria.
+
+## Treino rápido
+
+1. O piso empurra 0,2 m/s² e k = 4 s⁻². Onde o carrinho sem memória estaciona?
+2. Quadruplique o número de passos da memória. O que acontece com o erro do palpite?
+3. O currículo sobe 0,05 no acerto e desce 0,05 no tombo. Em que taxa ele mora?
+4. No DAgger, quem dirige e quem escreve a resposta?
+5. O treino acabou. Uso a última versão da rede?
+
+<details>
+<summary>Respostas do treino</summary>
+
+1. A $0{,}2/4=0{,}05$ m, ou 5 cm do ponto
+2. Cai a um quarto
+3. 50%, um acerto para cada tombo
+4. O aluno dirige. O professor escreve o que faria em cada situação
+5. Não. Use a que foi melhor em robôs reservados para essa escolha
+
+</details>
 
 ## Exercícios
 

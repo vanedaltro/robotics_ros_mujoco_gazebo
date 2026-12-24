@@ -7,7 +7,7 @@ Um drone tem quatro motores e nada mais. Sem leme, sem roda, sem asa que mexe. C
 
 A resposta tem duas partes: quanta força cada hélice faz e como combinar as quatro. E tem uma pegadinha no fim, porque motor não obedece na hora nem vai além do que aguenta.
 
-**Antes de começar:** [leis de Newton](/fisica/leis-de-newton/), [rotação e torque](/fisica/rotacao-e-torque/), [matrizes](/matematica/matrizes/) e [motor de corrente contínua](/fisica/eletricidade-e-motor/). Eixos: x à frente, y à esquerda, z para cima.
+**Antes de começar:** [quadrotor por etapas](/fisica/quadrotor-por-etapas/), [leis de Newton](/fisica/leis-de-newton/), [rotação e torque](/fisica/rotacao-e-torque/), [matrizes](/matematica/matrizes/) e [motor de corrente contínua](/fisica/eletricidade-e-motor/). Eixos: x à frente, y à esquerda, z para cima.
 
 ## Quanta força faz uma hélice?
 

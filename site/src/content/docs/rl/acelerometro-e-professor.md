@@ -45,7 +45,14 @@ Defeitos opostos. Já vimos esse filme no filtro complementar: um cuida do rápi
 
 ## Prever com um, corrigir com o outro
 
-A cada período $h$, com a aceleração medida $a$, o desvio estimado $\hat b$ e a velocidade das rodas $z$:
+Primeiro com números. O filtro acha que o robô está a 0,200 m/s. O acelerômetro lê 0,8 m/s², mas o filtro desconfia que 0,3 disso é desvio.
+
+1. **Prevê:** sobram 0,5 m/s², e em 4 ms a velocidade sobe 0,002. Previsão: 0,202 m/s.
+2. **Compara:** a roda diz 0,212. Ela discorda em 0,010.
+3. **Corrige um pouco:** anda 5% da diferença, e fica em 0,2025 m/s.
+4. **Aprende:** a roda disse que ele anda mais do que o previsto, então o desvio devia ser menor. Baixa de 0,300 para 0,299 m/s².
+
+Repita 250 vezes por segundo, e é isso. Com letras: a cada período $h$, com a aceleração medida $a$, o desvio estimado $\hat b$ e a velocidade das rodas $z$:
 
 $$
 \hat v\leftarrow\hat v+(a-\hat b)\,h,\qquad r=z-\hat v,\qquad \hat v\leftarrow\hat v+K\,r,\qquad \hat b\leftarrow\hat b-L\,r .
@@ -56,6 +63,12 @@ O $r$ é a **surpresa**: quanto a roda discorda da previsão. $K$ diz quanto ouv
 **E se eu não estimar o desvio?** Com $\hat b=0$, o filtro só para de escorregar quando a correção cancela o desvio de cada passo: $K\,r=-b\,h$. Sobra um erro de tamanho $b\,h/K$. Com $b=0{,}3$ m/s², $h=0{,}004$ s e $K=0{,}05$, são 24 mm/s, para sempre.
 
 Falta a **porta**. Se a roda diz 1 m/s e a previsão diz zero, quem está certo? Um robô não ganha 1 m/s em 4 ms. Surpresa grande demais, o filtro ignora a roda. Se a briga dura mais de 75 leituras (0,3 s), ele volta a ouvi-la, porque aí o errado pode ser o acelerômetro.
+
+Quebre o filtro de propósito, uma peça por vez:
+
+<cena-3d nome="roda-que-mente"></cena-3d>
+
+Suba o $K$ com a porta aberta e fechada. Ouvir mais a roda ajuda enquanto ela fala a verdade, e custa caro quando ela mente. O programa faz a mesma conta, com outro sorteio de ruído:
 
 ```python
 import numpy as np
@@ -262,7 +275,9 @@ A primeira turma saiu precisa e **torta**: a rede que medi andava com o corpo 1,
 
 Para nivelar o corpo, o professor respondia "a ação anterior mais um tiquinho". Quase toda a resposta era a ação anterior, que o aluno já tem na entrada. Copiar rende nota excelente, e o tiquinho, que é a parte que nivela, some no arredondamento.
 
-Dá para medir o estrago. Seja $\alpha$ a fração do erro que o professor corrige por resposta e $\varepsilon$ um engano fixo do aluno, em graus. O corpo para de se mexer quando a correção empata com o engano, $\alpha\times\text{rolagem}=\varepsilon$, logo
+**Na mão.** O professor corrige 5% da rolagem por vez, e o aluno erra 0,1° sempre para o mesmo lado. Com o corpo 2° torto, o professor manda corrigir $0{,}05\times2=0{,}1$°. O engano come exatamente isso, e o corpo fica torto em 2° para sempre.
+
+Com letras, seja $\alpha$ a fração do erro que o professor corrige por resposta e $\varepsilon$ um engano fixo do aluno, em graus. O corpo para de se mexer quando a correção empata com o engano, $\alpha\times\text{rolagem}=\varepsilon$, logo
 
 $$
 \text{rolagem que sobra}=\frac{\varepsilon}{\alpha}.
@@ -373,9 +388,59 @@ As três sementes melhoraram sem perder precisão. Na rampa, o LQR ainda ganha. 
 
 Também tentei o PPO partindo dessas redes. Uma das três sementes perdeu só 4 na rampa e 7 na lombada, mas ficou a 23 mm do ponto. As outras duas não melhoraram. Resultado que sai em uma de três tentativas ainda não é método.
 
+## E no robô de verdade?
+
+A história continuou nos cadernos 24 a 27 do projeto, com degrau, meia rampa e empurrão mais forte. A melhor rede de lá ganha do LQR na lombada, no degrau e na meia rampa, empata em quedas no resto e perde na posição em rampa por 0,6 mm. Faltou um item de catorze.
+
+Só que 0,6 mm não é o problema. Peguei essa rede e o LQR, sem treinar de novo, e pus **um defeito por vez** no robô simulado. São 100 robôs por casa:
+
+| Quedas em 100 | LQR, plano | Rede, plano | LQR, rampa 15° | Rede, rampa 15° |
+| --- | --- | --- | --- | --- |
+| como no treino | 0 | 0 | 10 | 10 |
+| atraso de 28 ms | 47 | 32 | 74 | 81 |
+| atrito seco de 2 mN·m por roda | 0 | 0 | 42 | 19 |
+| motor recebe tensão, e ninguém compensa | **100** | **83** | **100** | **98** |
+
+A última linha assusta e tem explicação. O treino supõe que você pede torque e recebe torque. O motor real recebe **tensão**, e perde força quando a roda gira. É a [força contraeletromotriz](/fisica/eletricidade-e-motor/). O remédio é uma conta no firmware, que soma de volta o que o giro tira. Com ela, a rede e o LQR voltam ao nível do treino.
+
+E a linha do atrito está otimista. O simulador, no ajuste padrão, deixava a roda girar devagar mesmo com torque menor que o atrito. Corrigi isso, e o simulador agora sorteia atrito seco, bateria fraca, atraso e rodas desiguais no mesmo robô (`sim/real_env.py`). Os tamanhos ainda são palpites: nada foi medido no R180.
+
+### Quem desliga os motores?
+
+Não a rede. Ela sempre tem uma resposta, até para um sensor quebrado. Por isso o programa do ESP32 confere cada leitura **antes** de mostrá-la ao controle, seja rede, LQR ou PID:
+
+| Motivo do corte | Quando |
+| --- | --- |
+| tombou | mais de 30° de inclinação ou de rolagem |
+| sensor | leitura impossível, roda que salta mais de 2 rad em 4 ms, ou IMU repetindo o mesmo número por 32 ms |
+| atraso | meio segundo sem mensagem, ou três decisões seguidas acima de 8 ms |
+
+De onde saiu o 30°? De olhar quem sobrevive. Em 320 travessias difíceis, 260 terminaram em pé, e nenhuma delas passou de 28,4°. Nesses ensaios, quem passou disso caiu.
+
+Com o robô no simulador e o controle na placa de verdade, travei a IMU de propósito: os motores desligaram em 40 ms. Repare no que ele **não** vê: um encoder parado, porque segurar o robô na rampa também é fazer força com a roda parada. E ele ainda não corta fio nenhum: falta ligar o pino da ponte H. O [9.7](/robo-real/microcontrolador/) mostra como se faz.
+
 ## Onde isso falha
 
 O ruído (0,10 m/s²) e o desvio (até 0,30 m/s²) do acelerômetro são suposições baseadas na ficha técnica, com folga no ruído. O simulador não faz a vibração das engrenagens nem perde leitura no caminho. E estes 100 robôs já foram vistos: a próxima ideia vai precisar de outros.
+
+## Treino rápido
+
+1. O robô inteiro escorrega para o lado sem girar. Quanto marca o giroscópio?
+2. O acelerômetro tem 0,2 m/s² de desvio. Depois de 3 s só somando, qual é o erro de velocidade?
+3. A previsão é 0,30 m/s, a roda diz 1,10 e a porta é de 0,10. O que o filtro faz?
+4. Por que o professor privilegiado não pode ir para o robô real?
+5. A IMU trava e repete o mesmo número. Quem deve perceber, a rede ou o programa em volta dela?
+
+<details>
+<summary>Respostas do treino</summary>
+
+1. Zero. Ele só sente giro
+2. $0{,}2\times3=0{,}6$ m/s
+3. Ignora a roda e fica com a previsão. Se a briga passar de 0,3 s, volta a ouvi-la
+4. Porque ele precisa saber a massa, o atraso e a força do motor daquele robô, e ninguém entrega isso
+5. O programa em volta. Para a rede, um número parado é só mais uma entrada
+
+</details>
 
 ## Exercícios
 
