@@ -2,6 +2,8 @@
 
 Mostra no terminal o que o robô simulado sente e o que o controlador decide, ao vivo. Escrito em Rust com a [Termite](https://github.com/vanedaltro/termite).
 
+![O painel ao vivo](../imagens/painel.png)
+
 ```bash
 cargo run --release                   # q ou Esc fecha
 cargo run --release -- --retrato 5    # ouve 5 segundos e imprime uma tela em texto

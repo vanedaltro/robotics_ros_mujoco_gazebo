@@ -2,18 +2,21 @@
 
 A placa decide, e o MuJoCo faz o papel do robô. É um teste *hardware-in-the-loop*: o código que equilibra o robô simulado é o mesmo que vai para o robô real.
 
-```
-  controle de videogame                          painel no terminal
-          │                                              ▲
-          ▼                                              │ UDP 5180
-  ┌─────────────────┐   leituras e pedido, 158 bytes   ┌─┴───────────────┐
-  │ MuJoCo no Mac   │ ───────────────────────────────▶ │ (mesmo programa)│
-  │ sim/pilotar.py  │                                  └─────────────────┘
-  │ sim/hil.py      │        USB ou Wi-Fi        ┌─────────────────────────┐
-  │                 │ ◀────────────────────────▶ │ ESP32                   │
-  └─────────────────┘   torques e servos, 66 B   │ estima, monta a entrada,│
-                                                 │ decide e comanda        │
-                                                 └─────────────────────────┘
+![O robô no parque, com o LQR no comando](imagens/pilotar.png)
+
+```mermaid
+flowchart LR
+    joystick["Controle de videogame<br/>ou teclado"] --> mujoco
+    subgraph computador["Computador"]
+        mujoco["MuJoCo<br/>sim/pilotar.py"]
+        painel["Painel no terminal<br/>firmware/painel, em Rust"]
+        mujoco -- "estado, 31 vezes por segundo" --> painel
+    end
+    subgraph esp32["ESP32, em C"]
+        estima["Estima velocidade<br/>e posição"] --> decide{"Rede, LQR<br/>ou PID"} --> comanda["Limita e comanda"]
+    end
+    mujoco -- "sensores e pedido<br/>USB ou Wi-Fi" --> estima
+    comanda -- "torque das rodas<br/>e ângulo dos servos" --> mujoco
 ```
 
 | Pasta | O que é |
@@ -24,11 +27,13 @@ A placa decide, e o MuJoCo faz o papel do robô. É um teste *hardware-in-the-lo
 
 ## Do zero ao robô andando
 
-Os comandos partem da pasta do projeto, a de cima, com o ambiente Python ativo.
+Os comandos partem da pasta do projeto, a de cima. Em cada terminal novo, ative o Python com `source .venv/bin/activate`.
 
-**1. Gere os pesos e as medidas do robô** (menos de 1 minuto):
+**1. Prepare o Python e gere os pesos e as medidas do robô.** A segunda parte leva menos de 1 minuto:
 
 ```bash
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
 python -m sim.export_c
 ```
 
@@ -43,6 +48,8 @@ cd firmware/controlador && pio run -t upload && cd ../..
 ```bash
 cd firmware/painel && cargo run --release
 ```
+
+![O painel com as entradas, as saídas e os tempos da placa](imagens/painel.png)
 
 **4. Pilote**, com um controle de videogame ou com o teclado:
 
