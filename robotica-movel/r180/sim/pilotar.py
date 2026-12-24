@@ -27,6 +27,7 @@ from .imu_exam import toughest
 from .legs import LONG, SHORT, Legs, leg_xml
 from .parque import OBSTACLES, park_model, under
 from .placa import CONTROLLERS, LOST, NETWORK, silence
+from .prioridade import hurry
 from .rl_env import PUSH_TIME, period
 from .sensor_bench import radius
 from .terrain_env import fill, with_terrain
@@ -154,6 +155,8 @@ class Drive:
 
     def run(self):
         """A tarefa. A falta da placa não a encerra. Outro erro fica guardado para a janela mostrar."""
+        if not self.fast:
+            hurry(1000 * DECISION)
         try:
             self.board.alive()  # abre a ligação. Sem placa, a primeira tentativa já começa à deriva
             while not self.stop.is_set():

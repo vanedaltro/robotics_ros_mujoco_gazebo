@@ -21,6 +21,7 @@ from .body_terrain import HARDEST
 from .imu_env import StudentEnv, StudentTerrainEnv
 from .imu_exam import toughest
 from .placa import CONTROLLERS, NETWORK, Local, Usb, Wifi
+from .prioridade import hurry
 from .rl_env import TICKS, period
 
 PANEL = "127.0.0.1", 5180
@@ -220,6 +221,8 @@ def main():
     except OSError as error:
         raise SystemExit(error)
     panel = Panel(board, options.cena, options.ensaios)
+    if not options.rapido:
+        hurry(1000 * DECISION)
     print(f"{options.controlador} em: {board.name}")
     trips, thinking = [], []
     try:
