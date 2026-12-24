@@ -462,4 +462,4 @@ $v=F/\sqrt{MK_a}=20/111{,}8=0{,}18$ m/s. Com a capa, $20/55{,}9=0{,}36$ m/s: qua
 - Raibert e Craig, [Hybrid Position/Force Control of Manipulators](https://scispace.com/papers/hybrid-position-force-control-of-manipulators-3sgjq8y4h8), 1981.
 - [Impedância e corpo inteiro](/pernas-avancado/impedancia/), a mesma mola com pés no chão e juntas sobrando.
 
-**Próximo:** [P1 · Dinâmica centroidal e ZMP](/pernas-avancado/zmp/)
+**Próximo:** [11.10 · MoveIt: o braço que não bate na mesa](/visao/moveit/)

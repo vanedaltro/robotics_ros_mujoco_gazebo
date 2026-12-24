@@ -197,7 +197,8 @@
    "visao/garra",
    "visao/projeto-braco-que-ve",
    "visao/imitacao",
-   "visao/impedancia"
+   "visao/impedancia",
+   "visao/moveit"
   ],
   "pergunta": "Como o robô acha um objeto e pega?"
  },

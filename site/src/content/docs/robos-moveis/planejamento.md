@@ -225,7 +225,7 @@ Mais formas de suavizar um percurso estão em [Trajetórias suaves](/bracos/traj
 
 A grade mente sobre o robô. A rota tem quinas de 90°, e isso só serve para quem para e gira no lugar, como a [base diferencial](/robos-moveis/base-diferencial/). Um carro precisa de arcos com raio mínimo. Para ele existem as curvas de **Dubins** (só para frente) e de **Reeds–Shepp** (com ré).
 
-A grade também explode com a dimensão. Um braço de seis juntas com 100 divisões por junta teria um trilhão de células. Aí a saída é sortear pontos em vez de visitar todos: a **RRT** (árvore aleatória de exploração rápida) cresce ramos na direção de pontos sorteados, e a **RRT\*** refaz ligações para ir encurtando a rota. Nenhuma das duas está implementada aqui.
+A grade também explode com a dimensão. Um braço de seis juntas com 100 divisões por junta teria um trilhão de células. Aí a saída é sortear pontos em vez de visitar todos: a **RRT** (árvore aleatória de exploração rápida) cresce ramos na direção de pontos sorteados, e a **RRT\*** refaz ligações para ir encurtando a rota. A RRT, você escreve no [capítulo do MoveIt](/visao/moveit/).
 
 O pacote [Projetos-61-70.zip](/midia/projetos-61-70.zip) traz esta mesma busca em `p63.py` e os fontes das animações. Os números dos arquivos seguem uma edição anterior do livro.
 

@@ -211,7 +211,7 @@ obstáculo: True  fim em 0.931 s  contatos: 1  pico de torque: 10.71 N·m
 
 ![Resultados numéricos do ensaio com barreira](/midia/ensaio-4.png)
 
-No instante da batida, em 0,931 s, a ferramenta está perto de (1,000; 0,002; 0,609) m, longe da esfera. Um programa que só vigiasse a ponta diria que está tudo bem. **Verifique todos os elos, ao longo de todo o caminho.** Aqui o ensaio detecta e para. Achar um desvio é outro problema, o de [Planejamento de caminho e busca em grafos](/robos-moveis/planejamento/).
+No instante da batida, em 0,931 s, a ferramenta está perto de (1,000; 0,002; 0,609) m, longe da esfera. Um programa que só vigiasse a ponta diria que está tudo bem. **Verifique todos os elos, ao longo de todo o caminho.** Aqui o ensaio detecta e para. Achar um desvio é outro problema, o de [Planejamento de caminho e busca em grafos](/robos-moveis/planejamento/) e, para o braço inteiro, o do [MoveIt](/visao/moveit/).
 
 ## Etapa 5 · Essa postura aguenta o peso?
 
