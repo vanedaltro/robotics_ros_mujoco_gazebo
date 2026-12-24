@@ -216,4 +216,4 @@ hK ≈ 2π/(4d + 2) ≈ π/(2d), então K·T ≈ π/2 ≈ 1,57. O produto ganho 
 
 </details>
 
-**Próximo:** [9.7 · Controle em microcontrolador: PWM, prazos e watchdog](/robo-real/microcontrolador/)
+**Próximo:** [9.7 · C++ do zero, para quem vem do Python](/robo-real/cpp-do-zero/)

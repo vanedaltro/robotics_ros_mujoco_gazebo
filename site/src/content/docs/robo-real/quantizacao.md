@@ -1,5 +1,5 @@
 ---
-title: "9.8 · Quantização: fazer a rede caber no chip"
+title: "9.11 · Quantização: fazer a rede caber no chip"
 description: "A rede do R180 tem 142.852 números. Em 32 bits ela pesa 571 kB, e o ESP32 inteiro tem 520 kB de RAM. Não cabe. Em 8 bits, cabe, sobra espaço e o robô anda igual."
 ---
 
@@ -443,4 +443,4 @@ Em `quantizar`, troque `bits_peso` por uma lista com três valores. Compare o er
 
 </details>
 
-**Próximo:** [9.9 · ESP32: qual placa e o que ela aguenta](/robo-real/esp32/)
+**Próximo:** [9.12 · ESP32: qual placa e o que ela aguenta](/robo-real/esp32/)

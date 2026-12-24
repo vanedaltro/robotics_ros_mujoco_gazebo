@@ -14,6 +14,10 @@ O robô da animação é o [R180](robotica-movel/r180/README.md), com CAD, simul
 
 O [site do curso](https://vanedaltro.github.io/robotics_ros_mujoco_gazebo/) junta tudo em 166 capítulos, da álgebra ao Reinforcement Learning, com 150 cenas 3D interativas. O código está em [site/](site/README.md).
 
+## C++ no ESP32
+
+[`exemplos/cpp-esp32`](exemplos/cpp-esp32) tem um controle de motor completo em C++: encoder, PID, tarefas, máquina de estados e watchdog. A conta é testada no computador, sem placa. Os capítulos 9.7 a 9.9 do curso explicam cada parte.
+
 ## YOLO no ESP32
 
 A pasta [exemplos/yolo-esp32](exemplos/yolo-esp32/README.md) tem um detector de pessoas em C++ que roda dentro de um ESP32 comum, com uma demo pela câmera do computador.
