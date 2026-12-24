@@ -46,9 +46,27 @@ async function testar(tela, caminho) {
   await pagina.close();
 }
 
+/** Em um computador ocupado, o navegador junta dois avisos: "fora da tela" e "entrou na tela". A cena precisa abrir pelo último. */
+async function testarAvisosJuntos(caminho) {
+  const pagina = await navegador.newPage();
+  await pagina.addInitScript(() => {
+    window.IntersectionObserver = class {
+      constructor(avisar) { this.avisar = avisar; }
+      observe(alvo) { setTimeout(() => this.avisar([{ target: alvo, isIntersecting: false }, { target: alvo, isIntersecting: true }], this)); }
+      unobserve() {}
+      disconnect() {}
+    };
+  });
+  await pagina.goto(url + caminho, { waitUntil: 'load' });
+  await pagina.locator('cena-3d[data-pronta]').first().waitFor({ timeout: 15000 }).catch(() => defeitos.push(`${caminho}: a cena não abre quando dois avisos chegam juntos`));
+  await pagina.close();
+}
+
 const telas = [{ nome: 'computador', tamanho: { width: 1280, height: 900 } }, { nome: 'celular', tamanho: { width: 390, height: 844 } }].filter((t) => !process.env.TELA || t.nome === process.env.TELA);
-const fila = telas.flatMap((t) => paginas.map((p) => [t, p]));
+// SO=/fisica/ testa só as páginas com esse trecho no endereço.
+const fila = telas.flatMap((t) => paginas.filter((p) => p.includes(process.env.SO ?? '')).map((p) => [t, p]));
 await Promise.all(Array.from({ length: 4 }, async () => { while (fila.length) await testar(...fila.shift()); }));
+await testarAvisosJuntos(paginas[0]);
 await navegador.close();
 console.log(`${paginas.length} páginas, ${vistas} aberturas de cena, ${defeitos.length} defeitos`);
 if (defeitos.length) { console.log(defeitos.join('\n')); process.exit(1); }
