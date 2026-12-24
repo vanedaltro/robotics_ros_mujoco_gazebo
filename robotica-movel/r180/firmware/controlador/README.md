@@ -74,6 +74,8 @@ Os campos estão em [`protocolo.h`](src/protocolo.h) e [`controle.h`](src/contro
 2. Grave de novo e abra `pio device monitor`. A placa mostra o comando com o endereço dela.
 3. Feche o monitor e rode `python -m sim.pilotar --wifi ENDEREÇO`.
 
+Pelo Wi-Fi a simulação anda em câmera lenta: veja os tempos no [README de cima](../README.md#pelo-wi-fi).
+
 Sem o arquivo, o Wi-Fi nem liga. A senha fica gravada dentro do programa, na memória da placa. A porta UDP 5179 não tem senha: use em uma rede de confiança.
 
 ## Testes

@@ -124,9 +124,23 @@ Com a placa no comando e o acelerador no máximo, o robô atravessou os dez obst
 
 Com as mesmas mensagens, a placa e o computador dão a mesma resposta, até a sexta casa, com os três controladores. Um ensaio inteiro do LQR na rampa ainda pode terminar alguns milímetros diferente: mudar o torque em um milionésimo já faz isso.
 
+## Pelo Wi-Fi
+
+Funciona com os três controladores, e o ensaio da rampa terminou com o mesmo erro da USB. Mas é lento. Um ensaio de cada, com o computador também no Wi-Fi e uma rede mesh doméstica:
+
+| Espera em 8 ms de simulação | Média | Pior caso | Repetidas em 1.000 decisões |
+|---|---:|---:|---:|
+| rede | 19 ms | 181 ms | 5 |
+| LQR | 30 ms | 266 ms | 14 |
+| PID | 30 ms | 251 ms | 8 |
+
+A simulação anda em câmera lenta: a menos da metade da velocidade com a rede, e a cerca de um quarto com o LQR e o PID, que conversam duas vezes por passo. O atraso é do caminho: um `ping` do computador ao roteador já leva 6 ms, e até a placa, 12 ms. Para tempo real, use a USB.
+
+No robô real isso não atrapalha o equilíbrio: a conta e os sensores ficam na própria placa, e o Wi-Fi levaria só os pedidos de quem pilota.
+
 ## O que este teste não prova
 
 - **O simulador espera a placa.** Uma resposta atrasada segura o tempo da simulação. No robô real, o mundo não espera.
 - **Os sensores são simulados.** Ler a IMU e os encoders também vai gastar tempo.
 - **O motor é ideal**, como no treino. A ponte H aplica tensão, e o firmware vai precisar compensar isso: veja `sim/drive.py`.
-- **O Wi-Fi foi compilado, e não usado.** O protocolo pela rede só foi testado dentro do computador.
+- **O Wi-Fi funciona, mas não em tempo real.** Veja a seção abaixo.
