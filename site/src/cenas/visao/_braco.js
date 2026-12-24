@@ -16,7 +16,7 @@ export function braco(p, classes) {
     elo(g, new THREE.CylinderGeometry(0.018, 0.018, 0.06, 32), COR.turquesa).rotation.x = Math.PI / 2; elo(g, new THREE.CylinderGeometry(0.012, 0.012, 0.001, 24), COR.fundo, [0, 0, 0.0302]).rotation.x = Math.PI / 2; return g;
   });
   const qa = new THREE.Quaternion(), qb = new THREE.Quaternion();
-  return { pecas, pose(q, quadro) {
+  return { mao, pecas, pose(q, quadro) {
     const passos = q.length / N, f = Math.min(passos - 1, quadro), k = Math.min(passos - 2, Math.floor(f)), s = Math.min(1, f - k), v = (i) => q[N * k + i] + s * (q[N * (k + 1) + i] - q[N * k + i]);
     base.rotation.z = v(0); ombro.rotation.y = v(1); cotovelo.rotation.y = v(2); punho.rotation.y = v(3); mao.rotation.x = v(4); dedos[0].position.y = 0.004 + v(5); dedos[1].position.y = -0.004 - v(6);
     pecas.forEach((g, i) => { const o = 7 + 7 * i, de = (n, r) => r.set(q[N * n + o + 4], q[N * n + o + 5], q[N * n + o + 6], q[N * n + o + 3]); g.position.set(v(o), v(o + 1), v(o + 2)); g.quaternion.copy(de(k, qa)).slerp(de(k + 1, qb), s); });
