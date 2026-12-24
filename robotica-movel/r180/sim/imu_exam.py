@@ -1,8 +1,9 @@
-"""Prova final dos cadernos 24 a 26: robôs nunca usados, os mesmos para todos os controles.
+"""Prova final dos cadernos 24 a 27: robôs nunca usados, os mesmos para todos os controles.
 
 python -m sim.imu_exam 24     # grava politicas/prova_24.json
 python -m sim.imu_exam 25     # a candidata é a semente 0 da aula lateral; as outras mostram se a aula é confiável
 python -m sim.imu_exam 26     # a candidata é a semente 1 da aula das pernas
+python -m sim.imu_exam 27     # a candidata é a semente 1 da aula do robô parado
 
 Critério, escrito antes da prova, para cada cena e sempre contra o LQR:
 - quedas: teste do sinal nas cenas perdidas por só um dos dois; há diferença se p < 0,05;
@@ -35,10 +36,14 @@ LATERAL = {
 LEGS = {
     LQR: "LQR", "imu mpc+soma": "MPC", "corpo_imu_ppo_1": "PPO do caderno 23", "corpo_imu_lateral_0": "aula lateral 0",
     **{f"corpo_imu_pernas_{seed}": f"aula das pernas {seed}" for seed in range(3)}}
+STANDING = {
+    LQR: "LQR", "imu mpc+soma": "MPC", "corpo_imu_pernas_1": "aula das pernas 1",
+    **{f"corpo_imu_parado_{seed}": f"aula parado {seed}" for seed in range(3)}}
 # caderno: (primeiro robô, controles, cenas em dúvida na validação, que levam o dobro de robôs)
 EXAMS = {
     "24": (5_000_000, NAMES, ()), "25": (6_000_000, LATERAL, ("lateral",)),
-    "26": (7_000_000, LEGS, ("lateral", "rampa"))}
+    "26": (7_000_000, LEGS, ("lateral", "rampa")),
+    "27": (8_000_000, STANDING, ("lateral", "rampa", "50% além"))}
 SCENES = {
     "rampa": (1.0, "rampa"), "lombada": (1.0, "lombada"), "degrau": (1.0, "queda"), "meia rampa": (1.0, "meia rampa"),
     "lateral": (1.0, "lateral"), "plano": (1.0, None), "50% além": (1.5, None)}

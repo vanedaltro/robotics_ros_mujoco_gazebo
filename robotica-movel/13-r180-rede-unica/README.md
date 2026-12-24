@@ -15,8 +15,25 @@ No episódio 11 a rede corrigia o LQR. Aqui ela fica sozinha: recebe os sensores
 | [24 · Degrau e meia rampa](24-degrau-e-meia-rampa.ipynb) | Por que o PPO falhava, e o robô aguenta um degrau e uma roda só na rampa? |
 | [25 · Empurrão lateral](25-empurrao-lateral.ipynb) | Dá para corrigir uma fraqueza sem a rede esquecer o resto? |
 | [26 · Segurar as pernas](26-segurar-as-pernas.ipynb) | O que o LQR faz melhor no empurrão, e dá para ensinar? |
+| [27 · Parar na rampa](27-parar-na-rampa.ipynb) | Dá para parar no ponto da rampa sem cair mais? Passar na prova basta? |
 
-## Onde chegamos: caderno 26
+## Onde chegamos: caderno 27
+
+**Nenhuma rede é melhor que o LQR em tudo.** A recomendada é a do caderno 26, `corpo_imu_pernas_1`: não perde em quedas em nenhuma cena, e na rampa máxima para 0,6 mm mais longe do ponto. O caderno 27 tentou corrigir isso e trocou um problema por outro:
+
+| Rampa de 15°, 1.800 robôs | Quedas | Posição contra o LQR |
+|---|---:|---:|
+| LQR com giro e soma | 172 | |
+| **Rede do caderno 26** | 157 | 0,6 ± 0,6 mm mais longe |
+| Rede do caderno 27, semente 1 | 198 | 3,4 ± 0,6 mm mais perto |
+
+A rede do 27 chegou a passar na prova final, com 600 robôs. A piora nas quedas só ficou clara com 1.800. O caderno mostra como desconfiar de um resultado assim, e as duas tentativas de conserto que não bastaram.
+
+Em cima, uma rampa em que a aula ajuda. Embaixo, uma em que atrapalha:
+
+![Rede do caderno 26 e rede do caderno 27 na rampa máxima](assets/parar-na-rampa.gif)
+
+## A segunda aula: caderno 26
 
 No empurrão, a rede nivelava o corpo cedo demais e tombava para o outro lado. Ela aprendeu a esperar meio segundo. São robôs novos, com o terreno no tamanho máximo: 600 no empurrão e na rampa, 300 nas outras cenas.
 
@@ -157,6 +174,9 @@ python -m sim.imu_lateral 0               # caderno 25, aula do empurrão latera
 python -m sim.imu_exam 25                 # caderno 25, prova final
 python -m sim.imu_lateral 1 pernas        # caderno 26, aula das pernas
 python -m sim.imu_exam 26                 # caderno 26, prova final
+python -m sim.imu_lateral 1 parado        # caderno 27, aula do robô parado
+python -m sim.imu_lateral 1 limpo         # caderno 27, tentativa de tirar as quedas a mais
+python -m sim.imu_exam 27                 # caderno 27, prova final
 ```
 
 ## Teoria, se faltar base
