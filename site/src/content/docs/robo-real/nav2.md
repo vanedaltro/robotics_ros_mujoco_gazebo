@@ -268,7 +268,7 @@ Já viu essa história? Sortear muitos, dar nota, ficar com os bons. É o filtro
 - **O laser vê uma fatia.** A 24 cm do chão, ele não vê o pé da cadeira baixa, nem o tampo da mesa. O tampo pega o robô no pescoço. Use uma câmera de profundidade.
 - **Vidro e espelho.** O laser atravessa um e acredita no outro. Marque no mapa como proibido.
 - **Porta estreita.** Raio grande demais mais gordura demais fecha a passagem. Confira o raio antes de mexer em qualquer peso.
-- **Gente andando.** O mapa de custo é uma foto do agora. Ele não sabe que a pessoa vai estar ali em um segundo.
+- **Gente andando.** O mapa de custo é uma foto do agora. Ele não sabe que a pessoa vai estar ali em um segundo. É o assunto do [próximo capítulo](/robo-real/gente-andando/).
 - **Computador lento.** O volante quer 20 decisões por segundo. O aviso `Control loop missed its desired rate` quer dizer que não está conseguindo. Diminua o `batch_size`. No nosso teste, em um contêiner lento, também foi preciso subir `default_server_timeout`, do `bt_navigator`, de 20 para 200 ms: os servidores demoravam a responder e o chefe desistia deles.
 - **Relógio trocado.** Um nó sem `use_sim_time` no meio dos outros, e o TF reclama de datas do futuro. Está no [9.1](/robo-real/ros2-e-gazebo/).
 
@@ -351,4 +351,4 @@ $\sqrt{30^2+20^2}=36$ cm: o círculo tem 72 cm e não passa, embora o robô caib
 - [Documentação do Nav2](https://docs.nav2.org/), com um guia para o primeiro robô.
 - [Parâmetros do AMCL](https://github.com/ros-navigation/docs.nav2.org/blob/rolling/docs/configuration_and_development/configuration_guide/others/configuring_amcl.md), agora que você sabe o que cada um faz.
 
-**Próximo:** [9.4 · Motores, transmissões e baterias](/robo-real/motores-e-baterias/)
+**Próximo:** [9.4 · Gente andando: desviar do que se mexe](/robo-real/gente-andando/)
