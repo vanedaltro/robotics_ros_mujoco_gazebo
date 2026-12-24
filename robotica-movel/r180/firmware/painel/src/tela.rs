@@ -12,7 +12,8 @@ pub const CSS: &str = "
     #tela { background: #0a1020; padding: 0 1; }
     #titulo { height: 1; color: #67e8c0; bold: true; }
     #estado { height: 1; color: #e6eefb; }
-    #quadros { height: 14; margin-top: 1; }
+    #estado.ruim { color: #ff6060; }
+    #quadros { height: 15; margin-top: 1; }
     #embaixo { height: 1fr; }
     #direita { width: 1fr; height: 1fr; }
     #graficos { height: 1fr; }
@@ -21,7 +22,7 @@ pub const CSS: &str = "
     #placar { width: 1fr; height: 8; }
     #comandos { height: 1; margin-top: 1; }
     .quadro {
-        width: 1fr; height: 14; padding: 0 1; margin-right: 1;
+        width: 1fr; height: 15; padding: 0 1; margin-right: 1;
         border: round #32476b; border-title-color: #e6eefb;
     }
     .linha { height: 1; color: #c5d3ea; }
@@ -72,13 +73,14 @@ const fn comando(rotulo: &'static str, tecla: char, palavra: &'static str) -> Co
 }
 
 /// Os três primeiros seguem a ordem de CONTROLADORES.
-pub const COMANDOS: [Comando; 6] = [
+pub const COMANDOS: [Comando; 7] = [
     comando("1 rede", '1', "rede"),
     comando("2 LQR", '2', "LQR"),
     comando("3 PID", '3', "PID"),
     comando("R recomeça", 'r', "recomeça"),
     comando("E empurra", 'e', "empurra"),
     comando("L de lado", 'l', "lado"),
+    comando("F falha IMU", 'f', "falha"),
 ];
 
 type Linha = (String, &'static str);
@@ -130,11 +132,20 @@ fn saidas(e: &Estado) -> Vec<String> {
     ]
 }
 
+fn motores(e: &Estado) -> Linha {
+    match e.parada.as_str() {
+        _ if !e.conectada => ("motores       sem placa".into(), "ruim"),
+        "" => ("motores       ligados".into(), ""),
+        motivo => (format!("MOTORES DESLIGADOS: {motivo}"), "ruim"),
+    }
+}
+
 fn ligacao(e: &Estado) -> Vec<Linha> {
     let farol = |ruim: bool| if ruim { "ruim" } else { "" };
     let (placa, saude) = if e.conectada { (e.placa.clone(), "boa") } else { ("PLACA NÃO ENCONTRADA".into(), "ruim") };
     vec![
         (format!("CONTROLADOR    {:>6}", e.controlador), saude),
+        motores(e),
         (placa, saude),
         (format!("ciclo medido   {:>6.2} ms", e.ciclo_ms), ""),
         (format!("ciclo previsto {:>6.2} ms, {:.0} Hz", e.periodo_ms, 1000.0 / e.periodo_ms), ""),
@@ -156,7 +167,13 @@ fn resumo(e: &Estado) -> String {
     } else {
         format!("semente {}  ·  ensaio {} de {}  ·  {:.1} de {:.1} s", e.semente, e.ensaio, e.ensaios, e.tempo, e.duracao)
     };
-    let aviso = if e.conectada { "" } else { "PLACA NÃO ENCONTRADA, simulando sem controlador  ·  " };
+    let aviso = if !e.conectada {
+        "PLACA NÃO ENCONTRADA, simulando sem controlador  ·  ".into()
+    } else if !e.parada.is_empty() {
+        format!("MOTORES DESLIGADOS: {}  ·  ", e.parada)
+    } else {
+        String::new()
+    };
     format!("{aviso}{}  ·  {}  ·  {andamento}", e.controlador, e.cena)
 }
 
@@ -277,7 +294,7 @@ fn monta(session: &Session, e: &Estado, rastro: &Rastro) -> Node {
         1,
         vec![
             Node::label(2, TITULO).with_id("titulo"),
-            if e.conectada { estado } else { estado.with_class("ruim") },
+            if e.conectada && e.parada.is_empty() { estado } else { estado.with_class("ruim") },
             Node::row(3, quadros).with_id("quadros"),
             Node::row(5, vec![mapa, direita]).with_id("embaixo"),
         ],
@@ -387,7 +404,16 @@ mod tests {
         assert!(!resumo(&estado).contains("NÃO ENCONTRADA"));
         estado.conectada = false;
         assert!(resumo(&estado).starts_with("PLACA NÃO ENCONTRADA"));
-        assert_eq!(ligacao(&estado)[1], ("PLACA NÃO ENCONTRADA".to_string(), "ruim"));
+        assert_eq!(ligacao(&estado)[2], ("PLACA NÃO ENCONTRADA".to_string(), "ruim"));
+    }
+
+    #[test]
+    fn o_desligamento_aparece_com_o_motivo() {
+        let mut estado = exemplo();
+        assert_eq!(motores(&estado).0, "motores       ligados");
+        estado.parada = "sensor".into();
+        assert!(resumo(&estado).starts_with("MOTORES DESLIGADOS: sensor"));
+        assert_eq!(motores(&estado).1, "ruim");
     }
 
     #[test]

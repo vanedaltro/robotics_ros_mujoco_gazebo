@@ -2,6 +2,7 @@
 
 python -m sim.pilotar --usb                 # placa na USB, no parque de obstáculos
 python -m sim.pilotar                       # sem placa: o mesmo controlador em C, no computador
+python -m sim.pilotar --usb --defeitos      # motor com atrito seco, bateria, atraso e rodas desiguais
 python -m sim.pilotar --usb --cena plano    # ou uma cena das provas: a pista tem 2,8 m por 0,8 m
 
 Direcional esquerdo anda e gira, gatilhos sobem e descem as pernas, direcional direito gira a câmera, Y troca entre
@@ -26,8 +27,9 @@ from .imu_env import StudentEnv, StudentTerrainEnv
 from .imu_exam import toughest
 from .legs import LONG, SHORT, Legs, leg_xml
 from .parque import OBSTACLES, park_model, under
-from .placa import CONTROLLERS, LOST, NETWORK, silence
+from .placa import CONTROLLERS, HALTS, LOST, NETWORK, silence
 from .prioridade import hurry
+from .real_env import TYPICAL, Real
 from .rl_env import PUSH_TIME, period
 from .sensor_bench import radius
 from .terrain_env import fill, with_terrain
@@ -51,6 +53,7 @@ class Wish:
     push: tuple = (0.0, 0.0)  # N, para a frente e para a esquerda; vale uma vez
     restart: bool = False
     controller: int = NETWORK  # posição em CONTROLLERS
+    fault: bool = False  # a IMU trava e repete a última leitura até o fim da tentativa
 
 
 class Pilot:
@@ -97,6 +100,13 @@ class Driven(Commanded):
         self.pilot.advance(self.error[0])
         super()._remember()
 
+    def _sense(self):
+        super()._sense()
+        if self.pilot.wish.fault:
+            self.readings[-1][:9] = self.stuck  # as rodas continuam sendo lidas
+        else:
+            self.stuck = self.readings[-1][:9].copy()
+
     def fallen(self):
         """Só tombo conta. Nas provas, sair de perto do ponto também encerra, mas aqui a odometria deriva sem fim."""
         return bool(max(abs(self.truth[0]), abs(self.truth[2])) >= FALL)
@@ -123,6 +133,10 @@ class DrivenEnv(Driven, StudentEnv):
     pass
 
 
+class RealDrivenEnv(Real, DrivenEnv):
+    pass
+
+
 class DrivenTerrainEnv(Driven, StudentTerrainEnv):
     def true_pose(self):  # nas provas a distância conta ao longo da rampa; para desenhar, vale a do mapa
         return StudentEnv.true_pose(self)
@@ -137,18 +151,34 @@ class DrivenParkEnv(Driven, StudentEnv):
         self.nominal = {name: getattr(self.model, name).copy() for name in self.nominal}
 
 
+class RealDrivenTerrainEnv(Real, DrivenTerrainEnv):
+    pass
+
+
+class RealDrivenParkEnv(Real, DrivenParkEnv):
+    pass
+
+
 PARK, FLAT = "parque", "plano"
 WORLDS = {PARK: DrivenParkEnv, FLAT: DrivenEnv}  # as outras cenas usam o terreno das provas
+REAL_WORLDS = {PARK: RealDrivenParkEnv, FLAT: RealDrivenEnv}
+
+
+def drive_world(name, real):
+    """O ambiente de uma cena. real troca o motor perfeito pelo motor com defeitos."""
+    worlds, other = (REAL_WORLDS, RealDrivenTerrainEnv) if real else (WORLDS, DrivenTerrainEnv)
+    return worlds.get(name, other)
 
 
 class Drive:
     """A simulação e a conversa com a placa. Roda em uma tarefa própria."""
 
-    def __init__(self, board, scene=PARK, fast=False):
-        self.board, self.name, self.fast = board, scene, fast
+    def __init__(self, board, scene=PARK, fast=False, real=False):
+        self.board, self.name, self.fast, self.world = board, scene, fast, drive_world(scene, real)
         robot = Body(noise=1.0)  # o robô do projeto, com ruído nos sensores
         self.scene = None if scene in WORLDS else replace(toughest(3, 1.0, scene)["scene"], robot=robot)
         self.options = dict(robot=robot) if self.scene is None else dict(scene=self.scene)
+        self.options["defects"] = TYPICAL
         self.panel, self.attempt, self.error = Panel(board, scene, 0, OBSTACLES if scene == PARK else ()), 0, None
         self.wish, self.stop, self.lock = Wish(controller=board.choice), threading.Event(), threading.Lock()
         self.now = None
@@ -169,7 +199,7 @@ class Drive:
     def trial(self):
         pilot = Pilot(controller=self.wish.controller)  # quem controla continua o mesmo depois da queda
         self.wish = pilot.wish
-        env, clock, fell = WORLDS.get(self.name, DrivenTerrainEnv)(pilot), Clock(self.fast), False
+        env, clock, fell = self.world(pilot), Clock(self.fast), False
         env.reset(seed=self.attempt, options=dict(self.options, plan=np.array(pilot.rows)))
         self.board.choice = self.wish.controller
         try:
@@ -178,7 +208,8 @@ class Drive:
                 self.board.choice, self.board.waited = self.wish.controller, 0.0
                 reply = env.obey(self.board, reply)
                 fell = env.fallen()
-                self.panel.falls[reply.controller] += fell
+                # Sensor travado ou atraso não é culpa do controlador
+                self.panel.falls[reply.controller] += fell and HALTS[reply.halt] in ("", "tombou")
                 self.show(env, reply, fell)
                 clock()
         except LOST:
@@ -215,11 +246,13 @@ class Drive:
             self.wish.push = PUSHES[word]
         elif word == "recomeça":
             self.wish.restart = True
+        elif word == "falha":
+            self.wish.fault = True
 
     def share(self, env, reply, fell):
         x, y = env.true_pose()[:2]
         now = Now(env.data.qpos.copy(), env.target().copy(), env.marker(), fell, self.place(x, y),
-                  who(reply), reply.controller is not None)
+                  who(reply), reply.controller is not None, HALTS[reply.halt])
         with self.lock:
             self.now = now
 
@@ -242,6 +275,7 @@ class Now:
     place: str
     controller: str  # o que a placa disse que usou
     connected: bool
+    halt: str  # por que a placa desligou os motores, ou vazio
 
 
 class Hands:
@@ -374,11 +408,18 @@ HELP = tuple("\n".join(column) for column in zip(
     ("recomeca", "A ou R"), ("empurra", "X, B ou espaco"), ("sai", "Esc")))
 
 
+HALTED = "MOTORES DESLIGADOS: {}\nRecomeca sozinho depois da queda."
 MISSING = "PLACA NAO ENCONTRADA\nSimulando sem controlador. Volta sozinho quando a placa ligar.", ""
 
 
 def falls(panel):
     return ", ".join(f"{name} {count}" for name, count in zip(CONTROLLERS, panel.falls))
+
+
+def warning(now):
+    if not now.connected:
+        return MISSING
+    return (HALTED.format(now.halt), "") if now.halt else ("", "")
 
 
 def texts(drive, hands, now):
@@ -390,19 +431,21 @@ def texts(drive, hands, now):
               ("quedas", falls(drive.panel)))
     return {mj.mjtGridPos.mjGRID_TOPLEFT: tuple("\n".join(column) for column in zip(*status)),
             mj.mjtGridPos.mjGRID_BOTTOMLEFT: HELP,
-            mj.mjtGridPos.mjGRID_TOP: ("", "") if now.connected else MISSING}
+            mj.mjtGridPos.mjGRID_TOP: warning(now)}
 
 
 def arguments():
     parser = argparse.ArgumentParser(description="Pilote o robô simulado com o controlador em C equilibrando.")
     add_link(parser)
     parser.add_argument("--cena", default=PARK, choices=[*WORLDS, *(kind for kind in HARDEST if kind != FLAT)])
+    parser.add_argument("--defeitos", action="store_true",
+                        help="motor real: atrito seco, bateria, atraso e rodas desiguais")
     return parser.parse_args()
 
 
 def main():
     options = arguments()
-    drive = Drive(connect(options), options.cena)
+    drive = Drive(connect(options), options.cena, real=options.defeitos)
     window = Window(options.cena, drive.scene)
     hands, task = Hands(window.window), threading.Thread(target=drive.run, daemon=True)
     task.start()

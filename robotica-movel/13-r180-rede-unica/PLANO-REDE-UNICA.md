@@ -97,6 +97,8 @@ Peguei a melhor rede e o LQR, sem treinar de novo, e acrescentei **um defeito po
 
 Em negrito, a diferença clara contra a primeira linha (p < 0,05). Para repetir: `python -m sim.imu_gaps`, uns 3 minutos.
 
+> **Correção:** as linhas de atrito seco, aqui e na tabela do motor por tensão, usaram o ajuste padrão do MuJoCo. Com ele, a roda gira devagar mesmo com torque menor que o atrito, então o efeito real deve ser maior que o da tabela. `sim/real_env.py` já usa o ajuste certo.
+
 **O que isso muda:**
 
 1. **O comando do motor vem primeiro.** A ponte H aplica tensão, e o treino supõe torque. A força do motor cai quando a roda gira. Sem compensar isso no firmware, nenhum dos dois controles serve. A conta já existe em `sim/motor.py`.

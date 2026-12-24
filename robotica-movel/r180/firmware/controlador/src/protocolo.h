@@ -51,6 +51,7 @@ typedef struct {
     float acao[CONTROLE_ACOES];
     Comando comandos[2]; // para os dois períodos de 4 ms. Com um clássico, o segundo só vale depois de MSG_MEIO
     uint32_t tempo_us;   // do quadro completo até a resposta pronta
+    uint32_t parada;     // por que os motores estão desligados (seguranca.h). Zero é ligado
 } MsgSaida;
 
 typedef struct {
