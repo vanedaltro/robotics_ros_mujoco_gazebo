@@ -1,0 +1,68 @@
+"""Escreve a rede quantizada em C, só com inteiros, para rodar no ESP32.
+
+python -m sim.export_c     # grava firmware/rede_esp32/src/rede_dados.h, menos de 1 minuto
+
+O arquivo leva também a rede original em ponto flutuante e algumas entradas com a resposta certa, para o chip conferir.
+"""
+
+from concurrent.futures import ProcessPoolExecutor
+
+import numpy as np
+
+from .model import ROOT
+from .quantize import CASES, FINALIST, Quantized, exponents, layers, recordings, signals
+
+FOLDER = ROOT / "firmware" / "rede_esp32" / "src"
+SAMPLES = 8
+OFFSET = 128  # somado aos pesos de 8 bits. rede.c desconta
+
+
+def whole(x, exponent):
+    return np.round(np.asarray(x) / 2.0**exponent).astype(int)
+
+
+def array(kind, name, values):
+    values = np.ravel(values)
+    text = [f"{v:.9e}f" for v in values] if kind == "float" else [str(v) for v in values]
+    lines = [", ".join(text[i:i + 16]) for i in range(0, len(text), 16)]
+    return f"static const {kind} {name}[{len(text)}] = {{\n" + ",\n".join(lines) + "};\n"
+
+
+def header(net, inputs):
+    """Constantes, pesos e exemplos. `*_PASSO` é o expoente do passo: valor = inteiro · 2^passo."""
+    signal = net.exponents
+    entering = signal["entrada"], signal["elu 1"], signal["elu 2"]
+    totals = [weight + entry for weight, entry in zip(net.steps, entering)]
+    out = ["// Gerado por python -m sim.export_c. Não edite.\n#pragma once\n#include <stdint.h>\n"]
+    out += [f"#define {name} {value}\n" for name, value in (
+        ("ENTRADAS", 296), ("OCULTA", 256), ("ACOES", 4), ("EXEMPLOS", len(inputs)),
+        ("SOMA1_PASSO", signal["soma 1"]), ("ELU1_PASSO", signal["elu 1"]),
+        ("SOMA2_PASSO", signal["soma 2"]), ("ELU2_PASSO", signal["elu 2"]),
+        ("CONTA1_PASSO", totals[0]), ("CONTA2_PASSO", totals[1]), ("CONTA3_PASSO", totals[2]))]
+    out.append(array("float", "ESCALA", np.broadcast_to(net.scale, 296) / 2.0 ** signal["entrada"]))
+    for i, (weight, bias) in enumerate(net.weights):
+        kind, extra = ("int16_t", 0) if i == 2 else ("uint8_t", OFFSET)
+        out.append(array(kind, f"PESOS{i + 1}", whole(weight, net.steps[i]) + extra))
+        out.append(array("int32_t", f"DESVIOS{i + 1}", whole(bias, totals[i])))
+    # ELU dos negativos: de -16 a 0 em passos de 1/32, valores em 2^-15
+    out.append(array("int16_t", "ELU", whole(np.expm1(np.arange(-512, 1) / 32), -15)))
+    for i, (weight, bias) in enumerate(layers()):
+        out += [array("float", f"REAIS{i + 1}", weight), array("float", f"DESVIOS_REAIS{i + 1}", bias)]
+    out += [array("float", "EXEMPLO_ENTRADA", inputs), array("float", "EXEMPLO_ACAO", net.predict(inputs)[0])]
+    return "".join(out)
+
+
+def finalist(tuning):
+    bits = CASES[FINALIST]
+    return Quantized(bits, exponents(bits, signals(tuning)))
+
+
+def main():
+    with ProcessPoolExecutor(5) as pool:
+        tuning, check = recordings(pool)
+    inputs = check[np.linspace(0, len(check) - 1, SAMPLES).astype(int)]
+    (FOLDER / "rede_dados.h").write_text(header(finalist(tuning), inputs))
+
+
+if __name__ == "__main__":
+    main()

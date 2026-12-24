@@ -89,8 +89,10 @@ class Quantized:
         (first, bias), *others = layers()
         self.scale = leveling() if bits.level else 1.0
         sizes = bits.weights, bits.weights, bits.last or bits.weights
-        self.weights = [(rounded(w, size, best_exponent(w, size)) if size else w, b)
-                        for size, (w, b) in zip(sizes, [(first / self.scale, bias), *others])]
+        exact = [(first / self.scale, bias), *others]
+        self.steps = [best_exponent(w, size) if size else None for size, (w, _) in zip(sizes, exact)]
+        self.weights = [(rounded(w, size, step) if size else w, b)
+                        for size, step, (w, b) in zip(sizes, self.steps, exact)]
 
     def _signal(self, site, x):
         return rounded(x, self.bits.signals, self.exponents[site]) if self.bits.signals else x
