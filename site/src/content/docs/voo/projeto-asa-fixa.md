@@ -7,7 +7,7 @@ Pedimos ao Cessna para ir 180 metros a leste. Ele foi a 214, percebeu, e voltou.
 
 Nós, na hora de virar. Neste projeto você pilota um Cessna 172 no JSBSim, um simulador de voo aberto e bem mais detalhado que o nosso avião didático, sobe 8 metros, muda de rota com vento lateral e descobre por que o avião passou do ponto.
 
-**Antes de começar:** [controle lateral e navegação](/voo/navegacao-de-avioes/). Depois, a mesma ferramenta volta no [VTOL em seis graus de liberdade](/voo/projeto-vtol/).
+**Antes de começar:** [controle lateral e navegação](/voo/navegacao-de-avioes/). Depois, a mesma ferramenta volta no [VTOL que faz curva](/voo/projeto-vtol-piloto/).
 
 ## Primeiro, voar reto
 

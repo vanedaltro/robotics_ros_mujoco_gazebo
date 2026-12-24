@@ -504,7 +504,7 @@ Dez modelos, testes e registros em [Projetos-61-70.zip](/midia/projetos-61-70.zi
 
 ## VTOL em seis graus de liberdade
 
-Capítulo: [V18 · Projeto · VTOL em seis graus de liberdade](/voo/projeto-vtol/). Fontes e dados da missão em [VTOL-6DOF.zip](/midia/vtol-6dof.zip).
+Capítulos: [V18 · Projeto · VTOL que faz curva: monte o avião](/voo/projeto-vtol/) e [V19 · Projeto · VTOL que faz curva: ensine a voar](/voo/projeto-vtol-piloto/). Fontes e dados da missão em [VTOL-6DOF.zip](/midia/vtol-6dof.zip).
 
 - [3D · Trajetória no JSBSim, com o nariz em dourado e o desvio vertical ampliado](/midia/rota.mp4)
 - [3D · Atitude do veículo e forças dos quatro rotores](/midia/atitude.mp4)
