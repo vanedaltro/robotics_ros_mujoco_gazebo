@@ -420,4 +420,4 @@ Simulador primeiro. Depois, no robô, a rede só **sugere** enquanto o controlad
 - Fujimoto e Gu, [A Minimalist Approach to Offline Reinforcement Learning](https://arxiv.org/abs/2106.06860), 2021. É o TD3+BC.
 - Kostrikov, Nair e Levine, [Offline Reinforcement Learning with Implicit Q-Learning](https://arxiv.org/abs/2110.06169), 2021. É o IQL.
 
-**Próximo:** [9.1 · ROS 2 e Gazebo](/robo-real/ros2-e-gazebo/)
+**Próximo:** [8.18 · Modelos de mundo: treinar sonhando](/rl/modelos-de-mundo/)
