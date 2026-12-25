@@ -67,6 +67,7 @@ class Board:
         self.step, self.retries, self.pending = 0, 0, b""
         self.choice = NETWORK  # quem deve decidir. Pode mudar no meio do ensaio
         self.waited = 0.0  # segundos esperando a placa. Quem mede zera
+        self.mirror = None  # um Local que recebe as mesmas mensagens, para ver a conta por dentro
 
     def open(self):
         """Abre a ligação, ou abre de novo. Levanta OSError se a placa não estiver lá."""
@@ -101,6 +102,8 @@ class Board:
             self._send(message)
             if reply := self._listen(time.perf_counter() + WAIT):
                 self.waited += time.perf_counter() - before
+                if self.mirror:
+                    self.mirror.follow(message)
                 return reply
         raise TimeoutError(f"{self.name} não respondeu ao passo {self.step}. O controlador está gravado nela?")
 
@@ -216,6 +219,7 @@ class Local(Board):
     def __init__(self, data=None):
         super().__init__()
         self.folder = tempfile.TemporaryDirectory()
+        self.last = None  # a última resposta como espelho
         self.code, self.answer = build(self.folder.name, data or {}), ctypes.create_string_buffer(261)
 
     def _send(self, message):
@@ -225,6 +229,24 @@ class Local(Board):
     def _receive(self):
         reply, self.reply = self.reply, b""
         return reply
+
+    def follow(self, message):
+        """Repete a decisão de outra placa, sem ninguém esperando a resposta."""
+        self._send(message)
+        found, _ = parse(self._receive())
+        self.last = decode(found[1]) if found and found[0] == OUTPUT else None
+
+    def neurons(self):
+        """O que saiu das duas camadas da rede na última decisão dela, uma linha para cada."""
+        layers = (ctypes.c_float * 256)(), (ctypes.c_float * 256)()
+        self.code.computador_neuronios(*layers)
+        return np.array(layers)
+
+    def classic(self):
+        """Os dez números da conta do LQR ou do PID, na ordem de computador.c."""
+        values = (ctypes.c_float * 10)()
+        self.code.computador_classico(values)
+        return np.array(values)
 
     def inputs(self):
         """As 296 entradas que o C montou na última decisão."""

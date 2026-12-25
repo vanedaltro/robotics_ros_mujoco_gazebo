@@ -54,7 +54,9 @@ cd firmware/controlador && pio run -t upload && cd ../..
 cd firmware/painel && cargo run --release
 ```
 
-![O painel com as entradas, as saídas, o mapa do parque e o placar](imagens/painel.png)
+![O painel com as entradas, as saídas, o mapa, os neurônios da rede e o placar](imagens/painel.png)
+
+O quadro **Por dentro** mostra a conta de quem está no comando: os neurônios da rede, as parcelas do LQR ou os dois laços do PID. A tecla G troca esse quadro pelos gráficos.
 
 O painel também manda: troca o controlador, recomeça e empurra o robô, com o mouse ou o teclado. Veja o [guia do painel](painel/).
 

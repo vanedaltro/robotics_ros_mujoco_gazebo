@@ -14,6 +14,8 @@ typedef struct {
 
 // 296 entradas e 4 ações, de -1 a 1. Usa memória estática: chame de uma tarefa por vez.
 void rede_inteira(const Rede *rede, const float *entrada, float *acao);
+// O que saiu dos 256 neurônios da primeira (0) ou da segunda camada (1) na última conta.
+void rede_neuronios(int camada, float *saida);
 
 #ifdef __cplusplus
 }
