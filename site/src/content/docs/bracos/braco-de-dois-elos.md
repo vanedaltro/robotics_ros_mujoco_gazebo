@@ -102,6 +102,10 @@ elos 0.3 e 0.3 m: distância mínima 0.000 m, máxima 0.600 m
 elos 0.3 e 0.2 m: distância mínima 0.100 m, máxima 0.500 m
 ```
 
+Mexa em uma junta de cada vez e siga os dois arcos. O claro é o limite do alcance; o tracejado azul gira em volta do ombro, e o laranja, em volta do cotovelo.
+
+<cena-3d nome="um-elo-depois-o-outro"></cena-3d>
+
 **Mude e preveja:** limite o cotovelo entre 0° e 150°, como em um joelho de verdade. O que acontece com o furo e com a borda? Desenhe antes de rodar.
 
 ## O mesmo resultado com poses
@@ -130,6 +134,26 @@ Mesma ponta da terceira linha lá de cima, com um brinde: a orientação do últ
 ## Onde isso falha
 
 A conta acredita nos ângulos e nos comprimentos que você der. Encoder com o zero torto em 1° desloca a ponta em centímetros quando o braço é longo. Além disso, elos reais dobram com carga e engrenagens têm folga. A cinemática direta diz onde a ponta **deveria** estar.
+
+## Treino rápido
+
+1. Elos de 0,3 m, a = 90° e b = 0. Onde está a ponta?
+2. E com a = 90° e b = 90°?
+3. Com a = 20° e b = 30°, para onde aponta o segundo elo?
+4. Elos de 0,5 e 0,2 m. Qual o alcance e qual o furo?
+5. Ombro travado e só o cotovelo gira. Qual o raio do arco da ponta?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Em (0; 0,6) m.
+2. Em (−0,3; 0,3) m.
+3. Para 50°.
+4. Alcance de 0,7 m e furo de 0,3 m.
+5. O comprimento do segundo elo.
+
+</details>
 
 ## Exercícios
 

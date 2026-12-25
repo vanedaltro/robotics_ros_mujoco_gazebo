@@ -385,6 +385,26 @@ Massas pontuais em hastes sem massa existem só no papel. Em um braço real, use
 
 Essa cena fecha o [vídeo](/midia/hd-03-multicorpos.mp4), em **01:45**. Continue por aí em [Vínculos, reações e forças de contato](/bracos/vinculos/). O uso da equação para controlar o braço está em [Feedforward e torque calculado](/controle/feedforward/).
 
+## Treino rápido
+
+1. Cotovelo a 90°. Quanto vale M₁₁?
+2. E com o braço dobrado sobre si?
+3. Braço pendurado e parado. Que torque segura o peso?
+4. As juntas estão paradas. Quanto vale h?
+5. Sem motor e sem atrito, a energia da simulação sobe. De quem desconfiar?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 3 kg·m².
+2. 3 − 2 = 1 kg·m².
+3. Nenhum.
+4. Zero. Ele só existe com velocidade.
+5. Do termo h ou do integrador.
+
+</details>
+
 ## Exercícios
 
 **1.** Braço pendurado em repouso. Você aplica 1 N·m só no **ombro**. Quais as acelerações?

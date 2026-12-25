@@ -284,6 +284,26 @@ Continua instável. A primeira virada só atrasa, de 7,4 s para 11,7 s. Dividir 
 
 O corpo rígido não dissipa nada. Combustível balançando, cabos e antenas flexíveis gastam energia por dentro, enquanto |H| continua constante. Aí o corpo procura girar em torno do eixo de **maior** inércia, e até o eixo de menor inércia, que aqui parecia tranquilo, acaba perdendo a estabilidade.
 
+## Treino rápido
+
+1. Massa de 1 kg a 0,5 m do eixo. Qual a inércia?
+2. Barra de 1 kg com 0,333 kg·m² no centro. E em um eixo a 0,5 m dali?
+3. Momentos principais 1, 2 e 4. Esse corpo existe?
+4. Em torno de qual eixo o corpo dá a cambalhota?
+5. Quanta potência gasta o termo giroscópico?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 0,25 kg·m².
+2. 0,333 + 0,25 = 0,583 kg·m².
+3. Não. 4 passa de 1 + 2.
+4. O de inércia intermediária.
+5. Nenhuma.
+
+</details>
+
 ## Exercícios
 
 **1.** Quatro motores de 0,05 kg ficam nas pontas dos braços de um drone em (±0,2; 0; 0) e (0; ±0,2; 0). Qual a inércia deles em torno de z e em torno de x?

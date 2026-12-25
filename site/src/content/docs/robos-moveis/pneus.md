@@ -172,6 +172,26 @@ Na curva, o peso vai para o lado de fora: cerca de $m\,|a_y|\,h_c/d$ passa das r
 
 A força proporcional à deriva vale até uns poucos graus. Depois a curva achata e cai: é a derrapagem, e o modelo linear continua prometendo força que não existe. Ele também quebra perto de $U=0$, porque divide por $U$. Em baixa velocidade, volte ao modelo bicicleta. Modelos de pneu mais completos estão em [Contato, pneus e terramecânica](/aprofundamentos/terramecanica/), e o controle dos quatro cantos do carro, em [Tração, frenagem e direção integradas](/aprofundamentos/controle-integrado/).
 
+## Treino rápido
+
+1. Rigidez de 60.000 N/rad e deriva de 0,01 rad. Qual a força lateral?
+2. Com K positivo, o carro abre ou fecha a curva?
+3. O pneu aguenta 5 kN e usa 4 kN na frenagem. Quanto sobra para o lado?
+4. Mesma curva, com o dobro da velocidade. E a força lateral?
+5. Roda travada com o carro andando. Quanto vale o escorregamento?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 600 N.
+2. Abre: subesterço.
+3. √(25 − 16) = 3 kN.
+4. Quatro vezes maior.
+5. −1.
+
+</details>
+
 ## Exercícios
 
 **1.** Um pneu aguenta $\mu N$ = 4 kN e já usa 3 kN na frenagem. Quanto sobra para o lado?

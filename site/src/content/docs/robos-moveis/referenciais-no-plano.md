@@ -58,6 +58,10 @@ Uma consequência útil: girar não estica nada. O sensor preso a uma distância
 
 A cena em movimento está em [Robotica-Manim.mp4](/midia/robotica-manim.mp4), em **06:24**. Olhe para a distância entre o centro e o sensor enquanto o chassi gira.
 
+Agora gire você. O obstáculo está preso à frente do robô: no chassi ele não muda de lugar, no mapa ele passeia. O botão mostra o que acontece com quem soma antes de girar.
+
+<cena-3d nome="mesmo-ponto-dois-mapas"></cena-3d>
+
 ## Agora o computador confere
 
 ```python
@@ -160,6 +164,26 @@ enrolado:    2 graus
 Sempre que subtrair rumos, enrole o resultado. A função `arctan2` recebe seno e cosseno e devolve o ângulo entre −180° e 180°, já no quadrante certo.
 
 Outro limite: tudo aqui vale para um piso plano. Quando o robô também inclina, entram três eixos e a história fica mais rica em [Rotações em 3D](/bracos/rotacoes-3d/).
+
+## Treino rápido
+
+1. Robô em (1, 2) m com rumo zero. Um cone está 1 m à esquerda dele. Onde fica no mapa?
+2. Robô na origem com rumo de 180°. O ponto 2 m à frente fica onde?
+3. O robô gira e o cone fica parado na sala. Quais coordenadas do cone mudam?
+4. O rumo foi de 170° para −170°. Quanto o robô girou?
+5. Uma direção leva 1 ou 0 no fim do vetor?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. (1, 3) m.
+2. Em (−2, 0) m.
+3. As do chassi. No mapa ele não saiu do lugar.
+4. 20°.
+5. 0. Ela gira, mas não se desloca.
+
+</details>
 
 ## Exercícios
 

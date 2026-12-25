@@ -60,6 +60,13 @@
  {
   "pasta": "bracos",
   "nome": "Parte 4 · Braços, pernas e dinâmica",
+  "grupos": [
+   ["Onde está a ponta", "bracos/elos-e-juntas"],
+   ["Força e movimento", "bracos/forca-nas-juntas"],
+   ["Giros e trajetórias", "bracos/quaternios"],
+   ["A peça aguenta?", "bracos/resistencia-dos-materiais"],
+   ["Juntando tudo", "bracos/projeto-manipulador"]
+  ],
   "paginas": [
    "bracos/elos-e-juntas",
    "bracos/monte-um-robo",

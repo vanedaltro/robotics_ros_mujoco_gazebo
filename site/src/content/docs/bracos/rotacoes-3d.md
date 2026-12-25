@@ -368,6 +368,26 @@ Troque os 90° do experimento da caneta por 1°. Antes de rodar, chute: as duas 
 
 Multiplicar rotações milhares de vezes acumula arredondamento, e a matriz vai deixando de ser rotação: as colunas esticam e perdem os 90° entre si. Em um robô que integra atitude por horas, é preciso reortogonalizar R de tempos em tempos. Com quatérnios isso custa uma divisão.
 
+## Treino rápido
+
+1. Gire (0, 1, 0) em 90° em torno de z. Para onde vai?
+2. Como desfazer uma rotação sem calcular inversa?
+3. A matriz preserva comprimentos e tem determinante −1. O que é?
+4. Dois giros em torno do mesmo eixo. A ordem importa?
+5. Em rolagem, arfagem e guinada, qual ângulo trava a conta?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Para (−1, 0, 0).
+2. Usando a transposta.
+3. Um espelho.
+4. Não. Os ângulos só se somam.
+5. A arfagem em ±90°.
+
+</details>
+
 ## Exercícios
 
 **1.** Gire o vetor $(2, 0, 0)$ em 30° em torno de z. Faça à mão antes de usar o código.

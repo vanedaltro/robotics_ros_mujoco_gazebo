@@ -254,6 +254,26 @@ Três juntas escolhem três coisas, e a gente gastou todas na posição. A ponta
 
 O DH também fica sensível quando dois eixos vizinhos são quase paralelos: a perpendicular comum muda de lugar com um erro mínimo de montagem. E aqui não há massa nem força; saber onde a ponta está não diz quanto torque segura o braço.
 
+## Treino rápido
+
+1. Com q = (0, 0, 0), onde está a ponta?
+2. E com q = (90°, 0, 0)?
+3. Com q = (0, 90°, 0), a que altura fica a ponta?
+4. A ponta está a 0,20 m do eixo e anda de lado a 0,10 m/s. Quanto gira a base?
+5. Quantas juntas para escolher posição e orientação?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Em (0,50; 0; 0,10) m.
+2. Em (0; 0,50; 0,10) m.
+3. 0,10 + 0,50 = 0,60 m.
+4. 0,1/0,2 = 0,5 rad/s.
+5. Seis.
+
+</details>
+
 ## Exercícios
 
 **1.** Calcule à mão a ponta para $q = (0, 90°, -90°)$ e confira com `direta`.
