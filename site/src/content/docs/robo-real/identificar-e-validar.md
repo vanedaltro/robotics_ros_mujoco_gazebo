@@ -1,5 +1,5 @@
 ---
-title: "9.19 · Da simulação à bancada"
+title: "9.22 · Da simulação à bancada"
 description: "No simulador, o motor obedece como um anjo. Na bancada, ele responde mais devagar, engasga ao inverter e termina num lugar que ninguém pediu. A vontade é sair girando…"
 ---
 
@@ -308,4 +308,4 @@ $84{,}4\%$ e $95{,}3\%$, ambas sobre o valor inicial. A segunda já contém a pr
 
 </details>
 
-**Próximo:** [9.20 · Falhas de sensores e atuadores](/robo-real/falhas/)
+**Próximo:** [9.23 · Falhas de sensores e atuadores](/robo-real/falhas/)
