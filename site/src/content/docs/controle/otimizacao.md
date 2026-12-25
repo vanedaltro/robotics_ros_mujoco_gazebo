@@ -167,6 +167,26 @@ Os valores usados para gerar os dados eram 3 e 0,45. Olha a iteração 1: o pass
 
 Todos esses métodos olham só a vizinhança. Se houver vários vales, você cai no mais perto do ponto de partida, mesmo que exista outro mais fundo. E dado ruim não tem conserto: se você grava o motor só no comecinho, a resposta é quase a reta $kt/\tau$. Dobrar $k$ e $\tau$ juntos dá a mesma reta, e nenhum algoritmo separa os dois.
 
+## Treino rápido
+
+1. f = x². Em x = 3, para que lado o gradiente manda andar?
+2. f = 5x². Qual o maior passo estável?
+3. Quantos passos de Newton para uma parábola?
+4. O treino explodiu. O que tentar primeiro?
+5. Por que redes grandes não usam a Hessiana?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Para a esquerda: o gradiente é 6, e a gente anda contra ele.
+2. A curvatura é 10, então η < 2/10 = 0,2.
+3. Um.
+4. Diminuir o passo.
+5. Com um milhão de parâmetros, ela teria um trilhão de números.
+
+</details>
+
 ## Exercícios
 
 **1.** Minimize $f(x)=(x-3)^2$ a partir de 0, com passo 0,25. Faça três passos na mão.

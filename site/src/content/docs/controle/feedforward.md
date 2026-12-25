@@ -104,7 +104,7 @@ $$
 
 Com $u = K_p e + K_d \dot e$ e $e = q_r - q$, os ganhos saem como no capítulo do PID: frequência $\omega_n = 8$ rad/s e amortecimento 1. Dá $K_p = J\omega_n^2 = 1{,}707$ N·m/rad e $K_d = 2\omega_n J - b = 0{,}407$ N·m·s/rad. (Aqui dá para derivar o erro inteiro sem medo do tranco do capítulo do PID: a referência é uma curva suave, não um degrau.)
 
-Parado na horizontal, o PD só segura o peso se tiver erro: $e = 0{,}981/1{,}707 = 0{,}575$ rad, ou **33 graus**. O braço fica pendurado como quem perdeu a vontade.
+Parado na horizontal, o PD só segura o peso se tiver erro. A conta rápida dá $e = 0{,}981/1{,}707 = 0{,}575$ rad, ou 33°. Só que, ao descer, o braço alivia o próprio peso: o torque cai com o cosseno. O equilíbrio é $1{,}707\,e = 0{,}981\cos e$, e por tentativa sai $e \approx 0{,}50$ rad, ou **29 graus**. O braço fica pendurado como quem perdeu a vontade.
 
 ### PD com compensação de gravidade
 
@@ -188,6 +188,10 @@ massa 20% menor   erro máx   7.82°   torque máx 1.02 N·m
 
 Olhe a coluna do torque: os quatro ensaios gastam praticamente o mesmo. O torque calculado não venceu por fazer mais força. Venceu por fazer força na hora certa.
 
+Os três controladores estão aqui, na mesma barra. Comece com ela parada e depois faça o vai e volta. No fim, minta sobre a massa:
+
+<cena-3d nome="braco-que-ja-sabe"></cena-3d>
+
 **Agora você:** troque $\omega_n$ de 8 para 16 e preveja quanto cai o erro do PD parado contra a gravidade. A conta é a do $K_p$, que cresce com o quadrado de $\omega_n$.
 
 ## Onde isso falha
@@ -201,6 +205,26 @@ Mais duas condições. A trajetória precisa ter aceleração definida: um degra
 Compensação de gravidade com massa superestimada empurra o braço para cima sozinha. Teste com torque limitado, sem ninguém no alcance do braço, e comece com uma estimativa menor que a real.
 
 :::
+
+## Treino rápido
+
+1. O carrinho de 8 kg acelera a 1 m/s² partindo do repouso. Qual a antecipação na largada?
+2. A antecipação olha o sensor?
+3. Barra na vertical. Quanto torque a compensação de gravidade manda?
+4. O modelo está 20% errado. Melhor só antecipação ou a dupla com o P?
+5. A referência é um degrau. O que o torque calculado pediria?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 8 × 1 + 2 × 0 = 8 N.
+2. Não. Só o pedido e o modelo.
+3. Zero.
+4. A dupla.
+5. Torque infinito, porque a aceleração não existe ali.
+
+</details>
 
 ## Exercícios
 

@@ -300,6 +300,26 @@ O que dá para fazer é repartir. Obedeça ao sensor no que muda devagar (alvo, 
 
 O PID deste capítulo é linear e tem um alvo só. Folga de engrenagem, atrito que gruda na partida e roda patinando não estão na conta. Ele também não prevê nada: reage. Quando você já sabe o que vem pela frente, dá para fazer melhor, e esse é o assunto seguinte.
 
+## Treino rápido
+
+1. Kp = 50 N/m e erro de 10 cm. Qual a força do P?
+2. Qual termo freia antes de chegar?
+3. Rampa de 4 N e Kp = 16, sem I. Quanto sobra de erro?
+4. O pedido é 12 N e o motor faz 3 N, com erro positivo. A integral soma?
+5. Você dobrou λ. Quanto cresce a força pedida na largada?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 5 N.
+2. O D.
+3. 4/16 = 0,25 m.
+4. Não. Congele até o pedido caber.
+5. Quatro vezes.
+
+</details>
+
 ## Exercícios
 
 **1.** Com $K_p = 32$ N/m no carrinho, qual $K_d$ dá amortecimento $\zeta = 1$? E que erro sobra numa rampa de 2 N, sem I?

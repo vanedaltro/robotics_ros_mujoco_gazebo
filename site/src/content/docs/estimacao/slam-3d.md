@@ -45,6 +45,10 @@ disparidade  5 px   Z = 8.00 m   com meio pixel de erro: de 7.27 a 8.89 m
 
 A 2 m, erro de 5 cm. A 8 m, quase um metro, e nem é simétrico. Pontos distantes continuam úteis para saber para onde o robô **girou**; só não confie neles como trena.
 
+Afaste o ponto e compare as duas imagens. A barra laranja é a faixa de distâncias que o erro de pixel deixa em aberto:
+
+<cena-3d nome="duas-cameras-uma-trena"></cena-3d>
+
 ## Quem é quem nas duas imagens?
 
 A fórmula supõe que já sabemos qual ponto da esquerda corresponde a qual da direita. Essa **associação** é metade do problema.
@@ -232,6 +236,26 @@ Ao avaliar, meça idade da pose, percentis de latência, perdas de rastreio e er
 ## Experimento
 
 Em `fechar`, dê ao terceiro passo um $\sigma$ dez vezes maior, como se a roda tivesse patinado ali. Onde a correção vai parar? Preveja antes de rodar.
+
+## Treino rápido
+
+1. f = 500 px, base de 0,2 m e disparidade de 50 px. Qual a distância?
+2. O ponto foi para o dobro da distância. E o erro?
+3. O que melhora a trena: câmeras mais juntas ou mais separadas?
+4. A câmera ficou cega por 1 s. Quem segura a posição?
+5. O SLAM achou a volta e corrigiu 20 cm. Onde essa correção entra?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 500 × 0,2/50 = 2 m.
+2. Quatro vezes maior.
+3. Mais separadas.
+4. A IMU.
+5. Na transformação entre mapa e odometria, não na posição que o controle usa.
+
+</details>
 
 ## Exercícios
 

@@ -57,6 +57,10 @@ for demanda in [3, 6, 8, 10]:
 
 ▶ [Vídeo · Trajetórias, trecho de 00:30 a 01:00](/midia/hd-04-trajetorias.mp4)
 
+No mapa, a área verde é o que os motores aguentam e a reta amarela são as divisões que somam a demanda. Na curva laranja, o custo é sempre o mesmo. Com folga, a melhor resposta é onde ela encosta na reta. A bolinha cinza é essa resposta sem limites: quando ela sai da área, vale o ponto permitido mais perto dela.
+
+<cena-3d nome="repartir-a-forca"></cena-3d>
+
 ## A forma geral: programa quadrático
 
 Custo quadrático e restrições em linha reta formam um **programa quadrático**, ou QP (do inglês *quadratic program*):
@@ -150,6 +154,26 @@ $$
 ## Onde isso falha
 
 Restrição precisa ser reta para caber no QP. O atrito em 3D, $\sqrt{F_x^2+F_y^2}\le\mu N$ (este $\mu$ é o coeficiente de atrito, não o multiplicador), é um cone. Troca-se o cone por uma pirâmide, com alguma perda, ou usa-se um solver de cones.
+
+## Treino rápido
+
+1. Demanda de 1,5 N nos motores da abertura. Quanto faz cada um?
+2. E de 7 N?
+3. A parede não está encostada. Quanto vale o multiplicador?
+4. O solver respondeu `infeasible`. É defeito do programa?
+5. H tem autovalores 2 e 0,5. O problema é convexo?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 1 N e 0,5 N.
+2. 4 N e 3 N. O motor 1 já está no limite.
+3. Zero.
+4. Não. O pedido não cabe nos limites.
+5. Sim. Nenhum é negativo.
+
+</details>
 
 ## Exercícios
 

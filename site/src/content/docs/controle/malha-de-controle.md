@@ -118,6 +118,10 @@ Leia a tabela com calma, porque ela tem uma surpresa. Na rampa, a malha aberta p
 
 *À esquerda: quando a rampa chega, a malha aberta despenca e a fechada quase não sente. À direita: um spoiler do problema que vem daqui a pouco.*
 
+Ponha os dois carrinhos na mesma ladeira. Depois mexa no ganho e no intervalo entre leituras: a próxima seção e a seguinte explicam o que você vai ver.
+
+<cena-3d nome="aberta-ou-fechada"></cena-3d>
+
 ## Por que ela para em 0,9?
 
 Porque o controle proporcional precisa de erro para fazer força. Em 1 m/s cravado, o erro seria zero e a força também. Sem força, o atrito freia. O carrinho então encontra um meio-termo: um erro do tamanho certo para gerar a força que o atrito consome.
@@ -184,7 +188,7 @@ Com $h = 0{,}5$ s, o limite é 16/0,5 − 2 = 30. Com $h = 0{,}05$ s, é 318. O 
 
 O recado vale para qualquer robô: **ganho alto pede leitura rápida**. Quem corrige com força usando informação velha corrige um problema que já mudou. O assunto continua em [Amostragem, filtros e atraso](/controle/amostragem-e-atraso/).
 
-## O que a malha fechada não faz
+## Onde isso falha
 
 Ela acredita no sensor. Se o sensor de velocidade marca 10% a menos, o controlador empurra mais do que devia, porque acha que o carrinho está lento. Com ganho alto, a leitura fica perto de 1 m/s e a velocidade real, perto de 1,11 m/s, sem ninguém desconfiar de nada. A malha corrige a planta; quem corrige o sensor é a calibração.
 
@@ -195,6 +199,26 @@ Ela também não inventa força. Se a rampa pede 5 N e o motor só faz 3 N, nenh
 Inverter o sinal do erro (medida menos referência) faz o motor empurrar para longe do alvo, cada vez mais forte. Num robô de verdade, teste a primeira malha com as rodas no ar, força limitada e um jeito de desligar ao alcance da mão.
 
 :::
+
+## Treino rápido
+
+1. Quanto o carrinho anda no plano com 3 N fixos?
+2. Kp = 8 e alvo de 1 m/s, no plano. Onde ele para?
+3. O erro é zero. Quanta força o controle proporcional faz?
+4. Leituras a cada 0,1 s. Qual o maior ganho estável do carrinho?
+5. O sensor lê 10% a menos e o ganho é alto. A velocidade real fica acima ou abaixo do alvo?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 3/2 = 1,5 m/s.
+2. 8/10 = 0,8 m/s.
+3. Nenhuma.
+4. 16/0,1 − 2 = 158 N·s/m.
+5. Acima.
+
+</details>
 
 ## Exercícios
 

@@ -235,7 +235,7 @@ A segunda metade conta a história. Controlar bem a velocidade melhora a largada
 
 ### Confira o modelo
 
-Em volta da reta a 1 m/s, a linearização desse robô tem estas entradas diferentes de zero: $A_{14} = A_{23} = A_{35} = 1$, $A_{44} = -b_v/m = -0{,}25$ e $A_{55} = -b_\omega/I_z = -0{,}6$. As duas últimas linhas de $B$ são $(1{,}25;\ 1{,}25)$ e $(4;\ -4)$. (A ordem do estado é $x, y, \psi, v, \omega$.) Perturbe cada variável por um valor pequeno ±ε, divida a diferença por 2ε e compare. Se matrizes $A$ e $B$ ainda parecem grego, pule este trecho e volte depois do 5.7. O que essas matrizes significam está em [Linearização, polos e realimentação de estado](/controle/espaco-de-estados/).
+Em volta da reta a 1 m/s, a linearização desse robô tem estas entradas diferentes de zero: $A_{14} = A_{23} = A_{35} = 1$, $A_{44} = -b_v/m = -0{,}25$ e $A_{55} = -b_\omega/I_z = -0{,}6$. As duas últimas linhas de $B$ são $(1{,}25;\ 1{,}25)$ e $(4;\ -4)$. (A ordem do estado é $x, y, \psi, v, \omega$.) Perturbe cada variável por um valor pequeno ±ε, divida a diferença por 2ε e compare. Se matrizes $A$ e $B$ ainda parecem grego, pule este trecho e volte depois do 5.9. O que essas matrizes significam está em [Linearização, polos e realimentação de estado](/controle/espaco-de-estados/).
 
 ## Outro jeito: perseguir um ponto à frente
 
@@ -388,6 +388,26 @@ Com MuJoCo 3.3.7:
 ![À esquerda, posição real e posição dos encoders no piso liso. À direita, erro no tempo com atrito 0,85 e 0,08.](/midia/ensaio-1.png)
 
 O erro da odometria foi de 2,4 cm no piso bom e 32 cm no piso liso. Mais pulsos não ajudam: o encoder mede a roda com capricho, mas quem patinou foi o contato. Repare também que o pico (39 cm) é maior que o final. O controlador deste capítulo, alimentado por essa pose, seguiria com perfeição o caminho errado. O remédio é juntar outro sensor, como em [Projeto · Robô localizado por EKF](/estimacao/ekf/).
+
+## Treino rápido
+
+1. Erros de 0,6 m em x e 0,8 m em y. Qual a distância até o alvo?
+2. O robô olha para +y e o alvo está em +x dele. O alvo está à esquerda ou à direita?
+3. ky = 1. Qual kψ dá amortecimento 1?
+4. Pure pursuit com ponto a 0,5 m, 0,1 m para o lado. Qual a curvatura?
+5. Rumo pedido de −179° e atual de 179°. Quanto falta girar?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 1 m.
+2. À direita: o erro lateral é negativo.
+3. 2 m⁻¹.
+4. 2 × 0,1/0,25 = 0,8 m⁻¹, ou raio de 1,25 m.
+5. 2°.
+
+</details>
 
 ## Exercícios
 

@@ -189,6 +189,26 @@ O MPC só é bom como o modelo que ele simula. Massa errada, piso escorregadio o
 
 E quando não dá para escrever o modelo? Dá para aprender um: é o assunto de [modelos de mundo](/rl/modelos-de-mundo/).
 
+## Treino rápido
+
+1. O MPC planejou 20 comandos. Quantos ele aplica?
+2. Robô x⁺ = x + u, N = 2 e x = 0,5. Qual o comando?
+3. Sem limite atingido e com P no fim, o MPC vira o quê?
+4. Passos de 50 ms e N = 40. Quanto futuro ele enxerga?
+5. Planejar sem limite e cortar depois dá na mesma?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Um.
+2. −0,6 × 0,5 = −0,3.
+3. O LQR.
+4. 2 s.
+5. Não. O corte muda tudo o que vem em seguida.
+
+</details>
+
 ## Exercícios
 
 **1.** Faça o passo 4 do exemplo, com $x=0{,}4$. Confira com a saída do programa.

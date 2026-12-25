@@ -186,6 +186,26 @@ O pior não é o 0,248. É que o filtro ingênuo **declara** 0,2: ele erra mais 
 
 Bayes responde com a mesma confiança que você declara. Se a variância informada for pequena demais, ou se os erros não forem parecidos com uma normal, a posteriori sai estreita e errada. Um GPS refletido em um prédio erra dezenas de metros e continua dizendo que o desvio é 2 m.
 
+## Treino rápido
+
+1. P = 4 e R = 4. Qual o ganho?
+2. E a variância depois?
+3. A leitura é perfeita, com R = 0. Quanto vale K?
+4. Os dois sensores usam o mesmo encoder. Dá para contar como duas opiniões?
+5. A covariância entre x e y é zero. Como fica a elipse?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 0,5.
+2. 2.
+3. 1. Você fica com a leitura.
+4. Não. Eles erram juntos.
+5. Alinhada com os eixos.
+
+</details>
+
 ## Exercícios
 
 **1.** O mesmo alarme é instalado em uma frota velha, em que 20% dos motores falham. Ele tocou. Qual a chance de falha?

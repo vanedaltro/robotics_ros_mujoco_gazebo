@@ -158,6 +158,26 @@ O resíduo passa a ser a diferença em pixels. O resto da máquina é igual. Sur
 
 O método parte de um palpite e desce. Palpite muito ruim cai num vale errado. E a perda robusta segurou **uma** mola falsa aqui; várias mentiras que concordam entre si vencem qualquer votação. Verifique o reconhecimento de lugar antes de criar a mola.
 
+## Treino rápido
+
+1. Três molas iguais e 9 cm de erro para repartir. Quanto fica em cada uma?
+2. O mapa está pronto e falta a posição. Que problema é esse?
+3. Marco a (0, 2) m do robô. Andar para o lado muda a distância?
+4. Uma mola falsa e perda quadrática. O que acontece?
+5. Por que prender a primeira posição?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 3 cm.
+2. Localização.
+3. Quase nada.
+4. Ela arrasta o mapa inteiro.
+5. Sem isso, o mapa todo pode escorregar sem nenhuma medida reclamar.
+
+</details>
+
 ## Exercícios
 
 **1.** No exemplo de uma linha, o que muda se a mola do ciclo for muito mais rígida que as outras?

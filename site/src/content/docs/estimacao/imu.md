@@ -287,6 +287,26 @@ No piso plano a rolagem é quase zero, e dá para ignorar. Em rampa de lado, com
 
 O filtro não tem como saber que o acelerômetro está mentindo. Dois segundos de aceleração são mais que a constante de tempo de 1 s, então ele acaba convencido. Outro limite: a gravidade não informa o rumo. Gire um copo sobre a mesa e "para baixo" continua igual. Para o rumo, sobra só o giroscópio, com deriva, ou um sensor extra.
 
+## Treino rápido
+
+1. Giroscópio com viés de 0,2°/s. Quanto erra em 1 minuto?
+2. Qual dos dois sensores se confunde quando o robô acelera?
+3. τ = 1 s e viés de 0,3°/s. Quanto sobra de erro parado?
+4. h = 0,01 s e τ = 0,99 s. Quanto vale α?
+5. A gravidade informa o rumo?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 12°.
+2. O acelerômetro.
+3. 0,3°.
+4. 0,99.
+5. Não. Só a inclinação.
+
+</details>
+
 ## Exercícios
 
 **1.** Um giroscópio tem viés de 0,1°/s. Quanto o ângulo integrado erra em 5 minutos?

@@ -161,6 +161,10 @@ Esse desenho é a pista. **Resíduo com forma é física que faltou no modelo**:
 * faz curva com a velocidade: teste uma perda não linear, como arrasto;
 * não tem forma nenhuma: pare de inventar termos.
 
+Procure você os dois números, só olhando o resíduo. A escolha "Só ±3 rad/s" é o assunto da próxima seção.
+
+<cena-3d nome="residuo-com-forma"></cena-3d>
+
 ## Seus dados conseguem separar os parâmetros?
 
 Torque constante, 10 segundos, milhares de amostras. Deve dar um belo ajuste, não?
@@ -382,6 +386,26 @@ No ensaio do motor, multiplique o torque de treino por 0,3. A velocidade cai par
 Mínimos quadrados supõe ruído no torque e velocidade perfeita. No nosso motor o ruído estava na velocidade, que entra em X. Isso puxa a estimativa para um lado, e mais dados não consertam. Repetindo o ensaio de treino com 30 ruídos diferentes, J ficou sempre em torno de 0,0194, com desvio de 0,00007, e nunca chegou a 0,0200. Baixando o ruído de 0,05 para 0,005 rad/s, o ajuste foi a 0,0200.
 
 Resíduos vizinhos no tempo também costumam ser parecidos entre si, e aí o erro padrão calculado aqui sai otimista. E todos os dados desta página são sintéticos: mostram que o algoritmo funciona, não que o seu motor é assim. A medição de verdade começa em [Da simulação à bancada](/robo-real/identificar-e-validar/).
+
+## Treino rápido
+
+1. Um ensaio só: 20 rad/s e 0,4 N·m. Qual o b?
+2. O resíduo salta quando a velocidade inverte. O que falta no modelo?
+3. Erro pequeno no treino e grande no teste. O que desconfiar?
+4. Velocidade constante o ensaio todo. Dá para achar a inércia?
+5. Um valor singular quase zero. O que isso diz?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 0,02 N·m·s/rad.
+2. Atrito seco.
+3. Do modelo, ou de um treino pobre.
+4. Não. Ela só aparece com aceleração.
+5. Que há uma combinação de parâmetros que os dados não enxergam.
+
+</details>
 
 ## Exercícios
 

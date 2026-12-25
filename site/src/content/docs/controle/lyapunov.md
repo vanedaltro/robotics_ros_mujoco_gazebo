@@ -269,6 +269,26 @@ Se a massa ou a gravidade são desconhecidas, dá para estimá-las enquanto cont
 
 Não existe receita geral para achar $V$. Energia é o melhor primeiro palpite, e às vezes é o único. E toda garantia herda as hipóteses: se o modelo ignora atraso, a prova também ignora, e o robô não.
 
+## Treino rápido
+
+1. V = q² serve como tigela para um pêndulo com posição e velocidade?
+2. V̇ é negativa em todo lugar, menos na origem. O que você provou?
+3. V sobe em alguns passos. O sistema é instável?
+4. P tem autovalores 0,3 e −1. É uma tigela?
+5. A perturbação chega a 2. Qual o ganho mínimo do modo deslizante?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Não. Ela vale zero com q = 0 e qualquer velocidade.
+2. Que o sistema vai para a origem.
+3. Não dá para saber. Só essa V falhou.
+4. Não. É uma sela.
+5. Maior que 2.
+
+</details>
+
 ## Exercícios
 
 **1.** Com $q=1{,}8$ rad e parado, calcule o torque pedido e a aceleração real com o motor de 12 N·m.

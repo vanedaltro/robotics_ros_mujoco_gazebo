@@ -93,6 +93,13 @@
  {
   "pasta": "controle",
   "nome": "Parte 5 · Controle",
+  "grupos": [
+    ["Medir e corrigir", "controle/malha-de-controle"],
+    ["Tempo e frequência", "controle/amostragem-e-atraso"],
+    ["Escolher o melhor ganho", "controle/espaco-de-estados"],
+    ["Planejar com limites", "controle/programacao-quadratica"],
+    ["Garantir", "controle/lyapunov"]
+  ],
   "paginas": [
    "controle/malha-de-controle",
    "controle/pid",
@@ -116,6 +123,13 @@
  {
   "pasta": "estimacao",
   "nome": "Parte 6 · Sensores e estimação",
+  "grupos": [
+    ["Quanto cada sensor erra", "estimacao/ruido-e-calibracao"],
+    ["Kalman e observadores", "estimacao/kalman"],
+    ["Descobrir o modelo", "estimacao/identificacao"],
+    ["Atitude, mapa e lugar", "estimacao/atitude"],
+    ["Quando o sensor some", "estimacao/sensores-imperfeitos"]
+  ],
   "paginas": [
    "estimacao/ruido-e-calibracao",
    "estimacao/bayes-e-covariancia",

@@ -296,6 +296,26 @@ Polos mais rápidos pedem mais força. Então como escolher? O segundo ganho do 
 
 No R180, a mesma receita aparece com medidas reais do projeto: comece por [Ficar em pé: PD de pitch](/r180/pd-de-pitch/) e chegue em [LQR e LQG no R180](/r180/lqr-e-lqg/).
 
+## Treino rápido
+
+1. Quanto vale sen 0,1 na versão reta?
+2. Um polo em +2 e outro em −5. O sistema fica parado sozinho?
+3. Polo em +0,7 s⁻¹. Em quanto tempo o desvio dobra?
+4. São quatro estados e a matriz de controlabilidade tem posto 3. Dá para escolher todos os polos?
+5. Para polos em −1 e −2, qual o polinômio?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 0,1. O valor exato é 0,0998.
+2. Não. O +2 cresce.
+3. ln 2/0,7 = 1 s.
+4. Não. Uma direção ignora o motor.
+5. λ² + 3λ + 2.
+
+</details>
+
 ## Exercícios
 
 **1.** Dado $A = \begin{bmatrix}0&1\\4&0\end{bmatrix}$, $B = \begin{bmatrix}0\\1\end{bmatrix}$ e $K = [6,\ 3]$, calcule os polos com e sem controle. E se alguém trocar o sinal de $K$?
