@@ -7,4 +7,4 @@ Você quer a mão do robô ali. O motor só entende ângulo e torque. Esta parte
 
 **Antes de começar:** o Jacobiano, na Parte 1, e torque e energia, na Parte 2.
 
-**No fim, você consegue** calcular a ponta de um braço a partir dos ângulos e o caminho de volta, achar o torque de cada junta, deduzir a dinâmica por Lagrange e girar corpos em 3D sem travar.
+**No fim, você consegue** calcular a ponta de um braço a partir dos ângulos e o caminho de volta, achar o torque de cada junta, deduzir a dinâmica por Lagrange, girar corpos em 3D sem travar e conferir se a peça aguenta o tranco.

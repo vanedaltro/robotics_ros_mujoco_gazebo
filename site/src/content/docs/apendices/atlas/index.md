@@ -425,7 +425,7 @@ Equações das cenas: [guia do filme 9](/apendices/atlas/atlas-9/), com a numera
 | 00:45 | Odometria em piso liso | [3.3 · Odometria e o erro que se acumula](/robos-moveis/odometria/) |
 | 01:00 | Extensão das pernas em apoio duplo | [10.4 · Projeto · Duas pernas com rodas](/projetos/projeto-duas-pernas/) |
 | 01:15 | Voo com rajada lateral | [V6 · Projeto · Drone com MPC](/voo/drone-com-mpc/) |
-| 01:30 | Primeiro contato de um elo com a barreira | [4.15 · Projeto · Manipulador de seis juntas](/bracos/projeto-manipulador/) |
+| 01:30 | Primeiro contato de um elo com a barreira | [4.17 · Projeto · Manipulador de seis juntas](/bracos/projeto-manipulador/) |
 | 01:45 | Discos com atrito e vínculo de distância | [10.6 · Projeto · Mini motor de física](/projetos/projeto-motor-de-fisica/) |
 
 - [Derivacoes.ipynb](/midia/derivacoes.ipynb): demonstrações com a saída salva.
