@@ -168,9 +168,36 @@ Você pode impor uma tarefa como igualdade ou pô-la no custo com peso alto. Com
 
 **Experimente:** mude μ para 0,8 e peça 6 m/s². Quem limita agora, o atrito ou o tombo? E o que acontece com $N_2$?
 
+<details>
+<summary>O que aconteceu aqui</summary>
+
+Agora é o tombo: sai 5,72 m/s², e o atrito ainda tinha sobra. $N_2$ vai a zero, e o pé de trás carrega os 98,1 N sozinho.
+
+</details>
+
 ## Onde isso falha
 
 Uma mola virtual muito dura, com sensor atrasado, oscila ou fica instável ao tocar uma superfície rígida. Molas mais moles são um começo seguro. O problema dos dois pés supõe tronco sem giro e altura fixa. Se o tronco puder girar, há outras soluções, e a conta muda. O próximo capítulo abre essa porta.
+
+## Treino rápido
+
+1. Impedância controla a posição ou a força?
+2. 5 N em uma mola de 20 N/m. Quanto ela cede, parada?
+3. O que o espaço nulo tem de útil?
+4. Por que o pé da frente assume menos tração quando o robô acelera?
+5. Peso alto no custo é o mesmo que igualdade?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Nenhuma das duas. Controla a relação entre elas.
+2. 25 cm.
+3. Movimento que a mão não sente. Dá para cumprir outra tarefa com ele.
+4. Porque ele fica leve, e o atrito dele cai junto.
+5. Não. Com peso, a tarefa ainda aceita um errinho.
+
+</details>
 
 ## Exercícios
 

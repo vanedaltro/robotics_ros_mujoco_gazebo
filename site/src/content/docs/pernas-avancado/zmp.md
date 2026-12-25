@@ -190,6 +190,26 @@ Escolha o tamanho do erro e veja a diferença entre parar, tombar e caminhar.
 
 O ZMP dentro do apoio é **necessário** para o contato pensado, mas não basta. Ainda é preciso que o atrito aguente e que os motores tenham torque. O ponto de captura supõe altura fixa, corpo sem giro e um pé que chega lá na hora: atraso, perna curta e roda que continua rolando quebram a conta. Em terreno inclinado ou com mãos apoiadas, a fórmula do piso plano também não serve. Aí se procuram forças de contato viáveis, como em [Impedância e corpo inteiro](/pernas-avancado/impedancia/).
 
+## Treino rápido
+
+1. Um robô mais pesado aguenta acelerar mais antes de tombar?
+2. A sua conta deu um ZMP fora dos pés. O que isso quer dizer?
+3. Um motor interno move o centro de massa sozinho?
+4. Por que você balança o braço contrário à perna?
+5. Onde pisar para parar com um passo?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Não. A massa some da conta. O que importa é a altura e o tamanho da base.
+2. Que esse movimento não existe sem tombar.
+3. Não. Só empurrando o chão.
+4. Para cancelar o giro que as pernas criam no corpo.
+5. No ponto de captura: $x+\dot x/\omega$.
+
+</details>
+
 ## Exercícios
 
 **1.** Para 10 kg, altura de 0,6 m, aceleração de 2 m/s² e $\dot H_y=3$ N·m, ache o ZMP. Ele fica em ±0,2 m?

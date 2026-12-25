@@ -140,6 +140,10 @@ A sequência completa:
 
 Ao **descer** a escada, olhe o patamar de baixo antes de se comprometer com o passo.
 
+Agora junte tudo: o robô mede, desconta, pisa ou recusa. A cada passo o erro do sensor é sorteado de novo.
+
+<cena-3d nome="pisar-ou-recusar"></cena-3d>
+
 ## O pé coube. O apoio aguenta?
 
 Caber é geometria. Sustentar é força. O atrito limita a parte lateral: $|F_t|\le\mu F_n$.
@@ -157,6 +161,33 @@ Tudo aqui é um corte lateral de um degrau, com pé retangular e plano. Nenhum r
 ## Experimento
 
 Aumente o pé para `MEIO_PE = 13`. A partir de qual $\sigma$ o degrau de 30 cm passa a ser recusado até no centro? Calcule antes de rodar.
+
+<details>
+<summary>O que aconteceu aqui</summary>
+
+No centro, a folga é $15-13-2\sigma$. Ela chega a zero com $\sigma=1$ cm, e a regra só aceita folga maior que zero. Pé grande em degrau pequeno pede sensor melhor.
+
+</details>
+
+## Treino rápido
+
+1. A câmera não viu a parte de trás do degrau. Ela é plana?
+2. Pé de 12 cm, erro de 1 cm e k = 2. Quão perto da quina pode ficar o centro do pé?
+3. O que o robô faz quando a resposta é `None`?
+4. Por que subir antes de avançar?
+5. O pé coube no degrau. Já pode passar o peso?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Não se sabe. Desconhecido é desconhecido.
+2. A 8 cm: 6 do pé e 2 de desconto.
+3. Fica onde está, muda o ponto de vista e olha de novo.
+4. Porque a ponta do pé chega à quina antes do centro.
+5. Ainda não. Falta saber se o atrito e os motores aguentam.
+
+</details>
 
 ## Exercícios
 

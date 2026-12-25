@@ -14,6 +14,7 @@ npm run test:cenas     # abre e mexe em todas as cenas (precisa de `npx playwrig
 python scripts/rodar_blocos.py bracos/quaternios   # roda os programas do capítulo e compara com a saída impressa
 python scripts/gravar_base_mujoco.py > src/cenas/r180/_base-mujoco.js   # regrava as trajetórias da cena do 7.1 (pede mujoco)
 python scripts/gravar_projetos_mujoco.py > src/cenas/projetos/_gravado.js   # o mesmo para as cenas do 10.3 e do 10.6
+python scripts/gravar_pernas_mujoco.py > src/cenas/extras/_ensaios-pernas.js     # o mesmo para a cena do P4
 ```
 
 ## Onde fica cada coisa
