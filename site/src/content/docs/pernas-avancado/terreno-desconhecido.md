@@ -7,7 +7,7 @@ O robô chega ao pé de uma escada que nunca viu. A câmera enxerga bem a quina 
 
 E se metade do pé ficar no vazio? **Como escolher onde pisar quando você não vê tudo, e quando se recusar a pisar?**
 
-**Antes de começar:** [P4 · Troca de apoio, salto e degraus](/pernas-avancado/locomocao-hibrida/), [6.1 · Ruído e calibração](/estimacao/ruido-e-calibracao/), para o desvio-padrão $\sigma$, e [4.14 · Trajetórias suaves: Bézier, splines e jerk](/bracos/trajetorias/).
+**Antes de começar:** [P4 · Troca de apoio, salto e degraus](/pernas-avancado/locomocao-hibrida/), [6.1 · Ruído e calibração](/estimacao/ruido-e-calibracao/), para o desvio-padrão $\sigma$, e [4.16 · Trajetórias suaves: Bézier, splines e jerk](/bracos/trajetorias/).
 
 ## Do que a câmera viu ao que dá para pisar
 
@@ -146,7 +146,7 @@ Caber é geometria. Sustentar é força. O atrito limita a parte lateral: $|F_t|
 
 **Na mão:** 120 N de normal, 42 N laterais e $\mu=0{,}30$. O limite é 36 N. Faltam 6 N, e o pé escorrega mesmo com 7 cm de folga. Reduza o empurrão lateral ou passe mais peso para esse pé, e refaça a conta de **todos** os contatos.
 
-Confira também o centro de pressão, os torques das juntas (via [4.6 · Da força na ponta ao torque nas juntas](/bracos/forca-nas-juntas/)) e se dá para se recuperar no passo seguinte. Se o pé for uma roda, ela ainda pode rolar no meio da transferência.
+Confira também o centro de pressão, os torques das juntas (via [4.8 · Da força na ponta ao torque nas juntas](/bracos/forca-nas-juntas/)) e se dá para se recuperar no passo seguinte. Se o pé for uma roda, ela ainda pode rolar no meio da transferência.
 
 Para ir além: [otimização de apoios em terrenos irregulares](https://ieeexplore.ieee.org/document/9134750/).
 

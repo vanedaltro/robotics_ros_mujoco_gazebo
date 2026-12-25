@@ -38,12 +38,12 @@ Algumas figuras, filmes e pacotes foram feitos em uma edição anterior e ainda 
 | Início | Cena | Onde estudar |
 | --- | --- | --- |
 | 00:00 | A Hessiana na origem de uma sela | [5.9 · Linearização, polos e realimentação de estado](/controle/espaco-de-estados/) |
-| 00:15 | As duas colunas do Jacobiano de posição | [4.3 · Jacobiano e singularidades](/bracos/jacobiano/) |
-| 00:30 | Força e deslocamento virtual | [4.6 · Da força na ponta ao torque nas juntas](/bracos/forca-nas-juntas/) |
+| 00:15 | As duas colunas do Jacobiano de posição | [4.5 · Jacobiano e singularidades](/bracos/jacobiano/) |
+| 00:30 | Força e deslocamento virtual | [4.8 · Da força na ponta ao torque nas juntas](/bracos/forca-nas-juntas/) |
 | 00:45 | Odometria em piso liso | [3.3 · Odometria e o erro que se acumula](/robos-moveis/odometria/) |
 | 01:00 | Extensão das pernas em apoio duplo | [10.4 · Projeto · Duas pernas com rodas](/projetos/projeto-duas-pernas/) |
 | 01:15 | Voo com rajada lateral | [V6 · Projeto · Drone com MPC](/voo/drone-com-mpc/) |
-| 01:30 | Primeiro contato de um elo com a barreira | [4.17 · Projeto · Manipulador de seis juntas](/bracos/projeto-manipulador/) |
+| 01:30 | Primeiro contato de um elo com a barreira | [4.19 · Projeto · Manipulador de seis juntas](/bracos/projeto-manipulador/) |
 | 01:45 | Discos com atrito e vínculo de distância | [10.6 · Projeto · Mini motor de física](/projetos/projeto-motor-de-fisica/) |
 
 [Robotica-Manim.mp4](/midia/robotica-manim.mp4) é o filme longo da base. Os capítulos dizem em que minuto entrar.

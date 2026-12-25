@@ -7,7 +7,7 @@ No capítulo anterior você levantou um pé e viu o corpo escorregar para o outr
 
 Um robô de duas pernas com rodas tem o mesmo problema. **O que ele ainda pode pedir ao chão quando uma das rodas sobe?** E quanto tempo tem antes de cair?
 
-**Antes de começar:** [10.3 · Projeto · Equilíbrio sobre duas pernas telescópicas](/projetos/projeto-equilibrio/), que constrói o robô e o LQR usados aqui; [P3 · Corpo inteiro e troca de apoio](/pernas-avancado/troca-de-apoio/); e [4.10 · Vínculos, reações e forças de contato](/bracos/vinculos/).
+**Antes de começar:** [10.3 · Projeto · Equilíbrio sobre duas pernas telescópicas](/projetos/projeto-equilibrio/), que constrói o robô e o LQR usados aqui; [P3 · Corpo inteiro e troca de apoio](/pernas-avancado/troca-de-apoio/); e [4.12 · Vínculos, reações e forças de contato](/bracos/vinculos/).
 
 ## O chão empurra, mas não puxa
 

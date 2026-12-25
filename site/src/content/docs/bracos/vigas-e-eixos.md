@@ -1,5 +1,5 @@
 ---
-title: "4.16 · Vigas e eixos: onde a perna quebra"
+title: "4.18 · Vigas e eixos: onde a perna quebra"
 description: "Dobre uma régua deitada e depois em pé. O mesmo plástico, a mesma força, outra peça. Flexão, torção, flambagem e fadiga, com uma viga de elementos finitos em Python."
 ---
 
@@ -312,4 +312,4 @@ $J$ vai com $d^4$: $10^4-8^4=5904$, contra $8^4=4096$. São 44% a mais. O peso v
 
 </details>
 
-**Próximo:** [4.17 · Projeto · Manipulador de seis juntas](/bracos/projeto-manipulador/)
+**Próximo:** [4.19 · Projeto · Manipulador de seis juntas](/bracos/projeto-manipulador/)

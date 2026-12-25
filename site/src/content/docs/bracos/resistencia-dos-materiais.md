@@ -1,5 +1,5 @@
 ---
-title: "4.15 · Resistência dos materiais: a peça aguenta?"
+title: "4.17 · Resistência dos materiais: a peça aguenta?"
 description: "O torque estava certo, a trajetória estava linda, e o braço partiu no furo do parafuso. Tensão, deformação, escoamento, furos, impacto e a margem que salva a peça."
 ---
 
@@ -319,4 +319,4 @@ A área cresce $200/69=2{,}9$ vezes. O peso: $2{,}9\times2{,}70/7{,}85\approx1$.
 
 </details>
 
-**Próximo:** [4.16 · Vigas e eixos: onde a perna quebra](/bracos/vigas-e-eixos/)
+**Próximo:** [4.18 · Vigas e eixos: onde a perna quebra](/bracos/vigas-e-eixos/)

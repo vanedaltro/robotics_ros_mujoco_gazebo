@@ -61,6 +61,8 @@
   "pasta": "bracos",
   "nome": "Parte 4 · Braços, pernas e dinâmica",
   "paginas": [
+   "bracos/elos-e-juntas",
+   "bracos/monte-um-robo",
    "bracos/braco-de-dois-elos",
    "bracos/cinematica-inversa",
    "bracos/jacobiano",

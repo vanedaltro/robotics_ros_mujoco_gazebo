@@ -1,5 +1,5 @@
 ---
-title: "4.1 · Dois elos, uma ponta: cinemática direta"
+title: "4.3 · Dois elos, uma ponta: cinemática direta"
 description: "Estique o braço para a frente e feche os olhos. Você sabe onde está a sua mão, sem olhar. O cérebro leu os ângulos do ombro e do cotovelo e fez a conta. Um robô…"
 ---
 
@@ -173,4 +173,4 @@ Arco = raio × ângulo. No ombro: 0,6 × 0,01745 = **10,5 mm**. No cotovelo: 0,3
 
 </details>
 
-**Próximo:** [4.2 · Cinemática inversa: dois cotovelos](/bracos/cinematica-inversa/)
+**Próximo:** [4.4 · Cinemática inversa: dois cotovelos](/bracos/cinematica-inversa/)

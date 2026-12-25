@@ -1,5 +1,5 @@
 ---
-title: "4.3 · Jacobiano e singularidades"
+title: "4.5 · Jacobiano e singularidades"
 description: "Estique o braço todo para a frente, cotovelo travado. Agora tente empurrar a mão mais um pouquinho para a frente, sem mexer o tronco. Não vai. Os músculos funcionam,…"
 ---
 
@@ -299,4 +299,4 @@ Não. As massas continuam lá e a matriz de massa continua invertível. Perder u
 
 As contas simbólicas também estão em [Derivacoes.ipynb](/midia/derivacoes.ipynb).
 
-**Próximo:** [4.4 · Rotações em 3D](/bracos/rotacoes-3d/)
+**Próximo:** [4.6 · Rotações em 3D](/bracos/rotacoes-3d/)

@@ -1,5 +1,5 @@
 ---
-title: "4.5 · Braço 3R e Denavit–Hartenberg"
+title: "4.7 · Braço 3R e Denavit–Hartenberg"
 description: "O braço de dois elos vive numa folha de papel. Ponha a base dele em cima de um prato giratório e pronto: ele alcança o espaço inteiro à volta. Uma junta a mais, e o…"
 ---
 
@@ -306,4 +306,4 @@ Alinhada: $a_3$ passa de 0,20 para 0,25 m, e nada mais. Inclinada: multiplique n
 
 </details>
 
-**Próximo:** [4.6 · Da força na ponta ao torque nas juntas](/bracos/forca-nas-juntas/)
+**Próximo:** [4.8 · Da força na ponta ao torque nas juntas](/bracos/forca-nas-juntas/)

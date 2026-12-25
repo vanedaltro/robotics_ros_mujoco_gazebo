@@ -1,5 +1,5 @@
 ---
-title: "4.4 · Rotações em 3D"
+title: "4.6 · Rotações em 3D"
 description: "Dois drones apontam o nariz para o norte. Um está inclinado para a direita, o outro para a esquerda. Mesmo rumo, e um acelera para o leste enquanto o outro foge para…"
 ---
 
@@ -424,4 +424,4 @@ A ordem. Primeiro se tira o deslocamento, depois se desfaz o giro: $p_B=R^T(p_W-
 
 </details>
 
-**Próximo:** [4.5 · Braço 3R e Denavit–Hartenberg](/bracos/denavit-hartenberg/)
+**Próximo:** [4.7 · Braço 3R e Denavit–Hartenberg](/bracos/denavit-hartenberg/)

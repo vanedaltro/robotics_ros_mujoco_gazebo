@@ -1,5 +1,5 @@
 ---
-title: "4.13 · Inércia e rotação de um corpo rígido"
+title: "4.15 · Inércia e rotação de um corpo rígido"
 description: "Pegue o celular (com capinha e sobre a cama, por favor) e jogue para cima girando em torno do lado mais curto da tela. Ele sai girando certinho e, no meio do voo, dá…"
 ---
 
@@ -331,4 +331,4 @@ Não. 0,06 é maior que 0,02 + 0,03. Como cada momento soma os quadrados de duas
 
 </details>
 
-**Próximo:** [4.14 · Trajetórias suaves: Bézier, splines e jerk](/bracos/trajetorias/)
+**Próximo:** [4.16 · Trajetórias suaves: Bézier, splines e jerk](/bracos/trajetorias/)

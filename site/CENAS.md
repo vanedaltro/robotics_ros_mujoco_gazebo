@@ -24,6 +24,7 @@ Exemplos: `matematica/limite.js` (plana, sem tempo), `matematica/onda-e-calor.js
 2. **A física é de verdade.** Unidades SI, z para cima. Integre com `p.fisica(h, fn)` e passo fixo; `rk4` está em `palco.js`. Os números têm de bater com os do capítulo: use os mesmos parâmetros.
 3. **Cores com significado.** Turquesa é o assunto principal, laranja é a comparação ou o que o leitor controla; o vermelho só para queda ou erro. Tudo vem de `p.COR`.
 4. **Poucos controles.** De um a três deslizantes ou botões e até três leituras. `faixa` e `botao` já cuidam do teclado e do celular.
+   Exceção: um laboratório, como `monte-um-robo`, separa os controles com `p.grupo(titulo)` e usa `escolha`, `matriz` e `faixa.ajustar`.
 5. **Funciona pausada.** Mudar um controle com a cena pausada redesenha. Em cena `estatica`, o `aoMudar` chama `p.desenhar()` no fim.
 6. **Nada de criar objetos a cada quadro** sem necessidade: atualize posições, `linha.pontos()` e `seta.mover()`. Se criar algo fora do palco (evento, timer), registre a limpeza em `p.limpezas`.
 7. **Leve.** Sem texturas externas e sem outra biblioteca além de `three`.

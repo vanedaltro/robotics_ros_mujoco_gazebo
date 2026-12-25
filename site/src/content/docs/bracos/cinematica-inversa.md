@@ -1,5 +1,5 @@
 ---
-title: "4.2 · Cinemática inversa: dois cotovelos"
+title: "4.4 · Cinemática inversa: dois cotovelos"
 description: "Ponha o dedo em um ponto da mesa. Agora, sem tirar o dedo, levante o cotovelo. O dedo não saiu do lugar e o braço mudou inteiro. Seu braço tem mais de um jeito de…"
 ---
 
@@ -203,4 +203,4 @@ Só a de b positivo. Perde-se o miolo: com b = 150° e elos de 1 m, a menor dist
 
 </details>
 
-**Próximo:** [4.3 · Jacobiano e singularidades](/bracos/jacobiano/)
+**Próximo:** [4.5 · Jacobiano e singularidades](/bracos/jacobiano/)

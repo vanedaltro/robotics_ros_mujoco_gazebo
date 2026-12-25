@@ -55,14 +55,14 @@ Deu negativo? Pergunte se pode. Uma força normal negativa num piso que não gru
 | V1 | [3.5 · Direção Ackermann e modelo bicicleta](/robos-moveis/ackermann/) | Raio 5 m, meia bitola 0,8 m, entre-eixos 2,5 m. Ângulo da roda interna em graus? | 30,76272 |
 | V2 | [3.7 · Pneus e dinâmica lateral](/robos-moveis/pneus/) | O pneu aguenta 4 kN e já usa 3 kN para frear. Quanto sobra de lado, em kN? | 2,645751 |
 | 63 | [3.8 · Planejamento de caminho e busca em grafos](/robos-moveis/planejamento/) | Trajetória quíntica de 1,2 m com velocidade máxima de 0,6 m/s. Duração mínima em s? | 3,75 |
-| 20 | [4.1 · Dois elos, uma ponta: cinemática direta](/bracos/braco-de-dois-elos/) | Dois elos de 1 m, ângulos relativos $\pi/2$ e $-\pi/2$. Coordenada x da ponta? | 1 |
-| 09 | [4.3 · Jacobiano e singularidades](/bracos/jacobiano/) | Braço de dois elos de 1 m, esticado. Determinante do Jacobiano? | 0 |
-| 10 | [4.8 · Dinâmica do braço de dois elos](/bracos/dinamica-de-dois-elos/) | Atrito viscoso $b=2$, inércia 4, momento 6. Derivada da energia em W? | −4,5 |
-| 39 | [4.8 · Dinâmica do braço de dois elos](/bracos/dinamica-de-dois-elos/) | Matriz de inércia com linhas (3, 1) e (1, 1). Determinante? | 2 |
-| 18 | [4.10 · Vínculos, reações e forças de contato](/bracos/vinculos/) | Inércia com linhas (2, 1) e (1, 2), força (1, 0). Segunda aceleração, sem guia? | −0,333333 |
-| 40 | [4.10 · Vínculos, reações e forças de contato](/bracos/vinculos/) | 1 kg no ponto mais baixo, a 4 m/s, raio 1 m. Tração em N? | 25,81 |
-| 21 | [4.11 · Impacto e restituição](/bracos/impacto/) | Energia normal de 9 J, restituição 0,6. Energia perdida em J? | 5,76 |
-| 13 | [4.4 · Rotações em 3D](/bracos/rotacoes-3d/) | Gire (1, 0, 0) por 90° em torno de z. Componente y? | 1 |
+| 20 | [4.3 · Dois elos, uma ponta: cinemática direta](/bracos/braco-de-dois-elos/) | Dois elos de 1 m, ângulos relativos $\pi/2$ e $-\pi/2$. Coordenada x da ponta? | 1 |
+| 09 | [4.5 · Jacobiano e singularidades](/bracos/jacobiano/) | Braço de dois elos de 1 m, esticado. Determinante do Jacobiano? | 0 |
+| 10 | [4.10 · Dinâmica do braço de dois elos](/bracos/dinamica-de-dois-elos/) | Atrito viscoso $b=2$, inércia 4, momento 6. Derivada da energia em W? | −4,5 |
+| 39 | [4.10 · Dinâmica do braço de dois elos](/bracos/dinamica-de-dois-elos/) | Matriz de inércia com linhas (3, 1) e (1, 1). Determinante? | 2 |
+| 18 | [4.12 · Vínculos, reações e forças de contato](/bracos/vinculos/) | Inércia com linhas (2, 1) e (1, 2), força (1, 0). Segunda aceleração, sem guia? | −0,333333 |
+| 40 | [4.12 · Vínculos, reações e forças de contato](/bracos/vinculos/) | 1 kg no ponto mais baixo, a 4 m/s, raio 1 m. Tração em N? | 25,81 |
+| 21 | [4.13 · Impacto e restituição](/bracos/impacto/) | Energia normal de 9 J, restituição 0,6. Energia perdida em J? | 5,76 |
+| 13 | [4.6 · Rotações em 3D](/bracos/rotacoes-3d/) | Gire (1, 0, 0) por 90° em torno de z. Componente y? | 1 |
 
 ## Controle
 
