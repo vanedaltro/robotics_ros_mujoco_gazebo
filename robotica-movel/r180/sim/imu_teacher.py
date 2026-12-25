@@ -16,7 +16,7 @@ class TruePlant:
     """O robô sorteado no lugar do robô do projeto."""
 
     def __init__(self, env):
-        self.design, self.design_posture = env.legs, posture(env.legs, 0.0)
+        self.design, self.design_posture, self.PEAK = env.legs, posture(env.legs, 0.0), env.PEAK
 
 
 class TrueState:
@@ -92,7 +92,8 @@ class Teacher:
     def __call__(self, env):
         torque = self.balance.common(TrueState(env)) / env.robot.motor
         servo = (float(servo_for(env.target()[5])) - MIDDLE) / HALF
-        return np.clip([torque / LIMIT, self.guide.steer(env) / TURN, servo, self.level(env)], -1, 1)
+        turn, level = np.clip([self.guide.steer(env) / TURN, self.level(env)], -1, 1)
+        return np.array([np.clip(torque / LIMIT, -env.PEAK, env.PEAK), turn, np.clip(servo, -1, 1), level])
 
     def level(self, env):
         """Diferença entre os servos que deixa o corpo reto, a partir da pose e da rolagem de agora.

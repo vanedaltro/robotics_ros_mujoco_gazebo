@@ -3,13 +3,13 @@ import unittest
 import mujoco as mj
 import numpy as np
 
-from sim.body_env import Body, draw_body
+from sim.body_env import LIMIT, Body, BodyEnv, draw_body
 from sim.drive import MOTOR
 from sim.imu_exam import toughest
 from sim.imu_gaps import COUNT
 from sim.pilotar import PARK, Drive, Pilot, drive_world
 from sim.placa import silence
-from sim.real_env import TYPICAL, Defects, RealEnv, RealImuTerrainEnv, RealTerrainEnv, draw_defects
+from sim.real_env import PEAK, STEADY, TYPICAL, Defects, RealEnv, RealImuTerrainEnv, RealTerrainEnv, draw_defects
 from sim.real_train import RealTeacher
 
 
@@ -91,6 +91,29 @@ class RealTest(unittest.TestCase):
         env.defects = Defects()
         without = RealTeacher(env)(env)[0]
         self.assertAlmostEqual(with_friction - without, 0.003 * np.tanh(0.025 * without / 0.001) / 0.025, places=5)
+
+    def test_short_peaks_are_allowed_and_long_effort_falls_to_the_steady_torque(self):
+        env, asked = start(), []
+        for _ in range(1500):
+            env._actuate(np.array([2 * env.PEAK, 0, 0, 0]))
+            asked.append(env.applied[0])
+        self.assertAlmostEqual(asked[0], PEAK)
+        self.assertGreater(np.sum(np.array(asked) > 0.99 * PEAK) * 0.004, 1.0)  # s no pico
+        self.assertLess(asked[-1], 1.15 * STEADY)
+        self.assertLessEqual(env.heat, 1.0)
+        for _ in range(1000):
+            env._actuate(np.zeros(4))
+        self.assertAlmostEqual(env.wheel_limit(), PEAK)
+
+    def test_turning_never_pushes_a_wheel_past_the_limit(self):
+        env = start()
+        for action in ([1.4, 1, 0, 0], [-1.4, 1, 0, 0], [0.9, -1, 0, 0]):
+            env._actuate(np.array(action))
+            self.assertLessEqual(np.abs(env.applied).max(), env.wheel_limit() + 1e-12)
+
+    def test_only_the_realistic_robot_has_peaks(self):
+        self.assertEqual(BodyEnv().action_space.high[0], 1)
+        self.assertAlmostEqual(float(RealEnv().action_space.high[0]), PEAK / LIMIT, places=6)
 
     def test_driving_simulator_can_have_the_defects(self):
         for real in (False, True):

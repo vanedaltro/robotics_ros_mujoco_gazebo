@@ -138,7 +138,7 @@ def rehearse(job, flat, rough):
             seen.append(obs.astype(np.float16))
             answers.append(answer)
             action = answer if rng.random() < leads else student.predict(obs, deterministic=True)[0]
-            obs, _, fell, late, _ = env.step(np.clip(action + rng.normal(0, SHAKE), -1, 1))
+            obs, _, fell, late, _ = env.step(action + rng.normal(0, SHAKE))
             done = fell or late
         if fell:
             lost.append(seed)

@@ -46,7 +46,7 @@ W = np.kron(np.eye(N), Q)
 W[-4:, -4:] = P
 
 
-def box_qp(H, f):
+def box_qp(H, f, limit=limit):
     """Minimiza 0.5 u' H u + f' u com |u| <= limit e H positiva definida."""
     u = np.zeros(len(f))
     active = np.zeros(len(f), dtype=bool)

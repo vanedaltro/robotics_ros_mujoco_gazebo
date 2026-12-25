@@ -33,9 +33,9 @@ STAGES = {  # etapa: (rede de onde parte, primeira semente das cenas, sorteio do
     "": (None, 20, None), "reforco": ("corpo_imu", 40, HARD), "cenas": ("corpo_imu_reforco", 60, NEW_SCENES)}
 
 
-def new_model(seed):
+def new_model(seed, env=None):
     """Só a rede da política interessa aqui. O PPO dá o formato que os outros cadernos já leem."""
-    return PPO("MlpPolicy", StudentEnv(), seed=seed, device="cpu", n_steps=1024, batch_size=1024,
+    return PPO("MlpPolicy", env or StudentEnv(), seed=seed, device="cpu", n_steps=1024, batch_size=1024,
                policy_kwargs=dict(net_arch=[256, 256], activation_fn=torch.nn.ELU))
 
 

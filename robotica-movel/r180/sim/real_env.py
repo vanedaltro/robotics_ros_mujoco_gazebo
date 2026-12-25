@@ -8,6 +8,7 @@ from dataclasses import dataclass, replace
 
 import numpy as np
 
+from .body_env import LIMIT
 from .drive import MOTOR, SOFT
 from .imu_env import ImuEnv, ImuTerrainEnv, StudentEnv, StudentTerrainEnv
 from .imu_gaps import COUNT
@@ -16,6 +17,9 @@ from .sensor_bench import period
 STALL = MOTOR.torque_per_volt * MOTOR.voltage_limit  # N·m com a tensão máxima e a roda parada
 FRICTION = 0.004  # N·m por roda, o maior atrito seco sorteado
 METER = 0.06  # erro da medida da bateria: o conversor do ESP32 sem calibração
+STEADY = 0.25 * STALL  # N·m que o motor aguenta sem parar: o fabricante aconselha até 25% da corrente travado
+PEAK = 0.035  # N·m em picos curtos
+HEATING = 4.0  # s, tempo suposto para o enrolamento esquentar
 SAG = 0.10  # parte da tensão que a bateria perde com os dois motores na força máxima
 
 
@@ -50,6 +54,8 @@ def draw_defects(robot):
 class Real:
     """Vai na frente de um ambiente. data.ctrl das rodas continua em N·m: é o torque da tensão com a roda parada."""
 
+    PEAK = PEAK / LIMIT
+
     def reset(self, *, seed=None, options=None):
         self.asked_defects = (options or {}).get("defects")
         return super().reset(seed=seed, options=options)
@@ -66,7 +72,7 @@ class Real:
         self.model.actuator_ctrlrange[:2] = -1.1 * STALL, 1.1 * STALL
 
     def _start(self):
-        self.steps, self.rate = None, np.zeros(2)
+        self.steps, self.rate, self.heat = None, np.zeros(2), 0.0
         super()._start()
 
     def _sense(self):
@@ -79,8 +85,14 @@ class Real:
         super()._sense()
         self.data.qpos[self.legs.wheel] = wheels
 
+    def wheel_limit(self):
+        """O pico inteiro com o motor frio. Perto do limite de calor, desce aos poucos até o torque contínuo."""
+        return STEADY + (PEAK - STEADY) * float(np.clip((1 - self.heat) / 0.2, 0, 1))
+
     def _actuate(self, action):
         super()._actuate(action)
+        # O calor cresce com o quadrado da corrente, que acompanha o torque. Vale a roda mais exigida
+        self.heat += (np.max(self.applied**2) / STEADY**2 - self.heat) * period / HEATING
         d = self.defects
         asked = self.applied + d.known * np.tanh(self.applied / SOFT)
         effort = asked + MOTOR.back_emf_damping * self.rate  # a compensação usa a leitura mais nova

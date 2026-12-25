@@ -20,7 +20,7 @@ from .imu_train import WORKERS, new_model, teach
 from .real_env import RealEnv, RealTerrainEnv
 from .rl_train import FOLDER
 
-NAME, BLOCK = "corpo_imu_real_{}", 130
+NAME, BLOCK = "corpo_imu_forte_{}", 140  # "forte": já com os picos de torque de sim/real_env.py
 STRONG = 0.5, ("rampa", "lombada", "lombada", "lateral")
 
 
@@ -35,7 +35,7 @@ class RealTeacher(Teacher):
         torque, rate = LIMIT * action[0], float(np.mean(env.data.qvel[env.wheel_dof]))
         missing = (defects.friction / env.robot.motor - defects.known) * np.tanh(torque / SOFT)
         missing += MOTOR.back_emf_damping * rate * (1 - defects.battery) / defects.battery
-        action[0] = np.clip((torque + missing) / LIMIT, -1, 1)
+        action[0] = np.clip((torque + missing) / LIMIT, -env.PEAK, env.PEAK)
         return action
 
 
@@ -61,7 +61,7 @@ def main():
     before, name = FOLDER / LEGS.format(seed), FOLDER / NAME.format(seed)
     torch.manual_seed(seed)
     torch.set_num_threads(WORKERS)
-    model = new_model(seed)
+    model = new_model(seed, RealEnv())
     model.policy.load_state_dict(PPO.load(before, device="cpu").policy.state_dict())
     teach(model, name, 10_000_000 * (seed + BLOCK), show, (Torque, before, before, MORE_RAMPS), before, winnable,
           rounds=8, rates=(3e-4, 3e-4))

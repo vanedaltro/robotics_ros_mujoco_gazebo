@@ -172,13 +172,131 @@ Repetir a sequência inteira a partir de três sementes, sem escolher a melhor n
 
 **Pronta quando** as três redes ficarem de pé tanto quanto o LQR, ou mais, em todas as cenas da validação.
 
+### O que já foi tentado no robô realista
+
+`sim/real_env.py` sorteia atrito seco, bateria medida com erro, atraso e motores desiguais. `sim/real_train.py` ensinou esses defeitos por imitação, com três sementes. **Não ajudou.** Quedas em 80 robôs novos por cena, 560 ensaios:
+
+| Cena | LQR reajustado | `pernas_1` | `real_0` | `real_1` | `real_2` |
+|---|---:|---:|---:|---:|---:|
+| rampa | 32 | 19 | 18 | 15 | 17 |
+| lombada | 37 | 38 | 33 | 44 | 36 |
+| degrau | 12 | 9 | 12 | 9 | 9 |
+| meia rampa | 6 | 8 | 19 | 12 | 15 |
+| lateral | 4 | 2 | 3 | 4 | 4 |
+| plano | 2 | 0 | 1 | 1 | 1 |
+| 50% além | 24 | 17 | 24 | 27 | 27 |
+| **total** | 117 | **93** | 110 | 112 | 109 |
+
+O LQR foi reajustado para este robô, `imu giro+soma 0.03 0.005 0.06`, para a comparação ser justa. A hipótese é que o professor é o limite: ele conhece os defeitos e também cai bastante. Refazer: `python -m sim.real_exam 1005600 80 "imu giro+soma 0.03 0.005 0.06" corpo_imu_pernas_1 corpo_imu_real_0`.
+
+Depois veio o PPO com âncora, a ideia 1 da etapa 4 (`sim/real_ppo.py`): a rede paga por se afastar da inicial, e cada queda custa 200. Foram 6 milhões de decisões por semente. **Não passou no critério.** Quedas em 100 robôs novos por cena, 700 ensaios:
+
+| Cena | LQR reajustado | `pernas_0` → PPO | `pernas_1` → PPO | `pernas_2` → PPO |
+|---|---:|---:|---:|---:|
+| rampa | 30 | 20 → 16 | 15 → 11 | 15 → 11 |
+| lombada | 36 | 38 → 38 | 42 → 37 | 43 → 39 |
+| degrau | 10 | 7 → 7 | 8 → 9 | 6 → 9 |
+| meia rampa | 8 | 8 → 8 | 6 → 10 | 9 → 5 |
+| lateral | 2 | 4 → 4 | 5 → 9 | 5 → 4 |
+| plano | 0 | 0 → 0 | 0 → 0 | 0 → 0 |
+| 50% além | 31 | 23 → 22 | 22 → 22 | 23 → 21 |
+| **total** | 117 | 100 → 95 | 98 → 98 | 101 → **89** |
+
+- **Rampa:** quatro quedas a menos em cada semente, mas de 8 a 10 mm mais longe do ponto nos ensaios em que ninguém caiu.
+- **Sementes 1 e 2:** caíram mais em alguma cena (degrau, meia rampa ou lateral).
+- **A escolha enganou:** nos 60 robôs usados para escolher a versão, as três pareciam melhores (78 → 72, 82 → 62 e 81 → 69 quedas). Em robôs novos, a vantagem da semente 1 sumiu.
+- **Lombada:** 30 dos 100 robôs caíram com os sete controles.
+
+Refazer: `python -m sim.real_exam 1007000 100 "imu giro+soma 0.03 0.005 0.06" corpo_imu_pernas_1 corpo_imu_real_ppo_1`.
+
+### Por que tantos caem na lombada: falta torque
+
+Os 30 robôs que caíram com os sete controles tombam para a frente no começo da subida, que chega a 23°. Repeti os mesmos 30 mudando um fator por vez. Quedas em 30:
+
+| Mudança | `pernas_1` | LQR reajustado |
+|---|---:|---:|
+| nenhuma | 30 | 30 |
+| motor 20% mais forte | 11 | 12 |
+| corpo com 0,8 da massa | 8 | 12 |
+| lombada de 10 mm em vez de 12 mm | 10 | 10 |
+| lombada de 8 mm | 1 | 1 |
+| sem atraso | 25 | 25 |
+| piso aderente | 27 | 27 |
+
+O limite de 0,025 N·m por roda é nosso, uma hipótese conservadora do projeto, e não do motor. O Pololu 5161, do formato N20, tem 0,084 N·m teóricos parado. O fabricante aconselha no máximo 25% da corrente de rotor bloqueado como regra geral, e até 2 kgf·cm por instantes na caixa de redução.
+
+Soma das quedas em lombada, rampa, meia rampa e 50% além, com 30 robôs por cena (1.007.000 a 1.007.029):
+
+| Limite por roda | `pernas_1` | LQR reajustado |
+|---|---:|---:|
+| 0,025 N·m | 29 | 38 |
+| 0,035 N·m | 26 | **14** |
+| 0,050 N·m | 25 | 27 |
+
+A rede quase não aproveita a folga porque nunca treinou com ela. **Com 0,035 o LQR passa à frente**, então mudar o limite exige treinar a rede de novo. É um teste exploratório, em robôs de validação já usados.
+
+As tabelas acima são do limite de 0,025 N·m. O código de hoje usa o limite novo, então repetir aqueles comandos dá outros números.
+
+### Com o motor escolhido e o limite novo
+
+O motor do projeto passou a ser o **Pololu 5161**: 11 g, com encoder. No robô realista, cada roda agora aceita picos de **0,035 N·m**. Um modelo de aquecimento baixa o limite para 0,021 N·m, um quarto do torque travado, quando o motor trabalha demais. O tempo de aquecimento, 4 s, é uma suposição e precisa ser medido.
+
+Refiz tudo com esse limite: o ajuste do LQR (`imu giro+soma 0.03 0.0035 0.03`), a imitação (`corpo_imu_forte_0`, `_1` e `_2`) e o PPO com âncora (`corpo_imu_forte_ppo_0`, `_1` e `_2`).
+
+**O primeiro PPO saiu errado por culpa do código.** O ambiente de treino copiava o limite de ação do robô antigo, e a rede treinava e era medida sem os picos. Parecia que o PPO piorava tudo. O erro foi corrigido, tem um teste, e os treinos foram repetidos.
+
+Quedas em 100 robôs novos por cena, 700 ensaios. Os três números são as sementes 0, 1 e 2:
+
+| Cena | LQR reajustado | `pernas_1` | Antes do PPO | Depois do PPO |
+|---|---:|---:|---:|---:|
+| rampa | 2 | 24 | 4 / 0 / 3 | 3 / 1 / 2 |
+| lombada | 12 | 46 | 14 / 19 / 13 | 13 / 12 / 14 |
+| degrau | **2** | 5 | 12 / 9 / 15 | 13 / 8 / 11 |
+| meia rampa | 10 | **2** | 10 / 10 / 8 | 10 / 13 / 10 |
+| lateral | 7 | 11 | 7 / 14 / 8 | 9 / 10 / 11 |
+| plano | 0 | 0 | 0 / 3 / 3 | 1 / 2 / 3 |
+| 50% além | **22** | 30 | 33 / 33 / 35 | 31 / 34 / 30 |
+| **total** | **55** | 118 | 80 / 88 / 85 | 80 / 80 / 81 |
+
+Erro médio de posição, em mm. Antes e depois são a média das três sementes:
+
+| Cena | LQR reajustado | `pernas_1` | Antes | Depois |
+|---|---:|---:|---:|---:|
+| rampa | 40,6 | **33,4** | 44,4 | 43,6 |
+| lombada | 34,7 | **22,3** | 31,5 | 32,7 |
+| degrau | 34,6 | **28,2** | 41,1 | 40,2 |
+| meia rampa | 37,1 | **33,2** | 34,6 | 34,0 |
+| lateral | 35,6 | **24,5** | 40,0 | 39,2 |
+| plano | 33,4 | **21,5** | 43,4 | 40,5 |
+| 50% além | 55,5 | **46,3** | 65,3 | 66,2 |
+
+- **O PPO não passou no critério.** O total de quedas mudou em 0, -8 e -4, o que cabe no acaso. A precisão só melhorou com clareza na semente 0, em 2,0 ± 1,1 mm.
+- **O LQR cai menos que as três redes**, e isso não é acaso (p < 0,01 em cada uma). O pior caso é o degrau. Na rampa e na lombada, elas empatam.
+- **A escolha enganou de novo:** nos 60 robôs que escolhem a versão, o PPO parecia tirar 5, 7 e 8 quedas.
+- **A `pernas_1` é a mais precisa**, mas nunca treinou com os picos e cai muito na rampa e na lombada.
+
+Refazer: `python -m sim.real_exam 1012000 100 "imu giro+soma 0.03 0.0035 0.03" corpo_imu_pernas_1 corpo_imu_forte_0 corpo_imu_forte_ppo_0`. Os resultados de cada robô estão em `politicas/validacao_forte.json`.
+
+### O crítico do PPO é fraco
+
+O crítico é a parte do PPO que julga se uma situação é boa ou ruim. Medi quanto do resultado futuro ele explica, em 720 ensaios:
+
+| Quem prevê | Quanto explica |
+|---|---:|
+| o crítico do treino, em 2 milhões de decisões | 20% |
+| um crítico treinado à parte, com as mesmas entradas | 37% |
+| o mesmo, vendo também o robô sorteado, o terreno e o estado verdadeiro | 42% |
+
+A informação já está nas entradas, e o treino aproveita pouco mais da metade. Contar os segredos da simulação ajuda pouco. **Ainda não está provado que um crítico melhor reduz as quedas**: esse é o próximo teste.
+
 ### Etapa 4 · Fazer o PPO funcionar
 
 Um teste por vez, em três sementes, partindo das redes da etapa 3. São **hipóteses**, na ordem em que eu tentaria:
 
 | | Mudança | A suspeita por trás |
 |---|---|---|
-| 1 | punir a rede por se afastar da rede inicial, com um peso que diminui | em cinco dos seis treinos, a primeira versão avaliada já era pior que a inicial |
+| 1 | **testada duas vezes, não passou (tabelas acima)**: punir a rede por se afastar da rede inicial, com um peso que diminui | em cinco dos seis treinos, a primeira versão avaliada já era pior que a inicial |
+| 1b | **próxima**: treinar melhor o crítico, sem mudar mais nada | ele explica 20% do resultado, e daria para chegar a 37% |
 | 2 | começar parte dos ensaios 0,5 a 1 s antes de uma queda gravada | quedas são raras, e o PPO vê poucas por atualização |
 | 3 | um limite de quedas separado da nota, em vez de um preço fixo | com um preço só, a rede troca quedas por milímetros |
 | 4 | centenas de robôs ao mesmo tempo, em GPU | hoje são 24, e a nota varia muito com o sorteio |
@@ -278,8 +396,8 @@ Para repetir: `python -m sim.quantize` mostra o erro das ações em segundos. Co
 | Uso | Gastas | Próxima livre |
 |---|---|---|
 | Prova final | 2.000.000 a 8.000.000, uma por milhão | **9.000.000** |
-| Validação | 1.000.000 a 1.005.399 | **1.005.400** |
-| Treino, em blocos de 10 milhões | blocos até 122 | **bloco 130** |
+| Validação | 1.000.000 a 1.005.679, 1.006.000 a 1.006.059 e 1.009.000 a 1.009.059 para escolher o PPO da âncora, 1.007.000 a 1.007.099, 1.008.000 a 1.008.139, 1.010.000 a 1.010.099, 1.011.000 a 1.011.059 e 1.012.000 a 1.012.099 | **1.013.000** |
+| Treino, em blocos de 10 milhões | blocos até 142 | **bloco 150** |
 
 ## 7 · Repetir a rede atual
 
