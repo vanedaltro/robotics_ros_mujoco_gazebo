@@ -116,7 +116,7 @@ $$
 u_c=39{,}24+500(z_d-z)-60\dot z,\qquad u_\Delta=-180\varphi-16p,\qquad u_{E,D}=u_c\pm u_\Delta
 $$
 
-39,24 N é metade do peso do tronco de 8 kg, e $p$ é a taxa de rolagem. As rodas seguem com o LQR do avanço, limitado a ±3 N·m. E uma regra salva o dia: **roda com menos de 1 N recebe torque zero**. Sem isso, a roda suspensa dispara no ar.
+39,24 N é metade do peso do tronco de 8 kg, e $p$ é a taxa de rolagem. As rodas seguem com o LQR do avanço, limitado a ±3 N·m. E vale uma regra de segurança: **roda com menos de 1 N recebe torque zero**. Roda no ar não tem chão para segurá-la, e qualquer torque só a acelera. Nestes ensaios a regra quase não trabalha: o torque nunca passou de 0,2 N·m, e sem ela a troca sai igual. Com o robô acelerando forte, a roda dispararia e pousaria patinando.
 
 ![Robô de pernas telescópicas com uma roda levantada e barras de reação do piso](/midia/t71.png)
 
@@ -134,7 +134,7 @@ No MuJoCo, o tempo somado com uma roda descarregada foi de 161 ms, e a rolagem m
 
 :::note
 
-**Um erro de verdade.** Na primeira versão, a troca de lado usada para levantar a roda direita continuava valendo depois do pouso. A correção de rolagem passou a empurrar para o lado errado e reforçava o tombo. Ao sair de uma fase, desfaça o que só valia nela.
+**Um erro de verdade.** Na primeira versão, a troca de lado usada para levantar a roda direita continuava valendo depois do pouso. A correção de rolagem passou a empurrar para o lado errado e reforçava o tombo. Ao sair de uma fase, desfaça o que só valia nela. Refiz o erro para medir: a rolagem, que ficava em 1,92°, passa de 20°, com o robô pulando de uma roda para a outra.
 
 :::
 
@@ -201,6 +201,10 @@ O tronco inclinou até 4,53° e o robô parou a 3,4 mm do alvo. Aos 3 s, cada en
 
 **Rode você:** [Projetos-71-76.zip](/midia/projetos-71-76.zip). `p71.py` faz os três ensaios e `varrer.py`, os nove casos. Os dois foram reexecutados, e os números acima são dessa rodada.
 
+Veja os três ensaios em câmera lenta, e também a troca com o erro contado lá em cima. As setas são as forças do chão.
+
+<cena-3d nome="chao-cobra-o-pouso"></cena-3d>
+
 ## Onde isso falha
 
 Os três ensaios são separados, cada um partindo do repouso. Os degraus são baixos e **conhecidos**. Nada aqui sobe uma escada de verdade, fica numa roda só ou lida com piso escorregadio. E o limite de 60 ms da fase "Aliviar" não prova que a roda saiu do chão; confira a reação medida.
@@ -208,6 +212,33 @@ Os três ensaios são separados, cada um partindo do repouso. Os degraus são ba
 ## Experimento
 
 No tombo sobre uma roda, dobre `ALTURA` para 1,0 m. O robô mais alto cai mais rápido ou mais devagar? Preveja, rode e compare com o truque de equilibrar um cabo de vassoura em vez de um lápis.
+
+<details>
+<summary>O que aconteceu aqui</summary>
+
+Mais devagar: 148, 289 e 538 ms, contra 83, 164 e 316. O peso tem o mesmo braço de 0,25 m no começo, mas a inércia em torno da roda triplica. É por isso que o cabo de vassoura é mais fácil que o lápis.
+
+</details>
+
+## Treino rápido
+
+1. A conta deu −10,95 N na roda direita. O que falta ao chão?
+2. Levantar uma roda com o corpo no meio: quanto tempo antes de complicar?
+3. Por que dois limites de força, 1 N e 5 N?
+4. No ar, encolher a perna muda até onde o centro de massa sobe?
+5. Quem sofreu mais força: a roda parada ou a roda no pouso?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Puxar. Ele só empurra.
+2. Uns 200 ms. Aí a roda erguida bate no chão.
+3. Para o supervisor não piscar entre fases por causa do ruído.
+4. Não. Isso foi decidido na saída do chão.
+5. A do pouso: 238 N contra 49 N.
+
+</details>
 
 ## Exercícios
 

@@ -166,6 +166,13 @@ Há uma conferência independente: aplicando os comandos das linhas 1, 2 e 4 no 
 
 **Experimento.** Reduza `FORCA_MAX` para 41 N e peça 1 m/s² para cima. Qual linha da física vai mandar no resultado?
 
+<details>
+<summary>O que aconteceu aqui</summary>
+
+A vertical do tronco. As pernas batem no teto e sobram $2\times(41-39{,}22)=3{,}56$ N para acelerar 8 kg: saem 0,45 m/s², e não 1.
+
+</details>
+
 ## Da conta à marcha
 
 O que está acima resolve **um** instante, parado e com as duas rodas no chão. Não é uma marcha. Para trocar de apoio de verdade, a sequência é:
@@ -192,6 +199,26 @@ Tudo isso, já dentro do laço de simulação, está em [Troca de apoio, salto e
 ## Onde isso falha
 
 O otimizador acredita na massa, no atrito e nos contatos que você informou. Se o piso estiver molhado e o μ real for metade, ele pede com toda a segurança uma força que não existe. Use um μ menor que o medido.
+
+## Treino rápido
+
+1. Com o corpo no meio, quanto carrega cada roda?
+2. Quem empurra o tronco, se ele não tem motor nenhum?
+3. Qual a diferença entre regra e tarefa no otimizador?
+4. Por que ele não acelera para a frente sem inclinar?
+5. Mandei a perna subir. A roda saiu do chão?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 49,05 N, metade do peso.
+2. O chão, pelas pernas.
+3. Regra é cumprida ou não há solução. Tarefa é um desejo com peso.
+4. Porque o empurrão das rodas giraria o tronco, e pedimos que não girasse.
+5. Só a força medida responde. O comando não prova nada.
+
+</details>
 
 ## Exercícios
 
