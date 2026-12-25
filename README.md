@@ -16,7 +16,7 @@ O [site do curso](https://vanedaltro.github.io/robotics_ros_mujoco_gazebo/) junt
 
 ## C++ no ESP32
 
-[`exemplos/cpp-esp32`](exemplos/cpp-esp32) tem um controle de motor completo em C++: encoder, PID, tarefas, máquina de estados e watchdog. A conta é testada no computador, sem placa. Os capítulos 9.9 a 9.11 do curso explicam cada parte.
+[`exemplos/cpp-esp32`](exemplos/cpp-esp32) tem um controle de motor completo em C++: encoder, PID, tarefas, máquina de estados e watchdog. A conta é testada no computador, sem placa. Os capítulos 9.11 a 9.13 do curso explicam cada parte.
 
 ## YOLO no ESP32
 

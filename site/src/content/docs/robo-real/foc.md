@@ -1,5 +1,5 @@
 ---
-title: "9.7 · FOC: mandar torque em um motor de três fios"
+title: "9.9 · FOC: mandar torque em um motor de três fios"
 description: "Suba no ímã, e três senos viram dois números parados. Clarke, Park, a malha de corrente, as tensões no hexágono e um motor que vira mola, com o código em C++."
 ---
 
@@ -391,4 +391,4 @@ O ângulo do motor é 6 vezes o da perna, e o torque é 6 vezes menor. $K=20/36=
 
 </details>
 
-**Próximo:** [9.8 · Tempo real, SIL e HIL](/robo-real/tempo-real/)
+**Próximo:** [9.10 · Tempo real, SIL e HIL](/robo-real/tempo-real/)

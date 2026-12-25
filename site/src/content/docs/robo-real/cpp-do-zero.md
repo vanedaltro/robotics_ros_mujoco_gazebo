@@ -1,5 +1,5 @@
 ---
-title: "9.9 · C++ do zero, para quem vem do Python"
+title: "9.11 · C++ do zero, para quem vem do Python"
 description: "No Python, 250 + 10 dá 260. Na placa, pode dar 4, sem erro e sem aviso. Tipos, listas, ponteiros, referências e structs, com a memória à vista."
 ---
 
@@ -444,4 +444,4 @@ $(2-1{,}376)°=0{,}624°=0{,}01089$ rad. Vezes 0,161032, dá 1,75 mN·m.
 
 </details>
 
-**Próximo:** [9.10 · C++ na placa: memória, classes e ponto fixo](/robo-real/cpp-na-placa/)
+**Próximo:** [9.12 · C++ na placa: memória, classes e ponto fixo](/robo-real/cpp-na-placa/)

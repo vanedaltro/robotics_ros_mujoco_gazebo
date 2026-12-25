@@ -1,5 +1,5 @@
 ---
-title: "9.10 · C++ na placa: memória, classes e ponto fixo"
+title: "9.12 · C++ na placa: memória, classes e ponto fixo"
 description: "A placa tem 24 kB livres, você pede 8 e ela diz não. Onde cada variável mora, por que a memória vira queijo suíço, classes que desligam o motor sozinhas e contas sem vírgula."
 ---
 
@@ -477,4 +477,4 @@ Cada soma vale até $180\times256=46\,080$. Cabem $2\,147\,483\,647/46\,080\appr
 
 </details>
 
-**Próximo:** [9.11 · Várias tarefas: interrupções, filas e estados](/robo-real/cpp-tarefas/)
+**Próximo:** [9.13 · Várias tarefas: interrupções, filas e estados](/robo-real/cpp-tarefas/)

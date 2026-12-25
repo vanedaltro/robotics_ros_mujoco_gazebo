@@ -11,7 +11,7 @@ const NIVEL = (() => {
   return m.map((v) => 2 ** Math.round(Math.log2(v / meio)));
 })();
 
-/** Rede do capítulo 9.13 com pesos de `bits` e sinais de 16 bits. bits = 32 devolve a original. */
+/** Rede do capítulo 9.15 com pesos de `bits` e sinais de 16 bits. bits = 32 devolve a original. */
 export function redeQuantizada(bits, nivelada) {
   const escala = nivelada ? NIVEL : [1, 1, 1, 1], exata = bits >= 32;
   const pesos = [W[0].map((w, k) => w / escala[Math.floor(k / N)]), W[1], W[2]].map((w) => { if (exata) return w; const s = 2 ** passo(maior(w), bits); return w.map((v) => arredonda(v, bits, s)); });

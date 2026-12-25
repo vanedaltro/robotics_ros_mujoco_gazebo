@@ -177,7 +177,7 @@
    "robo-real/urdf",
    "robo-real/nav2",
    "robo-real/gente-andando",
-   "robo-real/motores-e-baterias",
+   "robo-real/maquina-de-estados", "robo-real/arvore-de-comportamento", "robo-real/motores-e-baterias",
    "robo-real/motor-brushless",
    "robo-real/foc",
    "robo-real/tempo-real",

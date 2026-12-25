@@ -1,5 +1,5 @@
 ---
-title: "9.6 · Motor brushless: três fios e nenhuma escova"
+title: "9.8 · Motor brushless: três fios e nenhuma escova"
 description: "Você liga o motor na bateria e ele não gira: dá um tranco e trava. Campo girante, pares de polos, KV, seis passos e por que quase todo drone e cachorro robô usa isso."
 ---
 
@@ -246,4 +246,4 @@ O campo gira ao contrário, e o motor também. É o jeito oficial de inverter um
 
 </details>
 
-**Próximo:** [9.7 · FOC: mandar torque em um motor de três fios](/robo-real/foc/)
+**Próximo:** [9.9 · FOC: mandar torque em um motor de três fios](/robo-real/foc/)

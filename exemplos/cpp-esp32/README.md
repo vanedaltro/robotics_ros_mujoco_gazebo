@@ -1,6 +1,6 @@
 # Controle de motor em C++ no ESP32
 
-O programa do capítulo [9.11 · Várias tarefas](https://vanedaltro.github.io/robotics_ros_mujoco_gazebo/robo-real/cpp-tarefas/): encoder por interrupção, PID a 100 Hz em uma tarefa própria, pedidos e relatos por caixa de correio, máquina de estados e watchdog.
+O programa do capítulo [9.13 · Várias tarefas](https://vanedaltro.github.io/robotics_ros_mujoco_gazebo/robo-real/cpp-tarefas/): encoder por interrupção, PID a 100 Hz em uma tarefa própria, pedidos e relatos por caixa de correio, máquina de estados e watchdog.
 
 ## Testar no computador, sem placa
 

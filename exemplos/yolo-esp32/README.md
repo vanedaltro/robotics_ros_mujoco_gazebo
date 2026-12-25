@@ -1,6 +1,6 @@
 # YOLO no ESP32
 
-Um YOLO pequeno, em 8 bits, que acha pessoas rodando dentro de um ESP32 comum, sem PSRAM. A câmera do computador faz as fotos, a USB leva cada uma para a placa e a placa devolve as caixas. A explicação está no capítulo [9.16 · YOLO no ESP32](https://vanedaltro.github.io/robotics_ros_mujoco_gazebo/robo-real/yolo-no-esp32/).
+Um YOLO pequeno, em 8 bits, que acha pessoas rodando dentro de um ESP32 comum, sem PSRAM. A câmera do computador faz as fotos, a USB leva cada uma para a placa e a placa devolve as caixas. A explicação está no capítulo [9.18 · YOLO no ESP32](https://vanedaltro.github.io/robotics_ros_mujoco_gazebo/robo-real/yolo-no-esp32/).
 
 ## Rodar com os pesos prontos
 

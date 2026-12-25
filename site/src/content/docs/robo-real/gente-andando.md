@@ -450,4 +450,4 @@ A cadeira não vai fazer a metade dela. O robô desviaria só o meio e bateria.
 - Fiorini e Shiller, [Motion Planning in Dynamic Environments Using Velocity Obstacles](https://scispace.com/papers/motion-planning-in-dynamic-environments-using-velocity-3gr2c4trr5), 1998. É de onde vem o cone.
 - Van den Berg, Guy, Lin e Manocha, [Reciprocal n-Body Collision Avoidance](https://scispace.com/papers/reciprocal-n-body-collision-avoidance-3g7xt37qbz), 2011: a regra da metade para muita gente.
 
-**Próximo:** [9.5 · Motores, transmissões e baterias](/robo-real/motores-e-baterias/)
+**Próximo:** [9.5 · Máquina de estados: o que o robô faz agora](/robo-real/maquina-de-estados/)
