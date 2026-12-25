@@ -204,6 +204,26 @@ As retas valem para ângulos pequenos. Um profundor a 40° descola o próprio ar
 
 **Para baixar:** [Modelagem.zip](/midia/modelagem.zip).
 
+## Treino rápido
+
+1. Por que uma plaquinha na cauda consegue levantar o avião inteiro?
+2. Você puxou o manche. O profundor foi para positivo ou negativo?
+3. O $-0{,}9\,\alpha$ do momento serve para quê?
+4. Aileron fixo em 5°. O avião para em um ângulo ou continua rolando?
+5. A velocidade caiu pela metade. Os comandos ficam mais fortes ou mais fracos?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Porque está longe do centro de massa. É alavanca.
+2. Negativo. Aqui, positivo abaixa o nariz.
+3. Para o avião voltar sozinho quando uma rajada levanta o nariz.
+4. Continua rolando. Aileron comanda velocidade de rolagem.
+5. Mais fracos, quatro vezes. A força vai com $V^2$.
+
+</details>
+
 ## Exercícios
 
 **1.** Com α = 0,05 rad e sem giro, que profundor zera o momento? Isso equilibra o avião?

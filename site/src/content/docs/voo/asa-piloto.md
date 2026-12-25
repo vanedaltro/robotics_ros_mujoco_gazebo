@@ -115,7 +115,11 @@ Vinte metros: o computador diz que deu certo. **Não acredite.** O avião aponto
 
 [Assistir à animação da recuperação · 8 s](/midia/a6.mp4)
 
-O conserto usado na prática é não pedir 20 m de uma vez. Mova o alvo aos poucos, em uma rampa de 1 ou 2 m/s, e limite a arfagem. O controlador só vê erros pequenos e nunca sai da região em que foi projetado.
+O conserto usado na prática é não pedir 20 m de uma vez. Mova o alvo aos poucos, em uma rampa de 1 ou 2 m/s, e limite a arfagem. O controlador só vê erros pequenos e nunca sai da região em que foi projetado. Com os mesmos 20 m em rampa de 1,5 m/s, o nariz não passa de 8°, a velocidade fica acima de 12,4 m/s e a asa pede no máximo $C_L=0{,}37$.
+
+Peça os 20 m dos dois jeitos:
+
+<cena-3d nome="subir-sem-estolar"></cena-3d>
 
 ## Sensores de verdade
 
@@ -171,11 +175,39 @@ Vinte e nove centímetros em 5 s: o trim está bom. Isso valida o procedimento e
 
 Troque o preço do motor de 1 para 100. Quem vai fazer o serviço de subir? O que deve acontecer com a velocidade mínima? Rode com 5 m.
 
+<details>
+
+<summary>O que aparece</summary>
+
+Sobra tudo para o nariz. A velocidade mínima cai de 12,57 para 11,52 m/s, e a volta fica preguiçosa: depois de 12 s ainda faltam 60 cm, contra 3 cm antes, e o avião continua lento, a 13 m/s. Puxar o nariz troca velocidade por altura. Quem paga a conta da subida é o motor, e você o proibiu de trabalhar.
+
+</details>
+
 ## Onde isso falha
 
 Este piloto segura altitude perto de 14 m/s e só. Não vira, não navega, não protege contra estol, não conhece vento nem ruído. E polos bonitos são uma promessa local: quando o profundor bate no limite, a promessa cai.
 
 **Para baixar:** [Modelagem.zip](/midia/modelagem.zip). `laboratorios.py` gera `matrizes.npz`, com A, B, C, D, K e o ponto de voo.
+
+## Treino rápido
+
+1. O avião está 1 m abaixo do alvo. Qual o sinal de $\delta D$?
+2. Só puxar o nariz recupera a altura?
+3. O simulador disse que a subida de 20 m deu certo. O que você confere antes de acreditar?
+4. Como pedir 20 m sem assustar o piloto?
+5. O ganho deste avião serve no Cessna?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Positivo. D aponta para baixo.
+2. Por pouco tempo. Sem motor, a subida é paga com velocidade.
+3. O ângulo de ataque e o $C_L$. O modelo não sabe estolar.
+4. Em rampa: mova o alvo aos poucos.
+5. Não. Outro avião, outro ganho.
+
+</details>
 
 ## Exercícios
 

@@ -93,6 +93,10 @@ Olhe a segunda linha. O 14 está certo: é a posição avançando para o norte. 
 
 Mais devagar, o nariz sobe e o profundor vai para o negativo, que é puxar o manche.
 
+Tente achar o trim na mão, antes de apertar o botão. Depois mude a velocidade.
+
+<cena-3d nome="ache-o-equilibrio"></cena-3d>
+
 ![Ângulo de ataque de equilíbrio para cada velocidade, em graus. O rótulo "A4" é de uma edição anterior.](/midia/a4.png)
 
 [Assistir à animação do equilíbrio · 8 s](/midia/a4.mp4)
@@ -154,11 +158,39 @@ Repetir com outro passo é um hábito barato. Se o resultado mudar, o passo é g
 
 Peça `equilibrio(5)`. O modelo vai achar uma resposta? Ela é possível? Olhe o ângulo de ataque e lembre a [velocidade de estol](/voo/asa-aerodinamica/).
 
+<details>
+
+<summary>O que aparece</summary>
+
+Ele acha, todo contente: 24,3° de ângulo de ataque e profundor em −17,8°. Só que isso pede $C_L=2{,}19$, e a asa para em 1,2. Abaixo de 7 m/s, a resposta é uma solução da equação e não um voo.
+
+</details>
+
 ## Onde isso falha
 
 O solucionador não conhece o estol nem os limites do motor. Ele acha o zero da equação, mesmo que o zero peça uma asa que não existe. Sempre confira ângulo, profundor e tração depois. E a reta vale perto do trim: a 14 m/s ela não serve para prever o avião a 9.
 
 **Para baixar:** [Modelagem.zip](/midia/modelagem.zip) traz `trim`, `jac` e `linear` em `voo.py`, com os mesmos resultados.
+
+## Treino rápido
+
+1. Equilíbrio de avião é ficar parado?
+2. Você quer voar mais devagar, nivelado. O nariz sobe ou desce?
+3. Quem faz o avião subir: a asa ou o motor?
+4. Em uma curva de 60°, quantos pesos a asa segura?
+5. O computador achou um trim. Pode confiar?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Não. É continuar igual, em linha reta e com a mesma velocidade.
+2. Sobe. Com menos ar, a asa precisa de mais ângulo.
+3. O motor. Na subida reta, a sustentação até diminui um pouco.
+4. Dois.
+5. Só depois de conferir o ângulo contra o estol e a tração contra o motor.
+
+</details>
 
 ## Exercícios
 

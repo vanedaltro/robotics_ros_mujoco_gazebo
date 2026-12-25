@@ -178,6 +178,14 @@ Veja quem segura o peso em cada momento, com o nariz corrigido e com o ingênuo.
 
 **Experimento.** Suba o vento para 4 m/s. A rajada empurra por trás e a asa perde sustentação. A altura cai ou sobe primeiro?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Cai primeiro, mas quase nada: desce a 9,98 m, uns 5 cm abaixo do voo com vento de 1 m/s. Os rotores, que estavam em zero, acordam e ajudam com até 2 N. Quando a rajada passa, a asa recupera o ar de uma vez e o avião sobe a 10,21 m. O susto maior veio na saída da rajada.
+
+</details>
+
 ## Os comandos mudam de mão
 
 A baixa velocidade, as superfícies de controle da asa quase não têm ar para trabalhar. Em cruzeiro, elas mandam e os rotores estão parados. No meio, os dois ajudam. Para repartir um pedido de força e momento $\Delta f$ entre atuadores com limites, resolve-se
@@ -193,6 +201,26 @@ Dois cuidados. Ganhos bons em 0, 6 e 12 m/s não garantem nada **entre** esses p
 ## Onde isso falha
 
 O modelo ignora o ar dos rotores batendo na asa e o estol de verdade; a sustentação só para de crescer. O momento de arfagem também vem de graça, sem dizer que atuador o produz. O próximo capítulo cobra essa conta e acrescenta curva, rolagem e motores individuais.
+
+## Treino rápido
+
+1. Na metade da velocidade em que a asa segura tudo, quanto ela segura?
+2. Os rotores estão em zero e o avião continua subindo. Quem está empurrando?
+3. Em cruzeiro, quem controla a altura?
+4. Nariz para cima com os rotores ligados: o avião acelera ou freia?
+5. Por que usar limiares diferentes para ir e para voltar entre os modos?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Um quarto do peso.
+2. A asa. Para parar, é preciso abaixar o nariz.
+3. A asa, pelo ângulo do nariz.
+4. Freia. Parte da força dos rotores aponta para trás.
+5. Para o avião não ficar trocando de modo bem na fronteira.
+
+</details>
 
 ## Exercícios
 
