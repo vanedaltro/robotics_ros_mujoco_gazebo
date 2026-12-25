@@ -277,17 +277,46 @@ Erro médio de posição, em mm. Antes e depois são a média das três sementes
 
 Refazer: `python -m sim.real_exam 1012000 100 "imu giro+soma 0.03 0.0035 0.03" corpo_imu_pernas_1 corpo_imu_forte_0 corpo_imu_forte_ppo_0`. Os resultados de cada robô estão em `politicas/validacao_forte.json`.
 
-### O crítico do PPO é fraco
+### O crítico do PPO era fraco
 
-O crítico é a parte do PPO que julga se uma situação é boa ou ruim. Medi quanto do resultado futuro ele explica, em 720 ensaios:
+O crítico é a parte do PPO que julga se uma situação é boa ou ruim. **A causa era o alvo do treino**: o PPO de costume ensina o crítico, em grande parte, com o palpite do próprio crítico. Se ele começa errado, quase não se corrige. O crítico novo aprende à parte, com o resultado do ensaio inteiro e as 5 últimas rodadas (`train_critic`, em `sim/real_ppo.py`). O resto do PPO não mudou.
+
+Quanto cada um explica do resultado futuro, em 720 ensaios novos, com 2 milhões de decisões de treino (semente 0):
 
 | Quem prevê | Quanto explica |
 |---|---:|
-| o crítico do treino, em 2 milhões de decisões | 20% |
-| um crítico treinado à parte, com as mesmas entradas | 37% |
-| o mesmo, vendo também o robô sorteado, o terreno e o estado verdadeiro | 42% |
+| o crítico antigo | 15% |
+| **o crítico novo** | **31%** |
+| um crítico treinado à parte, com as mesmas entradas | 27% |
 
-A informação já está nas entradas, e o treino aproveita pouco mais da metade. Contar os segredos da simulação ajuda pouco. **Ainda não está provado que um crítico melhor reduz as quedas**: esse é o próximo teste.
+O crítico novo chegou ao que as entradas permitem. **Mesmo assim, as quedas não diminuíram.** Quedas em 100 robôs novos por cena, sementes 0, 1 e 2:
+
+| Cena | LQR reajustado | Antes do PPO | PPO, crítico antigo | PPO, crítico novo |
+|---|---:|---:|---:|---:|
+| rampa | 4 | 5 / 6 / 9 | 5 / 4 / 7 | 8 / 6 / 8 |
+| lombada | 20 | 11 / 14 / 14 | 10 / 9 / 13 | 9 / 17 / 17 |
+| degrau | 8 | 11 / 15 / 19 | 9 / 12 / 12 | 7 / 14 / 15 |
+| meia rampa | 11 | 13 / 11 / 11 | 13 / 8 / 9 | 11 / 12 / 9 |
+| lateral | 8 | 10 / 9 / 7 | 11 / 10 / 9 | 12 / 8 / 7 |
+| plano | 1 | 1 / 1 / 4 | 1 / 1 / 1 | 1 / 1 / 2 |
+| 50% além | 25 | 35 / 41 / 39 | 34 / 37 / 33 | 35 / 37 / 35 |
+| **total** | **77** | 86 / 97 / 103 | 83 / 81 / 84 | 83 / 95 / 93 |
+
+Testes com as três sementes juntas, em quedas por 700 ensaios:
+
+| Comparação | Quedas | p |
+|---|---:|---:|
+| crítico novo × antes do PPO | 90,3 × 95,3 | 0,24 |
+| crítico novo × crítico antigo | 90,3 × 82,7 | 0,05 |
+| crítico novo × LQR, nas seis cenas dentro da faixa | 54,7 × 52,0 | 0,73 |
+| crítico novo × LQR, em 50% além | 35,7 × **25,0** | 0,0007 |
+
+- **Não passou no critério.** A posição melhorou nas três sementes contra a rede inicial (4,2 ± 1,3, 1,7 ± 1,3 e 3,2 ± 1,2 mm), mas as quedas não. Contra o PPO de crítico antigo, há até um sinal de mais quedas.
+- **O PPO de crítico antigo reduz um pouco as quedas.** Juntando esta validação e a anterior, são 163 × 180 quedas em 1.400 ensaios (p = 0,002). Separadas, isso não aparecia. O LQR segue à frente, com 132.
+- **A diferença para o LQR está em 50% além.** Nas outras seis cenas, juntas, não há diferença clara.
+- **Suspeita:** no treino, só cerca de 3% dos ensaios têm um robô tão diferente quanto os dessa cena. Nela, o atraso também parece pesar mais na rede do que no LQR, mas isso é só exploratório.
+
+Refazer: `python -m sim.real_exam 1013000 100 "imu giro+soma 0.03 0.0035 0.03" corpo_imu_forte_0 corpo_imu_forte_ppo_0 corpo_imu_critico_0`. Os resultados de cada robô estão em `../r180/politicas/validacao_critico.json`. As redes `corpo_imu_forte_ppo_*` foram treinadas com o crítico antigo; o código de hoje treina com o novo.
 
 ### Etapa 4 · Fazer o PPO funcionar
 
@@ -296,7 +325,8 @@ Um teste por vez, em três sementes, partindo das redes da etapa 3. São **hipó
 | | Mudança | A suspeita por trás |
 |---|---|---|
 | 1 | **testada duas vezes, não passou (tabelas acima)**: punir a rede por se afastar da rede inicial, com um peso que diminui | em cinco dos seis treinos, a primeira versão avaliada já era pior que a inicial |
-| 1b | **próxima**: treinar melhor o crítico, sem mudar mais nada | ele explica 20% do resultado, e daria para chegar a 37% |
+| 1b | **testada, não passou (tabelas acima)**: treinar melhor o crítico, sem mudar mais nada | ele explicava 15% do resultado; agora explica 31%, e as quedas não diminuíram |
+| 1c | **próxima**: mais robôs muito diferentes, na imitação e no PPO | eles são cerca de 3% do treino, e é neles que a rede perde para o LQR |
 | 2 | começar parte dos ensaios 0,5 a 1 s antes de uma queda gravada | quedas são raras, e o PPO vê poucas por atualização |
 | 3 | um limite de quedas separado da nota, em vez de um preço fixo | com um preço só, a rede troca quedas por milímetros |
 | 4 | centenas de robôs ao mesmo tempo, em GPU | hoje são 24, e a nota varia muito com o sorteio |
@@ -396,7 +426,7 @@ Para repetir: `python -m sim.quantize` mostra o erro das ações em segundos. Co
 | Uso | Gastas | Próxima livre |
 |---|---|---|
 | Prova final | 2.000.000 a 8.000.000, uma por milhão | **9.000.000** |
-| Validação | 1.000.000 a 1.005.679, 1.006.000 a 1.006.059 e 1.009.000 a 1.009.059 para escolher o PPO da âncora, 1.007.000 a 1.007.099, 1.008.000 a 1.008.139, 1.010.000 a 1.010.099, 1.011.000 a 1.011.059 e 1.012.000 a 1.012.099 | **1.013.000** |
+| Validação | 1.000.000 a 1.005.679, 1.006.000 a 1.006.059 e 1.009.000 a 1.009.059 para escolher o PPO da âncora, 1.007.000 a 1.007.099, 1.008.000 a 1.008.139, 1.010.000 a 1.010.099, 1.011.000 a 1.011.059, 1.012.000 a 1.012.099 e 1.013.000 a 1.013.099 | **1.014.000** |
 | Treino, em blocos de 10 milhões | blocos até 142 | **bloco 150** |
 
 ## 7 · Repetir a rede atual
