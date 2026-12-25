@@ -133,11 +133,15 @@ maior diferença no gradiente: 2.7e-09
 comandos iniciais: [-2.   -2.   -2.   -0.72  0.24  0.87]
 ```
 
-Leia os comandos. Três passos no limite, depois alivia e já vira positivo: ele começa a **frear antes de chegar**, porque enxergou a chegada no plano. Um controlador que só corta o comando não tem como saber disso.
+Leia os comandos. Três passos no limite, depois alivia e já vira positivo: ele começa a **frear antes de chegar**, porque enxergou a chegada no plano. Um PD também freia, mas não sabe quanto motor vai ter para isso. Com limite 2, essa diferença nem aparece: planejar sem o limite e cortar no fim dá o mesmo movimento. Com limite 0,8, quem corta no fim passa 0,25 rad do alvo; quem planeja com o limite passa 0,05.
 
 ![Só o primeiro comando é aplicado antes de resolver o próximo horizonte.](/midia/p54.png)
 
 [Vídeo 2D · Planejar de novo a cada amostra](/midia/p54.mp4)
+
+O programa roda ao vivo aqui. A curva laranja é o plano da vez, refeito a cada 0,1 s:
+
+<cena-3d nome="plano-que-freia"></cena-3d>
 
 A última linha do laço reaproveita o plano anterior, andando uma casa. Chama-se **partida quente**, e costuma poupar muitas iterações: o futuro de agora é quase o futuro de 0,1 s atrás.
 
@@ -217,6 +221,26 @@ Quarenta vezes mais conta para um resultado um pouquinho pior. Doeu, mas faz sen
 ## Onde isso falha
 
 O otimizador acha um mínimo **local**: o melhor plano perto do palpite, não o melhor do mundo. E ele pode não terminar a tempo. Antes de ligar num robô, defina o prazo do cálculo e o que fazer quando ele estourar, por exemplo, seguir o plano anterior por mais um passo. A multa terminal, escolhida no olho, também não prova estabilidade. Provar é o assunto do próximo capítulo.
+
+## Treino rápido
+
+1. Horizonte de 20 comandos de 0,05 s. Quanto futuro?
+2. Segurar o pêndulo parado em 0,5 rad pede quanto comando?
+3. São 100 comandos. Quantas simulações pede o método adjunto?
+4. O que é partida quente?
+5. O otimizador garante o melhor plano do mundo?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 1 s.
+2. sen 0,5 = 0,48.
+3. Uma ida e uma volta, como sempre.
+4. Começar do plano anterior, andado uma casa.
+5. Não. Só o melhor perto do palpite.
+
+</details>
 
 ## Exercícios
 

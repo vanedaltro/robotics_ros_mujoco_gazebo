@@ -208,6 +208,26 @@ Nenhum número **de dentro** do filtro entrega esse erro. Só informação nova 
 
 Um gráfico com as três trajetórias na mesma escala, o RMSE de cada uma e o da inovação ao longo do tempo. Inclua o trecho em que o GPS falha.
 
+## Treino rápido
+
+1. O que passa pela função verdadeira e o que passa pelo Jacobiano?
+2. O GPS mede o rumo?
+3. Rumo errado em 0,1 rad por 5 m. Qual o desvio lateral?
+4. Bússola em −178° e estimativa de 178°. Qual a inovação?
+5. Dúvida de 1 cm garante erro de 1 cm?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. A estimativa pela função, a dúvida pelo Jacobiano.
+2. Não. O rumo é corrigido pela covariância.
+3. Uns 50 cm.
+4. 4°.
+5. Não. O filtro pode estar convencido do lugar errado.
+
+</details>
+
 ## Exercícios
 
 **1.** O robô começa com 2° de erro no rumo e anda 10 m em linha reta. Quanto erra de lado?

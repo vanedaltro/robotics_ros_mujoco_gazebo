@@ -156,6 +156,10 @@ Por isso, um portão nunca vai sozinho:
 3. Defina um modo degradado e um reinício apoiado por **outra** fonte.
 4. Estime o viés, em vez de só dar folga ao ruído.
 
+Provoque os dois desastres, o de aceitar tudo e o de não aceitar nada:
+
+<cena-3d nome="portao-do-filtro"></cena-3d>
+
 ## A versão do drone completo
 
 Em três dimensões, a orientação é uma rotação, e não dá para somar rotações como se somam metros. A saída é o **filtro de estado de erro** de [Estimação de atitude](/estimacao/atitude/), agora com 15 pequenos erros em vez de seis: entram também posição, velocidade e o viés do acelerômetro.
@@ -211,6 +215,36 @@ Um detalhe para não se enganar: o gráfico mostra erro de **estimativa**. O dro
 ## Experimento
 
 Chame `voar(True, pulo=0.3)`. A leitura 30 cm errada passa pelo portão? Preveja usando a incerteza de 13 cm no fim do apagão. Depois tente `pulo=0.6`.
+
+<details>
+
+<summary>O que acontece</summary>
+
+A de 60 cm é barrada (NIS de 11,8) e o voo segue como se nada fosse. A de 30 cm **passa** (NIS de 1,5), e é ela que faz o estrago. O filtro acredita, anda 30 cm e fica com pouca dúvida. A leitura seguinte, que é boa, agora parece absurda: NIS de 75. Barrada. A próxima também. No fim do voo, só 1% das leituras foi aceito e o erro passou de 1 m, ainda crescendo.
+
+O erro pequeno derrubou o filtro e o grande não. É mais um motivo para contar rejeições seguidas.
+
+</details>
+
+## Treino rápido
+
+1. Viés de 0,1 m/s² por 2 s. Qual o erro de posição?
+2. Dobrou o tempo no escuro. E o erro do viés?
+3. Inovação de 0,3 m com desvio total de 0,1 m. Passa no portão de 10,83?
+4. O sensor sumiu. Repito a última leitura?
+5. Vinte rejeições seguidas. De quem desconfiar primeiro?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 0,2 m.
+2. Quatro vezes maior.
+3. Passa: NIS de 9.
+4. Não. Falta de dado não é dado.
+5. Do filtro.
+
+</details>
 
 ## Exercícios
 

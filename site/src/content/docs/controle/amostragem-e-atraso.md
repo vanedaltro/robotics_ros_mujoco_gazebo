@@ -302,6 +302,26 @@ Posto 1 quer dizer que a velocidade ficou invisível. Com π/2, a segunda leitur
 
 A conta supõe período e atraso constantes. Num computador real o período treme e, de vez em quando, um ciclo atrasa muito. Média boa não salva: basta um ciclo perdido na hora errada. Como medir e tratar isso está em [Tempo real, SIL e HIL](/robo-real/tempo-real/).
 
+## Treino rápido
+
+1. Leituras a 500 Hz. Até que frequência dá para confiar?
+2. Vibração de 98 Hz lida a 100 Hz. Como ela aparece?
+3. Dá para tirar o disfarce depois, com um filtro digital?
+4. O polo discreto é −1,2. A malha é estável?
+5. ADC de 12 bits em 4,096 V. Qual o degrau?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Até 250 Hz.
+2. Como 2 Hz.
+3. Não. O filtro tem de vir antes de reduzir a taxa.
+4. Não. O módulo passou de 1.
+5. 1 mV.
+
+</details>
+
 ## Exercícios
 
 **1.** Um sensor lê a 200 Hz. Com que frequência aparece uma vibração de 190 Hz?

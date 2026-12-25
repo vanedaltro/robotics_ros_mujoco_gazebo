@@ -52,6 +52,10 @@ $$
 
 O chapéu em $\hat b$ quer dizer "estimado". Isso é **calibrar**.
 
+Junte leituras até a nuvem de baixo ficar fininha. Repare que ela continua longe da parede. Só o botão de calibrar resolve isso.
+
+<cena-3d nome="vies-e-ruido"></cena-3d>
+
 Para dar nota ao resultado, usamos o **RMSE**, a raiz do erro quadrático médio: eleve cada erro ao quadrado, tire a média e depois a raiz. Ele junta as duas partes do problema, porque $\text{RMSE}^2=b^2+\text{(variância do ruído)}$. Nas nossas cinco leituras, √(0,15² + 0,0116/5) ≈ 0,158 m.
 
 ## Bora rodar: calibrar com uma parte, testar com a outra
@@ -133,7 +137,7 @@ $$
 z_a=M_aR^T(a-g_{\text{vetor}})+b_a+n_a,\qquad z_g=M_g\,\omega+b_g+n_g
 $$
 
-$z_a$ é a leitura do acelerômetro, $z_g$ a do giroscópio $\omega$ é a velocidade angular e $n_a$ e $n_g$ são os ruídos. A diagonal de $M$ guarda as escalas. Os outros elementos guardam o desalinhamento entre os eixos. Se os eixos não forem perpendiculares, meça várias orientações conhecidas e ajuste $M$ e $b$ por mínimos quadrados, como em [Mínimos quadrados e SVD](/matematica/minimos-quadrados/). Guarde algumas orientações para validar.
+$z_a$ é a leitura do acelerômetro, $z_g$ é a do giroscópio, $\omega$ é a velocidade angular e $n_a$ e $n_g$ são os ruídos. A diagonal de $M$ guarda as escalas. Os outros elementos guardam o desalinhamento entre os eixos. Se os eixos não forem perpendiculares, meça várias orientações conhecidas e ajuste $M$ e $b$ por mínimos quadrados, como em [Mínimos quadrados e SVD](/matematica/minimos-quadrados/). Guarde algumas orientações para validar.
 
 ### 0,31 m/s² é pouco?
 
@@ -248,6 +252,26 @@ Em um sensor real, desenhe a curva com os dois eixos em potências de 10 (escala
 ## Onde isso falha
 
 A calibração vale para as condições em que foi feita. Você calibra a IMU fria, liga os motores, a placa esquenta e o viés já é outro. Recalibre parado antes de cada uso ou estime o viés em tempo real, que é o que faremos em [Filtro de Kalman](/estimacao/kalman/).
+
+## Treino rápido
+
+1. Leituras de 1,1; 1,2 e 1,0 m para um alvo a 1 m. Qual o viés?
+2. Desvio de 6 cm em uma leitura. E na média de 9?
+3. Mil leituras tiram o viés?
+4. Acelerômetro em queda livre. Quanto ele marca?
+5. Viés de 3 cm e desvio de 4 cm. Qual o RMSE?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 0,1 m.
+2. 6/3 = 2 cm.
+3. Não. Só o ruído.
+4. Zero.
+5. √(9 + 16) = 5 cm.
+
+</details>
 
 ## Exercícios
 

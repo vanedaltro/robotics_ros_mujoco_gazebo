@@ -230,6 +230,26 @@ Usar essas curvas para garantir estabilidade com modelo errado é o assunto de [
 
 Tudo aqui supõe sistema linear. O R180 a 2° de inclinação cabe nessa hipótese. A 40°, com o motor saturado, não cabe. E a margem de fase sozinha pode enganar quando a curva passa perto de −1 longe do cruzamento; olhe o desenho inteiro.
 
+## Treino rápido
+
+1. Ganho 10. Quantos decibéis?
+2. Entra uma senoide de 3 Hz em um sistema linear. Que frequência sai?
+3. Margem de 1 rad no cruzamento de 10 rad/s. Qual o maior atraso?
+4. Fase de −120° no cruzamento. Qual a margem?
+5. S vale 0,1 em uma frequência baixa. Quanto da perturbação sobra?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 20 dB.
+2. 3 Hz. Só mudam o tamanho e o atraso.
+3. 0,1 s.
+4. 60°.
+5. 10%.
+
+</details>
+
 ## Exercícios
 
 **1.** Converta para ganho: 40 dB, −6 dB e 0 dB.

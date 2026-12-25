@@ -292,6 +292,26 @@ O LQR não sabe que o motor tem limite. Ele pede 9,56 m/s² mesmo que o seu carr
 
 Para tratar limites dentro da conta, o caminho é [MPC: planejar, agir, replanejar](/controle/mpc/).
 
+## Treino rápido
+
+1. Para ẋ = u, com q = 4 e r = 1, qual o K?
+2. Você encareceu o motor. O ganho sobe ou desce?
+3. Multiplicou Q e R por 5. O robô muda?
+4. Um desvio de 20 cm já incomoda. Qual o peso de Bryson?
+5. O LQR sabe que o motor satura?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. √4 = 2.
+2. Desce.
+3. Não.
+4. 1/0,2² = 25.
+5. Não.
+
+</details>
+
 ## Exercícios
 
 **1.** Para $\dot x=u$, com $q=9$ e $r=1$, calcule $K$ e o custo a partir de $x_0=2$.

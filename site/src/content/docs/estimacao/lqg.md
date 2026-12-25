@@ -98,6 +98,10 @@ t=1.0 s  velocidade estimada 0.936
 
 Em um segundo, a velocidade de 1 m/s foi descoberta só olhando a posição.
 
+A cópia desta cena sai 60 cm atrás do robô e parada. Troque o sensor e veja o que cada um consegue descobrir:
+
+<cena-3d nome="copia-que-persegue"></cena-3d>
+
 Por que não pôr os polos em −100 e acabar logo com isso? Porque o ruído $n$ do sensor entra no erro como $-Ln$. Ganho grande é ouvido apurado: escuta o robô e também o chiado. O filtro de Kalman é exatamente um observador que escolhe $L$ pesando esses dois lados, com $Q$ e $R$.
 
 Se algum modo for invisível mas morrer sozinho, ainda dá para trabalhar. Isso se chama **detectabilidade**.
@@ -210,6 +214,26 @@ A separação vale para o modelo linear e exato. Se o motor satura, o observador
 **Ponte com aprendizado por reforço.** Um agente que só vê parte do estado tem o mesmo problema dos dois drones. O LQG resolve com um filtro. Em RL, dá para empilhar as últimas observações ou dar memória à rede.
 
 :::
+
+## Treino rápido
+
+1. Só há odômetro de velocidade. Dá para descobrir a posição?
+2. São 4 estados e o posto é 4. O que isso quer dizer?
+3. Polos do observador em −3 e −3, no carrinho. Quais os ganhos?
+4. Pressa demais no observador. Qual o preço?
+5. O motor saturou. Que comando o observador recebe?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Não.
+2. Que tudo é observável.
+3. l₁ = 6 e l₂ = 9.
+4. Ele passa a seguir o ruído.
+5. O que saiu de fato.
+
+</details>
 
 ## Exercícios
 

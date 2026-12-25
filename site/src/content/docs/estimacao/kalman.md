@@ -252,6 +252,26 @@ Olha a segunda linha. Enquanto as hipóteses valem, o Kalman ganha com folga. Qu
 
 O filtro supõe ruído de média zero, sem memória, e um modelo linear. Roda patinando, viés que não está no estado e GPS refletido quebram essas hipóteses, e a dúvida declarada continua pequena. E, se o modelo tiver seno e cosseno do próprio estado, é preciso linearizar a cada passo: é o [EKF do próximo capítulo](/estimacao/ekf/).
 
+## Treino rápido
+
+1. Prever aumenta ou diminui a dúvida?
+2. P⁻ = 3 e R = 1. Qual o ganho?
+3. Previsto 10 m, lido 12 m, ganho 0,5. Onde ele está?
+4. NIS médio de 6 com um sensor escalar. O que isso diz?
+5. O ganho depende do valor das leituras?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Aumenta.
+2. 0,75.
+3. Em 11 m.
+4. Que o filtro se acha mais certo do que é.
+5. Não. Só de P, Q e R.
+
+</details>
+
 ## Exercícios
 
 **1.** Continue a conta escalar por um quarto passo, com leitura de 4,0 m.
