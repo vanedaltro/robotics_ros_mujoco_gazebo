@@ -174,6 +174,26 @@ Sensor lento também pede cuidado: preveja o estado a cada ciclo e use cada medi
 
 A fórmula do ganho vale para este sistema, com atraso constante e sem saturação. Um robô que cai sozinho tolera menos, e atraso que varia pode ser pior que o maior atraso fixo. Use a conta para ter a ordem de grandeza e o ensaio para decidir.
 
+## Treino rápido
+
+1. Período de 20 ms e duas amostras de atraso. Quanto tempo é isso?
+2. Sem atraso, com h = 0,02 s e K = 30, por quanto cada ciclo multiplica o erro?
+3. A média é 1 ms, o pior caso é 6 ms e o período é 5 ms. Serve?
+4. O atraso dobrou. O que fazer com o ganho?
+5. Qual ensaio pega um prazo perdido na placa: SIL ou HIL?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 40 ms.
+2. 1 − 0,02 × 30 = 0,4.
+3. Não. O pior caso não cabe no período.
+4. Cortar mais ou menos pela metade.
+5. HIL, porque nele a placa de verdade está rodando.
+
+</details>
+
 ## Exercícios
 
 **1.** Com h = 0,02 s, quanto tempo são três amostras? E se o período cair para 5 ms?

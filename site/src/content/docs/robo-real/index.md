@@ -7,4 +7,14 @@ No simulador, a bateria está sempre cheia, a mensagem chega na hora e nenhum fi
 
 **Antes de começar:** controle e estimação, nas Partes 5 e 6, e o [MuJoCo](/robo-real/mujoco/), que abre a Parte 7.
 
-**No fim, você consegue** organizar nós em ROS 2, descrever o corpo do robô, mandar ele sozinho até a cozinha, desviar de gente andando, decidir o que ele faz quando algo dá errado, mandar torque em um motor sem escovas, escrever C++ para a placa, cumprir prazos em um microcontrolador, encolher uma rede neural até ela caber em um ESP32, ligar sensores e motores nos pinos dele, conversar com eles sem perder mensagem, fazer a placa enxergar gente e planejar um ensaio seguro.
+São 24 capítulos, em cinco assuntos. Dá para entrar pelo que você precisa agora:
+
+| Assunto | Capítulos | No fim, você consegue |
+| --- | --- | --- |
+| **ROS, navegação e decisão** | 9.1 a 9.6 | descrever o robô, mandar ele sozinho até a cozinha, desviar de gente e decidir o que fazer quando algo dá errado |
+| **Motores** | 9.7 a 9.9 | escolher motor, bateria e redução, e mandar torque em um motor sem escovas |
+| **Programar a placa** | 9.10 a 9.14 | escrever C++ para o chip e cumprir o prazo em todo ciclo |
+| **ESP32, sensores e comunicação** | 9.15 a 9.21 | escolher a placa, ligar sensores e motores, conversar sem perder mensagem e fazer a placa enxergar gente |
+| **Da simulação à bancada** | 9.22 a 9.24 | medir o robô de verdade, aguentar uma falha e planejar um ensaio seguro |
+
+**Com pressa?** Para um robô de rodas com ESP32, comece por [motores e baterias](/robo-real/motores-e-baterias/), [C++ do zero](/robo-real/cpp-do-zero/), [ESP32](/robo-real/esp32/) e [os pinos](/robo-real/pinos-e-barramentos/). Para um robô no simulador, fique nos seis primeiros.

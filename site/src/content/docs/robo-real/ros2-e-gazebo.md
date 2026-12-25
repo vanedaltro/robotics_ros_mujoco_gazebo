@@ -192,6 +192,10 @@ if __name__ == '__main__':
 
 Repare no `idade < 0.3`. Se a odometria parar de chegar, o robô para. Sem essa linha, ele seguiria com o último comando, cheio de confiança e sem olhos. O número 10 nas chamadas é o tamanho da fila de mensagens.
 
+Corte a odometria no meio do caminho e veja a diferença que uma linha faz.
+
+<cena-3d nome="piloto-sem-odometria"></cena-3d>
+
 Em `setup.py`, registre o nó e mande instalar os arquivos extras:
 
 ```python
@@ -435,6 +439,26 @@ Antes de ligar este nó num robô de verdade: rodas no ar, velocidade máxima ba
 :::
 
 **Para consultar:** [Documentação do ROS 2 Jazzy](https://docs.ros.org/en/jazzy/) · [Documentação do Gazebo Harmonic](https://gazebosim.org/docs/harmonic/) · [ros\_gz](https://github.com/gazebosim/ros_gz/tree/jazzy). Como leitura complementar, com mais robôs em ROS, MuJoCo e Gazebo: [robotics\_ros\_mujoco\_gazebo](https://github.com/vanedaltro/robotics_ros_mujoco_gazebo).
+
+## Treino rápido
+
+1. O nó da câmera travou. O do motor para junto?
+2. "Vá até a cozinha" é serviço ou ação?
+3. O robô recebe 0,4 m/s e 0,8 rad/s. Qual o raio do círculo?
+4. Você ligou o `use_sim_time` e esqueceu a ponte do `/clock`. O que acontece?
+5. O `piloto` caiu com o robô andando. O teste de idade salva?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Não. São programas separados. Ele só deixa de receber as mensagens da câmera.
+2. Ação: demora e pode ser cancelada.
+3. 0,4/0,8 = 0,5 m.
+4. O tempo do nó fica em zero e os temporizadores não disparam. Nenhum erro aparece.
+5. Não, porque ele mora dentro do `piloto`. Quem salva é o cronômetro no firmware.
+
+</details>
 
 ## Exercícios
 

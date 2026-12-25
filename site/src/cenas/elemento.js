@@ -34,8 +34,8 @@ class Cena3D extends HTMLElement {
       this.dica.textContent = cena.dica ?? '';
       const geral = this.barra.querySelector('.cena-geral');
       if (cena.estatica !== true) {
-        this.pausa = this.palco.botao.call({ painel: geral, tocando: true }, 'Pausar', () => this.alternar());
-        this.palco.botao.call({ painel: geral, tocando: true }, 'Recomeçar', () => this.palco.recomecar());
+        this.pausa = this.palco.botao('Pausar', () => this.alternar(), { em: geral });
+        this.palco.botao('Recomeçar', () => this.palco.recomecar(), { em: geral });
       }
       this.barra.hidden = false;
       this.palco.avancar(0); this.palco.desenhar();

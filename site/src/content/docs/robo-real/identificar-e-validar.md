@@ -117,6 +117,10 @@ RMSE é a raiz da média dos quadrados dos erros. O modelo ajustado erra 0,061, 
 
 E olhe as duas últimas linhas. Um modelo com $\tau$ mais de 40% errado parece decente quando prevê só um passo, porque a cada passo ganha a medição de presente. Na previsão livre, o erro aparece dez vezes maior. Quando alguém mostrar uma curva colada nos dados, pergunte qual das duas é.
 
+Aqui você faz o ajuste na mão. O motor é o mesmo; o sorteio do ruído é outro.
+
+<cena-3d nome="previsao-livre"></cena-3d>
+
 ![Velocidade medida e previsão livre praticamente sobrepostas](/midia/p76.png)
 
 *Verde: medição sintética. Dourado: previsão livre. As linhas quase se cobrem. O "76" é de uma edição anterior.* [Animação 2D](/midia/p76.mp4)
@@ -195,6 +199,8 @@ corrigida  sentido -1   termina a (   0.0,    0.0) cm da origem
 
 Rodas com 0,2 mm de erro cada, bitola com 2 mm, e o robô termina a mais de **um metro** depois de 16 m. O fechamento perfeito com a geometria corrigida é só teste de conta: piso ideal, sem escorregar.
 
+<cena-3d nome="quadrado-torto"></cena-3d>
+
 (O `np.sinc` transforma arco em corda; ele já multiplica por $\pi$ por dentro, daí a divisão por $2\pi$.)
 
 ![Dois percursos quadrados em perspectiva: um fecha, o outro termina deslocado](/midia/t82.png)
@@ -265,6 +271,26 @@ Para os seus dados: `python p82.py erros.csv`, do [Projetos-77-82.zip](/midia/pr
 ## Experimento
 
 No motor, coloque um atraso real de 2 passos na geração dos dados, trocando `u[k]` por `u[k - 2]` a partir de `k = 2`. O ajuste descobre? E o que acontece com $\tau$ se você proibir atrasos no modelo?
+
+## Treino rápido
+
+1. Um ajuste deu $a=0{,}9$ e $b_d=1$. Quanto vale $K$?
+2. Com $h=0{,}01$ s, quanto vale $\tau$?
+3. A bitola está errada. O robô entorta na reta?
+4. A curva do modelo cobre os dados. Que pergunta você faz?
+5. O erro é de 30 cm para a direita em um sentido e 30 cm para a esquerda no outro. A média dá zero. O robô está calibrado?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 1/(1 − 0,9) = 10.
+2. −0,01/ln 0,9 = 0,095 s.
+3. Não. Ela só aparece quando ele gira.
+4. É previsão de um passo ou previsão livre?
+5. Não. Calcule cada sentido separado e fique com o maior: 30 cm.
+
+</details>
 
 ## Exercícios
 

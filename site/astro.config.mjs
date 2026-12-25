@@ -12,6 +12,15 @@ import roteiro from './src/roteiro.json' with { type: 'json' };
 const base = process.env.BASE ?? '/';
 const existe = (p) => ['.md', '/index.md'].some((f) => existsSync(`./src/content/docs/${p}${f}`));
 
+/** Itens do menu de uma parte. Com `grupos` ([nome, primeira página]), as páginas ficam em subpastas. */
+function itens(paginas, grupos) {
+  const entradas = (lista) => lista.filter(existe).map((slug) => ({ slug }));
+  if (!grupos) return entradas(paginas);
+  const inicios = grupos.map(([, primeira]) => paginas.indexOf(primeira));
+  if (inicios[0] !== 0 || inicios.some((v, i) => i && v <= inicios[i - 1])) throw new Error(`roteiro.json: grupos fora de ordem em ${paginas[0]}`);
+  return grupos.map(([label], i) => ({ label, collapsed: true, items: entradas(paginas.slice(inicios[i], inicios[i + 1])) }));
+}
+
 export default defineConfig({
   site: process.env.SITE ?? 'http://localhost:4321',
   base,
@@ -36,9 +45,9 @@ export default defineConfig({
       tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
       sidebar: [
         'comece', 'mapa',
-        ...roteiro.map(({ nome, pasta, paginas }) => ({
+        ...roteiro.map(({ nome, pasta, paginas, grupos }) => ({
           label: nome, collapsed: true,
-          items: [{ slug: pasta, label: 'Visão geral' }, ...paginas.filter(existe).map((slug) => ({ slug }))],
+          items: [{ slug: pasta, label: 'Visão geral' }, ...itens(paginas, grupos)],
         })),
       ],
     }),
