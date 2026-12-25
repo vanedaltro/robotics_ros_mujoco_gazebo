@@ -15,6 +15,7 @@ python scripts/rodar_blocos.py bracos/quaternios   # roda os programas do capít
 python scripts/gravar_base_mujoco.py > src/cenas/r180/_base-mujoco.js   # regrava as trajetórias da cena do 7.1 (pede mujoco)
 python scripts/gravar_projetos_mujoco.py > src/cenas/projetos/_gravado.js   # o mesmo para as cenas do 10.3 e do 10.6
 python scripts/gravar_pernas_mujoco.py > src/cenas/extras/_ensaios-pernas.js     # o mesmo para a cena do P4
+python scripts/gravar_drone_estimado.py > src/cenas/voo/_voos-estimados.js      # voos da cena do V7
 ```
 
 ## Onde fica cada coisa

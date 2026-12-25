@@ -123,6 +123,14 @@ Encurte o tempo e veja em que momento a curva bonita vira pedido impossível.
 
 **Experimento.** Rode com T = 1,0 e T = 0,875. Preveja a menor rotação em cada caso antes de olhar.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Com T = 1,0 s a menor rotação é 114 rad/s e o erro chega a 55 mm. Com T = 0,875 s ela cai para 6 rad/s, e o erro vai a 89 mm. É o limite da conta: no pior instante da freada, quem segura o drone é só a gravidade. E repare que bem antes do limite o atraso de 50 ms do motor já cobra a sua parte.
+
+</details>
+
 ## Vários trechos e três dimensões
 
 Com pontos intermediários, cada trecho ganha o seu polinômio. Nas emendas, imponha que posição e derivadas continuem iguais dos dois lados, e resolva todos os coeficientes juntos. É um [problema quadrático](/controle/programacao-quadratica/). Se você mexer nos tempos dos trechos, refaça a checagem de empuxo.
@@ -138,6 +146,26 @@ Em voo rápido aparece o arrasto. Voe nos dois sentidos e compare, para não con
 ## Onde isso falha
 
 O mínimo snap não conhece limite de motor, obstáculo nem bateria. Ele entrega a curva mais suave que passa pelos pontos, e só. A verificação é por sua conta.
+
+## Treino rápido
+
+1. O que o snap cobra do drone?
+2. Como um drone freia enquanto sobe?
+3. Por que o polinômio tem grau sete?
+4. Você cortou o tempo pela metade. Quanto cresce a aceleração máxima?
+5. A curva é a mais suave que existe. Isso garante que o drone consegue segui-la?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Torque. Snap é aceleração de giro.
+2. Tirando empuxo e deixando a gravidade puxar. Por isso o limite é 9,81 m/s².
+3. São oito condições, quatro em cada ponta, e um polinômio de grau sete tem oito coeficientes.
+4. Quatro vezes.
+5. Não. Suave não quer dizer possível: confira o empuxo.
+
+</details>
 
 ## Exercícios
 

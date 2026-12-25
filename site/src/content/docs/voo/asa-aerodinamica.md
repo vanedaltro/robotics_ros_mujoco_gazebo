@@ -156,6 +156,26 @@ Depois do estol, a reta $0{,}25+4{,}8\alpha$ continua subindo no papel e o aviã
 
 **Para baixar:** [Modelagem.zip](/midia/modelagem.zip) reúne o avião completo desta trilha em `voo.py`, os laboratórios e um caderno. Siga o LEIA-ME.md.
 
+## Treino rápido
+
+1. O GPS marca 14 m/s com 4 m/s de vento de cauda. Que velocidade a asa sente?
+2. A velocidade no ar dobrou. Quanto cresce a força, com o mesmo ângulo?
+3. Por que voar devagar demais também gasta?
+4. O avião estola por falta de velocidade?
+5. Um avião mais pesado plana menos longe?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 10 m/s.
+2. Quatro vezes.
+3. Porque a asa precisa de um coeficiente maior, e o arrasto induzido cresce.
+4. Por excesso de ângulo. Devagar, o ângulo necessário para sustentar é que fica grande.
+5. Não, sem vento. Plana igual, só que mais rápido.
+
+</details>
+
 ## Exercícios
 
 **1.** A massa sobe 21% e a asa continua a mesma. Como muda a velocidade de estol?

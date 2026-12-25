@@ -225,9 +225,6 @@ nominal | erro máximo após 2 s: 0.005 m | pico por rotor: 3.67 N
 massa +20% | erro máximo após 2 s: 0.6877 m | pico por rotor: 3.67 N
 ruído | erro máximo após 2 s: 0.0054 m | pico por rotor: 3.733 N
 teto de 3,4 N | erro máximo após 2 s: 0.005 m | pico por rotor: 3.4 N
-```
-
-```text
 queda prevista com +20%: 0.68 m
 ```
 
@@ -279,11 +276,39 @@ Esses quatro segundos também não valem como garantia. Escolha antes uma toler�
 
 Na cascata, troque os ganhos de posição de 4 e 4 para 100 e 20, os mesmos polos da malha de atitude. O que deve acontecer com o drone? Rode e olhe os ângulos.
 
+<details>
+
+<summary>O que aparece</summary>
+
+O drone nunca chega. Ele passa do alvo, volta, passa de novo, e em 5 s ainda vai e vem cerca de 1 m para cada lado. A arfagem fica pulando entre −17,5° e +17,5°, que é o limite do pedido. A malha de fora manda inverter antes de a de dentro terminar de obedecer. A altura, que não depende de inclinação, continua ótima.
+
+</details>
+
 ## Onde isso falha
 
 Tudo aqui supõe que o drone conhece o próprio estado. Na vida real ele tem [IMU](/estimacao/imu/), GPS e um [observador](/estimacao/lqg/) para juntar os pedaços. O computador também só comanda em instantes [discretos](/controle/amostragem-e-atraso/). E os dois controladores foram projetados para perto do nivelado. Para dar piruetas é preciso trabalhar com a atitude inteira, que é o próximo capítulo.
 
 As derivadas do modelo estão conferidas em [Derivacoes.ipynb](/midia/derivacoes.ipynb).
+
+## Treino rápido
+
+1. Na cascata, qual malha tem de ser mais rápida, a de posição ou a de atitude?
+2. O drone está 1 m à frente do alvo e quase chegando. Para que lado ele inclina?
+3. Com carga extra, o LQR estaciona abaixo do alvo. Ele está quebrado?
+4. Dobrar o ganho de altura resolve?
+5. O modelo linear acerta a posição lateral. Dá para confiar nele na altura também?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. A de atitude, umas cinco vezes. Ela precisa obedecer antes do próximo pedido.
+2. Para o lado contrário do movimento: ele já está freando.
+3. Não. Ele age como mola: só empurra a mais se houver erro.
+4. Só diminui o buraco pela metade. Quem fecha é a integral, ou saber o peso da carga.
+5. Menos. A perda vertical cresce com $\theta^2$ e aparece bem antes.
+
+</details>
 
 ## Exercícios
 

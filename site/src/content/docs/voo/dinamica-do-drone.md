@@ -32,6 +32,10 @@ A cena está em [Robótica em Manim](/midia/robotica-manim.mp4), em 16:48. Em tr
 
 [Assistir à animação 3D · 8 s](/midia/t44.mp4)
 
+Incline você mesmo. Veja o drone afundar com o empuxo igual ao peso, corrija o empuxo e depois ligue o vento.
+
+<cena-3d nome="inclinar-para-andar"></cena-3d>
+
 ## As equações, uma por uma
 
 O que você precisa saber agora para prever o próximo instante? Onde o drone está, a que velocidade vai, para onde aponta e quão rápido gira. São quatro blocos de três números, 12 estados:
@@ -280,6 +284,26 @@ A força é 0,08 · 25 = 2 N, e a aceleração é 2/1,2 = 1,67 m/s² na direçã
 Perto do chão o empuxo muda, e o ar de um rotor atrapalha o outro. Este modelo não vê nada disso. Também usa ângulos de Euler, que travam com o nariz a 90°: para acrobacia, troque por [quatérnios](/bracos/quaternios/). Se quiser corrigir o efeito do solo, meça o empuxo em função da altura dividida pelo raio e confira se a correção tende a 1 quando o drone se afasta do piso.
 
 **Para baixar:** [Robotica-38-45.zip](/midia/robotica-38-45.zip) tem outra implementação deste modelo de 16 estados em `quad.py`, com os mesmos números. [Derivacoes.ipynb](/midia/derivacoes.ipynb) traz as contas simbólicas.
+
+## Treino rápido
+
+1. De onde sai a força que leva o drone para a frente?
+2. Ele inclinou e o empuxo continuou igual ao peso. O que acontece com a altura?
+3. A 60° de inclinação, quanto empuxo segura a altitude?
+4. Por que são 16 estados, e não 12?
+5. Você cortou o empurrão pela metade e o erro do modelo linear também caiu só pela metade. Isso é bom?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Do empuxo, inclinado junto com o corpo. Não existe motor apontado para a frente.
+2. Cai. Só uma parte do empuxo continua segurando o peso.
+3. O dobro do peso: $1/\cos60°=2$.
+4. Os quatro a mais são as rotações dos motores, que não mudam na hora.
+5. Não. Era para cair a um quarto. Procure um engano na derivada.
+
+</details>
 
 ## Exercícios
 
