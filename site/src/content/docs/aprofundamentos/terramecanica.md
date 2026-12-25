@@ -106,6 +106,10 @@ mu = 0.3: aos 1,5 s carro 3.47 e borda 16.49 m/s; aos 4 s 9.46 e 13.56 m/s
 
 Os palpites acertaram. No piso bom, a borda da roda anda só 0,55 m/s mais rápido que o carro. No escorregadio, a roda gira a 16,5 m/s com o carro a 3,5. E mesmo depois de aliviar o torque, dois segundos e meio não bastaram para ela voltar a agarrar direito.
 
+A bolinha mostra onde o pneu está na curva. A linha tracejada é a força que a arrancada pede para não patinar.
+
+<cena-3d nome="roda-patina"></cena-3d>
+
 Para a odometria, a lição é dura: até com boa aderência, o encoder superestima a distância sempre que o robô acelera.
 
 ![Velocidade do centro em verde e velocidade periférica em laranja.](/midia/p62.png)
@@ -113,6 +117,16 @@ Para a odometria, a lição é dura: até com boa aderência, o encoder superest
 [Vídeo 2D · Velocidade do centro e da borda](/midia/p62.mp4) · modelo em `p62.py`, dentro de [Projetos-61-70.zip](/midia/projetos-61-70.zip). Os números dos arquivos seguem uma edição anterior do livro. A última coluna daquele arquivo guarda só o excesso positivo da roda; para estudar freada, subtraia as duas velocidades você mesmo.
 
 **Experimento.** Teste `mu = 0.5`. O teto é 98 N, e a conta sem patinar pede 104. Preveja se a roda dispara ou só escorrega um pouco mais. (Pense no que acontece com a força pedida quando a roda começa a girar em falso.)
+
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Só escorrega mais. Aos 1,5 s, o robô está a 7,23 e a borda a 8,77 m/s, ou 18% de escorregamento.
+
+Faltam 6 N, e esse pouco que sobra de torque vai para girar a roda. Ela demora a ganhar velocidade em falso, e o torque alivia antes do desastre. Com $\mu=0{,}4$ a falta é maior: a borda chega a 13,7 m/s com o robô a 4,8.
+
+</details>
 
 ## Quando o chão cede
 
@@ -145,6 +159,26 @@ Para uma sapata plana, ache $z$ impondo pressão vezes área igual ao peso, some
 ## Onde isso falha
 
 A normal foi constante. Num carro acelerando, o peso vai para trás e muda o teto de cada roda. O piso de 0,25 m/s no escorregamento também altera o comportamento bem perto de parado. E μ não é uma propriedade do pneu: é do par pneu e piso, naquele dia.
+
+## Treino rápido
+
+1. O pneu aguenta 100 N e já usa 60 N na curva. Quanto sobra para acelerar?
+2. A borda da roda anda a 5 m/s e o robô a 4. Qual o escorregamento?
+3. O escorregamento passou do pico da curva. Mais torque ajuda?
+4. O robô acelera com boa aderência. O encoder erra para mais ou para menos?
+5. Por que andar na areia gasta mais bateria que no asfalto?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 80 N. É Pitágoras: 100² − 60² = 80².
+2. (5 − 4)/5 = 0,2, ou 20%.
+3. Não. A roda gira mais e agarra menos. Alivie o motor.
+4. Para mais: a roda sempre gira um pouco além do que o robô anda.
+5. Porque o solo afunda e a energia gasta em compactá-lo não volta.
+
+</details>
 
 ## Exercícios
 

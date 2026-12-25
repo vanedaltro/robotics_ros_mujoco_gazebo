@@ -160,13 +160,47 @@ parábola: [0.85   0.0966]
 
 O motor girou o corpo 20° e a perna 28°, em sentidos opostos. O centro de massa caiu no **mesmo ponto**, com quatro casas decimais. O momento angular ficou em zero, a menos do arredondamento.
 
+Aumente o motor, dê um giro na partida e tente tirar o centro da parábola. Boa sorte.
+
+<cena-3d nome="gato-no-ar"></cena-3d>
+
 Com uma junta só, voltar a perna desfaz o giro do corpo. Com mais juntas, dá para fechar um ciclo de forma e terminar virado. É o truque do gato: encolhe as patas da frente e estica as de trás, gira, e depois troca.
 
 **Experimente:** dê velocidade angular inicial igual às duas barras, com os centros se movendo de acordo. O que o motor consegue mudar agora: o momento angular ou só a velocidade de cada barra?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Só a velocidade de cada barra. Com 2 rad/s na partida, o momento angular é 0,78 kg·m²/s no começo e no fim, com ou sem motor. Sem motor, as duas barras chegam ao fim a 2 rad/s. Com o motor do exemplo, o corpo chega a 2,84 e a perna a 0,98.
+
+É por isso que o ginasta não consegue parar de girar no ar. Ele só abre ou fecha o corpo, para girar mais devagar ou mais depressa.
+
+</details>
+
 ## Onde isso falha
 
 A parábola supõe gravidade uniforme e ar que não atrapalha. Em drones e aviões, o ar é o ponto principal. E o momento angular fixo vale **no voo**. No chão, os contatos o mudam à vontade, dentro do atrito e do apoio, como em [Dinâmica centroidal e ZMP](/pernas-avancado/zmp/).
+
+## Treino rápido
+
+1. Um robô voador no espaço tem 4 juntas motorizadas. Quantas velocidades ele tem? Quantas ficam sem motor?
+2. O robô já saiu do chão. Mexendo as pernas, ele muda onde o centro de massa vai cair?
+3. O momento angular é zero no salto. O corpo pode girar?
+4. Subatuado quer dizer incontrolável?
+5. De onde vêm as forças que faltam quando o robô está em pé?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 6 + 4 = 10 velocidades. Ficam 6 sem motor, as da base.
+2. Não. O centro segue a parábola da partida.
+3. Pode, se outra parte girar ao contrário. A soma continua zero.
+4. Não. O pêndulo no carrinho é subatuado e você já o equilibrou. Falta controle instantâneo.
+5. Do chão, pelos contatos.
+
+</details>
 
 ## Exercícios
 

@@ -184,6 +184,10 @@ atrito 0.30  pedido livre     pede 13.00 m/s  chega a  9.69 m/s   desvio após 4
 
 Seria de esperar que o carro saísse da pista no último caso. Não saiu. A prioridade da curva se defendeu sozinha: quanto mais o carro acelera, mais a curva gasta, menos sobra para acelerar, e a velocidade empaca em 9,69 m/s. Ainda assim, limitar o pedido é melhor: o carro não trabalha encostado no limite, onde qualquer poça decide por você.
 
+A seta no centro é o pneu de trás gastando o orçamento. Troque quem recebe primeiro e veja o que a prioridade estava segurando.
+
+<cena-3d nome="curva-e-pedal"></cena-3d>
+
 **Pacote:** [Projetos-71-76.zip](/midia/projetos-71-76.zip), arquivo `p72.py`, com o mesmo modelo.
 
 ## Onde isso falha
@@ -196,6 +200,36 @@ Seria de esperar que o carro saísse da pista no último caso. Não saiu. A prio
 ## Experimento
 
 Inverta a prioridade: calcule `tracao` primeiro, limitada por `max_t`, e dê a `tras` só a sobra. Rode com atrito 0,30 e pedido livre. O desvio lateral cresce quanto? Preveja se a frente ou a traseira escapa.
+
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+A traseira. O motor gasta o atrito do eixo de trás e não sobra para a curva. Aos 5,1 s o carro já está 2 m fora da linha, e daí em diante ele roda. O desvio de 0,05 m vira dezenas de metros.
+
+Com atrito 0,72, ou com o pedido limitado, nada muda: o orçamento dava para os dois. **Prioridade só aparece quando falta.** É por isso que esse erro passa no teste em piso seco.
+
+</details>
+
+## Treino rápido
+
+1. O eixo aguenta 5000 N e a curva usa 3000 N. Quanto sobra para frear?
+2. Por que a curva tem prioridade sobre o motor?
+3. O piso molhou e o atrito caiu à metade. A velocidade máxima na curva cai à metade?
+4. O motor pediu mais do que cabia. Por que avisar o integrador?
+5. Você freia forte. O eixo de trás ganha ou perde orçamento?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 4000 N, por Pitágoras.
+2. Acelerar menos atrasa. Perder a curva tira o carro da pista.
+3. Não. Ela vai com a raiz: cai para 71%.
+4. Para ele não acumular um pedido impossível e estourar depois.
+5. Perde: o peso vai para a frente. Este modelo não conta isso.
+
+</details>
 
 ## Exercícios
 

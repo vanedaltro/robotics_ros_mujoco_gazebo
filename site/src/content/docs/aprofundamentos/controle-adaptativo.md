@@ -131,6 +131,10 @@ ganhos finais: [-0.153  1.446]   ideais: [-0.2  1.5]
 
 Antes da troca, o fixo ganha de lavada: conhecer o sistema é melhor que aprender. Depois, o fixo fica com erro para sempre e o adaptativo se recupera.
 
+A caixa cai aos 8 s. Troque a pressa, o pedido e o sensor, e fique de olho nos ganhos.
+
+<cena-3d nome="carga-surpresa"></cena-3d>
+
 ![Três carrinhos: referência, adaptativo e fixo](/midia/t78.png)
 
 *Azul é a referência, verde o adaptativo, dourado o fixo. Veja quem fica para trás. A numeração na imagem é de uma edição anterior.*
@@ -209,6 +213,36 @@ Cada um muda a conta de $\dot V$. Refaça-a antes de confiar.
 ## Experimento
 
 Rode `simular(gama=40)` e `simular(gama=0.4)`. Preveja qual se recupera mais rápido da troca de carga. Depois acrescente `ruido=0.3` aos dois e veja quem paga a conta.
+
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Sem ruído, o apressado ganha: entre 8 e 10 s, o erro é 0,038 com `gama=40` e 0,376 com `gama=0.4`.
+
+Com ruído, a pressa cobra. Aos 24 s, os ganhos do apressado estão em −42 e 46, longe dos ideais −0,2 e 1,5. Os do lento, em −0,49 e 1,73. Quem aprende depressa aprende também o ruído.
+
+</details>
+
+## Treino rápido
+
+1. O que o modelo de referência diz ao robô?
+2. A lei de adaptação usa $a$ ou $b$?
+3. A saída está abaixo da referência, e $y$ e $r$ são positivos. Os ganhos sobem ou descem?
+4. O erro foi a zero. Os ganhos são os ideais?
+5. O motor está no limite e o erro não zera. O que acontece com os ganhos se ninguém fizer nada?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Que comportamento ter, e não só aonde chegar.
+2. Nenhum dos dois. Só o erro, a saída e o pedido. O sinal de $b$, sim, precisa ser conhecido.
+3. Sobem: o erro é negativo e a lei tem um sinal de menos.
+4. Não necessariamente. Com pedido constante, só a soma deles precisa estar certa.
+5. Crescem sem parar, atrás de um resultado impossível. Pare de aprender enquanto o motor satura.
+
+</details>
 
 ## Exercícios
 

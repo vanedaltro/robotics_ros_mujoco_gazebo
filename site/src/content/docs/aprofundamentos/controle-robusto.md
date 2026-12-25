@@ -121,11 +121,25 @@ O pior ganho medido, 0,579, ficou logo abaixo do garantido, 0,584. A garantia é
 
 As duas últimas linhas estão fora da faixa contratada. Com 4 kg o carrinho ainda é estável, mas o ganho de 1,269 estoura a promessa. **Fora da faixa pode até funcionar. Só não está prometido.**
 
+Escolha a massa do terceiro carrinho. Depois empurre os três no ritmo que mais incomoda o terceiro.
+
+<cena-3d nome="uma-lei-duas-massas"></cena-3d>
+
 ![Posição com o mesmo ganho para 2 kg em verde e 1 kg em laranja.](/midia/p61.png)
 
 [Vídeo 2D · Uma lei para duas massas](/midia/p61.mp4) · modelo em `p61.py`, dentro de [Projetos-61-70.zip](/midia/projetos-61-70.zip). Os números dos arquivos seguem uma edição anterior do livro.
 
 **Experimento.** Dobre o 0,25 do esforço. Preveja: os ganhos sobem ou descem? E $\gamma$?
+
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Os ganhos descem: $K$ vai de $(-7{,}51;\,-8{,}57)$ para $(-3{,}88;\,-6{,}16)$. Esforço ficou caro, e o controlador economiza.
+
+O $\gamma$ dobra, de 0,584 para 1,170. Parte disso é o próprio $z$, que agora conta mais esforço. O resto é real: com ganho menor, o mesmo empurrão desloca mais o carrinho.
+
+</details>
 
 ### Quando a prova deixa de valer
 
@@ -189,6 +203,26 @@ Isso é **sensibilidade mista**. Os pesos são onde você escreve o que quer, co
 ## Onde isso falha
 
 A garantia vale para o conjunto de erros que você descreveu. Atraso esquecido, folga na engrenagem e roda sem contato ficam de fora, e a prova não avisa. E robustez custa: quem se prepara para tudo responde pior ao caso comum. Se a massa pode ser medida andando, talvez valha mais [adaptar](/aprofundamentos/controle-adaptativo/).
+
+## Treino rápido
+
+1. A incerteza entra em linha reta. Quantas massas você precisa testar entre 1 e 2 kg?
+2. O carrinho de 4 kg continuou estável. A garantia vale para ele?
+3. O programa promete $\gamma=0{,}584$ e a medida dá 0,579. É bom ou ruim?
+4. O pico do Bode de um sistema é 3. Qual a norma H∞?
+5. Você varreu 4 mil frequências e o maior ganho foi 0,57. Pode jurar que a norma é essa?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Duas: os extremos.
+2. Não. Ele está fora da faixa, e o pior ganho dele estoura a promessa.
+3. Bom. Ficou abaixo do prometido e bem perto: a garantia não é folgada demais.
+4. 3. Com uma entrada e uma saída, a norma é o topo do Bode.
+5. Não. Pode haver um pico estreito entre dois pontos. A varredura dá um piso.
+
+</details>
 
 ## Exercícios
 
