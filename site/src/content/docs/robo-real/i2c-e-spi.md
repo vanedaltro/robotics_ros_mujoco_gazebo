@@ -334,6 +334,10 @@ E se o I2C estiver no limite? Na ordem: leia só os registradores de que precisa
 - **Nenhum dos dois confere a mensagem.** O ACK diz "ouvi", não diz "ouvi certo". Um bit torto passa. Para isso existe o [próximo capítulo](/robo-real/mensagem-inteira/).
 - **Sensor de 5 V no I2C.** O pull-up dele puxa a linha para 5 V, direto no pino de 3,3 V.
 
+:::caution[Compilado, ainda não testado na bancada]
+Os programas de Arduino deste capítulo compilam para o ESP32, mas eu não os rodei com um sensor de verdade. Na primeira vez, deixe os motores desligados e confira o endereço e o `WHO_AM_I` antes do resto.
+:::
+
 ## Treino rápido
 
 1. Endereço `0x40`, escrita. Que byte vai no fio?

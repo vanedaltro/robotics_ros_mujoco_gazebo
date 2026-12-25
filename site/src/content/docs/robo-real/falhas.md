@@ -128,6 +128,10 @@ for quantos in (1, 2, 3):
 
 Com um, sempre. Com dois, depende de **quais**. E "paira" aqui é só o equilíbrio parado: pode não sobrar força nenhuma para reagir a uma rajada.
 
+<cena-3d nome="octo-sem-rotor"></cena-3d>
+
+O pior segundo rotor é o que está a 90° do primeiro. O rotor que ficou entre os dois bate no teto de 6 N, e o empuxo não chega ao peso. Com o do lado oposto, o drone continua simétrico, e sobra folga.
+
 ## Como saber que quebrou?
 
 Redistribuir é a parte fácil. A difícil é decidir **que** falhou e **quem** falhou.
@@ -186,6 +190,26 @@ Para repetir, abra o [Projetos-71-76.zip](/midia/projetos-71-76.zip), siga o `LE
 ## Experimento
 
 Mude o limite de 6 N para 4 N e repita a contagem de combinações. Preveja primeiro: com um rotor parado, a maior força foi 3,68 N. O que acontece com dois?
+
+## Treino rápido
+
+1. Um drone de 3 kg paira com oito rotores. Quanto cada um empurra?
+2. O rotor de trás para. O nariz sobe ou desce?
+3. Dividir o peso por sete resolve?
+4. A matriz tem posto 4. O drone paira com certeza?
+5. O detector pede 10 leituras seguidas, a 200 por segundo. Quanto tempo entre a primeira e a última?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 3 × 9,81/8 = 3,68 N.
+2. Sobe: a cauda perdeu quem a segurava.
+3. Não. O peso fecha, o torque não.
+4. Não. O posto não sabe que o motor tem limite.
+5. Nove intervalos de 5 ms: 45 ms.
+
+</details>
 
 ## Exercícios
 

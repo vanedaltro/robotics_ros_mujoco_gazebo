@@ -172,12 +172,21 @@
  {
   "pasta": "robo-real",
   "nome": "Parte 9 · Do modelo ao robô real",
+  "grupos": [
+   ["ROS, navegação e decisão", "robo-real/ros2-e-gazebo"],
+   ["Motores", "robo-real/motores-e-baterias"],
+   ["Programar a placa", "robo-real/tempo-real"],
+   ["ESP32, sensores e comunicação", "robo-real/quantizacao"],
+   ["Da simulação à bancada", "robo-real/identificar-e-validar"]
+  ],
   "paginas": [
    "robo-real/ros2-e-gazebo",
    "robo-real/urdf",
    "robo-real/nav2",
    "robo-real/gente-andando",
-   "robo-real/maquina-de-estados", "robo-real/arvore-de-comportamento", "robo-real/motores-e-baterias",
+   "robo-real/maquina-de-estados",
+   "robo-real/arvore-de-comportamento",
+   "robo-real/motores-e-baterias",
    "robo-real/motor-brushless",
    "robo-real/foc",
    "robo-real/tempo-real",

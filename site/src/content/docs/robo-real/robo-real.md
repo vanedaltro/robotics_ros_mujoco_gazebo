@@ -42,6 +42,8 @@ $$
 
 **Na mão.** A 1 m/s, com $a=1$ m/s²: 0,50 m sem atraso; com 0,12 s, 0,62 m. Bate com a surpresa da abertura.
 
+<cena-3d nome="freada-atrasada"></cena-3d>
+
 | Velocidade (m/s) | Previsão sem atraso (m) | Observação sintética (m) | Uso |
 |---:|---:|---:|---|
 | 0,25 | 0,03125 | 0,062 | ajuste |
@@ -131,9 +133,36 @@ Feche com uma ficha curta: versão do modelo e do firmware, pergunta, faixa estu
 
 Reparou que ela diz o que **não** sabe? É a parte mais útil para quem vier depois.
 
+## Onde isso falha
+
+- **A freada não é uma reta.** O pneu escorrega, o motor perde força e a bateria muda. Com desaceleração variável, meça a curva inteira de velocidade.
+- **O atraso também varia.** Um valor médio esconde o dia ruim. Para decidir a distância, use o pior atraso medido, não o típico.
+- **Quatro pontos são poucos.** Eles mostram o método. Não dizem com que frequência o robô passa da marca.
+- **Piso, carga e ladeira.** O modelo só vale onde foi testado. Uma descida de poucos graus já muda a conta.
+
 ## Experimento
 
 Ajuste usando só o ponto de 0,25 m/s. Quanto muda o atraso estimado? E o erro a 1 m/s? Repita só com 0,75. Qual velocidade informa mais sobre o atraso, e por quê?
+
+## Treino rápido
+
+1. A 0,8 m/s, freando a 1 m/s² e sem atraso, em quanto o robô para?
+2. E com 100 ms de atraso?
+3. A velocidade dobrou. O que acontece com cada pedaço da distância?
+4. O erro é de 3 cm em qualquer velocidade. Quem é o suspeito?
+5. Você mudou a equação depois de olhar o teste. Ele ainda serve?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 0,64/2 = 0,32 m.
+2. Mais 0,08 m: 0,40 m.
+3. O do atraso dobra. O da freada fica quatro vezes maior.
+4. A origem da medida, não o atraso.
+5. Não. Ele virou treino. Colete outra sessão.
+
+</details>
 
 ## Exercícios
 

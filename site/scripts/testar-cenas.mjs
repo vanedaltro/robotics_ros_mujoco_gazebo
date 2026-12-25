@@ -30,6 +30,9 @@ async function mexer(cena) {
   }
   const botoes = cena.locator('.cena-painel button:enabled');
   for (let i = 0; i < await botoes.count(); i++) { await botoes.nth(i).click(); await cena.page().waitForTimeout(80); }
+  // Pausar, Continuar e Recomeçar, com a cena parada e andando.
+  const gerais = cena.locator('.cena-geral button');
+  if (await gerais.count()) for (const i of [0, 1, 0, 1]) { await gerais.nth(i).click(); await cena.page().waitForTimeout(40); }
   return ruim || invalido();
 }
 

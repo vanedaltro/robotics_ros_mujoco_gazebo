@@ -98,6 +98,8 @@ A terceira linha é um presente da quadratura: a roda parada bem em cima de uma 
 
 As duas últimas são o aviso. Lendo devagar demais, primeiro aparecem saltos sem sentido definido. Mais devagar ainda, a roda parece girar **para trás**, e nenhum erro é acusado. É o mesmo truque da [roda que gira ao contrário](/controle/amostragem-e-atraso/). Por isso muitos microcontroladores têm um periférico só para contar quadratura, e vale usá-lo. Se não tiver, conte as transições impossíveis e desligue o motor quando elas aparecerem.
 
+<cena-3d nome="dois-canais-do-encoder"></cena-3d>
+
 ### O encoder que sabe onde está
 
 Existe também o encoder **absoluto**. Em vez de contar pulsos, ele diz o ângulo na hora em que liga. Um de 12 bits vai de 0 a 4095 e volta ao 0. E é nessa volta que mora a pegadinha: a roda andou 12 contagens, de 4090 para 6, e a subtração jura que ela deu quase uma volta inteira para trás.
@@ -257,6 +259,10 @@ Confira o equilíbrio na mão: para manter 60 pulsos com ganho 0,12 são preciso
 
 *Verde: pulsos por janela. Dourado: alvo. A primeira linha tracejada é a troca de carga; a segunda, o ciclo atrasado, com o pico falso de 121. O "81" é de uma edição anterior.* [Animação 2D](/midia/p81.mp4)
 
+E se, em vez de desligar, o programa usasse o tempo que passou de verdade? 121 pulsos em duas janelas dão 60 por janela, e o susto some. É uma boa conta, mas não substitui o porteiro: durante o cochilo ninguém estava olhando a roda. O comum é usar as duas coisas: dividir pelo tempo medido e desligar quando o buraco passa do limite.
+
+<cena-3d nome="ciclo-atrasado"></cena-3d>
+
 ## O prazo termina no pino
 
 Agora imagine uma malha mais rápida, com ciclo de 1 ms. O PI leva 100 µs. Sobra tempo? Some o caminho inteiro:
@@ -377,6 +383,26 @@ O [Projetos-77-82.zip](/midia/projetos-77-82.zip) tem o C, a planta e os testes;
 ## Experimento
 
 Na simulação, troque o limite de 15000 por 25000. O pico de 121 passa pelo porteiro. O que o PI faz no ciclo 240 e nos dez seguintes? Preveja antes de imprimir.
+
+## Treino rápido
+
+1. Com 1024 contagens por volta, chegam 30 pulsos em 10 ms. Qual a velocidade?
+2. O encoder absoluto de 12 bits foi de 4090 para 6. Quanto a roda andou?
+3. Erro 20 e integral 100. Qual o comando do PI do capítulo?
+4. A média dos ciclos é 0,76 ms, o limite é 1 ms e um deles levou 1,14 ms. O supervisor deixa passar?
+5. Uma interrupção alimenta o watchdog a cada 1 ms. O que está errado?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 30 × 0,614 = 18,4 rad/s.
+2. 12 contagens para a frente.
+3. 12 × 20 + 100 = 340 milésimos.
+4. Não. Ele olha cada ciclo, não a média.
+5. A malha pode travar, e a interrupção continua alimentando. O travamento fica escondido.
+
+</details>
 
 ## Exercícios
 

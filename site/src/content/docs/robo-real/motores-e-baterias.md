@@ -105,6 +105,10 @@ tensão no terminal: 11.04 V no pico, 12.22 V no fim
 
 O pico ficou um pouco abaixo dos 13,7 A porque, em 18 ms, o eixo já começou a girar e a f.c.e.m. entrou em campo. E olha a tensão: 11,04 V. Uma bateria velha, com o triplo da resistência interna, afundaria bem mais. Achamos o culpado do computador reiniciando.
 
+E dá para consertar sem trocar a bateria. Em vez de pedir tudo de uma vez, suba o comando aos poucos, em **rampa**. O eixo ganha rotação, a f.c.e.m. cresce, e a corrente nunca chega ao pico. Com a bateria velha, de 0,36 Ω, a tensão mínima passa de 8,8 V para 9,6 V com uma rampa de 200 ms.
+
+<cena-3d nome="bateria-afunda"></cena-3d>
+
 ![À medida que a rotação sobe, a força contraeletromotriz limita a corrente.](/midia/p46.png)
 
 [Vídeo 2D · A corrente de partida](/midia/p46.mp4) · código no bloco 46 de [Controle-46-60.zip](/midia/controle-46-60.zip), com a numeração de uma edição anterior.
@@ -154,6 +158,26 @@ Os termos com $\omega_e$ aparecem porque os eixos giram. Se $L_d=L_q$ e você ma
 ## Onde isso falha
 
 O modelo ignora aquecimento, e a resistência do cobre sobe perto de 0,4% por grau. Ele também não vê a ondulação do PWM. E a reta da bateria só serve para um ensaio curto: a curva real despenca no fim da carga.
+
+## Treino rápido
+
+1. Bateria de 12 V, 1 Ω no enrolamento e 0,2 Ω na bateria. Qual a corrente com o eixo travado?
+2. Nesse instante, quanto sobra de tensão no terminal?
+3. O motor puxa 8 A com ciclo ativo de 25%. Quanto sai da bateria?
+4. Uma roda de 0,05 kg·m² com redução de 5. Que inércia o motor sente?
+5. O motor do capítulo gira a 100 rad/s. Qual a f.c.e.m.?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 12/1,2 = 10 A.
+2. 12 − 0,2 × 10 = 10 V.
+3. 0,25 × 8 = 2 A.
+4. 0,05/25 = 0,002 kg·m².
+5. 0,08 × 100 = 8 V.
+
+</details>
 
 ## Exercícios
 

@@ -19,7 +19,7 @@ python scripts/rodar_blocos.py bracos/quaternios   # roda os programas do capít
 | Pasta | Conteúdo |
 | --- | --- |
 | `src/content/docs/` | capítulos em Markdown |
-| `src/roteiro.json` | ordem dos capítulos no menu; `npm test` acusa pré-requisito que vem depois |
+| `src/roteiro.json` | ordem dos capítulos no menu; `grupos` (nome e primeira página) divide uma parte longa em subpastas; `npm test` acusa pré-requisito que vem depois |
 | `src/cenas/` | cenas em Three.js; como escrever uma está em [CENAS.md](CENAS.md) |
 | `public/midia/` | vídeos, figuras e arquivos para baixar |
 | `public/modelos/r180.glb` | CAD do R180, simplificado para a web |

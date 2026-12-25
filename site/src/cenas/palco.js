@@ -208,12 +208,12 @@ export class Palco {
     this.painel.append(el);
     return controle;
   }
-  /** aperta(botao) roda no clique. Mude o texto com botao.textContent. */
-  botao(texto, aperta, { destaque = false } = {}) {
+  /** aperta(botao) roda no clique. Mude o texto com botao.textContent. `em` põe o botão em outra caixa. */
+  botao(texto, aperta, { destaque = false, em = this.painel } = {}) {
     const b = document.createElement('button');
     b.type = 'button'; b.textContent = texto; b.className = destaque ? 'cena-botao destaque' : 'cena-botao';
     b.addEventListener('click', () => { aperta(b); this.repintar(); });
-    this.painel.append(b);
+    em.append(b);
     return b;
   }
   /** Lista de opções [[valor, nome], ...]. Devolve { valor, definir(v), trocar(opcoes, v) }. */
