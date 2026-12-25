@@ -1,5 +1,5 @@
 ---
-title: "4.7 · Lagrange: a dinâmica pela energia"
+title: "4.9 · Lagrange: a dinâmica pela energia"
 description: "Equilibre uma vassoura na palma da mão. Quando ela tomba, a mão sente um empurrão para o lado contrário. Para achar as equações disso com Newton, você precisa das…"
 ---
 
@@ -420,4 +420,4 @@ Com θ = 0: 2s̈ + 0,5θ̈ = 1 e 0,5s̈ + 0,333θ̈ = 0. A solução é s̈ = 0,
 
 Para ver mais: a dedução simbólica em [Derivacoes.ipynb](/midia/derivacoes.ipynb), os corpos articulados em [HD-03-Multicorpos.mp4](/midia/hd-03-multicorpos.mp4) e, em inglês, as [notas de mecânica analítica do MIT](https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/04c9b750af0e52b90121e2fe00edf434_MIT8_09F14_Chapter_1.pdf).
 
-**Próximo:** [4.8 · Dinâmica do braço de dois elos](/bracos/dinamica-de-dois-elos/)
+**Próximo:** [4.10 · Dinâmica do braço de dois elos](/bracos/dinamica-de-dois-elos/)

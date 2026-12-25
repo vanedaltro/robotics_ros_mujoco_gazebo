@@ -41,7 +41,7 @@ cena-3d { display: block; margin-block: 1.75rem; border-radius: 0.75rem; overflo
 .cena-barra[hidden] { display: none; }
 .cena-geral { display: flex; gap: 0.5rem; order: 2; }
 .cena-geral:empty { display: none; }
-.cena-painel { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: end; }
+.cena-painel { min-width: 0; display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: end; }
 .cena-faixa { flex: 1 1 11rem; display: grid; grid-template-columns: 1fr auto; font-size: 0.9rem; gap: 0 0.5rem; }
 .cena-faixa input { grid-column: 1 / -1; width: 100%; height: 1.75rem; accent-color: var(--laranja); cursor: pointer; }
 .cena-faixa output, .cena-leitura strong { font-variant-numeric: tabular-nums; }
@@ -49,6 +49,23 @@ cena-3d { display: block; margin-block: 1.75rem; border-radius: 0.75rem; overflo
 .cena-botao:hover { border-color: var(--turquesa); }
 .cena-botao:focus-visible, .cena-faixa input:focus-visible { outline: 2px solid var(--laranja); outline-offset: 2px; }
 .cena-botao.destaque { background: var(--laranja); border-color: var(--laranja); color: #1b1204; font-weight: 700; }
+.cena-faixa[hidden] { display: none; }
+.cena-grupo { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: end; border: 0; border-top: 1px solid #2c3d45; margin: 0; padding: 0.4rem 0 0; min-width: 0; }
+.cena-grupo legend { padding: 0 0.6rem 0 0; font-weight: 700; font-size: 0.9rem; color: var(--turquesa); }
+/* No laboratório o painel é comprido: o desenho fica à vista enquanto os controles rolam. */
+cena-3d:has(.cena-grupo) { overflow: clip; }
+cena-3d:has(.cena-grupo) .cena-tela { position: sticky; top: calc(var(--sl-nav-height) + var(--sl-mobile-toc-height, 0px)); z-index: 1; }
+cena-3d:has(.cena-grupo) .cena-barra { grid-template-columns: minmax(0, 1fr); }
+.cena-escolha { display: grid; gap: 0.2rem; font-size: 0.9rem; flex: 0 1 auto; min-width: 8rem; }
+.cena-escolha span, .cena-matriz > span { color: var(--palco-apagado); }
+.cena-escolha select { font: inherit; min-height: 2.5rem; padding: 0.3rem 0.5rem; border-radius: 0.4rem; border: 1px solid #4b5e66; background: #17242a; color: inherit; max-width: 100%; }
+.cena-escolha select:focus-visible, .cena-matriz div:focus-visible { outline: 2px solid var(--laranja); outline-offset: 2px; }
+.cena-botao:disabled { opacity: 0.45; cursor: not-allowed; }
+.cena-matriz { font-size: 0.9rem; min-width: 0; max-width: 100%; }
+.cena-matriz > div { overflow-x: auto; }
+.cena-matriz table { display: table; width: auto; margin: 0.2rem 0 0; border-collapse: collapse; border-inline: 2px solid #7d9199; border-radius: 0.4rem; font-variant-numeric: tabular-nums; }
+.cena-matriz td, .cena-matriz th { border: 0; padding: 0.1rem 0.5rem; text-align: right; white-space: nowrap; background: none; }
+.cena-matriz th { color: var(--palco-apagado); font-weight: 400; }
 .cena-leitura { font-size: 0.9rem; min-width: 7.5rem; display: grid; }
 .cena-leitura span { color: var(--palco-apagado); }
 .cena-leitura strong { font-size: 1.05rem; }

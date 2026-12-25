@@ -1,5 +1,5 @@
 ---
-title: "4.14 · Trajetórias suaves: Bézier, splines e jerk"
+title: "4.16 · Trajetórias suaves: Bézier, splines e jerk"
 description: "Você manda a ponta do braço ir de um ponto a outro. O caminho está certo, o destino está certo, e mesmo assim a máquina treme inteira na partida. O que faltou dizer a…"
 ---
 
@@ -231,4 +231,4 @@ Ele para no meio e arranca de novo. A spline exige velocidade e aceleração igu
 
 **Material para baixar:** [Derivacoes.ipynb](/midia/derivacoes.ipynb).
 
-**Próximo:** [4.15 · Resistência dos materiais: a peça aguenta?](/bracos/resistencia-dos-materiais/)
+**Próximo:** [4.17 · Resistência dos materiais: a peça aguenta?](/bracos/resistencia-dos-materiais/)

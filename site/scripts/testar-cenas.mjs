@@ -16,11 +16,21 @@ let vistas = 0;
 const navegador = await chromium.launch({ executablePath: process.env.NAVEGADOR || undefined, args: argumentosGpu });
 
 async function mexer(cena) {
-  for (const faixa of await cena.locator('input[type=range]').all()) {
+  const invalido = async () => /NaN|undefined|∞/.test(await cena.locator('.cena-painel').innerText());
+  let ruim = false;
+  // Uma escolha pode trocar os controles que aparecem: passa por todas as opções antes de mexer no resto.
+  for (const lista of await cena.locator('select').all()) {
+    for (const valor of await lista.locator('option').evaluateAll((os) => os.map((o) => o.value))) {
+      if (!await lista.locator(`option[value="${valor}"]`).count()) continue;
+      await lista.selectOption(valor); await cena.page().waitForTimeout(80); ruim ||= await invalido();
+    }
+  }
+  for (const faixa of await cena.locator('input[type=range]:visible').all()) {
     for (const tecla of ['End', 'Home']) { await faixa.press(tecla); await cena.page().waitForTimeout(80); }
   }
-  const botoes = cena.locator('.cena-painel button');
+  const botoes = cena.locator('.cena-painel button:enabled');
   for (let i = 0; i < await botoes.count(); i++) { await botoes.nth(i).click(); await cena.page().waitForTimeout(80); }
+  return ruim || invalido();
 }
 
 async function testar(tela, caminho) {
@@ -36,8 +46,7 @@ async function testar(tela, caminho) {
       await cena.and(pagina.locator('[data-pronta], [data-erro]')).waitFor({ timeout: 25000 });
       await pagina.waitForTimeout(700);
       if (saida) await cena.screenshot({ path: `${saida}/${nome}-${tela.nome}.png` });
-      await mexer(cena);
-      if ((await cena.innerText()).match(/NaN|undefined|∞/)) anotar(`${nome}: número inválido no painel`);
+      if (await mexer(cena)) anotar(`${nome}: número inválido no painel`);
       vistas++;
     } catch (e) { anotar(`${nome}: ${e.message.split('\n')[0]}`); }
   }

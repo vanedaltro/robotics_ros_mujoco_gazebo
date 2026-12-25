@@ -169,23 +169,42 @@ export class Palco {
   }
 
   // ---- painel ----
-  /** Controle deslizante. Devolve um objeto com .valor sempre atual e .definir(v). */
+  /** Bloco com título no painel. Os controles criados depois dele entram no bloco. */
+  grupo(titulo) {
+    this.raiz ??= this.painel;
+    this.painel = document.createElement('fieldset');
+    this.painel.className = 'cena-grupo';
+    this.painel.innerHTML = '<legend></legend>';
+    this.painel.firstChild.textContent = titulo;
+    this.raiz.append(this.painel);
+    return this.painel;
+  }
+  /** Depois de um controle mudar com a cena pausada, desenha o quadro novo. */
+  repintar() { if (!this.tocando) { this.avancar(0); this.desenhar(); } }
+  /**
+   * Controle deslizante. Devolve um objeto com .valor sempre atual e .definir(v).
+   * .ajustar({ rotulo, min, max, passo, valor, unidade }) o reaproveita para outra grandeza; .mostrar(false) o esconde.
+   */
   faixa(rotulo, { min, max, passo = (max - min) / 100, valor = min, unidade = '', casas, aoMudar } = {}) {
-    const digitos = casas ?? Math.max(0, Math.min(4, -Math.floor(Math.log10(passo) + 1e-9)));
+    const contar = (h) => casas ?? Math.max(0, Math.min(4, -Math.floor(Math.log10(h) + 1e-9)));
+    let digitos = contar(passo);
     const el = document.createElement('label');
     el.className = 'cena-faixa';
     el.innerHTML = '<span></span><output></output><input type="range">';
     const [nome, saida, entrada] = el.children;
     nome.textContent = rotulo;
     Object.assign(entrada, { min, max, step: passo, value: valor });
-    const controle = { valor, definir: (v) => { entrada.value = v; ler(); } };
+    const controle = {
+      valor, definir: (v) => { entrada.value = v; ler(); }, mostrar: (sim) => { el.hidden = !sim; },
+      ajustar: (novo) => { nome.textContent = novo.rotulo; unidade = novo.unidade; digitos = contar(novo.passo); Object.assign(entrada, { min: novo.min, max: novo.max, step: novo.passo, value: novo.valor }); ler(); },
+    };
     const ler = () => {
       controle.valor = Number(entrada.value);
       saida.textContent = `${br(controle.valor, digitos)}${unidade && !unidade.startsWith('°') ? ' ' : ''}${unidade}`;
       entrada.setAttribute('aria-valuetext', saida.textContent);
     };
     ler();
-    entrada.addEventListener('input', () => { ler(); aoMudar?.(controle.valor); if (!this.tocando) { this.avancar(0); this.desenhar(); } });
+    entrada.addEventListener('input', () => { ler(); aoMudar?.(controle.valor); this.repintar(); });
     this.painel.append(el);
     return controle;
   }
@@ -193,9 +212,41 @@ export class Palco {
   botao(texto, aperta, { destaque = false } = {}) {
     const b = document.createElement('button');
     b.type = 'button'; b.textContent = texto; b.className = destaque ? 'cena-botao destaque' : 'cena-botao';
-    b.addEventListener('click', () => { aperta(b); if (!this.tocando) { this.avancar(0); this.desenhar(); } });
+    b.addEventListener('click', () => { aperta(b); this.repintar(); });
     this.painel.append(b);
     return b;
+  }
+  /** Lista de opções [[valor, nome], ...]. Devolve { valor, definir(v), trocar(opcoes, v) }. */
+  escolha(rotulo, opcoes, { valor = opcoes[0][0], aoMudar } = {}) {
+    const el = document.createElement('label');
+    el.className = 'cena-escolha';
+    el.innerHTML = '<span></span><select></select>';
+    const [nome, lista] = el.children;
+    nome.textContent = rotulo;
+    const controle = {
+      valor, definir: (v) => { controle.valor = lista.value = v; },
+      trocar: (novas, v) => { lista.replaceChildren(...novas.map(([chave, texto]) => new Option(texto, chave))); controle.definir(v); },
+    };
+    controle.trocar(opcoes, valor);
+    lista.addEventListener('change', () => { controle.valor = lista.value; aoMudar?.(controle.valor); this.repintar(); });
+    this.painel.append(el);
+    return controle;
+  }
+  /** Matriz no painel: const mostrar = p.matriz('T'); mostrar([[1, 0], [0, 1]], { titulo, colunas, linhas }). */
+  matriz(rotulo, casas = 2) {
+    const el = document.createElement('div');
+    el.className = 'cena-matriz';
+    el.innerHTML = '<span></span><div tabindex="0" role="region"><table></table></div>';
+    const [nome, caixa] = el.children, tabela = caixa.firstChild;
+    nome.textContent = rotulo; caixa.setAttribute('aria-label', rotulo);
+    this.painel.append(el);
+    let antes;
+    return (valores, { titulo = rotulo, colunas, linhas } = {}) => {
+      const cabeca = colunas ? `<tr>${linhas ? '<th></th>' : ''}${colunas.map((c) => `<th>${c}</th>`).join('')}</tr>` : '';
+      const html = cabeca + valores.map((l, i) => `<tr>${linhas ? `<th>${linhas[i]}</th>` : ''}${l.map((v) => `<td>${br(v, casas)}</td>`).join('')}</tr>`).join('');
+      nome.textContent = titulo;
+      if (html !== antes) tabela.innerHTML = antes = html;
+    };
   }
   /** Número ao vivo no painel: const mostrar = p.leitura('Erro'); mostrar('3,2 mm'). */
   leitura(rotulo) {
@@ -213,7 +264,7 @@ export class Palco {
     this.limpezas.forEach((fn) => fn());
     this.cena.traverse((o) => { o.geometry?.dispose(); [o.material].flat().forEach((m) => m?.dispose?.()); });
     this.desenhista.dispose(); this.desenhista.forceContextLoss();
-    this.caixa.replaceChildren(); this.painel.replaceChildren();
+    this.caixa.replaceChildren(); (this.raiz ?? this.painel).replaceChildren();
   }
 }
 

@@ -1,5 +1,5 @@
 ---
-title: "4.6 · Da força na ponta ao torque nas juntas"
+title: "4.8 · Da força na ponta ao torque nas juntas"
 description: "Segure uma sacola de compras com o braço esticado para o lado. O ombro reclama em dez segundos. Agora deixe o braço pendurado, com a mesma sacola: dá para conversar…"
 ---
 
@@ -198,4 +198,4 @@ Quando a linha da força passa pelo ombro. O braço de alavanca é zero.
 
 A dedução simbólica também está em [Derivacoes.ipynb](/midia/derivacoes.ipynb).
 
-**Próximo:** [4.7 · Lagrange: a dinâmica pela energia](/bracos/lagrange/)
+**Próximo:** [4.9 · Lagrange: a dinâmica pela energia](/bracos/lagrange/)

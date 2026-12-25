@@ -1,5 +1,5 @@
 ---
-title: "4.12 · Quatérnios"
+title: "4.14 · Quatérnios"
 description: "Com três ângulos, a conta trava quando o nariz do robô aponta para o céu. Com uma matriz, ele carrega nove números e precisa consertá-los de vez em quando. Existe um…"
 ---
 
@@ -379,4 +379,4 @@ Troque v por −v e w por −w. Os termos $w^2$, $v^Tv$, $vv^T$ e $w[v]_\times$ 
 
 </details>
 
-**Próximo:** [4.13 · Inércia e rotação de um corpo rígido](/bracos/corpo-rigido/)
+**Próximo:** [4.15 · Inércia e rotação de um corpo rígido](/bracos/corpo-rigido/)

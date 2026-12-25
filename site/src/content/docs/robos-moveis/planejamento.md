@@ -271,4 +271,4 @@ A busca fica mais gulosa: abre 148 células em vez de 194. A rota continua com 4
 
 </details>
 
-**Próximo:** [4.1 · Dois elos, uma ponta: cinemática direta](/bracos/braco-de-dois-elos/)
+**Próximo:** [4.1 · Elos e juntas: do que todo robô é feito](/bracos/elos-e-juntas/)
