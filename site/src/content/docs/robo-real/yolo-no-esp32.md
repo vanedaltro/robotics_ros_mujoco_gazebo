@@ -1,5 +1,5 @@
 ---
-title: "9.18 · YOLO no ESP32: a placa que enxerga gente"
+title: "9.21 · YOLO no ESP32: a placa que enxerga gente"
 description: "O YOLO11 menor leva um segundo por foto em um ESP32-S3 com memória extra. A minha placa é o ESP32 comum, sem nada disso. Dá para fazer um YOLO nela? Dá: 4,6 fotos por segundo, em C++."
 ---
 
@@ -361,4 +361,4 @@ Não. É conta com inteiros: ou é idêntica, ou há um defeito. Pode ser um est
 
 </details>
 
-**Próximo:** [9.19 · Da simulação à bancada](/robo-real/identificar-e-validar/)
+**Próximo:** [9.22 · Da simulação à bancada](/robo-real/identificar-e-validar/)

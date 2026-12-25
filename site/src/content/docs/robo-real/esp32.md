@@ -134,7 +134,7 @@ A estimativa serve para redes de camadas cheias, como as nossas. Em redes muito 
 | ROS 2 inteiro, Nav2, SLAM denso | nenhum | não cabe | use um computador |
 | Treinar a rede do R180 | nenhum | não cabe | treine no computador |
 
-Os tempos das redes de imagem são os publicados pela Espressif, com redes em 8 bits. Eu não os repeti. A exceção é o YOLO de pessoas, que eu medi e a gente monta no [capítulo 9.18](/robo-real/yolo-no-esp32/).
+Os tempos das redes de imagem são os publicados pela Espressif, com redes em 8 bits. Eu não os repeti. A exceção é o YOLO de pessoas, que eu medi e a gente monta no [capítulo 9.21](/robo-real/yolo-no-esp32/).
 
 Olhe a diferença do "tem gente na foto?": 54 contra 380 ms, no mesmo relógio. O S3 tem instruções que fazem várias multiplicações de 8 bits de uma vez. **Sem quantizar, você não usa essas instruções**, e a mesma rede leva 2,3 s.
 
@@ -311,4 +311,4 @@ A alimentação. O rádio puxa um pico e a tensão afunda. Procure `Brownout det
 
 </details>
 
-**Próximo:** [9.17 · Os pinos: GPIO, PWM, I2C, SPI e UART](/robo-real/pinos-e-barramentos/)
+**Próximo:** [9.17 · Os pinos: GPIO, PWM, ADC e encoder](/robo-real/pinos-e-barramentos/)
