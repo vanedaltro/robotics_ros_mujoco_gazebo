@@ -178,6 +178,8 @@
    "robo-real/nav2",
    "robo-real/gente-andando",
    "robo-real/motores-e-baterias",
+   "robo-real/motor-brushless",
+   "robo-real/foc",
    "robo-real/tempo-real",
    "robo-real/cpp-do-zero",
    "robo-real/cpp-na-placa",

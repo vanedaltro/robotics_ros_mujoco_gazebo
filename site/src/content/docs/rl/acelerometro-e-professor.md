@@ -417,7 +417,7 @@ Não a rede. Ela sempre tem uma resposta, até para um sensor quebrado. Por isso
 
 De onde saiu o 30°? De olhar quem sobrevive. Em 320 travessias difíceis, 260 terminaram em pé, e nenhuma delas passou de 28,4°. Nesses ensaios, quem passou disso caiu.
 
-Com o robô no simulador e o controle na placa de verdade, travei a IMU de propósito: os motores desligaram em 40 ms. Repare no que ele **não** vê: um encoder parado, porque segurar o robô na rampa também é fazer força com a roda parada. E ele ainda não corta fio nenhum: falta ligar o pino da ponte H. O [9.10](/robo-real/microcontrolador/) mostra como se faz.
+Com o robô no simulador e o controle na placa de verdade, travei a IMU de propósito: os motores desligaram em 40 ms. Repare no que ele **não** vê: um encoder parado, porque segurar o robô na rampa também é fazer força com a roda parada. E ele ainda não corta fio nenhum: falta ligar o pino da ponte H. O [9.12](/robo-real/microcontrolador/) mostra como se faz.
 
 ## Onde isso falha
 

@@ -1,4 +1,4 @@
-// O YOLO de bolso do capítulo 9.14, com os mesmos inteiros da placa. Os pesos saem de exemplos/yolo-esp32/quantizar.py.
+// O YOLO de bolso do capítulo 9.16, com os mesmos inteiros da placa. Os pesos saem de exemplos/yolo-esp32/quantizar.py.
 export const LARGURA = 128, ALTURA = 96, COLUNAS = 8, LINHAS = 6;
 
 /** [tipo, canais que saem, passo], na ordem. "cheia" e "fundo" olham 3 x 3; "ponto" olha 1 x 1 em todos os canais. */

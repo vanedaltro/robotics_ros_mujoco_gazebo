@@ -1,5 +1,5 @@
 ---
-title: "9.9 · Várias tarefas: interrupções, filas e estados"
+title: "9.11 · Várias tarefas: interrupções, filas e estados"
 description: "Duas tarefas somam 1 na mesma variável, um milhão de vezes cada. O total não dá dois milhões. Por que some, como proteger, e um controle de motor completo em C++."
 ---
 
@@ -581,4 +581,4 @@ Guarde a hora do último: `if (xQueueReceive(pedidos, &pedido, 0)) ultimo = inic
 
 </details>
 
-**Próximo:** [9.10 · Controle em microcontrolador: PWM, prazos e watchdog](/robo-real/microcontrolador/)
+**Próximo:** [9.12 · Controle em microcontrolador: PWM, prazos e watchdog](/robo-real/microcontrolador/)

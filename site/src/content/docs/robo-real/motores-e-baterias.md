@@ -135,7 +135,7 @@ Engrenagem de verdade também tem folga e torce. A torção $\delta=\theta_{moto
 
 ## O motor de três fios
 
-Esta parte é para você reconhecer os nomes no manual do driver. Na primeira leitura, pode ir por alto.
+Esta parte é um resumo, para você reconhecer os nomes no manual do driver. Os [dois](/robo-real/motor-brushless/) [próximos](/robo-real/foc/) capítulos explicam cada um com calma.
 
 Motores sem escovas não têm um par de terminais, têm três fases, e quem faz a troca das bobinas é a eletrônica. No **BLDC** clássico, a troca é em seis passos. No controle senoidal, chamado **FOC**, as três correntes são descritas num referencial que gira junto com o ímã. Essa mudança de eixos é a **transformação de Park**.
 
@@ -197,4 +197,4 @@ O modelo ignora aquecimento, e a resistência do cobre sobe perto de 0,4% por gr
 
 </details>
 
-**Próximo:** [9.6 · Tempo real, SIL e HIL](/robo-real/tempo-real/)
+**Próximo:** [9.6 · Motor brushless: três fios e nenhuma escova](/robo-real/motor-brushless/)
