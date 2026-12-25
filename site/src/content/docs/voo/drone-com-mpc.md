@@ -140,6 +140,10 @@ RMSE é a raiz da média dos erros ao quadrado. Leia a tabela com desconfiança:
 
 Antes de melhorar uma peça, descubra de qual peça vem o erro.
 
+A linha laranja é o futuro que o MPC enxerga. Comece com 3 passos e vá aumentando.
+
+<cena-3d nome="drone-que-enxerga-longe"></cena-3d>
+
 :::note
 
 Horizonte curto demais é miopia, e aprendizagem por reforço sofre da mesma doença. Lá, quem regula o alcance da visão é o desconto γ, em [Decidir em sequência: MDP e retorno](/rl/mdp-e-retorno/).
@@ -147,6 +151,14 @@ Horizonte curto demais é miopia, e aprendizagem por reforço sofre da mesma doe
 :::
 
 **Experimente:** baixe o preço da aceleração de 0,08 para 0,001 com N = 3. A miopia passa?
+
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Melhora, mas não passa. O RMSE cai de 100,6 para 60,9 mm, e ele chega a 99 cm em 5,6 s em vez de 7. Com 12 passos chegava em 2,1 s. Andar ficou quase de graça, só que a recompensa de estar lá em cima continua fora do que ele enxerga. O que segura o drone agora é outro preço, o de ter velocidade, e em 0,15 s ele não vê a chegada que pagaria essa conta.
+
+</details>
 
 ## Motor lento e vento de lado
 
@@ -183,6 +195,26 @@ O motor lento teve pico **menor**? Não corra para comprar motores ruins. A dife
 ## Onde isso falha
 
 O MPC recebeu o estado completo e perfeito. A posição do segundo ensaio tem ruído de 1 mm, e a velocidade vem direto do simulador. Um drone de verdade precisa **estimar** tudo isso, que é o próximo projeto. Além disso, os ângulos usados aqui quebram com o nariz a 90°. Para manobras fortes, veja [Controle geométrico de atitude](/voo/atitude-geometrica/).
+
+## Treino rápido
+
+1. Com 3 passos de 50 ms, até onde o MPC enxerga?
+2. Ele planeja 12 acelerações. Quantas usa?
+3. De 12 para 24 passos o erro quase não caiu. Quem está errando?
+4. Por que o empuxo é dividido pelos cossenos da inclinação?
+5. O motor lento teve pico 0,3 mm menor em um ensaio. Você compra o motor lento?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 0,15 s.
+2. Só a primeira. Em 50 ms mede de novo e replaneja.
+3. O lateral, que é do PD. O MPC só cuida da altura.
+4. Porque, inclinado, só essa parte dele segura o peso.
+5. Não. Um ensaio só não decide nada.
+
+</details>
 
 ## Entregue
 

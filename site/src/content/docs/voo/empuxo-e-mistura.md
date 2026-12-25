@@ -266,6 +266,26 @@ $f=k_f\Omega^2$ vale perto da condição em que você calibrou. Perto do chão o
 
 O caderno [Derivacoes.ipynb](/midia/derivacoes.ipynb) refaz a conta de saturação deste capítulo.
 
+## Treino rápido
+
+1. A rotação cai pela metade. Quanto sobra de força?
+2. E quanta potência ela gasta agora?
+3. Hélice grande e lenta ou pequena e rápida: qual gasta menos para o mesmo empuxo?
+4. Se as quatro hélices girassem para o mesmo lado, o que daria errado no pairado?
+5. O motor passou uma constante de tempo acelerando do zero. Por que a força ainda está em 40%, se a rotação já está em 63%?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Um quarto. A força vai com o quadrado da rotação.
+2. Um oitavo. A potência vai com o cubo.
+3. A grande e lenta. Mover muito ar devagar custa menos.
+4. As reações somariam em vez de se cancelar, e o drone giraria sem parar.
+5. Porque a força é o quadrado: $0{,}632^2=0{,}40$.
+
+</details>
+
 ## Exercícios
 
 **1.** O drone passa a carregar 0,3 kg a mais. Qual a nova rotação de pairado?

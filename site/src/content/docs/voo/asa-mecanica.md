@@ -170,11 +170,39 @@ No corpo, números sem pé nem cabeça. No mundo, a parábola exata. Este teste 
 
 Apague o termo `np.cross(omega, velocidade)` e rode de novo. O D final vai continuar em 4,905? E o E, continua zero?
 
+<details>
+
+<summary>O que aparece</summary>
+
+Nenhum dos dois. Sai (14,198; 0,946; 1,415): o corpo caiu só 1,4 m em 1 s e ainda foi quase um metro para o leste, sem ninguém empurrar. Sem o termo, a velocidade fica colada nos eixos do avião e gira junto com ele. É uma força fantasma, e o teste da parábola a encontra na hora.
+
+</details>
+
 ## Onde isso falha
 
 Terra plana e parada servem para alguns quilômetros; um voo de Lisboa ao Recife pede uma Terra redonda que gira. A massa e a inércia são constantes, o que ignora combustível. E os ângulos de Euler travam com o nariz a 90°. Para acrobacia, use [quatérnios](/bracos/quaternios/).
 
 **Para baixar:** [Modelagem.zip](/midia/modelagem.zip) tem estas equações em `voo.py`, na função `f`.
+
+## Treino rápido
+
+1. Em NED, o avião subiu 10 m. O que aconteceu com D?
+2. Qual velocidade a asa usa: a do solo ou a do ar?
+3. O $-\omega\times V_b$ é uma força?
+4. Você somou o peso em $F_b$. Que sintoma aparece?
+5. Como testar as equações antes de ligar a aerodinâmica?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Diminuiu 10 m. D aponta para baixo.
+2. A do ar: a do solo menos o vento, no mesmo referencial.
+3. Não. É o efeito de escrever a velocidade em eixos que giram.
+4. O avião cai como se a gravidade fosse o dobro.
+5. Jogue o corpo girando sem força. Visto do mundo, tem de sair a parábola.
+
+</details>
 
 ## Exercícios
 

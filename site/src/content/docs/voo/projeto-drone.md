@@ -109,15 +109,49 @@ RMS é a raiz da média dos quadrados, um "erro típico". Olhe as colunas separa
 
 Essa separação é o que torna o projeto útil para depurar. Se o drone sai da rota, pergunte primeiro: ele **sabe** que saiu? Se sabe, o problema é controle. Se não sabe, é estimação.
 
+Veja os dois casos. O drone é onde ele está; a bola laranja é onde ele pensa que está. Sopre a rajada, depois corte as correções dos sensores aos 3 s.
+
+<cena-3d nome="onde-ele-pensa-que-esta"></cena-3d>
+
+Sem correção, a bola chega ao destino certinha. O drone termina a 90 cm dali, convencido de que acertou.
+
 ![Erro de seguimento em verde e erro da posição estimada em laranja.](/midia/p68.png)
 
 [Vídeo 2D · Erro de seguimento e de estimação](/midia/p68.mp4) · Os números dos arquivos do pacote seguem uma edição anterior do livro.
 
 **Experimento.** Em `p68.py`, troque `k%10` por `k%100`: correções a cada meio segundo. Preveja qual das duas colunas piora primeiro.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+A da estimativa. Sem vento, ela vai de 1,28 para 4,07 cm, mais que o triplo. O erro na rota vai de 2,63 para 6,06 cm, pouco mais que o dobro. A ordem faz sentido: o controlador obedece ao estimador, então o engano aparece primeiro na estimativa e depois no caminho.
+
+</details>
+
 ## Onde isso falha
 
 O ensaio recebe uma orientação externa completa, a 20 Hz, algo que um estúdio de captura oferece e um quintal não. A física usa ângulos de Euler, que quebram com o nariz a 90°. E a construção da atitude falha se a força pedida ficar paralela ao eixo x do mundo.
+
+## Treino rápido
+
+1. Parado no chão, quanto marca o acelerômetro?
+2. Nenhum sensor mede velocidade. Como o filtro a corrige?
+3. O drone saiu 47 cm da rota e a estimativa acompanhou. Controle ou estimação?
+4. E se a estimativa diz que está tudo certo e o drone está em outro lugar?
+5. Por que errar 1° de inclinação estraga a posição?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Cerca de 9,81 m/s² para cima: ele sente o chão empurrando.
+2. Pela posição. Se ela erra sempre para o mesmo lado, a velocidade está errada.
+3. Controle. Ele sabia onde estava e não conseguiu evitar.
+4. Estimação. O controlador está obedecendo a uma informação falsa.
+5. Porque um pedaço da gravidade, uns 0,17 m/s², vira aceleração falsa para o lado.
+
+</details>
 
 ## Exercícios
 

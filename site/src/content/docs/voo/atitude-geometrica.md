@@ -130,6 +130,14 @@ Solte o drone de vários ângulos e compare o tamanho da seta com o tamanho do p
 
 **Experimento.** Comece a 90° com `K_W = 0.2`. Preveja: ele passa do alvo? Quantas vezes?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Passa, e muito. Ele cruza o zero em 0,42 s e vai até 48° do outro lado. Depois volta a 27°, a 16°, a 9°. São cinco cruzamentos em 3 s, cada balanço com uns 58% do anterior. Com `K_W = 1.2` ele não passa nenhuma vez. A mola é a mesma; o que mudou foi o amortecedor.
+
+</details>
+
 ## De "vá para lá" a "incline assim"
 
 Um drone comum só empurra na direção do próprio eixo vertical. Para ir para a frente, ele inclina. Perto do pairado, a aceleração horizontal é quase $g$ vezes a inclinação.
@@ -194,6 +202,26 @@ A fonte clássica é [Lee, Leok e McClamroch, *Geometric tracking control of a q
 ## Onde isso falha
 
 A prova supõe motores sem limite. Um giro de 150° com torque saturado pode perder altura antes de se endireitar. E a construção dos eixos quebra se $F_d$ apontar na mesma direção de $c_1$: aí o produto vetorial é zero, e você precisa de outra direção auxiliar.
+
+## Treino rápido
+
+1. O drone aponta para 179° e o alvo é −179°. Quantos graus faltam?
+2. O que acontece com $e_R$ quando o drone está de cabeça para baixo?
+3. Que número você registra para saber se ele está longe de verdade?
+4. Na prova, para onde vai a energia?
+5. O drone ainda está inclinando para a atitude pedida. Por que não mandar já o empuxo inteiro?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Dois. Quem responde 358 está tratando ângulo como número na reta.
+2. Zera, porque $\operatorname{sen}180°=0$. A correção some justo no pior ponto.
+3. $\Psi$, ou o próprio ângulo.
+4. O termo $-k_\omega\omega$ gasta. Enquanto houver giro, ela cai.
+5. Porque ele empurraria para onde o corpo aponta agora, que ainda é o lado errado.
+
+</details>
 
 ## Exercícios
 
