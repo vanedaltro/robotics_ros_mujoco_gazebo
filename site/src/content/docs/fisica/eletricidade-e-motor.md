@@ -312,7 +312,7 @@ Tudo isso é simulação. A inércia do rotor não está no datasheet; dentro da
 
 ## Onde isso falha
 
-Motor quente tem mais resistência e menos torque. Bateria cai de tensão quando você puxa corrente. Motores sem escovas (BLDC) têm três bobinas comutadas por eletrônica; este modelo descreve bem o comportamento *médio* deles, não as ondulações a cada comutação. E $k_t$ deixa de ser constante quando o ferro satura. Mais em [Motores, transmissões e baterias](/robo-real/motores-e-baterias/).
+Motor quente tem mais resistência e menos torque. Bateria cai de tensão quando você puxa corrente. Motores sem escovas (BLDC) têm três bobinas comutadas por eletrônica; este modelo descreve bem o comportamento *médio* deles, não as ondulações a cada comutação. E $k_t$ deixa de ser constante quando o ferro satura. Mais em [Motores, transmissões e baterias](/robo-real/motores-e-baterias/) e em [Motor brushless](/robo-real/motor-brushless/).
 
 ## Treino rápido
 
