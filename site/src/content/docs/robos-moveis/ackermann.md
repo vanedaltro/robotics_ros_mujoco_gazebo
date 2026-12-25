@@ -143,6 +143,26 @@ As matrizes $A$ e $B$ são a entrada dos métodos de [Linearização, polos e re
 
 Tudo aqui é geometria: as rodas vão exatamente para onde apontam. Isso serve para robôs lentos e manobras de estacionamento. Em velocidade alta, os pneus se deformam e escorregam um pouco de lado, e a mesma esterçada faz outra curva. É o assunto de [Pneus e dinâmica lateral](/robos-moveis/pneus/). As matrizes acima valem só perto da reta; em uma curva longa, meça os desvios em relação à própria curva.
 
+## Treino rápido
+
+1. Qual roda da frente vira mais, a de dentro ou a de fora da curva?
+2. Entre-eixos de 2 m e raio de 2 m. Qual o esterço virtual?
+3. Volante todo virado e carro parado. O rumo muda?
+4. Entre-eixos de 2,5 m, 5 m/s e tan δ = 0,1. Qual a guinada?
+5. As duas rodas da frente no mesmo ângulo. O que acontece na curva?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. A de dentro. Ela está mais perto do centro.
+2. atan(1) = 45°.
+3. Não. Sem velocidade não há guinada.
+4. 5 × 0,1/2,5 = 0,2 rad/s.
+5. Não há um centro comum, e alguma roda arrasta de lado.
+
+</details>
+
 ## Exercícios
 
 **1.** Uma empilhadeira tem $L$ = 2,5 m e quer uma curva de 12 m de raio. Qual o esterço virtual?

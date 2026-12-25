@@ -229,6 +229,26 @@ atrito 0.08: erro final 0.317 m, maior erro 0.393 m
 
 No piso liso o erro foi de uns 32 cm em 3,5 s. Repare que o maior erro, 39 cm, aconteceu no meio: o final foi menor por sorte da geometria, não por mérito. Encoder com mais pulsos não resolve. Falta informação de fora: uma câmera, um lidar, um giroscópio. Juntar essas fontes é o assunto de [Projeto · Robô localizado por EKF](/estimacao/ekf/).
 
+## Treino rápido
+
+1. Uma roda de 10 cm de raio dá meia volta. Quanto anda?
+2. Rumo errado em 2°, andando 3 m. Qual o desvio lateral?
+3. O raio está errado em 1%. Um encoder com o dobro de pulsos resolve?
+4. Uma roda é um pouco maior. Você dobra a distância. E o desvio lateral?
+5. As rodas giraram 1 rad patinando, com o robô parado. O que a odometria diz?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. π × 0,1 = 31 cm.
+2. 3 × 0,035 = 10 cm.
+3. Não. Ele só mede melhor a coisa errada.
+4. Fica umas quatro vezes maior.
+5. Que ele andou 10 cm.
+
+</details>
+
 ## Exercícios
 
 **1.** Um rumo errado em 1° desde a partida. Qual o desvio lateral depois de 1 m?

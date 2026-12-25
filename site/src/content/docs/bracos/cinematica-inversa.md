@@ -161,6 +161,26 @@ Essa solução fechada existe porque são duas juntas e um alvo de dois números
 
 O vídeo [HD-02-Jacobiano.mp4](/midia/hd-02-jacobiano.mp4) começa por essa cena e já dá um gostinho do que vem.
 
+## Treino rápido
+
+1. Elos de 1 m e alvo a 2 m do ombro. Quanto dobra o cotovelo?
+2. Elos de 1 m e alvo a √2 m. Qual a dobra?
+3. Elos de 1 m e alvo a 2,5 m. Quantas soluções?
+4. Deu cos b = 0,5. Quais os ângulos?
+5. Qual o jeito mais rápido de testar a resposta?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Nada: b = 0. As duas posturas viram uma.
+2. cos b = 0, então b = ±90°.
+3. Nenhuma. O cosseno passaria de 1.
+4. +60° e −60°.
+5. Jogar os ângulos na cinemática direta e ver se o alvo reaparece.
+
+</details>
+
 ## Exercícios
 
 **1.** Elos de 0,3 m, alvo em (0,3; 0,3) m. Ache as duas posturas sem calculadora.

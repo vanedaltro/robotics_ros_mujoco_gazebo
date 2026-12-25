@@ -126,6 +126,26 @@ Suponha que a roda direita tenha 1 mm a mais de raio. A guinada depende desse ra
 
 A conta supõe que as rodas rolam sem patinar e tocam o piso em um ponto. Pneu largo, tapete fofo ou aceleração brusca quebram essa hipótese. A bitola que funciona na prática raramente é a da trena: é a que faz o robô girar 360° quando você pede 360°.
 
+## Treino rápido
+
+1. Rodas de 10 cm de raio, as duas a 5 rad/s. Qual o avanço?
+2. A roda direita anda mais depressa. Para que lado o robô vira?
+3. Bitola de 0,4 m, rodas a 0,2 e −0,2 m/s. O que o robô faz?
+4. Avanço de 0,6 m/s e guinada de 2 rad/s. Qual o raio da curva?
+5. Você quer 0,4 m/s em linha reta. Quanto gira cada roda?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 0,1 × 5 = 0,5 m/s, sem giro.
+2. Para a esquerda.
+3. Gira no lugar a 0,4/0,4 = 1 rad/s.
+4. 0,6/2 = 0,3 m.
+5. 0,4/0,1 = 4 rad/s.
+
+</details>
+
 ## Exercícios
 
 **1.** As rodas andam a 0,3 m/s (direita) e 0,1 m/s (esquerda), com bitola de 0,4 m. Ache avanço e guinada. O que muda se você trocar as duas?

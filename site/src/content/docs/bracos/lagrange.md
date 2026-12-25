@@ -356,6 +356,26 @@ Quatro tropeços aparecem sempre. Medir velocidade em relação ao carrinho, e n
 
 Há também um limite de verdade. As coordenadas precisam ser independentes. Uma base com rodas que não anda de lado tem uma restrição de **velocidade** que não elimina coordenada nenhuma. Aí a força do chão precisa voltar à equação, como em [Vínculos, reações e forças de contato](/bracos/vinculos/).
 
+## Treino rápido
+
+1. Só há energia cinética, ½mẋ². Qual a aceleração?
+2. T = ẋ² e V = 8x². Qual a equação?
+3. O ângulo do pêndulo parte da vertical de cima. Qual o sinal de V?
+4. A tração da haste entra na equação do pêndulo?
+5. Onde entra o torque de um motor?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Zero. Ninguém empurra.
+2. 2ẍ + 16x = 0, ou ẍ = −8x.
+3. Positivo: V = mgℓ cos θ.
+4. Não. Ela não trabalha em nenhum movimento permitido.
+5. Do lado direito, como força generalizada.
+
+</details>
+
 ## Exercícios
 
 **1.** Um bloco desce uma rampa de ângulo $\alpha$ sem atrito. Use a distância $x$ ao longo da rampa e ache a aceleração por Lagrange.

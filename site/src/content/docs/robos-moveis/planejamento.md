@@ -229,6 +229,26 @@ A grade também explode com a dimensão. Um braço de seis juntas com 100 divis�
 
 O pacote [Projetos-61-70.zip](/midia/projetos-61-70.zip) traz esta mesma busca em `p63.py` e os fontes das animações. Os números dos arquivos seguem uma edição anterior do livro.
 
+## Treino rápido
+
+1. Robô de 0,20 m de raio, localização com erro de 0,05 m. Quanto engordar a parede?
+2. Sem diagonal, qual a previsão otimista de (2, 3) até (7, 1)?
+3. Uma célula custou 10 e faltam 6 pela previsão. Quanto vale f?
+4. Você fez h = 0. Que algoritmo sobrou?
+5. Lei quíntica, 1 m em 2 s. Qual o pico de velocidade?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 0,25 m.
+2. 5 + 2 = 7 passos.
+3. 16.
+4. O de Dijkstra.
+5. 1,875/2 = 0,94 m/s.
+
+</details>
+
 ## Exercícios
 
 **1.** Um robô disco tem raio 0,18 m e a localização erra até 0,07 m. Quanto você engorda cada obstáculo?

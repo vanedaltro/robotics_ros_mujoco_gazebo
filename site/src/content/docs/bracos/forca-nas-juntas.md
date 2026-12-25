@@ -116,6 +116,10 @@ Cem newtons são uns 10 kg. Eles viram 55 N·m no quadril, muito para um motorzi
 
 Essa versão está em [HD-02-Jacobiano.mp4](/midia/hd-02-jacobiano.mp4), em **01:30**.
 
+Aponte a força para onde quiser. O torque de cada junta é a força vezes a distância da linha tracejada até ela.
+
+<cena-3d nome="braco-de-alavanca"></cena-3d>
+
 ## A singularidade tem um lado bom
 
 O braço esticado não consegue se mover ao longo dele mesmo. Em compensação, forças nessa direção não custam torque nenhum:
@@ -143,6 +147,26 @@ Você faz isso todo dia: fica em pé com os joelhos retos para descansar os mús
 ## Onde isso falha
 
 $J^TF$ é só a parte da força na ponta. O motor também sustenta o peso dos elos, vence atrito e acelera massas. Essas parcelas chegam em [Dinâmica do braço de dois elos](/bracos/dinamica-de-dois-elos/). Outro tropeço: força e Jacobiano precisam estar nos **mesmos eixos** e no **mesmo ponto**. Um sensor de força na garra mede nos eixos da garra; gire o vetor antes de multiplicar.
+
+## Treino rápido
+
+1. 10 N a 0,5 m de alavanca. Qual o torque?
+2. A linha da força passa pelo cotovelo. Qual o torque nele?
+3. O mundo causa (4, 2) N·m nas juntas. O que os motores fazem para segurar?
+4. Braço esticado e força ao longo dele. Quanto os motores sofrem?
+5. Torque de 3 N·m em uma junta a 2 rad/s. Qual a potência?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 5 N·m.
+2. Zero.
+3. (−4, −2) N·m.
+4. Nada. Quem segura é a estrutura.
+5. 6 W.
+
+</details>
 
 ## Exercícios
 

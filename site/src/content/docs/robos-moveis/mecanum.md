@@ -184,6 +184,26 @@ Teste o sinal de cada roda com o robô suspenso antes de pô-lo no chão. Peça 
 
 :::
 
+## Treino rápido
+
+1. Rodas de 5 cm. Quanto gira cada uma para andar a 0,3 m/s para a frente?
+2. E para andar a 0,1 m/s para a esquerda?
+3. Dianteiras a 3 rad/s e traseiras a −3 rad/s. O corpo anda?
+4. Uma roda precisa de 18 rad/s e o motor só chega a 12. O que fazer?
+5. Qual o preço de andar de lado, em força?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 0,3/0,05 = 6 rad/s, as quatro iguais.
+2. DE e TD a −2 rad/s, DD e TE a +2 rad/s.
+3. Não. As rodas só brigam entre si.
+4. Multiplicar as quatro por 12/18. A direção continua a mesma.
+5. Uns 29% a menos de tração, até para a frente.
+
+</details>
+
 ## Exercícios
 
 **1.** Calcule os quatro giros para andar a 0,1 m/s para a frente **e** 0,1 m/s para a esquerda. Que rodas trabalham?

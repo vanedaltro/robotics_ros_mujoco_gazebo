@@ -184,6 +184,10 @@ O comprimento ficou perfeito e a energia **piorou oito vezes**. Corrigir a geome
 
 *Normalizar q e retirar a parte radial de v restaura o vínculo. A numeração na imagem é de uma edição anterior. ▶ [Vídeo · Multicorpos, trecho de 01:30 a 02:00](/midia/hd-02-multicorpos.mp4).*
 
+Os dois pêndulos rodam o programa acima. Compare o comprimento e depois a energia.
+
+<cena-3d nome="pendulo-fora-do-circulo"></cena-3d>
+
 Para guardar, não para decorar: em um mecanismo geral, a mesma ideia de "pôr de volta no círculo" vira a menor correção de posição, medida pela massa, $\delta q=-M^{-1}J^T(JM^{-1}J^T)^{-1}\phi$.
 
 Outra saída é a **estabilização de Baumgarte**: em vez de exigir $\ddot\phi=0$, peça $\ddot\phi+2\zeta\omega\dot\phi+\omega^2\phi=0$, como se uma mola com amortecedor trouxesse o erro de volta ($\zeta$ é o amortecimento dela e $\omega$, a rapidez). Mola dura demais obriga o simulador a usar passos minúsculos.
@@ -234,6 +238,10 @@ No terceiro caso a roda decola, e o programa deixa. Para o robô inteiro, $N=m(g
 ![Durante o voo, a normal é zero](/midia/a30.png)
 
 *A trajetória mostra a fase depois da impulsão. ▶ [Vídeo · Contato, a partir de 01:30](/midia/hd-04-contato.mp4).*
+
+A lombada da abertura, com 8 cm de altura e 1 m de comprimento, e uma roda que carrega 5 kg. A 2,5 m/s a conta já pede uma força negativa. É ali que a roda deveria decolar.
+
+<cena-3d nome="roda-na-lombada"></cena-3d>
 
 Se a roda **chega** com velocidade para baixo, antes vem a pancada, assunto do [próximo capítulo](/bracos/impacto/).
 
@@ -289,6 +297,26 @@ A 6 m/s², o ZMP está folgado dentro do apoio e mesmo assim o robô desliza: pr
 ## Onde isso falha
 
 Corpos perfeitamente rígidos deixam perguntas sem resposta. Uma mesa de quatro pés rígida em um piso rígido não tem uma única divisão de carga. Na vida real quem decide é a deformação. Por isso simuladores como o MuJoCo usam um contato levemente macio.
+
+## Treino rápido
+
+1. Massa de 2 kg, haste de 1 m, 3 m/s no ponto mais baixo. Qual a força da haste?
+2. A roda está a 1 cm do chão. Qual a normal?
+3. A conta deu tração de −3 N em uma corda. O que fazer?
+4. Robô de 10 kg com o centro de massa acelerando a 4 m/s² para baixo. Qual a normal?
+5. Você usa 80% do limite para a frente e 60% para o lado. Escorrega?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 19,62 + 18 = 37,62 N.
+2. Zero.
+3. Tirar a corda da conta. Ela ficou frouxa.
+4. 10 × (9,81 − 4) = 58,1 N.
+5. Está exatamente no limite: √(0,64 + 0,36) = 1.
+
+</details>
 
 ## Exercícios
 

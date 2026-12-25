@@ -332,6 +332,26 @@ Quatérnio é ótimo para guardar e integrar, e péssimo para conversar. Ningué
 
 O caderno [Derivacoes.ipynb](/midia/derivacoes.ipynb) reúne outras verificações de rotação e velocidade do livro.
 
+## Treino rápido
+
+1. Qual o quatérnio de quem não girou?
+2. E o de 180° em torno de x?
+3. A parte escalar é 0,866. Qual o ângulo?
+4. q e −q são poses diferentes?
+5. O produto escalar entre as duas poses do slerp deu −0,9. O que fazer antes?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. (0, 0, 0, 1).
+2. (1, 0, 0, 0).
+3. 2 × 30° = 60°.
+4. Não. São a mesma.
+5. Trocar o sinal de uma delas, para ir pelo caminho curto.
+
+</details>
+
 ## Exercícios
 
 **1.** Escreva o quatérnio de 180° em torno de z e o de 270° em torno de z.

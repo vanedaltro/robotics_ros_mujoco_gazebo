@@ -180,6 +180,26 @@ Esticar a perna para subir gera $\ddot z>0$ e dá aderência extra por um instan
 
 O atrito real não é um número só. Ele muda com poeira, temperatura e velocidade de deslizamento, e pneus de borracha macia nem seguem essa lei direito. Use $\mu N$ para saber se o pedido é absurdo, não para prever a derrapagem com duas casas decimais. Para pneus em velocidade alta, continue em [Pneus e dinâmica lateral](/robos-moveis/pneus/); para terra e areia, em [Contato, pneus e terramecânica](/aprofundamentos/terramecanica/).
 
+## Treino rápido
+
+1. Torque de 0,2 N·m em uma roda de 10 cm de raio. Qual a força no piso?
+2. Robô de 10 kg, todo nas rodas motrizes, com μ = 0,5. Qual a força máxima?
+3. O teto é 5 N e você já usa 3 N para a frente. Quanto sobra para o lado?
+4. Torques iguais nas duas rodas. O robô gira?
+5. Todo o peso está nas rodas motrizes. Dobrar a massa aumenta a maior aceleração possível?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 0,2/0,1 = 2 N.
+2. 0,5 × 98,1 = 49 N.
+3. √(25 − 9) = 4 N.
+4. Não. Só acelera em linha reta.
+5. Não. Ela é μg, sem massa na conta.
+
+</details>
+
 ## Exercícios
 
 **1.** Um robô de 5 kg, todo apoiado nas rodas motrizes, com $\mu$ = 0,6. O controle pede 31,81 N. Cabe?

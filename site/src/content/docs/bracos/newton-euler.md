@@ -93,6 +93,10 @@ A primeira linha é a conta do lápis. Na segunda, as juntas giram a velocidade 
 
 A cena está em [HD-03-Multicorpos.mp4](/midia/hd-03-multicorpos.mp4), em **01:15**.
 
+Faça a ida e depois a volta. Com o giro em zero, é a conta do lápis. Com 1 rad/s, é a segunda linha da saída.
+
+<cena-3d nome="vai-e-volta"></cena-3d>
+
 ## Contra Lagrange, em 40 casos
 
 As fórmulas de energia do capítulo anterior, para o mesmo braço, eram
@@ -138,7 +142,7 @@ Diferença na décima quinta casa: puro arredondamento. Duas deduções que não
 
 ## Contra o MuJoCo
 
-Os dois métodos vieram da mesma cabeça e do mesmo desenho. Se o desenho estiver errado, os dois erram juntos. Por isso vale um terceiro juiz. O [MuJoCo](/robo-real/mujoco/) calcula a dinâmica por conta própria, a partir de uma descrição do braço. (O capítulo dele vem na Parte 9. Se ainda não instalou, siga [Preparar o ambiente](/apendices/ambiente/) ou só leia a saída.)
+Os dois métodos vieram da mesma cabeça e do mesmo desenho. Se o desenho estiver errado, os dois erram juntos. Por isso vale um terceiro juiz. O [MuJoCo](/robo-real/mujoco/) calcula a dinâmica por conta própria, a partir de uma descrição do braço. (O capítulo dele abre a Parte 7. Se ainda não instalou, siga [Preparar o ambiente](/apendices/ambiente/) ou só leia a saída.)
 
 Há uma pegadinha. O simulador não aceita massa sem tamanho; usamos esferas de 5 cm de raio. Uma esfera que gira tem inércia própria, $\frac25mr^2$ = 0,001 kg·m². É pouquinho. Será que faz falta?
 
@@ -218,6 +222,26 @@ Para a matriz de massa e para a simulação há parentes próximos: [CRBA: matri
 ## Onde isso falha
 
 Nosso código é plano. Em 3D, a inércia de um corpo é uma matriz e a equação do giro ganha um termo novo, $I\alpha+\omega\times I\omega$, assunto de [Inércia e rotação de um corpo rígido](/bracos/corpo-rigido/). E concordar com o simulador prova que a **conta** está certa, não que o **robô** é assim. Massa errada na balança, atrito e folga só aparecem na bancada.
+
+## Treino rápido
+
+1. Em que ordem se somam as forças?
+2. O ombro gira a 1 rad/s e o cotovelo a 0,5 rad/s. A quanto gira o segundo elo em relação ao chão?
+3. Uma massa a 1 m da junta gira a 2 rad/s constantes. Qual a aceleração?
+4. Uma massa de 2 kg parada. Que força a base que "sobe" pede?
+5. Dobrou o número de elos. E o tempo de conta?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Da ponta para a base.
+2. 1,5 rad/s.
+3. 4 m/s², apontando para a junta.
+4. 2 × 9,81 = 19,62 N.
+5. Dobra também.
+
+</details>
 
 ## Exercícios
 

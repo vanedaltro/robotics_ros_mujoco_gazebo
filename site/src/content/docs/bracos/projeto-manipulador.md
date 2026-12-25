@@ -215,6 +215,10 @@ obstáculo: True  fim em 0.931 s  contatos: 1  pico de torque: 10.71 N·m
 
 No instante da batida, em 0,931 s, a ferramenta está perto de (1,000; 0,002; 0,609) m, longe da esfera. Um programa que só vigiasse a ponta diria que está tudo bem. **Verifique todos os elos, ao longo de todo o caminho.** Aqui o ensaio detecta e para. Achar um desvio é outro problema, o de [Planejamento de caminho e busca em grafos](/robos-moveis/planejamento/) e, para o braço inteiro, o do [MoveIt](/visao/moveit/).
 
+Vigie primeiro só a ponta, depois o braço inteiro:
+
+<cena-3d nome="cotovelo-na-bola"></cena-3d>
+
 ## Etapa 5 · Essa postura aguenta o peso?
 
 Duas posturas podem alcançar o mesmo ponto e ceder de formas muito diferentes. Trate cada junta como uma mola de rigidez $K$. Uma força $F$ na ponta gera torque $J^TF$, que torce as juntas em $K^{-1}J^TF$, que move a ponta:
@@ -250,6 +254,26 @@ Esticado, ele cede quase nove vezes mais para baixo. A conta ignora a flexão do
 
 A cinemática inversa por iterações acha **uma** solução, a mais próxima do chute inicial. Pode ser a que atravessa a mesa. Ela também não conhece limites de junta nem obstáculos, a menos que você os inclua, como em [Restrições e programação quadrática](/controle/programacao-quadratica/).
 
+## Treino rápido
+
+1. Alvo a 2 m da base. Vale a pena iterar?
+2. Você mediu a rotação com $R_dR^T$. O Jacobiano fica em que eixos?
+3. Junta de 100 N·m/rad com torque de 5 N·m. Quanto ela torce?
+4. O que o freio λ faz perto de uma singularidade?
+5. A ponta passou longe da bola. O caminho está livre?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Não. O alcance é 1,55 m.
+2. Nos da base.
+3. 0,05 rad.
+4. Desiste da direção perdida em vez de pedir 50 rad.
+5. Só se todos os elos também passaram.
+
+</details>
+
 ## Entregue
 
 **1.** O teste do Jacobiano por diferenças finitas, com três direções diferentes.
@@ -284,7 +308,7 @@ Deve recusar antes de iterar, porque 3 m > 1,55 m. Sem o teste, as 150 iteraçõ
 <details>
 <summary>Resposta 4</summary>
 
-Depende do lado: rode e registre o número de contatos e o instante. Verifique cada cápsula inteira, o braço contra ele mesmo, a base e a ferramenta com o que ela carrega.
+Não some, para nenhum dos dois lados. Com a esfera em y = 0,44 m, o braço bate mais tarde, em 1,384 s. Em y = −0,16 m, ele já começa encostado. Para livrar o caminho, 5 cm para baixo bastam. Verifique cada cápsula inteira, o braço contra ele mesmo, a base e a ferramenta com o que ela carrega.
 
 </details>
 

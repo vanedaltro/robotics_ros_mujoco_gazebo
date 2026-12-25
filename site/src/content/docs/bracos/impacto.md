@@ -41,6 +41,10 @@ Aqui, $P=1\times(2{,}66+4{,}43)=7{,}09$ N·s. Se a batida durar 5 ms, a força m
 
 *O exemplo desta página, em 3D. ▶ [Vídeo · Contato, a partir de 01:45](/midia/hd-04-contato.mp4).*
 
+Mude a restituição e a duração da batida:
+
+<cena-3d nome="bola-que-quica"></cena-3d>
+
 ```python
 g, e, massa = 9.81, 0.6, 1.0
 altura = 1.0
@@ -164,6 +168,10 @@ O momento total não mudou, a velocidade normal inverteu com 80% do valor e a en
 
 *Sem atrito, a parte tangencial não muda. A numeração na imagem é de uma edição anterior.*
 
+Desalinhe os discos e veja a direção do empurrão mudar:
+
+<cena-3d nome="dois-discos-se-batem"></cena-3d>
+
 **Experimente:** ponha $e=1$. A energia final deveria ser 5,5 J. Confira.
 
 ## E quando quem bate é um braço?
@@ -218,6 +226,26 @@ $W$ é o trabalho dos motores, $D$ são as perdas, todas positivas. O resíduo $
 ## Onde isso falha
 
 "Instantâneo" é uma invenção útil. A pancada real dura alguns milésimos de segundo, as peças deformam e $e$ muda com a velocidade e o material. Simuladores como o MuJoCo tratam o contato como algo levemente macio. Nesse caso, a perda já está dentro do modelo: somar $D_{\text{impacto}}$ de novo contaria a mesma batida duas vezes.
+
+## Treino rápido
+
+1. Chega a 4 m/s com e = 0,5. Sai a quanto?
+2. E que fração da altura volta?
+3. Um corpo de 2 kg chega a 3 m/s e gruda. Qual o impulso?
+4. Esse impulso em 10 ms. Qual a força média?
+5. Com e = 1, quanta energia se perde?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 2 m/s.
+2. 0,25, um quarto.
+3. 6 N·s.
+4. 600 N.
+5. Nenhuma.
+
+</details>
 
 ## Exercícios
 

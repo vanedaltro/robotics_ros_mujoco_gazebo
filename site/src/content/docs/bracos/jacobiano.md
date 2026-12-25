@@ -245,6 +245,26 @@ Existe ainda o **analítico**, que deriva ângulos de Euler em vez de dar a velo
 
 O Jacobiano vale para **esta** postura e **este** instante. Meio segundo depois, com outros ângulos, é outra matriz. Usá-lo para um deslocamento grande equivale a seguir a tangente achando que é a curva. Recalcule a cada passo.
 
+## Treino rápido
+
+1. Elos de 1 m, a = b = 0. Quais as colunas do Jacobiano?
+2. Elos de 1 m e cotovelo a 90°. Quanto vale o determinante?
+3. a = 40° e b = 0. O braço está singular?
+4. A ponta está a 0,6 m do ombro, que gira a 0,5 rad/s. Qual a velocidade dela?
+5. O amortecimento devolve a direção perdida?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. (0, 2) e (0, 1), as duas para cima.
+2. sen 90° = 1.
+3. Sim. Só o cotovelo importa, e ele está esticado.
+4. 0,3 m/s, perpendicular à linha ombro–ponta.
+5. Não. Ele só impede que os motores disparem.
+
+</details>
+
 ## Exercícios
 
 **1.** No braço em L (0° e 90°, elos de 1 m), quais taxas levam a ponta para cima a 0,1 m/s, sem andar de lado?

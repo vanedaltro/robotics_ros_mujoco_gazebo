@@ -182,6 +182,26 @@ E perfil suave não é vacina contra balanço. Numa haste que vibra a 1 Hz, sem 
 
 Outra armadilha: o quíntico tem jerk finito, mas não zero nas pontas. Drones pedem mais uma derivada, e isso é assunto de [Trajetórias de mínimo snap](/voo/minimo-snap/).
 
+## Treino rápido
+
+1. O movimento passa a durar o dobro. E o jerk?
+2. Bézier com alturas 0, 1, 1 e 0. Qual a altura em u = 0,5?
+3. A Bézier passa pelos pontos do meio?
+4. Relógio cúbico, 1 m em 2 s. Qual a aceleração na partida?
+5. Você tem quatro furos a fazer. Bézier ou spline?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Cai para um oitavo.
+2. 3/8 + 3/8 = 0,75.
+3. Em geral, não. Eles só atraem a curva.
+4. 6/4 = 1,5 m/s².
+5. Spline, porque ela passa por todos.
+
+</details>
+
 ## Exercícios
 
 **1.** Ache à mão o ponto da Bézier em $u=0{,}5$ na coordenada $y$, com alturas −1, 1, −1 e 1.
