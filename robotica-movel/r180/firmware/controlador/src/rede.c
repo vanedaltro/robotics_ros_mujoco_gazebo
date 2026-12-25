@@ -75,14 +75,20 @@ static void camada(const uint8_t *pesos, const int32_t *desvios, const int16_t *
 
 static float limita(float x) { return x > 1 ? 1 : x < -1 ? -1 : x; }
 
+static int16_t oculta1[OCULTA] __attribute__((aligned(4))), oculta2[OCULTA];
+
+void rede_neuronios(int camada, float *saida) {
+    for (int i = 0; i < OCULTA; i++) saida[i] = ldexpf(camada ? oculta2[i] : oculta1[i], camada ? ELU2_PASSO : ELU1_PASSO);
+}
+
 void rede_inteira(const Rede *rede, const float *entrada, float *acao) {
-    static int16_t x[ENTRADAS] __attribute__((aligned(4))), a[OCULTA] __attribute__((aligned(4))), b[OCULTA];
+    static int16_t x[ENTRADAS] __attribute__((aligned(4)));
     for (int i = 0; i < ENTRADAS; i++) x[i] = cabe((int32_t)lrintf(entrada[i] * ESCALA[i]));
-    camada(rede->pesos1, DESVIOS1, x, ENTRADAS, CONTA1_PASSO, SOMA1_PASSO, ELU1_PASSO, a);
-    camada(rede->pesos2, DESVIOS2, a, OCULTA, CONTA2_PASSO, SOMA2_PASSO, ELU2_PASSO, b);
+    camada(rede->pesos1, DESVIOS1, x, ENTRADAS, CONTA1_PASSO, SOMA1_PASSO, ELU1_PASSO, oculta1);
+    camada(rede->pesos2, DESVIOS2, oculta1, OCULTA, CONTA2_PASSO, SOMA2_PASSO, ELU2_PASSO, oculta2);
     for (int i = 0; i < ACOES; i++) {
         int64_t total = DESVIOS3[i];
-        for (int j = 0; j < OCULTA; j++) total += (int32_t)PESOS3[i * OCULTA + j] * b[j];
+        for (int j = 0; j < OCULTA; j++) total += (int32_t)PESOS3[i * OCULTA + j] * oculta2[j];
         acao[i] = limita(ldexpf((float)total, CONTA3_PASSO));
     }
 }

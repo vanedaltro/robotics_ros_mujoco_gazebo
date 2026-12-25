@@ -3,6 +3,7 @@
 //! `cargo run --release` abre o painel. `cargo run --release -- --retrato 5` ouve por 5 segundos e imprime uma tela em
 //! texto, sem precisar de terminal.
 
+mod dentro;
 mod estado;
 mod mapa;
 mod tela;
@@ -29,13 +30,23 @@ struct Ouvinte {
     ultima: Option<Instant>,
     instante: f64,
     anterior: f64,
+    /// Mostra os gráficos no lugar da conta por dentro.
+    graficos: bool,
 }
 
 impl Ouvinte {
     fn new() -> std::io::Result<Self> {
         let tomada = UdpSocket::bind(ENDERECO)?;
         tomada.set_nonblocking(true)?;
-        Ok(Self { tomada, simulador: None, rastro: Rastro::default(), ultima: None, instante: 0.0, anterior: 0.0 })
+        Ok(Self {
+            tomada,
+            simulador: None,
+            rastro: Rastro::default(),
+            ultima: None,
+            instante: 0.0,
+            anterior: 0.0,
+            graficos: false,
+        })
     }
 
     /// Mostra tudo o que chegou desde a última vez. Pacotes que não são nossos são ignorados.
@@ -49,7 +60,7 @@ impl Ouvinte {
             self.ultima = Some(Instant::now());
             self.simulador = Some(origem);
             self.rastro.anda(&estado);
-            tela::mostra(session, &estado, &self.rastro, self.instante)?;
+            tela::mostra(session, &estado, &self.rastro, self.instante, self.graficos)?;
         }
         if self.ultima.is_some_and(|quando| quando.elapsed() > SILENCIO) {
             self.ultima = None;
@@ -90,6 +101,7 @@ fn ao_vivo(ouvinte: &mut Ouvinte) -> Result<(), Box<dyn Error>> {
         session.draw()?;
         match session.poll_interaction(QUADRO)?.map(|e| e.outcome) {
             Some(Event::Quit | Event::Action(tela::SAIR)) => return Ok(session.close()?),
+            Some(Event::Action(tela::TROCA)) => ouvinte.graficos = !ouvinte.graficos,
             Some(Event::Action(acao)) => {
                 if let Some(comando) = tela::COMANDOS.get(acao as usize) {
                     ouvinte.manda(comando);

@@ -62,6 +62,7 @@ class LinearMPC(Classic):
 
     def __init__(self, env, distance=0.10, effort=EFFORT):
         super().__init__(env)
+        self.limit = LIMIT * env.PEAK
         self.weights = w = Weights(env.design_posture, distance, effort)
         powers = [np.linalg.matrix_power(w.A, i) for i in range(HORIZON + 1)]
         self.free = np.vstack(powers[1:])
@@ -89,7 +90,7 @@ class LinearMPC(Classic):
         return path
 
     def solve(self, now, future):
-        return box_qp(self.H, self.forced.T @ self.weights.W @ (self.free @ now - future.ravel()))
+        return box_qp(self.H, self.forced.T @ self.weights.W @ (self.free @ now - future.ravel()), self.limit)
 
 
 def dynamics(z, torque):
@@ -123,7 +124,7 @@ class NonlinearMPC(LinearMPC):
             path = rollout(np.tile(now.astype(complex), (HORIZON, 1)), probes)  # passo, torque perturbado, estado
             slope = (path.imag / tiny).transpose(0, 2, 1).reshape(4 * HORIZON, HORIZON)
             error = (path[:, 0].real - future).ravel() - slope @ u
-            u = box_qp(slope.T @ w.W @ slope + w.R * np.eye(HORIZON), slope.T @ w.W @ error)
+            u = box_qp(slope.T @ w.W @ slope + w.R * np.eye(HORIZON), slope.T @ w.W @ error, self.limit)
         return u
 
 

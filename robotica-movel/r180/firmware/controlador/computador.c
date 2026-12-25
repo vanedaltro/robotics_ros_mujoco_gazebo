@@ -27,6 +27,27 @@ size_t computador_atende(const uint8_t *bytes, size_t quantos, uint8_t quadro[QU
 // As 296 entradas da última decisão, para comparar com o Python.
 void computador_entrada(float entrada[CONTROLE_ENTRADAS]) { controle_entrada(&sessao.controle, entrada); }
 
+// O que saiu dos neurônios na última decisão da rede.
+void computador_neuronios(float primeira[OCULTA], float segunda[OCULTA]) {
+    rede_neuronios(0, primeira);
+    rede_neuronios(1, segunda);
+}
+
+// A conta do clássico na última decisão: estado (4), soma (1) e parcelas (5) do LQR; velocidade pedida, inclinação
+// proporcional, integral e pedida, estado (4) e parcelas (2) do PID.
+void computador_classico(float conta[10]) {
+    const Classicos *k = &sessao.classicos;
+    if (sessao.saida.controlador == CONTROLADOR_LQR) {
+        memcpy(conta, k->estado, sizeof k->estado);
+        conta[4] = k->soma;
+        memcpy(conta + 5, k->parcelas, sizeof k->parcelas);
+    } else {
+        memcpy(conta, (float[]){k->quer, k->proporcional, k->integral, k->alvo}, 4 * sizeof(float));
+        memcpy(conta + 4, k->estado, sizeof k->estado);
+        memcpy(conta + 8, k->parcelas, 2 * sizeof(float));
+    }
+}
+
 // Como se `us` microssegundos passassem sem mensagem. Devolve se a vigia desligou os motores.
 bool computador_silencio(uint32_t us) {
     adianta += us;

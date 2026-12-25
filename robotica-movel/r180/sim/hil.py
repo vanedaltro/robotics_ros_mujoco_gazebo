@@ -102,6 +102,23 @@ def trial(board, scene, seed, watch=lambda *_: None):
     return bool(fell), 1000 * float(np.mean(far))
 
 
+def shade(values):
+    """De −9 a 9, para virar cor no painel. Achata os valores grandes sem mudar o sinal nem a ordem."""
+    return np.round(9 * values / (1 + np.abs(values))).astype(int).tolist()
+
+
+def inside(board, reply):
+    """A conta do controlador por dentro, ou None. A placa só manda a resposta: quem mostra é o espelho, que recebe as
+    mesmas mensagens. confere diz se os dois chegaram à mesma ação."""
+    copy = board if isinstance(board, Local) else board.mirror
+    if copy is None or reply.controller is None or reply.halt:
+        return None
+    same = copy is board or (copy.last is not None and np.allclose(copy.last.action, reply.action, atol=0.01))
+    if reply.controller == NETWORK:
+        return dict(confere=bool(same), entrada=shade(copy.inputs()), camadas=[shade(row) for row in copy.neurons()])
+    return dict(confere=bool(same), conta=copy.classic().tolist())
+
+
 def who(reply):
     return "nenhum" if reply.controller is None else CONTROLLERS[reply.controller]
 
@@ -152,7 +169,7 @@ class Panel:
             acao=reply.action.tolist(), torque=(1000 * reply.torque[-1]).tolist(),
             servo=np.degrees(reply.servo[-1]).tolist(), perna=1000 * length,
             rede_ms=reply.micros / 1000, espera_ms=float(np.mean(self.trip)), pior_ms=float(max(self.trip)),
-            atrasadas=self.late, repetidas=self.board.retries)
+            atrasadas=self.late, repetidas=self.board.retries, dentro=inside(self.board, reply))
         self.trip, self.cycles = [], []
         self.line.sendto(json.dumps(state, default=float).encode(), PANEL)
 
@@ -209,6 +226,8 @@ def connect(options):
         board = Usb(None if options.usb == "auto" else options.usb)
     else:
         board = Local()
+    if not isinstance(board, Local):
+        board.mirror = Local()
     board.choice = CONTROLLERS.index(options.controlador)
     return board
 

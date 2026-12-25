@@ -7,11 +7,12 @@ import numpy as np
 
 from sim.body_bench import controller
 from sim.export_c import PID, classic_header, finalist, header, robot_header
-from sim.hil import scenario, trial
+from sim.hil import inside, scenario, trial
 from sim.imu_exam import LQR
 from sim.legs import LONG, SHORT
 from sim.pilotar import DEAD, PUSHES, Drive, Pilot, soften
 from sim.placa import STEP, Local, Wifi, frame, parse
+from sim.rl_env import LIMIT
 
 INPUTS = np.random.default_rng(0).normal(0, 1, (300, 296)).astype(np.float32)
 
@@ -28,6 +29,11 @@ def quiet(script):
             return []
 
     return Quiet()
+
+
+def weaker(data):
+    """Os clássicos com outro ganho na integral do LQR."""
+    return data["classicos_dados.h"].replace("#define LQR_KI ", "#define LQR_KI 0.5f * ")
 
 
 class FrameTest(unittest.TestCase):
@@ -146,6 +152,55 @@ class ControllerTest(unittest.TestCase):
         np.testing.assert_array_equal(first.torque, self.board.half(reading).torque)
         with self.assertRaises(RuntimeError):
             self.board.half(reading)
+
+    def test_shown_parts_add_up_to_the_action(self):
+        weight, bias = finalist(INPUTS).weights[2]
+        self.addCleanup(setattr, self.board, "choice", 0)
+        for choice in range(3):
+            env, options = scenario("plano", 4)
+            env.reset(seed=4, options=options)
+            self.board.choice = choice
+            reply = self.board.start(env.readings[-1], env.request(), env.command[0])
+            for _ in range(200):
+                reply = env.obey(self.board, reply)
+                parts, common = self.board.classic(), LIMIT * reply.action[0]
+                if choice == 0:
+                    action = np.clip(weight @ self.board.neurons()[1] + bias, -1, 1)
+                    np.testing.assert_allclose(action, reply.action, atol=1e-3)
+                else:
+                    total = np.clip(parts[5:9].sum(), -LIMIT, LIMIT) + parts[9] if choice == 1 else parts[8:].sum()
+                    self.assertAlmostEqual(float(np.clip(total, -LIMIT, LIMIT)), common, places=6)
+            self.assertEqual(np.abs(parts).max() > 0, choice > 0)
+
+    def test_mirror_follows_the_board_and_tells_when_it_is_another_one(self):
+        for data, same in ((self.data, True), (dict(self.data, **{"classicos_dados.h": weaker(self.data)}), False)):
+            board, mirror = Local(self.data), Local(data)
+            self.addCleanup(board.close)
+            self.addCleanup(mirror.close)
+            board.mirror = mirror
+            env, options = scenario("plano", 3)
+            env.reset(seed=3, options=options)
+            reply = board.start(env.readings[-1], env.request(), env.command[0])
+            seen = {}
+            for step in range(240):
+                board.choice = step // 80
+                reply = env.obey(board, reply)
+                self.assertEqual(mirror.last.step, reply.step)
+                seen[board.choice] = seen.get(board.choice, True) and np.allclose(mirror.last.action, reply.action)
+            self.assertEqual(list(seen.values()), [True, same, True])
+
+    def test_dashboard_sees_inside_only_while_someone_decides(self):
+        env, options = scenario("plano", 3)
+        env.reset(seed=3, options=options)
+        reply = self.board.start(env.readings[-1], env.request(), env.command[0])
+        shown = inside(self.board, reply)
+        self.assertEqual((len(shown["entrada"]), [len(row) for row in shown["camadas"]]), (296, [256, 256]))
+        self.assertLessEqual(max(map(abs, sum(shown["camadas"], shown["entrada"]))), 9)
+        self.assertIsNone(inside(self.board, reply._replace(halt=1)))
+        self.assertIsNone(inside(self.board, reply._replace(controller=None)))
+        far = Wifi("127.0.0.1")
+        self.addCleanup(far.close)
+        self.assertIsNone(inside(far, reply))
 
     def test_unknown_controller_gets_no_answer(self):
         env, options = scenario("plano", 3)

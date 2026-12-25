@@ -43,17 +43,27 @@ static void monta(const Controle *c, float torque, float acao[CONTROLE_ACOES]) {
     acao[3] = 0;
 }
 
+static void anota(Classicos *k, const Estado *e) {
+    memcpy(k->estado, (float[]){e->posicao, e->velocidade, e->inclinacao, e->giro}, sizeof k->estado);
+}
+
 void classicos_zera(Classicos *k) { memset(k, 0, sizeof *k); }
 
 void classicos_lqr(Classicos *k, const Controle *c, float acao[CONTROLE_ACOES]) {
     float perna = controle_perna(c);
     Estado e = observa(c, perna);
-    e.velocidade += LQR_ALAVANCA * e.giro; // mais peso no giro
-    float torque = -(programado(LQR_GANHOS, 4, perna) * e.posicao + programado(LQR_GANHOS + 1, 4, perna) * e.velocidade
-                     + programado(LQR_GANHOS + 2, 4, perna) * e.inclinacao + programado(LQR_GANHOS + 3, 4, perna) * e.giro);
+    float k_velocidade = programado(LQR_GANHOS + 1, 4, perna);
+    float k_giro = programado(LQR_GANHOS + 3, 4, perna) + LQR_ALAVANCA * k_velocidade; // mais peso no giro
+    float *p = k->parcelas;
+    p[0] = -programado(LQR_GANHOS, 4, perna) * e.posicao;
+    p[1] = -k_velocidade * e.velocidade;
+    p[2] = -programado(LQR_GANHOS + 2, 4, perna) * e.inclinacao;
+    p[3] = -k_giro * e.giro;
     k->soma = limita(k->soma + c->erro[0] * PERIODO, -LQR_SOMA_MAX, LQR_SOMA_MAX);
     // Para ir à frente, o torque começa para trás e inclina o corpo
-    monta(c, limita(torque, -TORQUE_MAX, TORQUE_MAX) - LQR_KI * k->soma, acao);
+    p[4] = -LQR_KI * k->soma;
+    anota(k, &e);
+    monta(c, limita(p[0] + p[1] + p[2] + p[3], -TORQUE_MAX, TORQUE_MAX) + p[4], acao);
 }
 
 // Laço de fora: a posição pede velocidade, e a velocidade pede inclinação.
@@ -68,6 +78,8 @@ static void pid_velocidade(Classicos *k, const Controle *c, const Estado *e) {
     bool presa = inclina * falta > PID_INCLINA_MAX * fabsf(falta) || torque * falta < -TORQUE_MAX * fabsf(falta);
     if (!presa) k->integral = candidata;
     k->alvo = limita(proporcional + k->integral, -PID_INCLINA_MAX, PID_INCLINA_MAX);
+    k->quer = falta + c->velocidade;
+    k->proporcional = proporcional;
 }
 
 void classicos_pid(Classicos *k, const Controle *c, float acao[CONTROLE_ACOES]) {
@@ -75,5 +87,8 @@ void classicos_pid(Classicos *k, const Controle *c, float acao[CONTROLE_ACOES]) 
     if (k->contagem == 0) pid_velocidade(k, c, &e);
     k->contagem = (k->contagem + 1) % PID_CADA;
     k->giro += PID_FILTRO * (e.giro - k->giro);
-    monta(c, PID_KP * (e.inclinacao - k->alvo) + PID_KD * k->giro, acao);
+    k->parcelas[0] = PID_KP * (e.inclinacao - k->alvo);
+    k->parcelas[1] = PID_KD * k->giro;
+    anota(k, &e);
+    monta(c, k->parcelas[0] + k->parcelas[1], acao);
 }

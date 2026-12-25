@@ -68,7 +68,7 @@ class Summed:
         self.total = float(np.clip(self.total + env.error[0] * period, -SPAN[0], SPAN[0]))
         action = list(self.base(env))
         # Sinal negativo: para ir à frente, o torque começa para trás e inclina o corpo
-        action[0] = float(np.clip(action[0] - self.gain * self.total / LIMIT, -1, 1))
+        action[0] = float(np.clip(action[0] - self.gain * self.total / LIMIT, -env.PEAK, env.PEAK))
         return action
 
 

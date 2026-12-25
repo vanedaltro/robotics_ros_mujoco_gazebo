@@ -44,6 +44,21 @@ pub struct Estado {
     pub pior_ms: f64,
     pub atrasadas: u64,
     pub repetidas: u64,
+    /// Nada se ninguém está decidindo.
+    pub dentro: Option<Dentro>,
+}
+
+/// A conta do controlador por dentro, feita por uma cópia dele no computador que recebe as mesmas mensagens.
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(default)]
+pub struct Dentro {
+    /// Se a cópia chegou à mesma ação que a placa.
+    pub confere: bool,
+    /// Rede: as 296 entradas e o que saiu dos 256 neurônios de cada camada, de -9 a 9.
+    pub entrada: Vec<i8>,
+    pub camadas: Vec<Vec<i8>>,
+    /// LQR ou PID: dez números em m, rad, s e N·m, na ordem de `computador_classico`, em `controlador/computador.c`.
+    pub conta: Vec<f64>,
 }
 
 /// O desempenho de um controlador desde que a simulação abriu.
@@ -101,5 +116,6 @@ pub const EXEMPLO: &str = r#"{
                  "giro_rumo": 5.0, "velocidade": 0.21, "frente": 14.0, "lado": -6.0, "erro_rumo": 1.5},
     "pedido": {"velocidade": 0.8, "giro": 0.0, "perna": 81.0},
     "acao": [0.5, -0.25, 0.1, -1.0], "torque": [15.0, 10.0], "servo": [1.6, 27.4], "perna": 80.2,
-    "rede_ms": 2.49, "espera_ms": 5.8, "pior_ms": 7.1, "atrasadas": 0, "repetidas": 0
+    "rede_ms": 2.49, "espera_ms": 5.8, "pior_ms": 7.1, "atrasadas": 0, "repetidas": 0,
+    "dentro": {"confere": true, "conta": [-0.014, 0.05, 0.02, -0.19, 0.01, 0.003, -0.002, 0.012, -0.004, -0.0005]}
 }"#;

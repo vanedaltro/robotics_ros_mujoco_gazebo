@@ -120,10 +120,12 @@ class BodyEnv(gym.Env):
 
     LEVEL = 0.06, radians(3)  # peso do corpo de lado e o ângulo que já custa metade dele
     FALL_COST = 50.0
+    PEAK = 1.0  # maior ação de torque comum: quantas vezes LIMIT o controle pode pedir
 
     def __init__(self, amount=1.0, duration=8.0):
         self.amount, self.duration = amount, duration
-        self.action_space = gym.spaces.Box(-1, 1, (4,), np.float32)
+        top = np.array([self.PEAK, 1, 1, 1], np.float32)
+        self.action_space = gym.spaces.Box(-top, top)
         self.observation_space = gym.spaces.Box(-10, 10, (16 * FRAMES,), np.float32)
         self._load(leg_xml())
 
@@ -235,10 +237,15 @@ class BodyEnv(gym.Env):
     def _observation(self):
         return np.clip(np.concatenate(self.frames), -10, 10).astype(np.float32)
 
+    def wheel_limit(self):
+        """Maior torque em N·m que cada roda pode receber agora."""
+        return LIMIT
+
     def _actuate(self, action):
         """O equilíbrio tem prioridade sobre o giro, como nos cadernos anteriores."""
-        common = LIMIT * action[0]
-        margin = LIMIT - abs(common)
+        limit = self.wheel_limit()
+        common = float(np.clip(LIMIT * action[0], -limit, limit))
+        margin = limit - abs(common)
         turn = float(np.clip(TURN * action[1], -margin, margin))
         self.queue.append(np.array([common - turn, common + turn]))
         self.applied = self.queue.popleft()
@@ -258,7 +265,7 @@ class BodyEnv(gym.Env):
         before = self.action
         for _ in range(TICKS):
             now = action(self) if callable(action) else action
-            self.action = np.clip(np.asarray(now, float), -1, 1)
+            self.action = np.clip(np.asarray(now, float), self.action_space.low, self.action_space.high)
             self._disturb()
             self._actuate(self.action)
             mj.mj_step(self.model, self.data, nstep=round(period / step))
@@ -316,7 +323,7 @@ class Classic:
 
     def common(self, env):
         gain, equilibrium = self.schedule(float(np.mean(length_for(env.command))))
-        return float(np.clip(-gain @ self.state(env, equilibrium), -LIMIT, LIMIT))
+        return float(np.clip(-gain @ self.state(env, equilibrium), -env.PEAK * LIMIT, env.PEAK * LIMIT))
 
     def steer(self, env):
         _, _, _, speed, rate, _ = env.target()

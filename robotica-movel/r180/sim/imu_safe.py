@@ -43,9 +43,12 @@ class SafeEnv(HardEnv):
         open_scenes = [scene for scene, times in self.losses.items() if times < TRIES]
         fresh = not open_scenes or self.np_random.random() >= AGAIN
         self.scene = int(self.np_random.integers(2**31) if fresh else self.np_random.choice(open_scenes))
-        terrain, options = scenario(np.random.default_rng(self.scene), self.flat.duration, NEW_SCENES)
+        terrain, options = self.draw(np.random.default_rng(self.scene))
         self.env = self.rough if terrain else self.flat
         return self.env.reset(seed=int(self.np_random.integers(2**31)), options=options)
+
+    def draw(self, rng):
+        return scenario(rng, self.flat.duration, NEW_SCENES)
 
     def step(self, action):
         result = self.env.step(action)

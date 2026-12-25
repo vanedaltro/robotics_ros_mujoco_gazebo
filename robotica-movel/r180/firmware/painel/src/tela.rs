@@ -1,5 +1,6 @@
 //! A tela inteira é montada de novo a cada mensagem. Só os gráficos passam de uma montagem para a outra.
 
+use crate::dentro;
 use crate::estado::{Estado, Pontos};
 use crate::mapa::{self, Rastro};
 use termite::{
@@ -17,6 +18,10 @@ pub const CSS: &str = "
     #embaixo { height: 1fr; }
     #direita { width: 1fr; height: 1fr; }
     #graficos { height: 1fr; }
+    #graficos.fora { display: none; }
+    #dentro { width: 1fr; height: 1fr; }
+    #dentro.fora { display: none; }
+    #conta { width: 1fr; height: 1fr; }
     #mapa { width: 41; height: 22; }
     #desenho { height: 20; width: 37; }
     #placar { width: 1fr; height: 8; }
@@ -60,6 +65,9 @@ const LIMITE: f64 = 8.0;
 
 /// Ação que fecha o painel. As outras são posições de COMANDOS.
 pub const SAIR: u64 = 99;
+/// Ação que troca a conta por dentro pelos gráficos, e de volta.
+pub const TROCA: u64 = 98;
+const TROCA_ROTULO: &str = "G gráficos";
 
 /// Um botão, a tecla dele e a palavra que `sim/pilotar.py` entende.
 pub struct Comando {
@@ -80,7 +88,7 @@ pub const COMANDOS: [Comando; 7] = [
     comando("R recomeça", 'r', "recomeça"),
     comando("E empurra", 'e', "empurra"),
     comando("L de lado", 'l', "lado"),
-    comando("F falha IMU", 'f', "falha"),
+    comando("F falha", 'f', "falha"),
 ];
 
 type Linha = (String, &'static str);
@@ -189,13 +197,15 @@ fn placar(e: &Estado) -> Vec<Linha> {
     std::iter::once(cabeca).chain(CONTROLADORES.iter().zip(&e.placar).map(uma)).collect()
 }
 
-fn botoes(e: &Estado) -> Node {
+fn botoes(e: &Estado, graficos: bool) -> Node {
     let botao = |(i, c): (usize, &Comando)| {
         let botao = Node::button(BOTOES + 1 + i as u64, c.rotulo, i as u64);
         if c.palavra == e.controlador { botao.with_class("ativo") } else { botao }
     };
     // Nas provas ninguém dirige, então não há o que mandar
-    let botoes = if e.ensaios == 0 { COMANDOS.iter().enumerate().map(botao).collect() } else { vec![] };
+    let mut botoes: Vec<Node> = if e.ensaios == 0 { COMANDOS.iter().enumerate().map(botao).collect() } else { vec![] };
+    let troca = Node::button(BOTOES + 50, TROCA_ROTULO, TROCA);
+    botoes.push(if graficos { troca.with_class("ativo") } else { troca });
     Node::row(BOTOES, botoes).with_id("comandos")
 }
 
@@ -269,7 +279,7 @@ fn graficos(session: &Session) -> Node {
 }
 
 /// A tela de uma mensagem.
-fn monta(session: &Session, e: &Estado, rastro: &Rastro) -> Node {
+fn monta(session: &Session, e: &Estado, rastro: &Rastro, com_graficos: bool) -> Node {
     let quadros = vec![
         quadro(ENTRADAS, " Entradas: o que o robô sente ", simples(entradas(e)), "entrada"),
         quadro(SAIDAS, " Saídas: o que o controlador decide ", simples(saidas(e)), "saida"),
@@ -283,12 +293,22 @@ fn monta(session: &Session, e: &Estado, rastro: &Rastro) -> Node {
         let linha = Node::label(chave, texto).with_class("linha");
         if classe.is_empty() { linha } else { linha.with_class(classe) }
     }).collect::<Vec<_>>();
-    linhas.push(botoes(e));
+    linhas.push(botoes(e, com_graficos));
     let placar = Node::column(PLACAR, linhas)
         .with_class("quadro")
         .with_id("placar")
         .with_border_title(RichText::plain(" Placar e comandos · q sai "));
-    let direita = Node::column(8, vec![graficos(session), placar]).with_id("direita");
+    // Os dois ficam na tela, um deles escondido, para os gráficos não perderem os pontos
+    let conta = Node::column(9, vec![Node::canvas(11, dentro::desenha(e)).with_id("conta")])
+        .with_class("quadro")
+        .with_id("dentro")
+        .with_border_title(RichText::plain(dentro::titulo(e)));
+    let (conta, graficos) = if com_graficos {
+        (conta.with_class("fora"), graficos(session))
+    } else {
+        (conta, graficos(session).with_class("fora"))
+    };
+    let direita = Node::column(8, vec![conta, graficos, placar]).with_id("direita");
     let estado = Node::label(10, resumo(e)).with_id("estado");
     Node::column(
         1,
@@ -316,7 +336,7 @@ pub fn prepara(session: &mut Session) -> Result<(), Error> {
     session.set_stylesheet(CSS)?;
     descansa(session)?;
     let teclas = COMANDOS.iter().zip(0..).map(|(c, acao)| (c.tecla, acao, c.rotulo));
-    for (tecla, action, label) in teclas.chain([('q', SAIR, "sair")]) {
+    for (tecla, action, label) in teclas.chain([('g', TROCA, TROCA_ROTULO), ('q', SAIR, "sair")]) {
         session.bind_key(
             BindingScope::Global,
             KeyBinding {
@@ -333,8 +353,10 @@ pub fn prepara(session: &mut Session) -> Result<(), Error> {
 }
 
 /// Mostra uma mensagem. `instante` é o tempo dos gráficos, que nunca volta entre um ensaio e outro.
-pub fn mostra(session: &mut Session, e: &Estado, rastro: &Rastro, instante: f64) -> Result<(), Error> {
-    session.submit(monta(session, e, rastro))?;
+pub fn mostra(
+    session: &mut Session, e: &Estado, rastro: &Rastro, instante: f64, com_graficos: bool,
+) -> Result<(), Error> {
+    session.submit(monta(session, e, rastro, com_graficos))?;
     session.append_chart_points(CORPO, "inclinação", &[(instante, e.entradas.inclinacao)])?;
     session.append_chart_points(CORPO, "rolagem", &[(instante, e.entradas.rolagem)])?;
     session.append_chart_points(TORQUES, "esquerda", &[(instante, e.torque[0])])?;
@@ -352,12 +374,12 @@ mod tests {
         serde_json::from_str(EXEMPLO).expect("o exemplo é um JSON válido")
     }
 
-    fn retrato(estado: &Estado) -> Result<String, Error> {
+    fn retrato(estado: &Estado, com_graficos: bool) -> Result<String, Error> {
         let mut session = Session::headless(Size::new(150, 40), Theme::default())?;
         prepara(&mut session)?;
         assert!(session.draw()?.snapshot_text().contains("Esperando a simulação"));
         for i in 0..20 {
-            mostra(&mut session, estado, &Rastro::default(), 0.03 * f64::from(i))?;
+            mostra(&mut session, estado, &Rastro::default(), 0.03 * f64::from(i), com_graficos)?;
         }
         let pontos = &session.chart_presentation(CORPO).expect("o gráfico está na tela").datasets[0].points;
         assert_eq!(pontos.len(), 20, "o gráfico perdeu pontos entre uma mensagem e outra");
@@ -377,7 +399,8 @@ mod tests {
     #[test]
     fn a_tela_mostra_entradas_saidas_tempos_mapa_e_placar() -> Result<(), Error> {
         let mut estado = exemplo();
-        let texto = retrato(&estado)?;
+        let texto = retrato(&estado, true)?;
+        assert!(!texto.contains("soma do erro"));
         for esperado in [
             "rampa", "ensaio 2 de 5", "inclinação", "2.50 °", "torque comum", "0.50", "2.49 ms", "15.00 mN·m", "LQR",
             "4.01 ms", "250 Hz", "81.0 mm", "↑", "12.5 mm", "4.00 mN·m",
@@ -386,7 +409,8 @@ mod tests {
         }
         assert!(!texto.contains("R recomeça"));
         estado.ensaios = 0;
-        let texto = retrato(&estado)?;
+        let texto = retrato(&estado, false)?;
+        assert!(texto.contains("soma do erro") && !texto.contains("Corpo"));
         for comando in &COMANDOS {
             assert!(texto.contains(comando.rotulo), "faltou {:?} em:\n{texto}", comando.rotulo);
         }
