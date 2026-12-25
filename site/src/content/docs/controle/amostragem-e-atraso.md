@@ -187,7 +187,7 @@ No modelo linear do R180, com o PD de pitch amostrado a 4 ms **e um filtro de 10
 
 :::note
 
-Filtro também é atraso. Um passa-baixa com constante de 10 ms limpa o ruído do giroscópio e entrega a leitura mais velha. Sinal bonito não é sinal rápido.
+Filtro também é atraso. Um passa-baixa com constante de 10 ms limpa o ruído do giroscópio e entrega a leitura mais velha. Sinal bonito não é sinal rápido. Os tipos de filtro e o atraso de cada um estão em [Filtros digitais](/controle/filtros-digitais/).
 
 :::
 

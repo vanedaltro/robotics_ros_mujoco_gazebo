@@ -294,4 +294,4 @@ Com 1,3 no lugar de 0,3, a condição vira $1{,}3k < 1 + k$, ou $k < 10/3$. Isso
 
 </details>
 
-**Próximo:** [5.7 · Linearização, polos e realimentação de estado](/controle/espaco-de-estados/)
+**Próximo:** [5.7 · Fourier: descobrir quem está tremendo](/controle/fourier/)

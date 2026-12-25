@@ -419,7 +419,7 @@ Equações das cenas: [guia do filme 9](/apendices/atlas/atlas-9/), com a numera
 
 | Início | Cena | Capítulo |
 |---|---|---|
-| 00:00 | A Hessiana na origem de uma sela | [5.7 · Linearização, polos e realimentação de estado](/controle/espaco-de-estados/) |
+| 00:00 | A Hessiana na origem de uma sela | [5.9 · Linearização, polos e realimentação de estado](/controle/espaco-de-estados/) |
 | 00:15 | As duas colunas do Jacobiano de posição | [4.3 · Jacobiano e singularidades](/bracos/jacobiano/) |
 | 00:30 | Força e deslocamento virtual | [4.6 · Da força na ponta ao torque nas juntas](/bracos/forca-nas-juntas/) |
 | 00:45 | Odometria em piso liso | [3.3 · Odometria e o erro que se acumula](/robos-moveis/odometria/) |
@@ -476,10 +476,10 @@ Código, resultados em CSV e fontes em [Controle-46-60.zip](/midia/controle-46-6
 - [5.5 · Amostragem, filtros e atraso](/controle/amostragem-e-atraso/) · [2D](/midia/p48.mp4): verde reduz a taxa direto; laranja filtra antes.
 - [6.7 · Identificação de parâmetros](/estimacao/identificacao/) · [2D](/midia/p49.mp4): verde estima o atrito viscoso; laranja, o seco.
 - [6.8 · Estimação de atitude](/estimacao/atitude/) · [2D](/midia/p50.mp4) e [3D](/midia/t50.mp4): verde usa só o giroscópio; laranja corrige a deriva.
-- [5.10 · Restrições e programação quadrática](/controle/programacao-quadratica/) · [2D](/midia/p51.mp4): a força migra para o apoio direito.
-- [5.13 · Estabilidade, Lyapunov e controle não linear](/controle/lyapunov/) · [2D](/midia/p52.mp4): verde parte de 0,5 rad; laranja, de 1,8 rad, e satura.
+- [5.12 · Restrições e programação quadrática](/controle/programacao-quadratica/) · [2D](/midia/p51.mp4): a força migra para o apoio direito.
+- [5.15 · Estabilidade, Lyapunov e controle não linear](/controle/lyapunov/) · [2D](/midia/p52.mp4): verde parte de 0,5 rad; laranja, de 1,8 rad, e satura.
 - [V4 · Controle geométrico de atitude](/voo/atitude-geometrica/) · [2D](/midia/p53.mp4) e [3D](/midia/t53.mp4): ângulo em verde, norma do erro em laranja.
-- [5.12 · Controle ótimo e MPC não linear](/controle/mpc-nao-linear/) · [2D](/midia/p54.mp4): só o primeiro comando é aplicado; depois, planeja tudo de novo.
+- [5.14 · Controle ótimo e MPC não linear](/controle/mpc-nao-linear/) · [2D](/midia/p54.mp4): só o primeiro comando é aplicado; depois, planeja tudo de novo.
 - [P3 · Corpo inteiro e troca de apoio](/pernas-avancado/troca-de-apoio/) · [2D](/midia/p55.mp4) e [3D](/midia/t55.mp4): a roda laranja chega a zero na borda do apoio. Cálculo quase estático.
 - [V5 · Trajetórias de mínimo snap](/voo/minimo-snap/) · [2D](/midia/p56.mp4) e [3D](/midia/t56.mp4): subida de um metro, simulada em laranja e pedida em verde.
 - [V14 · Aviões: controle lateral e navegação](/voo/navegacao-de-avioes/) · [2D](/midia/p57.mp4) e [3D](/midia/t57.mp4): o avião começa um metro a leste e volta à linha.

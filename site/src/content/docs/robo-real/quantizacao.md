@@ -83,7 +83,7 @@ Dois erros brigam aqui. Passo **grande** arredonda grosso. Passo **pequeno** cor
 
 ## Uma rede pequena para estragar à vontade
 
-A rede do R180 demora para treinar. Para brincar, vamos treinar em segundos uma bem menor, que copia o LQR do [capítulo 7.5](/r180/lqr-e-lqg/). Ela recebe posição, velocidade, inclinação e taxa de inclinação, e devolve o torque de −1 a 1.
+A rede do R180 demora para treinar. Para brincar, vamos treinar em segundos uma bem menor, que copia o LQR do [capítulo 7.8](/r180/lqr-e-lqg/). Ela recebe posição, velocidade, inclinação e taxa de inclinação, e devolve o torque de −1 a 1.
 
 ```python
 from scipy.linalg import expm, solve_discrete_are

@@ -1,5 +1,5 @@
 ---
-title: "5.7 · Linearização, polos e realimentação de estado"
+title: "5.9 · Linearização, polos e realimentação de estado"
 description: "Equilibre uma vassoura na palma da mão. Você olha o ângulo, sente a velocidade com que ela cai e mexe a mão para o lado da queda. Se só ligar para o ângulo, a…"
 ---
 
@@ -338,4 +338,4 @@ O pico vai de 42,7 para 154 N, e a base anda menos: 0,247 m em vez de 0,391 m. B
 
 </details>
 
-**Próximo:** [5.8 · LQR: escolher ganhos por custo](/controle/lqr/)
+**Próximo:** [5.10 · LQR: escolher ganhos por custo](/controle/lqr/)

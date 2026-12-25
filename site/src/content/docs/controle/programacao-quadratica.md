@@ -1,5 +1,5 @@
 ---
-title: "5.10 · Restrições e programação quadrática"
+title: "5.12 · Restrições e programação quadrática"
 description: "Dois motores empurram a mesma caixa. Você precisa de 8 N no total. O motor 1 é econômico e aguenta até 4 N. O motor 2 gasta o dobro e aguenta até 5 N. Quanto cada um…"
 ---
 
@@ -200,4 +200,4 @@ Não. H = diag(2, −2) tem um autovalor negativo. Andando em y, o custo cai par
 
 **Material para baixar:** [Controle-46-60.zip](/midia/controle-46-60.zip) traz o laboratório da repartição de forças (siga o LEIA-ME.md). [Derivacoes.ipynb](/midia/derivacoes.ipynb) reúne verificações.
 
-**Próximo:** [5.11 · MPC: planejar, agir, replanejar](/controle/mpc/)
+**Próximo:** [5.13 · MPC: planejar, agir, replanejar](/controle/mpc/)

@@ -1,5 +1,5 @@
 ---
-title: "5.8 · LQR: escolher ganhos por custo"
+title: "5.10 · LQR: escolher ganhos por custo"
 description: "O robô está 1 m fora do lugar. Você pode voltar num pulo, com o motor gritando, ou ir na maciota. Qual é o ganho certo?"
 ---
 
@@ -341,4 +341,4 @@ O pico cai e a acomodação fica mais lenta. No drone de 1,2 kg deste livro, com
 
 **Material para baixar:** [Derivacoes.ipynb](/midia/derivacoes.ipynb), com a verificação da Riccati.
 
-**Próximo:** [5.9 · Otimização: gradiente, Newton e Gauss–Newton](/controle/otimizacao/)
+**Próximo:** [5.11 · Otimização: gradiente, Newton e Gauss–Newton](/controle/otimizacao/)

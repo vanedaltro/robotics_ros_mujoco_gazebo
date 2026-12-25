@@ -89,6 +89,8 @@
    "controle/seguir-uma-curva",
    "controle/amostragem-e-atraso",
    "controle/resposta-em-frequencia",
+   "controle/fourier",
+   "controle/filtros-digitais",
    "controle/espaco-de-estados",
    "controle/lqr",
    "controle/otimizacao",
