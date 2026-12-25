@@ -177,6 +177,10 @@ Leia com calma, porque há três lições aqui:
 
 *As curvas coincidem na queda e se separam no choque. A numeração na imagem é de uma edição anterior.*
 
+Mexa no passo e no quique, e veja qual dos dois erros cada um muda.
+
+<cena-3d nome="duelo-na-batida"></cena-3d>
+
 Qual está certo? Pergunte a uma bola de verdade. Isso é validar. O resto é conferir a aritmética.
 
 ## Etapa 4 · Barra, giro e atrito
@@ -213,7 +217,7 @@ atrito 0.55, 16 varreduras: barra 0.0236 mm, invasão 0.98 mm, x final 0.431 m
 
 Dezesseis varreduras melhoram a barra em 21 vezes. A invasão não melhora, porque vem de outro lugar: o disco já entrou no piso antes de o programa olhar. Para ela, o remédio é reduzir o passo ou calcular o instante da batida.
 
-**Experimente:** no duelo, use `e=0` no nosso motor. A diferença para o MuJoCo cai bastante. O que isso diz sobre o contato padrão dele?
+**Experimente:** no duelo, use `e=0` no nosso motor. A diferença para o MuJoCo cai de 30 para 3 cm. O que isso diz sobre o contato padrão dele?
 
 ## Onde isso falha
 
@@ -230,6 +234,26 @@ Este é um bom momento para olhar para trás. Para cada projeto feito, entregue 
 | [Drone com MPC](/voo/drone-com-mpc/) | Horizonte curto × longo | Erro após 2 s e empuxo máximo |
 | [Manipulador de seis juntas](/bracos/projeto-manipulador/) | Alvo perto × fora de alcance | Erros em m e rad, iterações |
 | Mini motor de física | Dois passos, dois contatos | Erro de altura e instante do contato |
+
+## Treino rápido
+
+1. Qual a única diferença entre o Euler explícito e o semi-implícito?
+2. Os dois motores concordam até a 15ª casa na queda. Estão certos?
+3. Cortei o passo pela metade e a diferença não caiu. É erro numérico?
+4. Para que servem as varreduras?
+5. Como um disco atravessa outro sem bater?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. A posição usa a velocidade nova, e não a antiga.
+2. Não. Os dois erram 3,9 mm da mesma maneira.
+3. Não. É outra lei física: o contato de cada um.
+4. Para insistir até as regras valerem juntas. Corrigir uma estraga a outra.
+5. Andando, em um passo, mais que o tamanho dos dois.
+
+</details>
 
 ## Entregue
 

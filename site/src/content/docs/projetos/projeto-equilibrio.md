@@ -159,6 +159,10 @@ Dá para pedir outra coisa. Troque os pesos e veja o empurrão zero:
 
 A última linha não mexe no controlador, só pede com mais calma. Muitas vezes é o melhor remédio.
 
+Os quatro pedidos da tabela, gravados do MuJoCo. Fique de olho na roda na hora de frear.
+
+<cena-3d nome="frear-correndo"></cena-3d>
+
 **Experimento.** Suba o empurrão para 20, 40 e 60 N. Preveja se o pitch máximo cresce em proporção. (Aqui deu 4,2°, 7,3° e 10,5°.)
 
 ## E para virar?
@@ -190,6 +194,26 @@ O modelo de origem e as animações estão em [Projetos-61-70.zip](/midia/projet
 ## Onde isso falha
 
 O controlador lê o estado perfeito do simulador, sem ruído nem atraso, a 1.000 Hz. Um robô de verdade não oferece nada disso. O ganho também foi calculado com o robô parado e em pé: longe dali, a linearização envelhece.
+
+## Treino rápido
+
+1. Para frear, a roda corre para onde?
+2. Quanto cada roda empurra o chão, e quanto cada perna sustenta?
+3. Quem ganha quando o torque não dá para tudo: o giro ou o equilíbrio?
+4. Qual foi o jeito mais barato de passar menos do ponto?
+5. Por que somar as colunas das duas rodas em B?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Para a frente do tronco. Assim ele inclina para trás.
+2. 49,05 N a roda, 39,24 N a perna. A perna não carrega a si mesma nem a roda.
+3. O equilíbrio. O giro fica com o que sobrar.
+4. Pedir com mais calma: 40,6 cm com um terço do torque.
+5. Porque elas recebem o mesmo torque.
+
+</details>
 
 ## Exercícios
 
@@ -229,7 +253,7 @@ Sobra Δτ = 0,3 N·m, então M = 2 × 0,25 × 0,3/0,10 = 1,5 N·m.
 
 <summary>Resposta 4</summary>
 
-A linha 8000, 900, 30, 12 da tabela já serve: passa 2,4 cm com 0,38 N·m. Antes de comemorar, repita com o empurrão e com ruído nas leituras. Ganho alto de posição amplifica o que o sensor erra.
+A linha 8000, 900, 30, 12 da tabela já serve: passa 2,4 cm com 0,38 N·m. Antes de comemorar, repita com o empurrão: com 8 N o torque já vai a 0,44 N·m e o conjunto é reprovado. Repita também com ruído nas leituras. Ganho alto de posição amplifica o que o sensor erra.
 
 </details>
 

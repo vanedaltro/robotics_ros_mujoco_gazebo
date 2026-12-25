@@ -507,6 +507,26 @@ E o "mesa vazia" mentiroso? Desconfie do silêncio. Se o brilho da foto saiu da 
 - **Treinou em foto do MuJoCo?** Refaça o dataset com a sua câmera. Comece dos pesos daqui, se quiser, e confira em fotos de outro dia.
 - **Gente por perto.** Limite de força e velocidade, botão de emergência na mão, e o primeiro teste sem peça e bem devagar.
 
+## Treino rápido
+
+1. Por que toda etapa termina em outra foto?
+2. A rede acha a peça. Quem mede o centro e o giro?
+3. Como a garra sabe que não pegou nada?
+4. Câmera 1 cm fora do lugar: quem sofre mais, a caixa ou o copo?
+5. Por que a luz do abajur é o pior defeito da tabela?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Porque o robô não confia no que acha que fez.
+2. O recorte na foto grande, com a covariância dos pixels.
+3. Os dedos fecharam até o fim.
+4. O copo. A face é redonda, e a normal gira 34°.
+5. Porque nada avisa. Ele está cego e diz que terminou.
+
+</details>
+
 ## Agora é com você
 
 1. **Feche a malha.** Ponha uma câmera no punho e corrija durante a descida, como em [Guiar o braço pela imagem](/visao/controle-visual/). A câmera esbarrada ainda atrapalha?

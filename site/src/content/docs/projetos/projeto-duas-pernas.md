@@ -88,7 +88,11 @@ altura final: 0.58 m
 menor normal: 48.42 N, menor margem por roda: 10.34 N
 ```
 
-A menor margem apareceu no **instante zero**, por causa da inclinação. Levantar custou pouco: a normal só caiu de 49,05 para 48,42 N, na hora de frear a subida. Se você pedir a subida em 0,1 s, a história muda.
+A menor margem apareceu no **instante zero**, por causa da inclinação. Levantar custou pouco: a normal só caiu de 49,05 para 48,42 N, na hora de frear a subida. E pedir a subida em 0,1 s quase não muda isso: a normal mínima vai a 46,92 N. A mola virtual é macia, 160 N/m, e com 8 cm de diferença ela pede só 12,8 N a mais. A perna sobe no ritmo da mola, não no do pedido.
+
+Quer ver o chão sentir? Endureça a mola para 3000 N/m, com amortecimento de 150 N·s/m. Agora a perna obedece, o corpo sai lançado, e na freada a normal cai para 24,3 N, metade do peso. A margem mínima passa a acontecer ali, com 7,2 N por roda.
+
+<cena-3d nome="levantar-no-atrito"></cena-3d>
 
 ![Comprimento da perna e margem de atrito](/midia/d19.png)
 
@@ -200,6 +204,26 @@ A altura voltou, o equilíbrio também, mas o robô ainda está a 3,6 cm de onde
 ## Onde isso falha
 
 O modelo plano não conhece rolagem, assimetria nem perda de contato. Ele calcula a margem de atrito, mas não escorrega quando ela acaba. E provar que o modelo linear é estável não prova nada sobre o robô em 3D. No R180, os mesmos temas voltam com pernas articuladas em [Pernas articuladas e quatro barras](/r180/pernas/), e com uma política treinada em [Uma rede para rodas e pernas](/rl/rede-unica/).
+
+## Treino rápido
+
+1. Quem cuida do equilíbrio e quem cuida da altura?
+2. Quando a margem de atrito foi menor: na subida ou na largada?
+3. Pedir a subida dez vezes mais rápido alivia muito o chão?
+4. A conta deu normal negativa em uma roda. O que isso quer dizer?
+5. Com as rodas no ar, para que serve a tração?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. A tração no chão equilibra. A força ao longo da perna levanta.
+2. Na largada, por causa da inclinação de 4°.
+3. Não com mola macia. Quem manda no ritmo é a rigidez.
+4. Que o chão teria de puxar. Ele não puxa, e o robô tomba.
+5. Para nada. Só faz a roda disparar.
+
+</details>
 
 ## Entregue
 
