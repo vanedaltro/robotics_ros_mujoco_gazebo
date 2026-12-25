@@ -161,6 +161,10 @@ atrito 0.03 robô (0.319, 0.004)  pelas rodas (0.497, 0.496)  diferença 523 mm
 
 As rodas contam sempre a mesma história bonita. O robô é que vai deixando de acreditar nela.
 
+Os quatro pisos, gravados do MuJoCo. O robô transparente é a versão das rodas:
+
+<cena-3d nome="roda-nao-ve-o-chao"></cena-3d>
+
 ## 3 · Haste telescópica que se equilibra
 
 Uma base de 3 kg desliza num trilho, uma haste leve gira em cima dela e uma ponta de 2 kg sobe e desce pela haste. É o carrinho de [Linearização, polos e realimentação de estado](/controle/espaco-de-estados/) com um motor a mais. Aqui a base está presa ao trilho, então perder o chão não é uma possibilidade.
@@ -341,6 +345,26 @@ Para testar uma hipótese, mude uma coisa por vez. A função **montar** recria 
 O contato do MuJoCo é levemente macio: as peças afundam um pouquinho uma na outra e a força vem disso. É o que o deixa rápido, e também o que faz um impacto real não sair igual. Atrito, folga e atraso de motor só existem se você os puser no modelo. Passar em todos os testes acima significa que a simulação concorda com a sua conta, e não que o robô vai concordar. Essa ponte está em [Da simulação à bancada](/robo-real/identificar-e-validar/).
 
 **Para consultar:** [Python e visualizador](https://mujoco.readthedocs.io/en/stable/python.html) · [Elementos MJCF](https://mujoco.readthedocs.io/en/stable/XMLreference.html) · [Funções da API](https://mujoco.readthedocs.io/en/stable/APIreference/APIfunctions.html)
+
+## Treino rápido
+
+1. O XML diz `euler="90 0 0"`. São graus ou radianos?
+2. Uma mola de 10 N/m é empurrada com 2 N. Onde ela para?
+3. As duas rodas de 10 cm giram a 5 rad/s. Qual a velocidade da base?
+4. Você reduz o passo à metade e o resultado muda muito. O que isso diz?
+5. Um corpo solto tem `nq` = 7 e `nv` = 6. Por quê?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Graus. Dentro de `m` e `d`, radianos.
+2. Em 0,2 m.
+3. 0,5 m/s, em linha reta.
+4. O passo está grande demais.
+5. A orientação usa quatro números, mas só há três velocidades de giro.
+
+</details>
 
 ## Exercícios
 

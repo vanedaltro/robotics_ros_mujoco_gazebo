@@ -265,6 +265,26 @@ Três dos quatro métodos, subindo o mesmo morro ao mesmo tempo.
 
 Troque `quantos=32` por 4 em `coletar` e repita a medição do barulho. Preveja o espalhamento de cada método. Dica: com 8 vezes menos episódios, o erro da média cresce por $\sqrt8\approx2{,}8$.
 
+## Treino rápido
+
+1. Por que a política sorteia em vez de repetir a média?
+2. Ação acima da média e vantagem positiva. O que muda?
+3. Somar 100 a todas as notas muda a melhor ação?
+4. Quem é o ator e quem é o crítico?
+5. Os dados da política antiga servem para sempre?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Sem variação não há o que comparar.
+2. A média sobe.
+3. Não. Só aumenta o ruído.
+4. O ator escolhe; o crítico estima o valor.
+5. Não. Mudou a política, coleta de novo.
+
+</details>
+
 ## Exercícios
 
 **1.** Com $\theta=0{,}3$, $\sigma=0{,}4$ e $x=1$, o sorteio deu $a=0{,}1$, com vantagem −0,16. Para onde $\theta$ vai?

@@ -301,6 +301,26 @@ for ensaio in (nominal, com_atrito):
 
 Sorteie o atrito entre 0,05 e 0,09 no começo de cada episódio, passando-o para `girar` durante o treino. Antes de rodar, aposte: o erro com atrito 0,075 vai cair? E o do atrito nominal, vai piorar? Lembre que a tabela não recebe o atrito como informação.
 
+## Treino rápido
+
+1. V(s) = 4, r = −1, γ = 0,9 e V(s′) = 10. Qual a surpresa?
+2. Com α = 0, o que o robô aprende?
+3. Quem usa o máximo no alvo, SARSA ou Q-learning?
+4. Para que serve o ε?
+5. Mudou o atrito e a tabela errou mais. O que o PI tem que ela não tem?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. −1 + 9 − 4 = 4.
+2. Nada.
+3. Q-learning.
+4. Para testar, às vezes, uma ação que não parece a melhor.
+5. A integral, que descobre o torque que falta.
+
+</details>
+
 ## Exercícios
 
 **1.** A célula vale −2, a recompensa foi −0,5 e a maior célula da linha seguinte vale −1. Com $\gamma=0{,}95$ e $\alpha=0{,}12$, qual o novo valor?

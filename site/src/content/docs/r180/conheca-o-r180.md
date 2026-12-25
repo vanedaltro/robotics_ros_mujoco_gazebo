@@ -141,6 +141,26 @@ A malha que segura o corpo é a mais rápida, porque a queda é a coisa mais rá
 
 O modelo só é tão bom quanto as estimativas. Um milímetro de erro na posição do centro de massa já muda o ângulo de equilíbrio em 0,7° (arco tangente de 1/81,76). Antes de ligar um robô de verdade, pese as peças, meça o centro de massa e refaça as contas. O caminho está em [Da simulação à bancada](/robo-real/identificar-e-validar/).
 
+## Treino rápido
+
+1. Pitch positivo: o topo vai para onde?
+2. Com θ = 0, o corpo está em equilíbrio?
+3. A roda conta 10 pulsos. Quanto a borda andou?
+4. O encoder mede o giro da roda em relação a quê?
+5. Os números do R180 vieram de um robô montado?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Para a frente.
+2. Não. O equilíbrio é θ = +1,376°.
+3. Cerca de 3 mm.
+4. Ao corpo, e não ao chão.
+5. Não. Vieram do CAD, de estimativas e da simulação.
+
+</details>
+
 ## Exercícios
 
 **1.** A roda girou 100 contagens. Quanto o ponto da borda andou?

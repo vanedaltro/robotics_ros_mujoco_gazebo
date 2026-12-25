@@ -237,6 +237,26 @@ Para simular o laço no MuJoCo há uma pegadinha. Ele monta o robô como árvore
 
 Os 35 Hz dependem de um servo que eu supus: 3,0 N·m/rad de rigidez e 0,12 N·m de torque máximo. O servo real tem folga, esquenta e perde força com a bateria. Ele também não conta em que ângulo está de fato, só recebe o pedido. Com o robô montado, a primeira medição é gravar o giroscópio e procurar o pico de frequência.
 
+## Treino rápido
+
+1. A perna está a 60° da vertical e estica 2 cm. Quanto sobe?
+2. Por que descansar com o joelho travado cansa menos?
+3. dz/dq vale 40 mm/rad e a força é 1,44 N. Qual o torque?
+4. A mola ficou quatro vezes mais dura. O tremor sumiu?
+5. No MuJoCo, o laço fecha com `connect` ou `weld`?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 1 cm.
+2. Quase esticada, a altura mal muda com o ângulo, e o torque é pequeno.
+3. Cerca de 58 mN·m.
+4. Não. Só dobrou de frequência.
+5. Com `connect`. O `weld` trava o joelho.
+
+</details>
+
 ## Exercícios
 
 **1.** O robô ganha 100 g de carga no corpo. Quanto o servo segura na pose comprimida? Passa dos 120 mN·m supostos?

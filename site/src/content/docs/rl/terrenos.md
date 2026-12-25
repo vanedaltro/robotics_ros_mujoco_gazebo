@@ -229,6 +229,26 @@ Com 3 N ele fica por um fio. Com 3,5 N, tchau. O que conta é força **vezes tem
 
 O pneu simulado é rígido, e borracha de verdade come parte da lombada. O bloco do último código não escorrega nem se equilibra. E as pernas, que poderiam encolher de um lado e esticar do outro, passaram o capítulo inteiro travadas. Que desperdício.
 
+## Treino rápido
+
+1. Numa rampa, o LQR para na marca?
+2. O que paga esse torque sem erro de posição?
+3. Uma roda dispara no ar. Quem denuncia a mentira?
+4. O que mais evitou quedas, treinar ou consertar o sensor?
+5. 3 N por 0,1 s ou 2 N por 0,5 s. Qual tomba o bloco do capítulo?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Não. Desvia uns 11 mm por grau.
+2. Uma integral.
+3. O giroscópio.
+4. Consertar o sensor.
+5. O segundo. Conta força vezes tempo.
+
+</details>
+
 ## Exercícios
 
 **1.** O robô gira a 1,5 rad/s. A roda direita marca 0,40 m/s e a esquerda 0,22. Alguma está mentindo?

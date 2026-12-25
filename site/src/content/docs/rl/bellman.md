@@ -249,6 +249,26 @@ O próximo capítulo resolve o primeiro problema. As redes neurais, dois capítu
 
 Inclua o torque que falta: `torques = np.append(torques, 0.36)`. Preveja o que acontece com a oscilação e com o erro RMS. Depois rode a parte da roda outra vez.
 
+## Treino rápido
+
+1. Quanto vale um estado, em uma frase?
+2. Tenho Q na mão. Como decido?
+3. γ = 0,9 e o pior erro é 1. Quanto sobra, no máximo, em duas rodadas?
+4. O chute inicial precisa ser bom?
+5. Duas grandezas com 100 valores cada. Quantas linhas?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. A nota de agora mais o valor descontado de onde vou parar, na média.
+2. Escolho a ação de maior Q.
+3. 0,81.
+4. Não. Ele é esquecido.
+5. 10 mil.
+
+</details>
+
 ## Exercícios
 
 **1.** Faça a rodada 2 da casa 1, ação esquerda, com os valores da rodada 1.

@@ -62,6 +62,10 @@ LQR pede  40, rede pede -10: certo  25.0   errado  15.0 mN·m
 
 Na última linha o robô está quase caindo e precisa de tudo. A versão errada joga fora o excesso do LQR e depois deixa a rede tirar 10 do que sobrou. Resultado: 23% de quedas onde o LQR sozinho não caía nunca. Some, depois limite.
 
+Os dois robôs abaixo têm o mesmo erro na leitura da inclinação. A correção é a de cinco números que você treina logo adiante. Mude a fatia, chame o sabotador e troque a ordem da conta:
+
+<cena-3d nome="instrutor-com-pedal"></cena-3d>
+
 ## O que a rede vê e quanto ela ganha
 
 A rede recebe só o que um robô real teria: posição, velocidade, inclinação, taxa, o torque do LQR e a própria ação anterior. São as três leituras mais recentes, 18 números no total. Uma foto não mostra atraso; três seguidas dão uma pista. Ninguém conta a ela a massa do robô nem o empurrão que vem aí.
@@ -232,6 +236,26 @@ E se ela pirar? Troquei a rede por um sabotador que empurra sempre no limite, se
 ## Onde isso falha
 
 A rede vê sensores com ruído simples, não o EKF completo. O teste do sabotador vale para a faixa sorteada, em piso plano. E ninguém sai por aí em piso plano para sempre.
+
+## Treino rápido
+
+1. O que a rede residual aprende?
+2. O LQR pede 30 e a rede pede −10. O que chega ao motor?
+3. E se o LQR for limitado antes de somar?
+4. Por que a rede vê três leituras, e não uma?
+5. A correção deixou o robô mais resistente a empurrão forte?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Só o que falta ao LQR.
+2. 20 mN·m, na ordem certa: soma, depois limita.
+3. Chegam 15, justo quando falta torque.
+4. Porque uma foto não mostra atraso.
+5. Não. Deu precisão. O motor já estava no máximo.
+
+</details>
 
 ## Exercícios
 

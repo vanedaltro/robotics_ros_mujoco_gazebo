@@ -1,9 +1,9 @@
 ---
 title: "8.9 · SAC: aprender com entropia"
-description: "O PPO derrubou o pêndulo mais de 300 vezes até aprender. No simulador, tudo bem. Se cada queda custasse uma engrenagem, a conversa seria outra. Dá para aprender com…"
+description: "O PPO derrubou o pêndulo de 300 a 363 vezes em cada treino. No simulador, tudo bem. Se cada queda custasse uma engrenagem, a conversa seria outra. Dá para aprender com…"
 ---
 
-O PPO derrubou o pêndulo mais de 300 vezes até aprender. No simulador, tudo bem. Se cada queda custasse uma engrenagem, a conversa seria outra. Dá para aprender com 40 quedas?
+O PPO derrubou o pêndulo de 300 a 363 vezes em cada treino. No simulador, tudo bem. Se cada queda custasse uma engrenagem, a conversa seria outra. Dá para aprender com 40 quedas?
 
 Dá, guardando **todas** as experiências, como o DQN, mas com ações contínuas, como o PPO. E com uma ideia nova: pagar o robô para continuar em dúvida enquanto a dúvida for útil. É o SAC, de *soft actor-critic*.
 
@@ -238,7 +238,7 @@ alfa automático
 
 No seu computador os números podem mudar um pouco; o desenho da história, não.
 
-Com 2000 decisões, 40 segundos de pêndulo, as cinco sementes já equilibram. E com 38 a 52 quedas em vez de mais de 300.
+Com 2000 decisões, 40 segundos de pêndulo, as cinco sementes já equilibram. E com 38 a 52 quedas, em vez das 300 a 363 do PPO.
 
 ![Nota contra número de decisões: o SAC chega perto de 200 com 2 mil, o DQN com 4 mil e o PPO com cerca de 10 mil](/midia/rl-comparacao.png)
 
@@ -305,6 +305,26 @@ A crista mostra o melhor comando para cada inclinação. No automático, a tempe
 ## Experimento
 
 Faça dois estudos por decisão em vez de um: repita o bloco `lote = ...` e `agente.estudar(...)`. O número de quedas cai? Preveja também o tempo de treino.
+
+## Treino rápido
+
+1. Temperatura alta deixa a política mais decidida?
+2. Os dois críticos dizem 8 e 6. Qual entra no alvo?
+3. Por que o SAC pode estudar lembranças velhas?
+4. Para que serve o tanh na ação?
+5. Simulador rápido e mil robôs em paralelo. PPO ou SAC?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Não. Deixa mais indecisa.
+2. 6.
+3. Porque é off-policy.
+4. Para caber no limite do motor, de −1 a 1.
+5. PPO costuma combinar mais.
+
+</details>
 
 ## Exercícios
 

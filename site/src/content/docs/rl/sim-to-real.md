@@ -174,6 +174,26 @@ O passo 5 é o que todo mundo pula. [Da simulação à bancada](/robo-real/ident
 
 O sorteio só varia o que existe no modelo. Folga de engrenagem, pneu que cola no chão e cabo que enrosca não estão neste código, então nenhum sorteio os encontra. O simulador não avisa o que esqueceu. O robô avisa, geralmente caindo.
 
+## Treino rápido
+
+1. Para que servem os robôs reservados?
+2. O ajuste com sorteio é melhor no robô do projeto?
+3. Você pode pesar o robô. Ainda sorteia ±20% de massa?
+4. Qual incerteza derrubou mais robôs?
+5. A folga da engrenagem não está no simulador. O sorteio protege contra ela?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Para dar nota a um ajuste que nunca os viu.
+2. Não. Lá ele perde um pouco.
+3. Não. Sorteie só a dúvida que sobrou.
+4. O atraso.
+5. Não.
+
+</details>
+
 ## Exercícios
 
 **1.** Um controle custa 2 no robô do projeto, 2 num robô leve e 80 num robô com atraso. Outro custa 6, 7 e 8. Quem vence no ajuste nominal? E na média?

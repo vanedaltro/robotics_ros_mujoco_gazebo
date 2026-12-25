@@ -169,6 +169,26 @@ _Simulação 3D: 1,07 m para um lado e 0,39 m para o outro em 30 s. Leonardo Ara
 
 O PD não está errado. Ele só olha φ e φ̇. Corpo reto com a roda parada ou corpo reto com a roda andando dão exatamente o mesmo torque: quase zero. Ninguém pediu para ele ficar no lugar.
 
+## Treino rápido
+
+1. Qual o menor Kp que vence a gravidade?
+2. Só com Kp, sem Kd, o que o robô faz?
+3. O erro solto dobra a cada 37 ms. Quanto cresce em 74 ms?
+4. Oito milissegundos de atraso passam. E doze?
+5. O robô está reto e andando. O que o PD manda?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 0,0342 N·m/rad.
+2. Balança em torno do meio sem parar.
+3. Quatro vezes.
+4. Com estes ganhos, ele balança ±4,6° e não assenta.
+5. Quase nada. Ele não olha a velocidade.
+
+</details>
+
 ## Exercícios
 
 **1.** Com Kp = 0,161 N·m/rad e o corpo sem girar, em que ângulo φ o pedido chega ao limite de 25 mN·m?

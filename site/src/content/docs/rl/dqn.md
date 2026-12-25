@@ -236,6 +236,26 @@ Sem rede-alvo, a superfície inteira passa do teto de 50 e some lá em cima. Sem
 
 Atualize a cópia a cada 50 decisões em vez de 500. Pela fórmula acima, preveja quanto valerá o `Q parado`. O treino fica mais estável ou menos?
 
+## Treino rápido
+
+1. O robô caiu nesse passo. Quanto vale o futuro no alvo?
+2. Para que serve a rede-alvo?
+3. Para que serve a memória?
+4. γ = 0,9 e prêmio de 1 para sempre. Qual o teto de Q?
+5. O DQN aceita qualquer torque?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Zero.
+2. Para o alvo não correr junto com a rede.
+3. Para estudar lembranças variadas, e não só a última.
+4. 10.
+5. Não. Só os de uma lista.
+
+</details>
+
 ## Exercícios
 
 **1.** Quantos pesos tem a rede deste capítulo?

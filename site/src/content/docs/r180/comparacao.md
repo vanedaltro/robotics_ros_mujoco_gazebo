@@ -96,6 +96,10 @@ rede única      27 de 100   entre 19.3% e 36.4%   p contra o LQR: 0.408
 
 PID e MPC linear perdem do LQR, sem muita dúvida. O LQR + PPO, com p = 0,013, também parece pior, mas isso vale para a semente mostrada: das outras duas, uma repete os 38 e a outra perde 31, e aí a diferença some na sorte. Já o MPC não linear e a rede podem estar empatados com ele: 29 contra 21 cabe na sorte. E um aviso para quem adora p-valor: como os mesmos 100 robôs serviram a todos, um teste que compara robô a robô seria mais fino que o de Fisher.
 
+Sorteie outros cem robôs e veja o placar mudar. A cena usa as perdas da tabela como se fossem a chance verdadeira de cada controle:
+
+<cena-3d nome="outros-cem-robos"></cena-3d>
+
 **Mude e preveja:** se fossem 1000 robôs e o PID perdesse 480, a taxa seria a mesma. E a largura da faixa? Chute, depois rode `faixa95(480, 1000)`.
 
 ## Saímos do piso plano
@@ -145,6 +149,26 @@ Eu começaria pelo LQR. Ele perde no gráfico de posição e ganha quando vário
 ## Onde isso falha
 
 A prova vale para este robô, este sorteio e estes ajustes. Se sua massa é medida na balança e o atraso é conhecido, a coluna "fora da faixa" pesa menos e o MPC volta ao jogo. E nenhum dos seis encostou num motor de verdade.
+
+## Treino rápido
+
+1. Por que usar os mesmos robôs para todos os controles?
+2. Um controle perdeu 21 de 100 e o outro, 29. Dá para cravar o melhor?
+3. Você faz quatro vezes mais ensaios. A faixa encolhe quanto?
+4. Por que olhar as perdas antes da precisão?
+5. Qual o preço de afinar até o osso no robô do projeto?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Para ninguém ganhar por ter pego robôs fáceis.
+2. Não. Cabe na sorte.
+3. Pela metade.
+4. Quem derruba os difíceis só tira média dos fáceis.
+5. A folga para um robô diferente.
+
+</details>
 
 ## Exercícios
 
