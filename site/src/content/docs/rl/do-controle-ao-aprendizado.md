@@ -292,6 +292,26 @@ flowchart TD
 
 Troque `atraso=4` por `atraso=0` em `aprender` e na linha do teste. Antes de rodar, responda: os ganhos aprendidos vão superar a nota 199,1 do LQR? Rode e compare.
 
+## Treino rápido
+
+1. No RL, como se chama o controlador?
+2. Custo pequeno corresponde a recompensa grande ou pequena?
+3. O modelo está certo e é linear. LQR ou RL?
+4. A entropia cruzada recebe a equação do pêndulo?
+5. A notícia chega atrasada. Os ganhos sobem ou descem?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Política.
+2. Grande. Só muda o sinal.
+3. LQR.
+4. Não. Só recebe notas.
+5. Descem.
+
+</details>
+
 ## Exercícios
 
 **1.** Calcule a nota de uma decisão com $\varphi=0{,}3$ rad e $a=1$.

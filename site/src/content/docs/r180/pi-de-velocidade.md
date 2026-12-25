@@ -196,6 +196,26 @@ Esquecendo o segundo termo, o robô simulado cai em cerca de 7 s. Compensando me
 
 A integral mede distância só enquanto a velocidade está certa e o robô anda em linha reta. Roda patinando, partida em outro ponto ou uma curva, e "voltar ao começo" perde o sentido. E falta um detalhe: as duas rodas recebem o mesmo torque. Este robô não sabe virar.
 
+## Treino rápido
+
+1. Qual malha é a mais rápida, a do pitch ou a da velocidade?
+2. O que a malha de fora entrega para a de dentro?
+3. Somar o erro de velocidade ao longo do tempo é medir o quê?
+4. Você pede para avançar e ele recua. É defeito?
+5. Um zero do lado direito some com mais ganho?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. A do pitch, que fica dentro.
+2. A inclinação desejada, de no máximo 3°.
+3. A distância que ficou faltando.
+4. Não. Ele precisa inclinar para a frente antes.
+5. Não. Ele limita a pressa da malha.
+
+</details>
+
 ## Exercícios
 
 **1.** Quanto o robô acelera se a malha externa pedir 2° sustentados?

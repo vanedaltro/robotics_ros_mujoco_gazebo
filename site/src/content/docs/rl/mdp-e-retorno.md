@@ -174,6 +174,10 @@ O número depois do ± é o erro típico da média. Ele cai com a raiz do númer
 
 O valor exato é 3,21. No [próximo capítulo](/rl/bellman/) você o calcula sem sortear nada.
 
+Veja a conta de uma tentativa, passo a passo, e a média chegando:
+
+<cena-3d nome="corredor-escorregadio"></cena-3d>
+
 ## Acabou ou só acabou o tempo?
 
 Uma tentativa pode parar por dois motivos bem diferentes:
@@ -192,6 +196,26 @@ Tratar o segundo como o primeiro ensina que chegar vivo aos 4 s é igual a morre
 ## Experimento
 
 Crie a política `lambda casa: 1`, que sempre vai para a escada. Preveja o sinal do valor saindo da casa 3 e estime com 10 000 tentativas. O resultado exato, com $\gamma=0{,}9$, é −9,79.
+
+## Treino rápido
+
+1. Recompensas −1 e +10, com γ = 0,9. Qual o retorno?
+2. Com γ = 0,98, qual o horizonte em decisões?
+3. O estado só tem o ângulo do pêndulo. É Markov?
+4. Você quer a média dez vezes mais precisa. Quantas tentativas a mais?
+5. O tempo acabou com o robô em pé. Isso é `terminated`?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. −1 + 9 = 8.
+2. 50.
+3. Não. Falta a velocidade.
+4. Cem vezes mais.
+5. Não. É `truncated`.
+
+</details>
 
 ## Exercícios
 

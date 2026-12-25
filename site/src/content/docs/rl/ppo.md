@@ -309,6 +309,26 @@ O caminho até um robô real, com variação de massa, atrito e atraso, está em
 
 Na função `vantagens`, troque `lote["caiu"]` por `lote["fim"]`. Agora o fim do cronômetro conta como queda. O pêndulo ainda aprende? E o valor que o crítico dá para o estado parado, sobe ou desce?
 
+## Treino rápido
+
+1. O que quer dizer uma razão de 1?
+2. A = 1, ρ = 1,3 e ε = 0,2. Qual o objetivo?
+3. O corte impede a política de fugir?
+4. GAE com λ = 0. Quantas surpresas entram?
+5. O treino aprende e depois desaba. Em que botão você mexe primeiro?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. A política nova escolhe aquela ação com a mesma chance da antiga.
+2. 1,2.
+3. Não. Só tira o incentivo.
+4. Uma.
+5. No passo do otimizador.
+
+</details>
+
 ## Exercícios
 
 **1.** Com $\epsilon=0{,}2$, $A=2$ e $\rho=1{,}5$, qual o objetivo? E com $A=-2$?

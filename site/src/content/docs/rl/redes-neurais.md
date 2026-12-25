@@ -260,6 +260,26 @@ O **Adam** é uma descida do gradiente que ajusta o tamanho do passo de cada pes
 
 Troque `neuronios=16` por 2 e depois por 64. Preveja o erro em pontos novos em cada caso. O formato do professor é uma rampa com dois cantos: dois neurônios bastam?
 
+## Treino rápido
+
+1. Um neurônio com tanh parece qual controlador?
+2. A derivada da perda deu negativa. O peso sobe ou desce?
+3. Por que não começar com todos os pesos iguais?
+4. A perda foi a zero e o robô caiu. Como pode?
+5. Uma camada com 3 entradas e 4 neurônios. Quantos parâmetros?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Um PD com saturação suave.
+2. Sobe.
+3. Os neurônios aprenderiam todos a mesma coisa.
+4. A perda só mede onde houve aula.
+5. 3 × 4 + 4 = 16.
+
+</details>
+
 ## Exercícios
 
 **1.** Um neurônio tem $w_1=2$, $w_2=1$ e $b=0$. As entradas são 0,1 e −0,2. Qual a saída?

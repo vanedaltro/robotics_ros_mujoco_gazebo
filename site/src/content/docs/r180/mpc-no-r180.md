@@ -126,6 +126,10 @@ NMPC planeja       [25.  25.  25.  24.6  4. ] mN·m
 
 O custo do plano cai de 6403 para 442. Esse número compara dois **planos** a partir do mesmo instante. Não quer dizer que o robô fica 14 vezes melhor, porque o plano é refeito a cada 10 ms.
 
+Os dois planos em câmera lenta, cada um seguido até o fim, sem replanejar. É o pior caso de quem corta: na malha de verdade, 10 ms depois ele mediria tudo de novo.
+
+<cena-3d nome="plano-com-limite"></cena-3d>
+
 **Mude e preveja:** troque os 18° por 4°. Quanto muda entre cortar e planejar? Nada, se o limite não for atingido: nesse caso o MPC faz exatamente o que o LQR faria.
 
 ![Recuperação de uma soltura a 18°](/midia/r180-mpc-soltura-18.gif)
@@ -182,6 +186,26 @@ Com o filtro adaptativo no lugar do gabarito, foram 30 ensaios, 18 deles com fal
 ## Onde isso falha
 
 O MPC acredita no modelo. Se a massa real for outra, ele planeja muito bem para o robô errado. E o tempo de cálculo aqui foi medido num computador, com a simulação esperando a resposta. Num microcontrolador, o robô não espera.
+
+## Treino rápido
+
+1. Dos 12 comandos planejados, quantos são usados?
+2. A 4° o motor não satura. O MPC faz diferente do LQR?
+3. Faltou força. Como o plano compensa?
+4. Para que serve o peso do último estado?
+5. Por que o não linear empatou com o linear em malha fechada?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Um. Depois ele replaneja.
+2. Não. Dá a mesma coisa.
+3. Com tempo: segura o máximo por mais passos.
+4. Para pagar o que acontece depois dos 120 ms.
+5. Porque só o primeiro comando vale, e os dois começavam iguais.
+
+</details>
 
 ## Exercícios
 

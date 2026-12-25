@@ -189,6 +189,26 @@ Para ir a um ponto qualquer com um rumo qualquer, dá para emendar três trechos
 
 Erro de 0,043 mm devia acender uma luz amarela. O robô recebeu a posição exata direto do simulador. Nenhum sensor dele entrega isso. No mundo real ele só tem contagens de roda e uma IMU com ruído, e é aí que a coisa fica interessante.
 
+## Treino rápido
+
+1. Direita a 0,13 m/s e esquerda a 0,07. Para que lado vira?
+2. Falta torque para virar e equilibrar. Quem perde?
+3. O equilíbrio usa 22 mN·m. Quanto sobra para o giro?
+4. Rumo certo garante lugar certo?
+5. O alvo está à esquerda. O robô anda de lado até ele?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Para a esquerda.
+2. O giro. O equilíbrio vem primeiro.
+3. 3 mN·m em cada roda.
+4. Não. Os atrasos viram distância que ninguém cobra.
+5. Não. Ele aponta um pouco para lá e segue andando.
+
+</details>
+
 ## Exercícios
 
 **1.** O robô deve andar a 0,08 m/s girando −1 rad/s. Qual a velocidade de cada roda? Para que lado vira?

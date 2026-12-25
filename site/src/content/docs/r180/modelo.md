@@ -249,6 +249,26 @@ Nesse teste, um oscilador é simulado de dois jeitos. O Euler explícito usa só
 
 O modelo é plano: não sabe virar nem tombar de lado. E supõe que a roda nunca escorrega. Em piso liso ou com torque alto, essa hipótese quebra antes das equações.
 
+## Treino rápido
+
+1. O corpo cai para a frente. Para que lado a roda solta anda?
+2. Que aceleração segura uma vassoura a 45°?
+3. O motor torce a roda para a frente com T. O que o corpo sente?
+4. Em φ̈ = 349 φ, o que o sinal positivo quer dizer?
+5. O modelo é plano. O que ele não sabe fazer?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Para trás.
+2. g, ou 9,81 m/s².
+3. −T: um torque para trás.
+4. Que o erro alimenta o próprio erro: ele cai.
+5. Virar e tombar de lado.
+
+</details>
+
 ## Exercícios
 
 **1.** A base precisa acelerar a = g tan θ para segurar a vassoura. Qual é a aceleração para 10°?

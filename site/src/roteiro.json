@@ -149,6 +149,12 @@
  {
   "pasta": "r180",
   "nome": "Parte 7 · R180: equilíbrio sobre duas rodas com pernas",
+  "grupos": [
+    ["O simulador e o robô", "robo-real/mujoco"],
+    ["Ficar em pé e andar", "r180/pd-de-pitch"],
+    ["Sentir e planejar", "r180/ekf-embarcado"],
+    ["Pernas e a escolha", "r180/pernas"]
+  ],
   "paginas": [
    "robo-real/mujoco",
    "r180/conheca-o-r180",
@@ -167,6 +173,14 @@
  {
   "pasta": "rl",
   "nome": "Parte 8 · Aprendizagem por reforço",
+  "grupos": [
+    ["Decidir em sequência", "rl/do-controle-ao-aprendizado"],
+    ["Redes que aprendem a agir", "rl/redes-neurais"],
+    ["Nota, prova e sorteio", "rl/recompensa-e-ambiente"],
+    ["O R180 aprende", "rl/ppo-residual"],
+    ["Dados gravados e sonhos", "rl/offline"],
+    ["Quatro patas", "rl/quadrupede"]
+  ],
   "paginas": [
    "rl/do-controle-ao-aprendizado",
    "rl/mdp-e-retorno",

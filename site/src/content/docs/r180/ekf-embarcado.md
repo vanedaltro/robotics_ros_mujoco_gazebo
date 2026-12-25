@@ -92,6 +92,10 @@ fusão     erro de posição   28.6 mm   erro de rumo  +0.12°
 
 O rumo foi salvo. A posição, só em parte: os pulsos perdidos também encurtaram o avanço, e nenhum giroscópio devolve isso.
 
+Mude a falha e escolha quem tem voto. O ruído é sorteado de novo aqui, então os milímetros variam um pouco:
+
+<cena-3d nome="duas-testemunhas"></cena-3d>
+
 Na simulação completa em MuJoCo, no mesmo arco, com outro perfil de velocidade e contato simulado, a mesma falha deixou 102 mm de erro usando só as rodas e 22 mm com a fusão:
 
 ![Dois rastros a partir das mesmas leituras](/midia/r180-perda-de-contagens.gif)
@@ -204,6 +208,26 @@ No gráfico, a linha "R" é a tentativa mais intuitiva: desconfiar dos sensores 
 ## Onde isso falha
 
 Sem câmera, laser ou marco no chão, X e Y continuam sendo soma de passos: o erro só cresce. O escorregamento da roda também passa por movimento de verdade. E os limiares foram escolhidos para estes ensaios; um impacto real pode parecer falha de sensor.
+
+## Treino rápido
+
+1. O corpo inclina e a roda não sai do lugar. O encoder conta?
+2. Uma roda perde pulsos. O que estraga mais, o rumo ou o avanço?
+3. O giroscópio salva o rumo. E a posição?
+4. Sem falha nenhuma, a fusão sempre ganha?
+5. O filtro promete 95% e cobre 12%. Qual o defeito?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Conta, porque mede em relação ao corpo.
+2. O rumo, que entorta todo o resto do caminho.
+3. Só em parte: o avanço perdido não volta.
+4. Não. No desvio, as rodas sozinhas erraram menos.
+5. Ele confia demais em si mesmo.
+
+</details>
 
 ## Exercícios
 

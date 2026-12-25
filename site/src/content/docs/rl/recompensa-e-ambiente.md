@@ -306,6 +306,26 @@ E cuidado com o zero: 0 quedas em 100 ensaios **não** quer dizer que ele nunca 
 
 Crie um ambiente de treino com o mesmo empurrão e o mesmo motor fraco da prova, sorteados em cada `reset`. Treine cinco sementes e repita a tabela. O PPO passa o LQR? Este é o começo do **sorteio de domínio**, assunto de [Da simulação ao robô](/rl/sim-to-real/).
 
+## Treino rápido
+
+1. A nota só tem descontos e cair é de graça. O que o robô aprende?
+2. O pior passo custa 0,1 e γ = 0,99. Qual a multa mínima pela queda?
+3. Quantas coisas o `step` do Gymnasium devolve?
+4. Zero quedas em 100 ensaios. Até quanto pode ser a taxa real?
+5. Onde fica o limite de corrente, na nota ou no código?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. A cair logo.
+2. Mais de 10.
+3. Cinco.
+4. Cerca de 3%.
+5. No código.
+
+</details>
+
 ## Exercícios
 
 **1.** Uma nota paga 0,5 por decisão em pé e desconta até 0,4 por inclinação e até 0,3 por energia. Tem armadilha?

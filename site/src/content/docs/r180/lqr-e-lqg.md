@@ -179,6 +179,26 @@ Mas quase não chego a esse número. Meu primeiro detector derrubou o robô **se
 
 O LQR calcula 40 mN·m com a maior tranquilidade, mesmo com um motor que só dá 25. Ele não conhece limite. A gente corta depois e torce. E ele só reage: não sabe que, daqui a meio segundo, o alvo vai mudar.
 
+## Treino rápido
+
+1. Quais são os quatro números do estado?
+2. O desvio aceito de posição é 5 cm. Qual o peso?
+3. Você dobra todos os pesos, inclusive o do torque. O que muda?
+4. Em passos de 4 ms, um polo de tamanho 1,08 é estável?
+5. O LQR sabe que o motor só dá 25 mN·m?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Posição, velocidade, inclinação e taxa.
+2. 1/0,05² = 400.
+3. Nada.
+4. Não. Precisa ser menor que 1.
+5. Não. A gente corta depois.
+
+</details>
+
 ## Exercícios
 
 **1.** O robô está 5 cm à frente do alvo, em pé e parado. Qual é o primeiro torque? Por que o sinal parece errado?
