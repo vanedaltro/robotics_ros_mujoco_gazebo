@@ -163,9 +163,33 @@ O raio de 2 cm dá mais precisão, mas chega perto do ruído do sensor. Com um s
 
 Em 20 sementes, com e sem a posição externa, a distância final típica foi igual: 7,6 cm. O pior caso foi de 8,3 cm com ela e de 10,4 cm sem ela. Diferença pequena, e há um motivo: o ruído do encoder aqui tem média zero, e em 26 segundos ele quase se cancela. Encoder real erra sempre para o mesmo lado, porque uma roda é um pouco maior que a outra. Teste isso no exercício 3.
 
+Veja isso acontecer. Aqui a roda esquerda é um pouco maior do que o robô pensa, e o fantasma laranja é onde ele acha que está. (O ruído é outro sorteio, então os centímetros mudam um pouco em relação ao texto.)
+
+<cena-3d nome="cheguei-ou-achei"></cena-3d>
+
 ## Onde isso falha
 
 O robô é um ponto que segue linhas, e a folga até a parede veio do mapa engordado. Se o desvio passar da folga, bate. Também não há freada final: para estacionar de verdade, acrescente um modo que mande zero e espere as rodas pararem.
+
+## Treino rápido
+
+1. O que faz o robô girar no lugar: somar ou subtrair as rodas?
+2. Quem o controlador obedece: a pose real ou a estimada?
+3. Com 90° de erro de rumo, quanto ele avança?
+4. A posição externa corrige o quê, e deixa o quê de fora?
+5. O programa disse "cheguei". O robô está parado na meta?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Subtrair. A soma dá o avanço, a diferença dá o giro.
+2. A estimada. A real ele nunca vê.
+3. Nada. O cosseno zera a velocidade e ele só gira.
+4. Corrige x e y. O rumo fica sem correção.
+5. Não necessariamente. A estimativa entrou no raio, e ele ainda andava a 0,17 m/s.
+
+</details>
 
 ## Exercícios
 
@@ -195,7 +219,7 @@ A velocidade cai como 0,6·e^(−t/0,07). A área embaixo é 0,6 × 0,07 = 0,042
 
 <summary>Resposta 3</summary>
 
-O rumo real passa a derivar para a direita em relação ao estimado, sempre para o mesmo lado. A 0,6 m/s são 0,006 m/s de diferença entre as rodas, ou 0,016 rad/s de giro. A posição externa segura x e y, mas o rumo estimado continua errado, porque nada o corrige. Um filtro como o [EKF](/estimacao/ekf/) corrige também o rumo.
+O rumo real passa a derivar para a direita em relação ao estimado, sempre para o mesmo lado. A 0,6 m/s são 0,006 m/s de diferença entre as rodas, ou 0,016 rad/s de giro. A posição externa segura x e y, mas o rumo estimado continua errado, porque nada o corrige. Com a semente 5 deu 11 cm da meta com a posição externa e 1,03 m sem ela, e nos dois casos o programa disse "cheguei". Um filtro como o [EKF](/estimacao/ekf/) corrige também o rumo.
 
 </details>
 

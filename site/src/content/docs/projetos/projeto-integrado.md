@@ -202,6 +202,10 @@ torque até  3 N m   recupera até 22.5 graus
 
 Repare: com 30° o controle **pediu** 15,7 N·m, mas um motor de 5 N·m ainda resolve. Saturar não é cair. Já com 3 N·m, os mesmos 30° terminam no chão.
 
+Solte você mesmo. As linhas vermelhas são o limite do motor, a curva cinza é o que o controle pediu e a turquesa é o que o motor entregou.
+
+<cena-3d nome="vassoura-com-joelho"></cena-3d>
+
 ## O que entregar
 
 1. A matriz $M$ e a $B_m$ do **seu** robô, com as suas massas e medidas.
@@ -219,7 +223,36 @@ Repare: com 30° o controle **pediu** 15,7 N·m, mas um motor de 5 N·m ainda re
 
 ## Experimento
 
-Tire a reação: use `Bm` com zero no lugar do 1 da segunda linha, como se uma força externa empurrasse a base. Projete $K$ com esse modelo errado e aplique no robô certo. Ele ainda equilibra 10°? E 30°?
+Tire a reação: use `Bm` com zero no lugar do 1 da segunda linha, como se uma força externa empurrasse a base. Projete $K$ com esse modelo errado e aplique no robô certo. Ele ainda equilibra 10°? E 30°? A cena acima tem esse controle pronto.
+
+<details>
+<summary>O que aconteceu aqui</summary>
+
+Equilibra os dois. E com motor limitado ele até recupera um pouco mais: 37,5° com 5 N·m, contra 32,5° do controle certo. Surpresa? O modelo errado gerou ganhos mais fortes na inclinação, e a realimentação perdoa modelo ruim. O preço aparece em outro lugar: sem limite, os mesmos 30° pedem 19 N·m da roda, e não 15,7.
+
+O LQR prometeu o menor **custo**, com os pesos que você escolheu. Nunca prometeu a maior inclinação recuperável. Mas não abuse: no **simulador**, esquecer a reação continua errado, porque ali não há realimentação para consertar a física.
+
+</details>
+
+## Treino rápido
+
+1. A base tem 3 kg. Por que ela "pesa" 4 no avanço?
+2. O motor empurra a roda para um lado. O que acontece com a perna?
+3. Quantas maneiras independentes de cair ele tem?
+4. O controle pediu 15,7 N·m e o motor só dá 5. A 30°, ele cai?
+5. Posto 6 garante que dá para usar na prática?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. A roda também precisa girar, e isso vale 1 kg a mais.
+2. Leva um empurrão para o outro. É a reação.
+3. Duas, uma para cada polo positivo.
+4. Não. Saturar não é cair. Com 3 N·m, aí sim.
+5. Não. Diz que é possível, não quanto custa.
+
+</details>
 
 ## Exercícios
 

@@ -200,6 +200,10 @@ Sem integral, o carro para 15 cm para dentro. A culpa principal não é o volant
 
 Quer a prova de que o pneu não é o vilão? Com pneus 20 vezes mais rígidos, a deriva quase some, o nariz vai a 0,043 rad e o erro **aumenta** para 29 cm.
 
+Na cena, a seta mostra para onde o carro anda e o nariz, para onde ele aponta. Desvios e ângulos estão ampliados para dar para ver.
+
+<cena-3d nome="carro-anda-obliquo"></cena-3d>
+
 A integral resolve sem saber de nada disso. Ela só acumula até o erro sumir. O preço aparece na outra coluna: 7,4 cm de passagem para o lado de fora.
 
 ![O controle integral corrige o erro persistente que o termo de rumo cria na curva.](/midia/p66.png)
@@ -223,6 +227,26 @@ O último item é o mais importante e o mais esquecido. O mesmo roteiro serve pa
 ## Onde isso falha
 
 A velocidade longitudinal é imposta, então frear na curva não entra na conta. E a integral continua crescendo se o volante saturar. Para curvas fechadas, use a proteção de [anti-windup](/controle/pid/).
+
+## Treino rápido
+
+1. Carro parado corrige desvio lateral girando o volante?
+2. Por que o pneu precisa de deriva?
+3. O carro da etapa 2 é subesterçante. O que acontece com o volante se ele anda mais rápido na mesma curva?
+4. Pneu mais rígido diminui o erro de 15 cm?
+5. O que a integral cobra para zerar o erro?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Não. Sem velocidade, o volante não move nada.
+2. Porque ele só faz força de lado se apontar um pouco para fora de onde anda.
+3. Precisa abrir mais.
+4. Não. Aumenta para 29 cm. A culpa é do carro oblíquo, não do pneu.
+5. Uma passagem de 7,4 cm para o lado de fora.
+
+</details>
 
 ## Exercícios
 
