@@ -75,6 +75,8 @@
    "bracos/quaternios",
    "bracos/corpo-rigido",
    "bracos/trajetorias",
+   "bracos/resistencia-dos-materiais",
+   "bracos/vigas-e-eixos",
    "bracos/projeto-manipulador"
   ],
   "pergunta": "Que torque leva a ponta do braço até ali?"

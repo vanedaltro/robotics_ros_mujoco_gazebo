@@ -1,5 +1,5 @@
 ---
-title: "4.15 · Projeto · Manipulador de seis juntas"
+title: "4.17 · Projeto · Manipulador de seis juntas"
 description: "A ponta do braço chega ao lugar certo, com a orientação certa e sem estourar nenhum motor. No meio do caminho, o cotovelo acerta uma bola que ninguém avisou que…"
 ---
 

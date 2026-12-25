@@ -231,4 +231,4 @@ Ele para no meio e arranca de novo. A spline exige velocidade e aceleração igu
 
 **Material para baixar:** [Derivacoes.ipynb](/midia/derivacoes.ipynb).
 
-**Próximo:** [4.15 · Projeto · Manipulador de seis juntas](/bracos/projeto-manipulador/)
+**Próximo:** [4.15 · Resistência dos materiais: a peça aguenta?](/bracos/resistencia-dos-materiais/)
