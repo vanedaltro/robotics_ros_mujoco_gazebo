@@ -259,6 +259,16 @@ Com duas pernas a receita é a mesma, e mais trabalhosa. Escolha a foto, descont
 
 **Experimente:** no último programa, use K = 1,2. O multiplicador é −0,71. Que cara tem a convergência?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Ela pula de um lado para o outro do alvo: 1,7, 0,833, 1,119, 0,916, 1,060, 0,958… O sinal negativo inverte o erro a cada passo, e o 0,71 o encolhe.
+
+O primeiro passo foge da regra: a conta pedia trabalho negativo, e a perna não faz. É uma perna nervosa. Chega, mas depois de muito vaivém.
+
+</details>
+
 ## Onde isso falha
 
 **Contato rasante.** A saltação divide pela velocidade de chegada. Se a roda só beija o piso, $v^-\to0$ e a matriz explode. A linearização não serve ali.
@@ -266,6 +276,26 @@ Com duas pernas a receita é a mesma, e mais trabalhosa. Escolha a foto, descont
 **Ordem trocada.** Se uma pequena mudança faz o pé direito tocar antes do esquerdo, há duas sequências e duas derivadas. A média entre elas não representa nenhuma.
 
 **Zeno.** Com $0<e<1$, a esfera faz infinitas batidas em tempo finito. O simulador precisa de um limiar de velocidade para declarar repouso. Teste se o resultado depende dele.
+
+## Treino rápido
+
+1. Você desenhou uma curva que o robô não consegue seguir. O que sobra na conta do erro?
+2. O robô anda para o norte. Qual comando corrige o erro para o lado, em $X$?
+3. Por que a bola que começa 1 cm mais alta causa um erro de **velocidade** depois da batida?
+4. O multiplicador do passo é 0,49. A marcha é estável? E se fosse 1,2?
+5. Quando a matriz de saltação não serve?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. O resíduo $r$, um empurrão constante que o ganho não tira.
+2. O giro. A velocidade corrige $Y$, que agora é a frente dele.
+3. Porque ela bate depois. Por um instante uma já sobe e a outra ainda desce.
+4. Com 0,49, sim: o erro cai pela metade a cada passo. Com 1,2, não: ele cresce.
+5. No contato rasante, quando a velocidade de chegada é quase zero.
+
+</details>
 
 ## Exercícios
 

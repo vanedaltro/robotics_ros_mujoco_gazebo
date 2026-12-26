@@ -20,6 +20,10 @@ A ponta acelera a soma: $f+0{,}5\times6f=4f$. Força dividida por aceleração d
 
 Um elo preso por uma junta **solta** pesa menos para o pai do que o mesmo elo com a junta **travada**. O CRBA soma os elos travados. O ABA, *articulated body algorithm*, soma os elos soltos.
 
+O mesmo empurrão nas duas hastes. Gire a direção dele e veja quando soltar a junta deixa de fazer diferença.
+
+<cena-3d nome="junta-solta-ou-travada"></cena-3d>
+
 ## Eliminar uma junta
 
 Chame de $\mathcal I^A$ a inércia que a junta $i$ sente, $a_0$ a aceleração que chega do pai e $p$ os esforços que não dependem de aceleração (gravidade não, essa a gente resolve com um truque). A aceleração do elo é a do pai mais a da junta, $a_0+S\ddot q$. O esforço necessário é
@@ -242,6 +246,26 @@ Os tempos são de um computador só, em Python puro. Os seus serão outros. O qu
 ## Onde isso falha
 
 O $D$ aparece no denominador. Um elo final sem inércia em torno da junta zera $D$ e o programa explode. E esta versão vale para cadeias abertas. Um mecanismo fechado, como o de quatro barras, ou um pé no chão pede os vínculos de [Vínculos, reações e forças de contato](/bracos/vinculos/) por cima. O ABA ajuda aí também: aplique uma força de teste no contato, rode, subtraia a resposta livre e você tem uma coluna de $M^{-1}J^T$ sem inverter nada.
+
+## Treino rápido
+
+1. Uma haste de 4 kg está solta por uma ponta. Quanto ela parece pesar quando você empurra essa ponta de lado?
+2. E se você empurrar ao longo da haste?
+3. O que o ABA devolve: torques, matriz ou acelerações?
+4. Para que fingir que a base acelera para cima?
+5. Você precisa da matriz de massa para um controle por torque calculado. ABA ou CRBA?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. 1 kg: um quarto da massa.
+2. Os 4 kg inteiros. Nessa direção ela não consegue fugir girando.
+3. As acelerações, sem montar a matriz.
+4. Para a gravidade entrar em todos os elos de uma vez, sem somar peso por peso.
+5. CRBA. O ABA não monta a matriz.
+
+</details>
 
 ## Exercícios
 

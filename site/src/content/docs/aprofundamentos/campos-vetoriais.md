@@ -69,6 +69,16 @@ vazão com V0 = 1: pi*R**2/2
 
 **Mude e preveja.** Tire o `r` de dentro da integral e veja as unidades quebrarem. Depois integre de $R/2$ a $R$: um anel com a mesma massa resiste mais ou menos que o disco?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Sem o `r`, a massa sai $2\pi R\sigma$, em kg/m. Massa não se mede em kg/m: a unidade denunciou o erro.
+
+O anel resiste **mais**: $I/m=\tfrac58R^2$, contra $\tfrac12R^2$ do disco. Você tirou justamente a massa do miolo, que quase não atrapalhava. A conta completa está no exercício 1.
+
+</details>
+
 ## Uma seta em cada ponto
 
 Uma trajetória dá uma posição para cada instante. Um **campo vetorial** dá uma seta para cada lugar: o vento na sala, a força de um ímã, a velocidade da água num cano.
@@ -182,6 +192,26 @@ Se a densidade é constante, sobra $\nabla\cdot\mathbf V=0$. Água num cano que 
 ## Onde isso falha
 
 Os teoremas pedem campo suave na região **toda**. O campo $(-y,x)/(x^2+y^2)$ tem rotacional zero em todo ponto fora da origem, mas a circulação em volta dela é $2\pi$. Green não quebrou: a origem é um buraco onde o campo explode, e o teorema não foi convidado para lá. A orientação também conta: percorra a borda ao contrário e o sinal troca.
+
+## Treino rápido
+
+1. Dois pedacinhos do disco têm o mesmo $dr$ e o mesmo $d\theta$. Um está a 10 cm do centro, o outro a 20 cm. Qual tem mais área?
+2. Uma roda passa de 0,1 m para 0,2 m de raio, com a mesma massa. O que acontece com a inércia?
+3. Em um ponto, a divergência é zero e o rotacional não. Há torneira ali? E redemoinho?
+4. Você dá uma volta fechada no campo de uma mola e chega onde saiu. Quanto trabalho ela fez?
+5. O cano estreita e a densidade da água não muda. O que a água precisa fazer?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. O de 20 cm, com o dobro da área. É o $r$ de $r\,dr\,d\theta$.
+2. Fica quatro vezes maior: $I=\tfrac12mR^2$.
+3. Torneira, não. Redemoinho, sim: uma rodinha de pás giraria.
+4. Zero. A força da mola vem de um potencial, e o caminho não importa.
+5. Acelerar. O que entra tem de sair.
+
+</details>
 
 ## Exercícios
 

@@ -71,6 +71,10 @@ $$
 
 A velocidade média é metade da do centro. E repare no $R^4$: dez por cento a menos de raio corta a vazão em um terço. Suas artérias mandam lembranças.
 
+Estreite o tubo de baixo e espere os copos.
+
+<cena-3d nome="tubo-e-copo"></cena-3d>
+
 ![Perfil parabólico e média sobre o disco](/midia/p43.png)
 
 ▶ [Animação 2D do perfil, 8 s](/midia/p43-u04u9.mp4)
@@ -213,9 +217,41 @@ Os modelos usados em aeronáutica, **Dryden** e **von Kármán**, dão um espect
 
 **Experimente:** gere o vento com $\tau=0{,}2$ s e a mesma intensidade. Qual deles incomodaria mais um drone, e qual incomodaria mais um avião grande?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+O vento rápido, de 0,2 s, incomoda mais o **drone**. Ele é leve e responde a sacudidas de 0,5 a 5 Hz, e 54% da energia desse vento está ali. No de 2 s, são 9%.
+
+O vento lento incomoda mais o **avião grande**. Ele é pesado e ignora o que passa depressa, mas acompanha o que demora. Abaixo de 0,1 Hz está 57% da energia do vento de 2 s, e só 8% da do rápido.
+
+A intensidade é a mesma nos dois. O que muda é o ritmo.
+
+</details>
+
 ## Onde isso falha
 
 A parábola do tubo vale longe da entrada e sem turbulência, em geral com Reynolds abaixo de uns 2000. A conta da rajada trata o avião como um ponto, mas uma rajada menor que a asa atinge um lado antes do outro e faz rolar. E o vento vertical, que não testamos aqui, muda o ângulo de ataque direto e costuma ser o que mais sacode.
+
+## Treino rápido
+
+1. Um sensor parado na mangueira mede sempre 2 m/s. A água que passa por ele pode estar acelerando?
+2. O tubo dobra de raio, com a mesma queda de pressão por metro. Quantas vezes mais água passa?
+3. No tubo, onde a água anda mais depressa? E junto à parede?
+4. O avião perde 3% de velocidade em relação ao ar. Quanto perde de sustentação, mais ou menos?
+5. Seu simulador soma um sorteio novo e independente ao vento a cada passo. O que há de errado?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Pode. Ela acelera ao mudar de lugar, não com o passar do tempo.
+2. 16 vezes: $2^4$.
+3. No centro. Junto à parede, ela está parada.
+4. Uns 6%: a força vai com o quadrado da velocidade.
+5. O vento de verdade tem memória. O próximo instante se parece com este.
+
+</details>
 
 ## Exercícios
 

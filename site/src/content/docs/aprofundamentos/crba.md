@@ -20,6 +20,10 @@ Duas hastes de 1 kg e 1 m, esticadas:
 
 Note que para $M_{11}$ tratamos a junta 2 como **soldada**. Somar as inércias de tudo que vem depois de uma junta, com as juntas travadas, é a ideia do **CRBA**, o algoritmo dos corpos rígidos compostos.
 
+Agora com três hastes. Tudo o que está em turquesa se move como uma peça só, e os torques em laranja são a coluna da matriz.
+
+<cena-3d nome="acelere-so-uma"></cena-3d>
+
 ![A matriz de massa muda com a pose](/midia/d13.png)
 
 *O segundo elo dobra e a inércia sentida pela primeira junta cai. A terceira junta gira ao contrário, com metade do ângulo. A numeração na imagem é de uma edição anterior.*
@@ -141,11 +145,39 @@ Os autovalores são todos positivos, e têm de ser: $\tfrac12v^TMv$ é energia c
 
 **Experimente:** gire só a primeira junta, de 0 a 90°. Que elementos de $M$ mudam? Explique antes de rodar.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Nenhum. Girar a base vira o braço inteiro, sem mudar a distância entre as peças. Com o cotovelo a 0,5 rad, $M$ é a mesma com a base a 0 ou a 90°: 2,544, 0,772 e 0,333. O que muda $M$ é dobrar as juntas que vêm depois.
+
+</details>
+
 ## Onde isso falha
 
 O laço interno desce até a base para cada junta. Em uma corrente comprida, o trabalho cresce com o quadrado do número de juntas, e resolver o sistema depois cresce com o cubo. Em um robô com várias pernas curtas isso quase não incomoda. Para cadeias longas, existe um caminho que nem monta a matriz: [ABA: dinâmica direta recursiva](/aprofundamentos/aba/).
 
 Também não há gravidade nem termos de velocidade aqui. O CRBA dá só $M$. O resto vem de Newton–Euler.
+
+## Treino rápido
+
+1. O que a coluna 3 da matriz de massa conta?
+2. Para achar $M_{11}$, a junta 2 fica solta ou soldada?
+3. Por que uma junta parada precisa fazer torque quando outra acelera?
+4. O braço dobra o cotovelo. $M_{11}$ sobe ou desce?
+5. O programa devolveu um autovalor negativo. O que você faz?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Os torques de todas as juntas para acelerar só a junta 3, com 1 rad/s².
+2. Soldada. As inércias de tudo o que vem depois se somam.
+3. Porque a peça acelerada empurra a vizinha. Sem esse torque, a junta parada sairia do lugar.
+4. Desce: a massa chega mais perto da base.
+5. Procura o erro. Energia cinética não pode ser negativa.
+
+</details>
 
 ## Exercícios
 

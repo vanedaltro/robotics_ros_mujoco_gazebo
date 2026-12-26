@@ -140,6 +140,10 @@ massa perdida: 1e-13
 
 Aí está a resposta da abertura. Logo atrás da haste, o ar quase parou. A 25 casas do centro, menos de dois diâmetros, a rapidez é 0,0148 contra 0,0395 na frente. Como a sustentação vai com o **quadrado** da velocidade, uma asa ali teria uns 14% da força esperada.
 
+A mesma conta, rodando agora no seu navegador. Ela chega aos 1600 passos do programa em uns 10 segundos e continua. Mexa na sonda.
+
+<cena-3d nome="esteira-da-haste"></cena-3d>
+
 ![Linhas de rapidez do ar em volta de um cilindro](/midia/t77.png)
 
 *A altura das linhas é a rapidez local, e não uma terceira dimensão do escoamento: o cálculo é plano. Procure o vale atrás do cilindro. A numeração na imagem é de uma edição anterior.*
@@ -250,6 +254,36 @@ O controle não roda CFD em tempo real. Ele consulta uma tabela: força e moment
 ## Experimento
 
 Dobre os passos do cilindro, de 1600 para 3200. A rapidez atrás da haste muda? Se mudar, o que isso diz sobre os números mostrados acima?
+
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Muda. A 25 casas, a rapidez vai de 0,0148 para 0,0155, e na frente cai de 0,0395 para 0,0382. A asa ali teria 16% da força, e não 14%. Com 6400 passos, 20%.
+
+Ou seja, os números do texto são a **foto de um instante**, e o escoamento ainda estava mudando. Antes de publicar um resultado, rode até ele parar de mudar. A figura já avisava: a média ainda caía no fim.
+
+</details>
+
+## Treino rápido
+
+1. Você dobra a malha e o erro cai quatro vezes. Qual a ordem do método?
+2. A massa se conserva até a décima terceira casa. O arrasto está certo?
+3. Mel escorrendo da colher: Reynolds alto ou baixo? Quem manda?
+4. O ar atrás da haste tem metade da velocidade. Quanto resta da sustentação de uma asa ali?
+5. O índice de malha deu 0,6%. O resultado pode estar 20% errado?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Ordem 2: $2^2=4$.
+2. Não dá para saber. Conservar massa é obrigação, não prova.
+3. Baixo. Manda a viscosidade.
+4. Um quarto.
+5. Pode, se o modelo de turbulência estiver errado. O índice só mede o erro da malha.
+
+</details>
 
 ## Exercícios
 
