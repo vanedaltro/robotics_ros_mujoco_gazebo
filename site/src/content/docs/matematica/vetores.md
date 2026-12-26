@@ -145,6 +145,14 @@ O trecho [aos 24 segundos do filme](/midia/robotica-manim.mp4) mostra essas somb
 
 **Mude e preveja.** Para que ângulo da roda toda a força é aproveitada? E para qual ela não ajuda em nada? Responda sem rodar, depois teste 53,13° e 143,13°.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Em 53,13° a roda aponta para o mesmo lado da força e aproveita os 5 N inteiros. Em 143,13°, que é 90° a mais, sobra zero.
+
+</details>
+
 ### O sensor que ficou surdo
 
 Um sensor de força mede só ao longo da direção $\hat{\mathbf s}=(4/5,\ -3/5)$. Aplique $\mathbf F=(3,4)$ N. A leitura é

@@ -217,6 +217,14 @@ Repare nos nomes: `raio_m`, `tempo_s`. Colocar a unidade no nome da variável cu
 
 **Mude e preveja.** Troque o raio para `10`, fingindo que esqueceu de converter centímetros. Antes de rodar, diga por quanto a velocidade vai ser multiplicada. Depois imagine um robô de bancada a 63 m/s, que são mais de 200 km/h.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Multiplica por 100: a velocidade vai de 0,63 para 63 m/s. O computador não reclama de nada. Quem tem que estranhar é você.
+
+</details>
+
 ## O computador também faz álgebra
 
 A biblioteca SymPy trabalha com letras, sem trocar por números. Ela é ótima para **conferir** o que você fez à mão.

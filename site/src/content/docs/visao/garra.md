@@ -232,6 +232,16 @@ E, às vezes, a melhor garra não tem dedos. Uma ventosa pega caixa lisa por cim
 
 Em `pega.py`, troque a abertura de 60 para 75 mm. Preveja: a pega que passa no centro de massa melhora? Confira. Depois dobre o erro da visão e veja se a pega vencedora continua sendo a mesma.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Melhora muito: de 89,6% para 98,6%. A garra pega a parte fina do L, a 5 mm da parte alta. Se a visão erra para aquele lado, ela encontra 70 mm de peça. Em 60 mm isso não cabe; em 75, cabe.
+
+Com o erro da visão dobrado, e a garra de volta aos 60 mm, a vencedora muda. A antiga, a 5°, cai de 99,4% para 83%. A melhor passa a ser perto de 80°, com 94%. A pega ideal depende de quanto você enxerga.
+
+</details>
+
 ## Treino rápido
 
 1. Peça de 500 g, atrito 0,5. Aperto mínimo por dedo?

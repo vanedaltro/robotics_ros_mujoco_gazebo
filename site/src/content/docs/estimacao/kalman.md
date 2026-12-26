@@ -69,6 +69,16 @@ Com os nossos números, $P=(-0{,}25+\sqrt{0{,}0625+1})/2\approx0{,}390$ m². Ess
 
 **Experimente:** faça $Q=0$ e rode 50 passos com leituras de sua escolha. O que acontece com $K$?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+$K$ cai sem parar: 0,5, 0,33, 0,25… chega a 0,09 na décima leitura e a 0,02 na quinquagésima. É $1/(n+1)$, uma média comum.
+
+$Q=0$ quer dizer "meu modelo é perfeito". O filtro vai parando de ouvir o sensor. Se o modelo errar um pouco, ele não percebe.
+
+</details>
+
 ## Como corrigir uma velocidade que ninguém mediu?
 
 Agora queremos posição **e** velocidade, medindo só a posição. O estado é uma coluna, e o modelo de um passo é "posição nova = posição + h × velocidade":

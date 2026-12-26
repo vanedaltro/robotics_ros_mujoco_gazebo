@@ -171,6 +171,16 @@ Cinco números fizeram um estrago ótimo. Aqui ninguém cai porque o modelo é p
 
 **Mude e preveja:** com `FATIA = 0.002`, a correção ainda consegue levar o robô ao ponto?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Não chega. A distância final vai de 37,5 para 25,7 mm, contra 5,6 mm com a fatia de 0,010. A rede quer corrigir mais e bate no teto que você deu.
+
+Fatia pequena é segura e ajuda pouco. Fatia grande ajuda e pode atrapalhar.
+
+</details>
+
 ## O PPO treinando na simulação completa
 
 No projeto, o ambiente está em `sim/rl_env.py` e o treino em `sim/rl_train.py`. Uma rede de duas camadas de 64, um milhão de decisões, alguns minutos de processador comum:

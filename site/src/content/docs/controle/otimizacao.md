@@ -157,6 +157,14 @@ Os valores usados para gerar os dados eram 3 e 0,45. Olha a iteração 1: o pass
 
 **Experimente:** troque o amortecimento de 0,1 para 10. Chega ao mesmo lugar em 12 iterações?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Chega: 3,002 e 0,450, com o mesmo erro. Na segunda volta quase nada muda, porque aqui há 90 medições e o valor 10 ainda é pequeno perto de $J^TJ$. O freio escolhe o caminho, não o destino.
+
+</details>
+
 :::note
 
 **Onde isso reaparece.** A [cinemática inversa](/bracos/cinematica-inversa/) amortecida é este mesmo sistema, com ângulos no lugar de k e τ. As redes neurais usam o gradiente, porque uma Hessiana de um milhão por um milhão não cabe em lugar nenhum. E o [gradiente de política](/rl/gradiente-de-politica/) sobe a recompensa em vez de descer o custo: só troca o sinal.

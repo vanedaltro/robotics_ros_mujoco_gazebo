@@ -140,6 +140,16 @@ Diferença na décima quinta casa: puro arredondamento. Duas deduções que não
 
 **Mude e preveja:** troque o sinal de `giro**2 * haste` e rode os 40 casos. Depois rode só com `va = vb = 0`. Em qual dos dois testes o erro aparece?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Nos 40 casos com velocidade, a diferença pula para 15 N·m. Com `va = vb = 0`, ela fica em $10^{-14}$, e o erro passa despercebido: o termo que você estragou é multiplicado por zero.
+
+Teste parado não acha erro de movimento.
+
+</details>
+
 ## Contra o MuJoCo
 
 Os dois métodos vieram da mesma cabeça e do mesmo desenho. Se o desenho estiver errado, os dois erram juntos. Por isso vale um terceiro juiz. O [MuJoCo](/robo-real/mujoco/) calcula a dinâmica por conta própria, a partir de uma descrição do braço. (O capítulo dele abre a Parte 7. Se ainda não instalou, siga [Preparar o ambiente](/apendices/ambiente/) ou só leia a saída.)

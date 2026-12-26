@@ -249,6 +249,16 @@ O próximo capítulo resolve o primeiro problema. As redes neurais, dois capítu
 
 Inclua o torque que falta: `torques = np.append(torques, 0.36)`. Preveja o que acontece com a oscilação e com o erro RMS. Depois rode a parte da roda outra vez.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+A oscilação some. O 0,36 é exatamente o torque que segura 6 rad/s, porque $0{,}06\times6=0{,}36$. Os últimos comandos viram todos 0,36, e o erro RMS vai de 0,14 para 0. O texto impresso mostra 0,4 porque arredonda.
+
+O programa não ficou mais esperto. Ele ganhou a ferramenta que faltava.
+
+</details>
+
 ## Treino rápido
 
 1. Quanto vale um estado, em uma frase?

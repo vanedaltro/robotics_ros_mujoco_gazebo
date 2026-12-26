@@ -137,6 +137,16 @@ Sorteamos cem mil pontos e 95% caíram dentro. A conta fecha. A quantidade `dist
 
 **Experimente:** troque os dois 0,12 por −0,12. Preveja o desenho e depois confira o ângulo.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+A elipse vira para o outro lado, como num espelho: de 25,1° para 154,9°. O tamanho dela não muda.
+
+Agora, quando x erra para mais, y costuma errar para menos.
+
+</details>
+
 ## Dois sensores que copiam um do outro
 
 A fórmula de $K$ supôs erros independentes. Agora imagine que a "segunda opinião" usa o mesmo encoder da primeira. Se a roda patinou, as duas erram juntas. Tratar isso como duas testemunhas é ouvir a mesma fofoca duas vezes e achar que confirmou.

@@ -259,6 +259,18 @@ No primeiro caso, o robô de 3,6 kg virou duas rodas de meio quilo. O MuJoCo **p
 
 Volte o laser para 7 cm, mas dê a ele a menor distância de 30 cm em `<range><min>`. Ele para de ver as rodas? E o que mais ele deixa de ver? Decida qual das duas correções você poria em um robô de verdade.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Para de ver. O laser fica 10 cm à frente do eixo, e o centro de cada roda, 20 cm para o lado. A roda está toda a menos de 30 cm dele.
+
+Mas ele também fica cego para qualquer coisa a menos de 30 cm, como uma perna. E a roda continua no caminho: atrás dela, o laser não enxerga nada.
+
+Eu subiria o laser. Mudar o mínimo só esconde o problema.
+
+</details>
+
 ## Treino rápido
 
 1. Um robô tem 8 elos. Quantas juntas tem o URDF?

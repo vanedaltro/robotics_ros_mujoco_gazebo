@@ -144,6 +144,16 @@ Reparou que ela diz o que **não** sabe? É a parte mais útil para quem vier de
 
 Ajuste usando só o ponto de 0,25 m/s. Quanto muda o atraso estimado? E o erro a 1 m/s? Repita só com 0,75. Qual velocidade informa mais sobre o atraso, e por quê?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Quase nada: 123,0 ms com o ponto de 0,25, 122,3 ms com o de 0,75 e 122,4 ms com os dois. A 1 m/s, o erro fica em 0,0 e 0,7 mm.
+
+Quem informa mais é o de 0,75. O atraso vira distância multiplicado pela velocidade, então o mesmo erro de trena, em milímetros, atrapalha três vezes menos.
+
+</details>
+
 ## Treino rápido
 
 1. A 0,8 m/s, freando a 1 m/s² e sem atraso, em quanto o robô para?

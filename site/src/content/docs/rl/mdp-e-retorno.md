@@ -197,6 +197,14 @@ Tratar o segundo como o primeiro ensina que chegar vivo aos 4 s é igual a morre
 
 Crie a política `lambda casa: 1`, que sempre vai para a escada. Preveja o sinal do valor saindo da casa 3 e estime com 10 000 tentativas. O resultado exato, com $\gamma=0{,}9$, é −9,79.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Negativo. Rodei quatro sementes com 10.000 tentativas e deu entre −9,77 e −9,83, com erro de 0,02. O exato é −9,79.
+
+</details>
+
 ## Treino rápido
 
 1. Recompensas −1 e +10, com γ = 0,9. Qual o retorno?

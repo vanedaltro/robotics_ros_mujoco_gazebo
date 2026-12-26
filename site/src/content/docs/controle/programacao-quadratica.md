@@ -141,6 +141,14 @@ Com dois pés, as duas igualdades já decidem tudo e o custo não tem o que esco
 
 **Experimente:** aumente o limite para 95 N. Qual é o novo alcance do centro de pressão? Faça a conta antes.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+No limite, um pé leva 95 N e o outro 5 N. A diferença é 90 N, e $p=0{,}2\cdot90/100=0{,}18$ m. Antes, com 85 N, parava em 0,14 m. Agora os 16 cm cabem.
+
+</details>
+
 ## E se a decisão for um movimento inteiro?
 
 Dá para pôr nas incógnitas todos os estados e comandos de uma trajetória, e exigir que a física valha entre um instante e o seguinte. Uma forma é a **colocação trapezoidal**: para $\dot x=f(x,u)$ e passo $h$,

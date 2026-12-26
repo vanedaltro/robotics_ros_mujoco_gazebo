@@ -289,6 +289,16 @@ aro:   I = 0.020000 kg·m², aceleração angular = 5.00 rad/s²
 
 **Experimento.** Troque 1000 anéis por 2 e preveja se o resultado fica acima ou abaixo. Depois mude o raio para o dobro: por quanto a inércia multiplica?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Com 2 anéis dá 0,00875, abaixo dos 0,0100 certos. Cada anel conta a massa toda no meio dele, e a parte de fora, que pesa mais na conta, sai prejudicada.
+
+Com o dobro do raio, a inércia multiplica por 4: vai para 0,04.
+
+</details>
+
 ### Mudar o eixo de lugar
 
 Girar uma vareta pelo meio é fácil; pela ponta, nem tanto. Se você conhece a inércia $I_G$ em torno do centro de massa, a inércia em torno de um eixo paralelo, deslocado de $d$, é

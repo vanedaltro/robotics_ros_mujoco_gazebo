@@ -143,6 +143,14 @@ Nenhuma junta precisou girar mais que 1,24° por passo. As diferenças de ângul
 
 **Mude e preveja:** comece com `atual = np.array([1.5, -1.2])`. Qual será o sinal do cotovelo no fim?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Negativo: o cotovelo termina em −1,75 rad. O método anda em passos pequenos e fica do lado em que começou. Quer o outro cotovelo? Comece do outro lado.
+
+</details>
+
 ## Quando a conta fica esquisita
 
 Três lugares merecem respeito.

@@ -73,6 +73,14 @@ Os dois primeiros casos são testes de sanidade que valem para qualquer simulado
 
 **Mude e preveja:** dobre a massa. Muda a velocidade final, o tempo para chegar lá, ou os dois?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Só o tempo. A velocidade final continua perto de 1 m/s, porque é onde a força empata com o atrito. Mas com 16 kg o robô leva 8 s para fazer o que com 8 kg fazia em 4 s.
+
+</details>
+
 ## O teto do chão
 
 O contato só empurra: o piso não puxa o robô para baixo. Essa força perpendicular é a **normal**, $N$. O atrito, ao longo do piso, chega no máximo a

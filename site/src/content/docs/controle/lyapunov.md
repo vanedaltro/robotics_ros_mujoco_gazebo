@@ -200,6 +200,14 @@ Repare que 0,5 e 1,8 rad também convergem, embora estejam **fora** do certifica
 
 **Experimento.** Suba o limite para 24 N·m. Antes de rodar: o ângulo certificado dobra ou quadruplica? E o valor de $c$?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+O ângulo dobra, de 0,208 para 0,415 rad. O $c$ quadruplica, de 0,345 para 1,379, porque a energia cresce com o quadrado do ângulo.
+
+</details>
+
 ## Três caixas de ferramentas
 
 ### Backstepping: controle um degrau de cada vez

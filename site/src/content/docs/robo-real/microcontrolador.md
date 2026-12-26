@@ -384,6 +384,16 @@ O [Projetos-77-82.zip](/midia/projetos-77-82.zip) tem o C, a planta e os testes;
 
 Na simulação, troque o limite de 15000 por 25000. O pico de 121 passa pelo porteiro. O que o PI faz no ciclo 240 e nos dez seguintes? Preveja antes de imprimir.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+No ciclo 240, o PI vê 121 pulsos onde esperava 60, acha que a roda disparou e corta o motor: PWM 0. A roda cai para 55 pulsos. No ciclo seguinte ele manda 727 e volta aos 60 em uns dez ciclos.
+
+Um tranco por causa de um relógio atrasado. A leitura estava certa; o tempo é que não era de 10 ms.
+
+</details>
+
 ## Treino rápido
 
 1. Com 1024 contagens por volta, chegam 30 pulsos em 10 ms. Qual a velocidade?

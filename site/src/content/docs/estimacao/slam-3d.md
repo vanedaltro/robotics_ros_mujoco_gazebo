@@ -237,6 +237,16 @@ Ao avaliar, meça idade da pose, percentis de latência, perdas de rastreio e er
 
 Em `fechar`, dê ao terceiro passo um $\sigma$ dez vezes maior, como se a roda tivesse patinado ali. Onde a correção vai parar? Preveja antes de rodar.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Quase toda no terceiro passo. Com a volta quase certa, o caminho vai de `0, 0.95, 1.9, 0.95, 0` para `0, 0.998, 1.996, 0.902, 0`.
+
+Antes, os quatro passos dividiam a culpa. Agora quem patinou paga quase sozinho.
+
+</details>
+
 ## Treino rápido
 
 1. f = 500 px, base de 0,2 m e disparidade de 50 px. Qual a distância?

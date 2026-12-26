@@ -294,6 +294,16 @@ A 6 m/s², o ZMP está folgado dentro do apoio e mesmo assim o robô desliza: pr
 
 **Experimente:** que μ deixa o robô acelerar a 6 m/s²? E que altura faria o ZMP sair do apoio?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+O atrito precisa dar conta de $\mu g\ge6$, então $\mu\ge6/9{,}81=0{,}61$.
+
+O ZMP sai do apoio quando $h\cdot6/9{,}81$ passa de 1 m, ou seja, com o centro de massa acima de 1,64 m. É o dobro da altura atual.
+
+</details>
+
 ## Onde isso falha
 
 Corpos perfeitamente rígidos deixam perguntas sem resposta. Uma mesa de quatro pés rígida em um piso rígido não tem uma única divisão de carga. Na vida real quem decide é a deformação. Por isso simuladores como o MuJoCo usam um contato levemente macio.

@@ -155,6 +155,16 @@ Para uma reta o trapézio é exato. `np.trapezoid` faz essa soma pronta; em NumP
 
 **Mude e preveja.** Use só 5 pontos em `linspace`. O resultado muda? Agora troque `omega` por `4 * np.pi * t**2` e compare 5 com 101 pontos.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Com a reta, nada muda: 5 pontos dão os mesmos 0,6283. O trapézio é exato em linha reta.
+
+Com a curva, 5 pontos dão 0,432 e 101 dão 0,4189. Os trapézios passam por cima da curva e contam área a mais. Mais pontos, menos sobra.
+
+</details>
+
 ## Duas manobras para integrais teimosas
 
 Pode pular na primeira leitura. Você vai precisar delas em [Equações diferenciais ordinárias](/matematica/edo/), e dá para voltar aqui nessa hora.

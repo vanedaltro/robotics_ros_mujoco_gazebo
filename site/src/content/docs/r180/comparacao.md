@@ -102,6 +102,14 @@ Sorteie outros cem robôs e veja o placar mudar. A cena usa as perdas da tabela 
 
 **Mude e preveja:** se fossem 1000 robôs e o PID perdesse 480, a taxa seria a mesma. E a largura da faixa? Chute, depois rode `faixa95(480, 1000)`.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Fica três vezes mais estreita: de 38,5–57,7% para 44,9–51,1%. Com dez vezes mais robôs, a largura cai por $\sqrt{10}\approx3{,}2$. Certeza custa caro.
+
+</details>
+
 ## Saímos do piso plano
 
 Subir rampa, passar em lombada e levar um tranco de lado, com 50 cenas de cada. Cada robô vale 2 pontos:

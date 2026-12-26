@@ -236,6 +236,16 @@ Sem rede-alvo, a superfície inteira passa do teto de 50 e some lá em cima. Sem
 
 Atualize a cópia a cada 50 decisões em vez de 500. Pela fórmula acima, preveja quanto valerá o `Q parado`. O treino fica mais estável ou menos?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Perto de 50, que é $1/(1-0{,}98)$. Deu entre 51 e 54, contra 19 antes. O valor chega, porque a cópia é atualizada dez vezes mais.
+
+O robô aprende mais cedo e cai menos da metade das vezes, umas 40 contra 90. Mas a nota balança mais no caminho: no fim, uma semente estava em 155. Rápido e nervoso.
+
+</details>
+
 ## Treino rápido
 
 1. O robô caiu nesse passo. Quanto vale o futuro no alvo?

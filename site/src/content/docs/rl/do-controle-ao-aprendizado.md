@@ -292,6 +292,16 @@ flowchart TD
 
 Troque `atraso=4` por `atraso=0` em `aprender` e na linha do teste. Antes de rodar, responda: os ganhos aprendidos vão superar a nota 199,1 do LQR? Rode e compare.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Não superam. Quatro das cinco sementes empatam em 199,1, e uma fica em 199,0. Os ganhos saem bem diferentes entre si, de 1,85 a 3,64 no primeiro, e a nota é a mesma.
+
+Sem atraso, o modelo do LQR está certo, e não sobra nada para aprender.
+
+</details>
+
 ## Treino rápido
 
 1. No RL, como se chama o controlador?

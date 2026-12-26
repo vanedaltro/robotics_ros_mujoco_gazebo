@@ -171,6 +171,14 @@ A conta: escorregando, o atrito vale $\mu mg\cos\alpha$ para os dois, e $a=g\ope
 
 **Experimento.** Procure, por tentativa, o μ em que o disco troca de regime. Compare com $\tan30°/3$.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+A troca acontece entre 0,192, que ainda desliza, e 0,193, que já rola. A conta dá $\tan30°/3=0{,}1925$.
+
+</details>
+
 ### E o simulador, concorda?
 
 Em vez de desenhar uma rampa no MuJoCo, inclinamos a gravidade 30°. Para a roda dá no mesmo, e o chão continua plano.

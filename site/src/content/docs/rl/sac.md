@@ -306,6 +306,16 @@ A crista mostra o melhor comando para cada inclinação. No automático, a tempe
 
 Faça dois estudos por decisão em vez de um: repita o bloco `lote = ...` e `agente.estudar(...)`. O número de quedas cai? Preveja também o tempo de treino.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Cai de umas 43 para 32 quedas em média. E o robô aprende mais cedo: na primeira medida, a nota fica entre 128 e 198, contra 7 a 42.
+
+O computador estuda o dobro. Vale quando cada queda custa mais que o computador, como num robô de verdade.
+
+</details>
+
 ## Treino rápido
 
 1. Temperatura alta deixa a política mais decidida?

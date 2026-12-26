@@ -503,6 +503,20 @@ Então 40 de mAP50-95 não quer dizer "acerta 40%". E o mAP foi medido em fotos 
 
 Na `perda_v1`, troque o peso das células vazias de 0,5 para 5. Preveja o que acontece com a confiança e com a cobertura. Depois ponha 0,05 e procure os alarmes falsos.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+| Peso | Precisão | Cobertura | Nota |
+|---|---|---|---|
+| 0,05 | 90,0% | 98,2% | 0,78 |
+| 0,5 | 99,9% | 95,9% | 0,78 |
+| 5 | 99,6% | 78,7% | 0,65 |
+
+A nota é a confiança média nos objetos que existem. Com 5, o "não tem nada aqui" grita mais alto, a confiança cai e um em cada cinco objetos some. Com 0,05, quase nada escapa, mas uma em cada dez caixas é falsa.
+
+</details>
+
 ## Treino rápido
 
 1. Grade de 7 × 7, 2 caixas por célula, 20 classes. Quantos números saem?

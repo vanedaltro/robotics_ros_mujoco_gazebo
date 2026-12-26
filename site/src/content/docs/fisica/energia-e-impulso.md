@@ -283,6 +283,14 @@ Energia fecha. Impulso e quantidade de movimento diferem na quarta casa por caus
 
 **Experimento.** Troque a massa para 1 kg e preveja: a velocidade final muda? E os 18 W?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Muda. Com 1 kg, ele chega a 3 m/s e chega mais cedo. Os 18 W ficam iguais: potência é força vezes velocidade, e a massa não entra.
+
+</details>
+
 ## Onde isso falha
 
 "Energia total constante" só vale sem atrito e sem motor. Com eles, você precisa anotar o que entrou e o que saiu. E energia não tem direção: ela diz que o robô chega a 4,43 m/s, mas não diz para que lado, nem quando.

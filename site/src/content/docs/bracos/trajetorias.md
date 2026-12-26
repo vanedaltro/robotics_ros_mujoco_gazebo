@@ -174,6 +174,16 @@ Quem manda é o jerk. Comprar um motor mais rápido não ajudaria em nada: o lim
 
 **Experimente:** aumente o limite de jerk até outro limite assumir o comando. Quem assume, e a partir de que valor?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Quem assume é a velocidade, com $T=1{,}875$ s. O jerk nesse tempo é $60/1{,}875^3=9{,}1$. Com limite 9,0 ele ainda manda, por pouco; com 9,2 já é a velocidade.
+
+Daí em diante, aumentar o jerk não deixa o robô nem um milissegundo mais rápido.
+
+</details>
+
 ## Onde isso falha
 
 O tempo calculado é o menor **dentro da família quíntica**. Um perfil que segura a aceleração máxima por mais tempo pode chegar antes. E nada aqui olhou para torque: em um braço, a mesma aceleração custa mais com o braço esticado. Confira com [Dinâmica do braço de dois elos](/bracos/dinamica-de-dois-elos/).

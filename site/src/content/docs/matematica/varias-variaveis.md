@@ -97,6 +97,14 @@ O ângulo do gradiente é 26,565°, e ali está o máximo, $\sqrt{1^2+0{,}5^2}\a
 
 **Mude e preveja.** No ponto $(0,0)$, qual será o gradiente? E para onde aponta a subida mais íngreme?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+O gradiente é $(0,0)$ e não aponta para lado nenhum. Você está no fundo da tigela: ali o chão é plano.
+
+</details>
+
 ## Um plano no lugar da montanha
 
 Com uma variável, a tangente substitui a curva perto do ponto. Com duas, quem substitui é um plano:

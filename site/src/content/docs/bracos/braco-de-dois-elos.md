@@ -108,6 +108,14 @@ Mexa em uma junta de cada vez e siga os dois arcos. O claro é o limite do alcan
 
 **Mude e preveja:** limite o cotovelo entre 0° e 150°, como em um joelho de verdade. O que acontece com o furo e com a borda? Desenhe antes de rodar.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+A borda fica igual: o braço ainda estica até 60 cm. O furo é que aparece. Com os dois elos de 30 cm, a ponta não chega mais perto que 15,5 cm do ombro, porque o cotovelo não fecha até o fim.
+
+</details>
+
 ## O mesmo resultado com poses
 
 Seno e cosseno à mão funcionam para dois elos. Para seis, viram sopa de letrinhas. A saída é dar uma pose a cada elo e multiplicar: "gire de $a$, ande $l_1$; gire de $b$, ande $l_2$".

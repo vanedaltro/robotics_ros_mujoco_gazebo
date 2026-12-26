@@ -309,6 +309,16 @@ O caminho até um robô real, com variação de massa, atrito e atraso, está em
 
 Na função `vantagens`, troque `lote["caiu"]` por `lote["fim"]`. Agora o fim do cronômetro conta como queda. O pêndulo ainda aprende? E o valor que o crítico dá para o estado parado, sobe ou desce?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Aprende. As cinco sementes ficam 100% em pé, com notas finais de 194 a 199. O valor do estado parado desce de 50 para 39.
+
+O crítico passou a achar que o mundo acaba aos 4 segundos. Aqui o pêndulo perdoou. Em tarefas longas, esse pessimismo muda a decisão.
+
+</details>
+
 ## Treino rápido
 
 1. O que quer dizer uma razão de 1?

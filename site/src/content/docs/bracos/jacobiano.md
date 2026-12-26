@@ -185,6 +185,16 @@ Na última linha, a pseudoinversa (`pinv`) responde zero. Ela reconhece que aque
 
 **Mude e preveja:** troque o pedido por (0, 1), para cima. As taxas ainda explodem perto de $b=0$?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Não. A maior taxa livre fica entre 0,45 e 0,57 rad/s em todas as linhas, até com $b=0$.
+
+O braço esticado só perde uma direção, a do próprio comprimento. Para cima ele continua andando muito bem.
+
+</details>
+
 ## Um Jacobiano, três sotaques
 
 Pode pular na primeira leitura e voltar depois de [Rotações em 3D](/bracos/rotacoes-3d/). Aqui a velocidade angular $\omega$ vira um vetor: a direção é o eixo do giro e o tamanho são os rad/s.

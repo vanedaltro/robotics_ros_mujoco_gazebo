@@ -212,6 +212,16 @@ A integral resolve sem saber de nada disso. Ela só acumula até o erro sumir. O
 
 **Experimento.** Suba $U$ para 14 m/s. A aceleração lateral vai a 6,1 m/s². Antes de rodar, calcule a força que os pneus precisam fazer e compare com os limites.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+São $1200\cdot6{,}1=7350$ N. A dianteira faz 4116 N, de 5000 possíveis. A traseira faz 3234 N, de 4000. Cabe, com pouca folga.
+
+Na partida é outra história: para corrigir o metro de erro inicial, o carro passa 1,5 m para fora da curva. A 8 m/s eram 7 cm. Suba para 15,5 m/s e os 9000 N dos dois eixos acabam: o carro vai embora.
+
+</details>
+
 ## O que entregar
 
 Um bom relatório deste projeto cabe em uma página e responde:

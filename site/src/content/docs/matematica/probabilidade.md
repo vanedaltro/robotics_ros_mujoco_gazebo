@@ -145,6 +145,16 @@ Para cortar o erro pela metade, quatro vezes mais leituras. Para um décimo, cem
 
 **Mude e preveja.** Some um desvio fixo de 3 cm a todas as leituras. O que acontece com o desvio-padrão da média? E com o erro em relação à parede? Média nenhuma cura sensor descalibrado.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+O desvio-padrão da média continua caindo igualzinho, de 0,0498 até 0,0031 m. O erro em relação à parede para em 3 cm e não sai de lá.
+
+O computador fica cada vez mais seguro de uma resposta errada.
+
+</details>
+
 ## Quando dois erros andam juntos
 
 Um robô com rumo ligeiramente errado erra em $x$ e em $y$ de forma combinada. A **covariância** mede essa cumplicidade:

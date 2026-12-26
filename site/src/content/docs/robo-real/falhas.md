@@ -191,6 +191,16 @@ Para repetir, abra o [Projetos-71-76.zip](/midia/projetos-71-76.zip), siga o `LE
 
 Mude o limite de 6 N para 4 N e repita a contagem de combinações. Preveja primeiro: com um rotor parado, a maior força foi 3,68 N. O que acontece com dois?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Com um parado, nada muda: 8 de 8, porque 3,68 N cabem em 4. Com dois, cai de 20 para 8 em 28. Com três, de 16 para nenhuma.
+
+Folga de motor parece desperdício até o dia em que um deles para.
+
+</details>
+
 ## Treino rápido
 
 1. Um drone de 3 kg paira com oito rotores. Quanto cada um empurra?

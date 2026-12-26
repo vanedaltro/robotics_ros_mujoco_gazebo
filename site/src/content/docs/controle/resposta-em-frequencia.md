@@ -140,6 +140,16 @@ Com 0,6 s a malha ainda sobrevive, mas passa 30 segundos balançando e o pico é
 
 **Experimento.** Dobre os três ganhos. A frequência de cruzamento sobe. Antes de rodar, preveja o que acontece com a margem de atraso.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+A margem de atraso encolhe. O sistema aguentava 0,6 s e estourava em 0,7 s. Com os ganhos dobrados, ele aguenta 0,35 s, já balançando, e estoura em 0,4 s.
+
+Controle mais rápido tem menos paciência com atraso.
+
+</details>
+
 ### O desenho de Nyquist
 
 Se em vez de dois gráficos você desenhar $L(j\omega)$ no plano complexo, sai uma curva só, o **diagrama de Nyquist**. O vilão fica visível: é o ponto −1. A margem de fase é o ângulo que falta girar para a curva bater nele.

@@ -306,6 +306,16 @@ E cuidado com o zero: 0 quedas em 100 ensaios **não** quer dizer que ele nunca 
 
 Crie um ambiente de treino com o mesmo empurrão e o mesmo motor fraco da prova, sorteados em cada `reset`. Treine cinco sementes e repita a tabela. O PPO passa o LQR? Este é o começo do **sorteio de domínio**, assunto de [Da simulação ao robô](/rl/sim-to-real/).
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Passa, por pouco e nas cinco sementes: de 32,9% a 34,6% de quedas, contra 36,6% do LQR. Nos mesmos sorteios, a diferença fica abaixo de zero em todos os intervalos.
+
+Antes, sem treinar com empurrão, o PPO perdia em todas. A receita foi treinar com o problema que ele ia encontrar. E mesmo assim um terço cai: motor fraco não se resolve com treino.
+
+</details>
+
 ## Treino rápido
 
 1. A nota só tem descontos e cair é de graça. O que o robô aprende?

@@ -270,6 +270,16 @@ Três caminhos, seis casas iguais. Comece sempre por um problema pequeno assim. 
 
 **Experimento.** Troque o amortecimento para 40 em *um* dos três, sem mexer nos outros. A diferença aparece aos 6 s? E se você comparar só a posição depois de um minuto? É por isso que comparamos ao longo do caminho, não só no fim.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Aparece aos 6 s: 0,1557 m contra 0,1997 m. Depois de um minuto, os dois estão em 0,2000 m, e a diferença some.
+
+O fim depende só da mola e da força. O amortecimento está no caminho.
+
+</details>
+
 ## Os arquivos .zip do livro
 
 Alguns capítulos têm um pacote para baixar. Extraia a pasta **inteira** (não abra o caderno de dentro do zip), leia o `LEIA-ME.md` se houver, ative o seu ambiente e abra o `jupyter lab` naquela pasta. Os cadernos importam módulos que estão ao lado deles; mover só o `.ipynb` quebra tudo.

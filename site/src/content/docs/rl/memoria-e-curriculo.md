@@ -209,6 +209,14 @@ Por que o treino direto não sai do lugar? Olhe o terreno que cada um enxerga:
 
 **Mude e preveja:** ponha `DIFICIL = 2.1`, acima do limite físico. O currículo salva alguém?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Ninguém: 0 de 20 com currículo e 0 de 20 sem. Em 1,55 rad/s, o currículo salvava 16. Acima do limite, o motor não tem força para trazer o pêndulo de volta, e aula nenhuma muda isso.
+
+</details>
+
 ## E no R180 simulado?
 
 Nos exemplos, os dois remédios são lindos. Agora sim, PPO: os números daqui em diante vêm dos cadernos do projeto, não dos programas acima. No R180 completo, simulado no MuJoCo, com três sementes e três milhões de decisões cada, deu isto:

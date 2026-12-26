@@ -115,6 +115,16 @@ E dá para consertar sem trocar a bateria. Em vez de pedir tudo de uma vez, suba
 
 **Experimento.** Triplique `R_BATERIA`. Preveja o novo pico com a conta do eixo travado e a tensão no terminal antes de rodar.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Com o eixo travado, a conta dá $12{,}6/(0{,}8+0{,}36)=10{,}9$ A. O pico sai um pouco menor, 10,5 A, contra 13,0 A antes.
+
+No terminal, a tensão cai a 8,8 V. Era 11,0 V. É aí que o computador ligado na mesma bateria reinicia.
+
+</details>
+
 ## PWM: ligar e desligar muito rápido
 
 O driver não produz 6 V a partir de 12. Ele liga e desliga a bateria milhares de vezes por segundo, e a indutância do motor alisa a corrente. Isso é o **PWM**. Com o interruptor ligado durante uma fração $D$ do tempo, o motor sente em média $D\,V$.

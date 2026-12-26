@@ -155,6 +155,16 @@ Agora ao vivo. O filtro é o mesmo e os sorteios são outros, então os erros fi
 
 **Experimente:** faça a roda direita ler 5% a mais. Preveja quem sofre mais: a odometria ou o EKF?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+A odometria. Com a roda direita a 1,05 e a esquerda em 1,00, ela vai de 1,17 para 2,05 m de erro. O EKF com GPS a cada 10 passos vai de 7 para 10 cm.
+
+Sem GPS, o EKF também sofre: de 24 para 39 cm. O giroscópio ajuda, mas quem segura mesmo é a posição de fora.
+
+</details>
+
 ## Dois cuidados antes de levar para um robô
 
 **O ângulo dá a volta.** Aqui o rumo pode crescer sem limite, porque nenhum sensor mede ângulo absoluto. Se você acrescentar uma bússola, 179° e −179° estão a 2° um do outro, e a subtração diz 358°. Traga a inovação para o intervalo de −π a π com `np.arctan2(np.sin(d), np.cos(d))` antes de corrigir.

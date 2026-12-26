@@ -272,6 +272,16 @@ Para os seus dados: `python p82.py erros.csv`, do [Projetos-77-82.zip](/midia/pr
 
 No motor, coloque um atraso real de 2 passos na geração dos dados, trocando `u[k]` por `u[k - 2]` a partir de `k = 2`. O ajuste descobre? E o que acontece com $\tau$ se você proibir atrasos no modelo?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Descobre: escolhe atraso 2, com $K=17{,}99$ e $\tau=0{,}139$ s, praticamente os valores certos.
+
+Se você deixar só o atraso 0, ele responde $\tau=0{,}181$ s. A demora existe, e o modelo a guarda no único lugar que sobrou. O erro de um passo denuncia: 0,144 contra 0,084.
+
+</details>
+
 ## Treino rápido
 
 1. Um ajuste deu $a=0{,}9$ e $b_d=1$. Quanto vale $K$?

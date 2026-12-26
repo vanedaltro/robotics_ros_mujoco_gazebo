@@ -165,6 +165,14 @@ O filtro aqui começa sabendo a inclinação inicial. Na vida real, a partida pr
 
 **Mude e preveja:** aperte o desvio aceito da posição de 0,10 para 0,03 m. O que acontece com K₁? E com o maior polo fechado?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+K₁ mais que triplica, de 0,091 para 0,300. O maior polo cai de 0,9936 para 0,9893: o robô volta ao lugar mais depressa. A conta vem em torque, e o motor tem pouco.
+
+</details>
+
 ## A proteção que derrubou o robô
 
 ![Mesmo salto falso no giroscópio, três controladores](/midia/r180-lqg-com-falha.gif)

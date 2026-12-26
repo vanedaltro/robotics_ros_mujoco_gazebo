@@ -364,6 +364,16 @@ Tire o `np.cross(d, omega_w)` e as contas deixam de bater. O caderno [Derivacoes
 
 Troque os 90° do experimento da caneta por 1°. Antes de rodar, chute: as duas ordens vão dar resultados muito diferentes? Depois tente 180° nos dois giros e explique por que as respostas coincidem.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Com 1°, as duas ordens dão `[0.017 -0.017 1.]`, iguais até a terceira casa. Giro pequeno quase não liga para a ordem. É por isso que dá para somar velocidades angulares como vetores.
+
+Com 180° nos dois, a caneta volta a apontar para cima nas duas ordens. Cada giro vira a caneta de ponta-cabeça, e duas viradas se cancelam. No robô inteiro, os dois juntos equivalem a meia-volta em torno de Z.
+
+</details>
+
 ## Onde isso falha
 
 Multiplicar rotações milhares de vezes acumula arredondamento, e a matriz vai deixando de ser rotação: as colunas esticam e perdem os 90° entre si. Em um robô que integra atitude por horas, é preciso reortogonalizar R de tempos em tempos. Com quatérnios isso custa uma divisão.

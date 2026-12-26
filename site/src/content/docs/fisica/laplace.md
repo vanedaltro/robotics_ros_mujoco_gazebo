@@ -224,6 +224,14 @@ polos: [-1 - 2*I, -1 + 2*I]
 
 **Experimento.** Troque `2 * s` por `-2 * s`. Antes de rodar, diga para que lado os polos vão e o que acontece com o robô.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Os polos vão para $1\pm2i$, do lado direito. O robô balança cada vez mais, até bater em algum limite. O sinal trocado transformou o freio em acelerador.
+
+</details>
+
 ## O motor inteiro em uma fração
 
 As duas equações do [motor](/fisica/eletricidade-e-motor/), com condições iniciais zero e $k_t=k_e=k$, viram álgebra:

@@ -100,6 +100,14 @@ Repare na linha "trocada": se você trocar o motor direito com o esquerdo na hor
 
 **Mude e preveja:** deixe a esquerda parada, com (5, 0). Onde fica o centro de giro? Decida antes de rodar.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Bem em cima da roda parada. O programa dá 0,25 m/s, 1,25 rad/s e raio de 0,20 m, que é a distância do centro do robô até a roda esquerda.
+
+</details>
+
 ## Uma figura antiga que engana
 
 ![Atenção: o desenho mostra uma curva para a direita, com a roda esquerda, em verde, por fora e no arco maior. O texto dentro da imagem fala da roda direita e vale para a curva à esquerda. A numeração na imagem é de uma edição anterior.](/midia/b18.png)

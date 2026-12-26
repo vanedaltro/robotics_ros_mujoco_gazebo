@@ -340,6 +340,21 @@ As primeiras camadas já sabem achar borda e canto. O que falta aprender é o se
 
 No `moderna.py`, treine com 2 e com 8 células por objeto: `python moderna.py 2 8`. Antes de rodar, preveja a precisão sem NMS em cada caso.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+| Células | Sem NMS | Com NMS |
+|---|---|---|
+| 1 | 94,7% | 98,9% |
+| 2 | 70,7% | 98,4% |
+| 4 | 57,3% | 97,3% |
+| 8 | 54,5% | 97,7% |
+
+A tabela mostra a precisão. Quanto mais células você treina para responder pelo mesmo objeto, mais respostas repetidas elas dão. Só com uma dá para pensar em aposentar a NMS.
+
+</details>
+
 ## Treino rápido
 
 1. Duas caixas separadas. Quanto vale a IoU? E o gradiente dela?

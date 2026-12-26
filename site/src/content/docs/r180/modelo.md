@@ -227,6 +227,14 @@ _Leonardo Araujo dos Santos, CC BY 4.0._
 
 **Mude e preveja:** dobre ℓ e multiplique I por 4. O robô mais alto cai mais rápido ou mais devagar? Pense na vassoura e no lápis antes de rodar.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Mais devagar. Solto em −3°, ele leva 0,232 s para cair, contra 0,164 s. Em +3°, 0,299 contra 0,212 s. É $\sqrt2$ vezes mais tempo, como a vassoura e o lápis.
+
+</details>
+
 ## E se a bateria sair do lugar?
 
 O equilíbrio é onde o centro de massa fica bem em cima do eixo. Deslize uma peça e esse ângulo muda.

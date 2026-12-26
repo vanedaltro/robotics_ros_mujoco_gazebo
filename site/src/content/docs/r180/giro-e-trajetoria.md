@@ -167,6 +167,14 @@ com posição: chega a   2.5 mm do ponto, rumo 180.0°
 
 **Mude e preveja:** dobre o atraso para 0,4 s. O erro sem posição dobra? E o com posição?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Sem posição, mais que triplica: de 21 para 76 mm. Com posição, vai de 2,5 para 3,3 mm. O atraso que estraga a corrida às cegas quase não aparece quando o robô olha onde está.
+
+</details>
+
 Faça a previsão e confira aqui, com os dois robôs correndo juntos.
 
 <cena-3d nome="r180-meia-volta"></cena-3d>
