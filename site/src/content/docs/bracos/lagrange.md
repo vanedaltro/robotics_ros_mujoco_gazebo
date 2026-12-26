@@ -277,6 +277,16 @@ Palpite confirmado. Esses dois testes, centro de massa parado e energia constant
 
 **Mude e preveja:** faça o carrinho pesar 100 kg. Quanto ele recua? E o tempo de queda, aumenta ou diminui?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Recua só 0,5 cm, contra 22,8 cm antes. E a queda demora mais: 0,95 s contra 0,80 s.
+
+Com o carrinho leve, a base foge para trás e a haste gira em torno de um ponto mais perto do meio dela. Com ele pesado, a haste tem que girar em torno do pé, e isso é mais difícil.
+
+</details>
+
 ## E o motor? E o atrito?
 
 Nem toda força vem de uma energia guardada. Motor injeta, atrito gasta. Elas entram do lado direito, como **força generalizada** $Q$:

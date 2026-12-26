@@ -78,6 +78,14 @@ Igualzinho. Em um passo só, com uma lista curta de opções, dá até para test
 
 **Experimente:** mude o limite para 0,5. Quantos passos o robô leva para chegar a menos de 0,5 da meta?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Seis. Ele anda 0,5 por passo: 2,5, 2,0, 1,5, 1,0, 0,5. No sexto o limite já não aperta, e ele vai a 0,2. Com limite 1, bastavam três.
+
+</details>
+
 ## Cadê o LQR?
 
 No LQR, com futuro infinito, o ganho desse robô era 0,618. Aqui, com $N=2$, saiu 0,6. Quase. O MPC míope acha que a vida acaba em dois passos.

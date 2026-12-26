@@ -174,6 +174,14 @@ Desalinhe os discos e veja a direção do empurrão mudar:
 
 **Experimente:** ponha $e=1$. A energia final deveria ser 5,5 J. Confira.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Dá 5,5 J antes e depois. A velocidade normal só troca de sinal, de −3,538 para +3,538 m/s. Nada virou calor.
+
+</details>
+
 ## E quando quem bate é um braço?
 
 Em um corpo articulado, a pancada no pé chega ao joelho, ao quadril e ao tronco. A receita é a mesma, com matrizes. Seja $J$ a linha do Jacobiano que dá a velocidade normal do ponto de contato:

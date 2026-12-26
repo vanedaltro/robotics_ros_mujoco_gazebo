@@ -388,6 +388,16 @@ E não acredite em uma foto só. Exija que o objeto apareça em três fotos segu
 
 Tire a segunda camada com passo 2, trocando por passo 1, e ajuste a grade para 32 × 32. O campo de visão diminui para quantos pixels? Preveja o que acontece com a confusão entre copo e caixa, e treine.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Para 17 pixels; eram 25. A confusão que eu esperava não veio: em 1.500 objetos, a rede não trocou nenhum copo por caixa, nem antes nem depois. O maior copo tem 15 pixels e ainda cabe em 17.
+
+A posição melhorou um pouco, de 0,20 para 0,17 px. A cobertura com limiar 0,5 caiu de 95,7% para 92,6%.
+
+</details>
+
 ## Treino rápido
 
 1. Filtro "direita menos esquerda" num pedaço em que tudo vale 0,7. Resposta?

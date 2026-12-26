@@ -144,6 +144,16 @@ Repare também na segunda linha: sem fechar o ciclo, só com os marcos, o result
 
 **Experimento.** Apague a mola do ciclo e deixe só um marco. Preveja o que acontece com a posição lateral e rode.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+O erro no fim vai de 4 para 16 cm, e o lateral, de quase zero para 12 cm. Um marco só dá uma distância, e distância não diz direção: o desenho inteiro pode girar em volta dele.
+
+Os outros dois marcos vão parar em qualquer lugar, porque ninguém mais os mede.
+
+</details>
+
 ## De distâncias para câmeras
 
 Com câmera, a medida deixa de ser metro e vira pixel. Leve o marco para o referencial da câmera, com coordenadas $(X,Y,Z)$ e $Z$ para a frente, e projete:

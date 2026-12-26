@@ -388,6 +388,22 @@ Trabalhar perto de gente tem norma, a ISO 10218, que na edição de 2025 passou 
 
 No `esfregar.py`, dê um calombo à mesa: some uma caixinha de 5 mm de altura no meio do caminho. Qual dos três modos passa por cima com menos pico? Preveja antes, com a conta da mola.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+A impedância. Pus uma caixinha de 4 cm de comprimento e medi o pico em cima dela:
+
+| Modo | Pico |
+|---|---|
+| posição | 23,5 N |
+| impedância | 7,6 N |
+| força | 10,1 N |
+
+Pela conta da mola, 5 mm a 200 N/m dão só 1 N a mais. O resto é a batida na quina. O controle de força também sofre com ela, porque precisa sentir antes de reagir.
+
+</details>
+
 ## Treino rápido
 
 1. Molas de 1.000 e 1.000 N/m em fila. Quanto dá?

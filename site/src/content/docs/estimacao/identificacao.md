@@ -381,6 +381,16 @@ Isso prova que a derivada foi bem programada. Não prova que a física está cer
 
 No ensaio do motor, multiplique o torque de treino por 0,3. A velocidade cai para perto da faixa em que a tanh ainda está virando. Antes de rodar, diga qual parâmetro vai sofrer mais e confira pelo menor valor singular.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+O viscoso, $b$. O menor valor singular cai de 0,32 para 0,05, e a incerteza de $b$ cresce 19 vezes. A do atrito seco cresce perto de 4, e a da inércia também.
+
+A velocidade não passa mais de 1,1 rad/s. Tão devagar, atrito viscoso e atrito seco se parecem, e a conta não sabe a quem dar a culpa. No teste, o erro sobe de 0,029 para 0,071 N·m.
+
+</details>
+
 ## Onde isso falha
 
 Mínimos quadrados supõe ruído no torque e velocidade perfeita. No nosso motor o ruído estava na velocidade, que entra em X. Isso puxa a estimativa para um lado, e mais dados não consertam. Repetindo o ensaio de treino com 30 ruídos diferentes, J ficou sempre em torno de 0,0194, com desvio de 0,00007, e nunca chegou a 0,0200. Baixando o ruído de 0,05 para 0,005 rad/s, o ajuste foi a 0,0200.

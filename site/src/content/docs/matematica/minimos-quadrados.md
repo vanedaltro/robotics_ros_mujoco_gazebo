@@ -235,6 +235,14 @@ Se aquele 0,001 for ruído, a solução "exata" pediu 100 à toa. A cortada acei
 
 **Mude e preveja.** Com `rcond=1e-6`, o que a última linha imprime?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Volta a imprimir `[1, 100]`. Com o limite tão baixo, o NumPy aceita a direção fraca e confia nela por inteiro. O ruído volta junto.
+
+</details>
+
 ## Soluções de sobra
 
 Agora o contrário: três motores para duas tarefas. Há infinitas soluções, e a pseudoinversa escolhe a de **menor norma**, ou seja, o menor esforço.

@@ -301,6 +301,23 @@ Olhe a última linha: no exemplo, o socorro vem **desligado**. Se o seu robô fo
 
 Mude uma parede em `casa.py` só para o robô, e deixe o filtro com o mapa antigo: a mudança do sofá. Quantos centímetros dá para mexer antes de ele se perder? Preveja olhando a desconfiança de 40 cm.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Mais do que eu esperava. Empurrei a divisória do primeiro quarto para o lado, com 1.000 partículas e 16 viagens de cada:
+
+| Parede mudou | Se achou |
+|---|---|
+| 0 | 13 de 16 |
+| 40 cm | 13 de 16 |
+| 80 cm | 11 de 16 |
+| 1,5 m | 11 de 16 |
+
+A desconfiança de 40 cm absorve a mudança pequena. Na grande, só alguns raios batem na parede errada, e os outros continuam certos. Com 16 viagens, 13 contra 11 pode ser só sorte. O perigo é mudar a sala inteira.
+
+</details>
+
 ## Treino rápido
 
 1. Pesos 0,5, 0,5, 0 e 0. Quantas partículas valem?

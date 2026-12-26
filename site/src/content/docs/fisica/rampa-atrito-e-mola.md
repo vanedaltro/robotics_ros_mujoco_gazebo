@@ -131,6 +131,16 @@ print(f"ângulo limite: {degrees(atan(mu_estatico)):.3f}°")
 
 **Experimento.** Mude a massa para 100 kg e preveja quais linhas trocam de situação. Depois troque μ para 0,8.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Com 100 kg, nenhuma linha troca. O peso que puxa e o atrito que segura crescem juntos, e a massa some da conta.
+
+Com μ = 0,8, só a rampa de 45° desliza. O limite é $\arctan0{,}8=38{,}7°$.
+
+</details>
+
 ### O pneu aguenta o comando?
 
 A mesma conta limita a tração de um robô. O controlador pede uma força; o chão entrega até μN e nem um newton a mais.

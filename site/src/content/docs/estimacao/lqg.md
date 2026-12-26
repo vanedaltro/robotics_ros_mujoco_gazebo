@@ -201,6 +201,14 @@ Em tempo discreto, estável quer dizer polo **dentro** do círculo de raio 1. Os
 
 **Experimente:** parta com a estimativa certa, `np.array([1.0, 0.0])`. O comando RMS sobe ou desce?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Desce: de 0,856 para 0,603 m/s² com o sensor bom, e de 0,884 para 0,652 com o ruim. O filtro já não gasta os primeiros segundos descobrindo onde está.
+
+</details>
+
 ## O relógio também pode esconder coisas
 
 Lembra do oscilador medido a cada meia volta, em [Amostragem, filtros e atraso](/controle/amostragem-e-atraso/)? A segunda leitura é sempre a primeira com o sinal trocado, qualquer que seja a velocidade: duas fotos, uma informação só. O posto 1 daquela conta é exatamente falta de observabilidade. Por isso, recalcule o posto depois de escolher o período de amostragem.

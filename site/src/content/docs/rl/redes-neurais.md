@@ -260,6 +260,16 @@ O **Adam** é uma descida do gradiente que ajusta o tamanho do passo de cada pes
 
 Troque `neuronios=16` por 2 e depois por 64. Preveja o erro em pontos novos em cada caso. O formato do professor é uma rampa com dois cantos: dois neurônios bastam?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Com 2, o erro é 0,036, igual ao dos 16. A rampa tem dois cantos, e dois neurônios bastam.
+
+Com 64, o treino explode e sai `nan`. Mais neurônios somam gradientes maiores, e o passo 0,1 fica grande demais. Com passo 0,05 ela aprende e erra 0,045. Rede maior não é só trocar o número.
+
+</details>
+
 ## Treino rápido
 
 1. Um neurônio com tanh parece qual controlador?

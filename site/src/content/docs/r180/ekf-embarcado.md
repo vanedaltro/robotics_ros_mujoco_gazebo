@@ -193,6 +193,16 @@ adaptativo  erro RMS do rumo 0.24°   do viés 0.32 °/s
 
 **Mude e preveja:** troque o limiar 0,4 por 0. O filtro adapta o tempo todo. O erro melhora ou piora quando não há deriva?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Sem deriva, piora: o erro do rumo vai de 0,04° para 0,07°, e o do viés triplica, para 0,03 °/s. O filtro corre atrás de ruído.
+
+Com deriva, melhora: de 0,24° para 0,16°. O limiar é uma aposta sobre qual dos dois casos é mais comum.
+
+</details>
+
 No R180 simulado, a versão adaptativa passou nas três repetições em todas as falhas testadas:
 
 ![A deriva do giroscópio com o filtro fixo e com o adaptativo](/midia/r180-deriva-do-giro-z.gif)

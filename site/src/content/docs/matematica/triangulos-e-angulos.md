@@ -177,6 +177,16 @@ Com `atan` puro, um alvo atrás do robô vira um alvo na frente. Ele parte anima
 
 **Mude e preveja.** Troque o rumo para 120°. Antes de rodar, diga os sinais de `vx` e `vy`. Depois teste `math.atan2(1, 0)`: que ângulo sai e por que `atan(1 / 0)` nem roda?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+`vx` negativo e `vy` positivo: sai −1,0 e +1,73 m/s. O robô anda para trás e para a esquerda.
+
+`atan2(1, 0)` dá 90°. Já `1 / 0` quebra antes de o `atan` ser chamado: não existe número para dividir. O `atan2` recebe os dois lados separados e não precisa da divisão.
+
+</details>
+
 ## Quando o triângulo não tem canto reto
 
 Um braço tem dois elos, um de 3 e outro de 4. A mão está à distância $d$ do ombro. Qual o ângulo do cotovelo? Aqui não há 90° garantido, e Pitágoras ganha um termo de correção. É a **lei dos cossenos**:

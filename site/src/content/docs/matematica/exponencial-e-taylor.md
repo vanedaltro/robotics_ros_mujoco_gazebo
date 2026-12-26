@@ -100,6 +100,14 @@ As duas cenas estão no filme [Matemática](/midia/hd-01-matematica.mp4), a part
 
 **Mude e preveja.** Com $\tau=0{,}2$ s, quando a velocidade passa de 1,9 m/s? Faça de cabeça pela regra dos 95% e depois rode.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Os 95% chegam em $3\tau$, ou seja, 0,6 s. Rodando, a velocidade em 0,6 s é 1,9004 m/s.
+
+</details>
+
 ## Logaritmo: a pergunta ao contrário
 
 A exponencial responde "depois deste tempo, quanto?". O **logaritmo** responde "para chegar a tanto, quanto tempo?". O logaritmo natural $\ln y$ é o expoente que se coloca em $e$ para obter $y$:

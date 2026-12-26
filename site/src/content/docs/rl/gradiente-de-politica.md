@@ -265,6 +265,23 @@ Três dos quatro métodos, subindo o mesmo morro ao mesmo tempo.
 
 Troque `quantos=32` por 4 em `coletar` e repita a medição do barulho. Preveja o espalhamento de cada método. Dica: com 8 vezes menos episódios, o erro da média cresce por $\sqrt8\approx2{,}8$.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Os espalhamentos crescem perto de 2,8 vezes, a não ser no caso da média:
+
+| Método | 32 episódios | 4 episódios |
+|---|---|---|
+| retorno total | 83,9 | 244,6 |
+| retorno futuro | 64,7 | 188,6 |
+| menos a média | 12,0 | 26,5 |
+| ator-crítico | 4,5 | 11,2 |
+
+Com 4 episódios, o retorno total acerta o sinal em 50% das vezes: é cara ou coroa. O ator-crítico ainda acerta em 100%.
+
+</details>
+
 ## Treino rápido
 
 1. Por que a política sorteia em vez de repetir a média?

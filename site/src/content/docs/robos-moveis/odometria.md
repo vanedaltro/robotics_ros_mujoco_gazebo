@@ -200,6 +200,16 @@ Variâncias independentes se somam a cada passo. Por isso o desvio do rumo cresc
 
 **Mude e preveja:** dobre a bitola para 0,80 m. O que acontece com o espalhamento em x e em y? Escreva a previsão antes de rodar.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+O espalhamento em y cai pela metade, de 116 para 58 mm. O do rumo também, de 5,8° para 2,9°. Em x quase nada muda: 22 contra 21 mm.
+
+Com as rodas mais afastadas, o mesmo erro de roda vira um giro menor. E o erro de lado vem do giro.
+
+</details>
+
 ## Onde isso falha: a roda que patina
 
 Toda a conta sai do giro da roda. Se ela gira sem empurrar o chão, o robô acha que andou. O ensaio abaixo roda no simulador MuJoCo, com uma base de chassi de 2 kg, rodas de 8 cm de raio e encoders de 2048 pulsos. Os motores recebem no máximo 12 V e os alvos são 5 rad/s na esquerda e 8 na direita. Só o atrito do piso muda.

@@ -135,6 +135,16 @@ O desvio mede o espalhamento típico das respostas. A média acerta sempre, mas 
 
 **Mude e preveja.** Troque o ruído para 0,1 mm. O que acontece com as três linhas? Depois encontre o $h$ que dá desvio perto de 0,02.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Os três desvios ficam dez vezes menores: 0,001, 0,007 e 0,070. O ruído do sensor passa direto para a derivada, na mesma proporção.
+
+Com o ruído original, de 1 mm, $h\approx0{,}035$ s dá um desvio perto de 0,02.
+
+</details>
+
 Para uma lista inteira de medições, o NumPy faz as diferenças para você:
 
 ```python

@@ -364,6 +364,14 @@ E no robô? O **OpenVLA**, de 2024, recebe a imagem e uma frase como "ponha a ma
 
 Na `lote_diferente`, ponha quatro objetos: três iguais e um diferente. Chutar passa a dar 25%. A híbrida, treinada com três objetos, acerta sem treinar de novo? Preveja antes.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Acerta: 95% nos três treinos, o mesmo que com três objetos. A regra que ela aprendeu, "olhe os outros e veja quem não combina", não depende de quantos são. O ViT puro vai a 85%. A CNN fica em 26%, no chute.
+
+</details>
+
 ## Treino rápido
 
 1. Foto de 320 × 320 com pedaços de 16. Quantas fichas?

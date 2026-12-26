@@ -294,6 +294,16 @@ O passo 4 parece óbvio até o dia em que a própria garra tapa a câmera, no ú
 
 Em `recuo.py`, comece com a etiqueta girada 180° exatos. Preveja: por onde os cantos vão passar? O que acontece com a altura? Depois tente resolver sem trocar de método, girando em duas etapas, com um alvo intermediário de 90°.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Pela imagem, os cantos tentam ir em linha reta, e a linha reta passa pelo centro. Para juntar os quatro no centro, a câmera recua sem parar. Na conta, foi até números absurdos.
+
+Em duas etapas de 90° funciona: ela recua até 58 cm em cada uma e termina com erro de 0,03 px. O caminho pela pose nem recua, fica nos 40 cm.
+
+</details>
+
 ## Treino rápido
 
 1. Foco de 600 px, mesa a 0,4 m, erro de 30 px. Quantos centímetros faltam?

@@ -106,6 +106,16 @@ Agora procure você mesmo o ganho em que a vara verde começa.
 
 **Experimento.** Com atraso 4, escolha um ganho 10% acima e outro 10% abaixo da fórmula. Preveja e rode.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+O limite é 17,36. Com 19,1, a oscilação cresce 1,5% a cada passo: em 8 s, um erro de 1 passa de 400. Com 15,6 ela morre, e no mesmo tempo sobra 0,002.
+
+Dez por cento separam o robô que assenta do que explode.
+
+</details>
+
 ## De onde vem o atraso de verdade
 
 ```mermaid

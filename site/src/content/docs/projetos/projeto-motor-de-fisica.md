@@ -219,6 +219,14 @@ Dezesseis varreduras melhoram a barra em 21 vezes. A invasão não melhora, porq
 
 **Experimente:** no duelo, use `e=0` no nosso motor. A diferença para o MuJoCo cai de 30 para 3 cm. O que isso diz sobre o contato padrão dele?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Que ele quase não quica. O contato padrão do MuJoCo é uma mola com muito amortecimento: absorve a batida em vez de devolver. Se o seu robô precisa quicar, você tem que ajustar o `solref`.
+
+</details>
+
 ## Onde isso falha
 
 Pilhas. Dez discos empilhados tremem e afundam no nosso motor, porque ele faz uma única passagem por passo. E um disco muito rápido pode atravessar outro entre dois passos sem nunca se sobrepor. O cálculo do instante exato, em [Impacto e restituição](/bracos/impacto/), resolve o segundo problema.

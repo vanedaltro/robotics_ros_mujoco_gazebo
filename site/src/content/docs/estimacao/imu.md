@@ -125,6 +125,16 @@ O filtro erra 15 vezes menos que o giroscópio sozinho. Trocar 0,98 por 0,90 qua
 
 **Experimente:** mude o viés de 0,025 para 0. Qual $\alpha$ passa a ser o melhor dos três? Preveja antes.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+O 0,998, com 0,0049 rad. O 0,98 fica em 0,0053, e o 0,90 em 0,012. Sem viés, o giroscópio sozinho já erra só 0,0051.
+
+Quanto melhor o giroscópio, mais vale confiar nele. O difícil é achar um sem viés.
+
+</details>
+
 ## Agora o robô acelera
 
 Este teste usa os números do caderno de sensores do [R180](/r180/conheca-o-r180/), que é uma simulação com ruído ilustrativo. A plataforma balança ±3° e, entre 8 e 10 s, acelera a 1 m/s². O acelerômetro agora é simulado de verdade, com as duas componentes de força.

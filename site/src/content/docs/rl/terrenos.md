@@ -69,6 +69,16 @@ Mexa na rampa e meça. O botão liga a tal integral.
 
 **Mude e preveja:** dobre `K1`. O erro cai pela metade? E o que você acha que acontece com a folga do equilíbrio?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Cai pela metade: na rampa de 10°, de 110 para 55 mm. O corpo continua inclinado os mesmos 3,9°, porque isso quem decide é a rampa.
+
+A folga diminui. O mesmo desvio de posição agora pede o dobro de torque, e esse torque sai do mesmo motor que segura o robô em pé.
+
+</details>
+
 ## O caso da roda mentirosa
 
 Voltemos ao empurrão de lado. O roteiro do crime:

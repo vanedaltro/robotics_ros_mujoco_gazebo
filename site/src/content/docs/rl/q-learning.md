@@ -301,6 +301,16 @@ for ensaio in (nominal, com_atrito):
 
 Sorteie o atrito entre 0,05 e 0,09 no começo de cada episódio, passando-o para `girar` durante o treino. Antes de rodar, aposte: o erro com atrito 0,075 vai cair? E o do atrito nominal, vai piorar? Lembre que a tabela não recebe o atrito como informação.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Com a semente 79, o erro com atrito 0,075 cai de 0,263 para 0,139. O do atrito nominal piora, de 0,141 para 0,234.
+
+Não conte com isso sempre. Em outras quatro sementes, três deram 0,20 no nominal e 0,23 no outro, e uma ficou igual ao treino sem sorteio. A tabela não sabe qual é o atrito, então escolhe um meio-termo.
+
+</details>
+
 ## Treino rápido
 
 1. V(s) = 4, r = −1, γ = 0,9 e V(s′) = 10. Qual a surpresa?

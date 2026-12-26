@@ -149,6 +149,16 @@ A versão de [Controle-46-60.zip](/midia/controle-46-60.zip), no bloco 54 (numer
 
 **Experimento.** Troque `LIMITE` por 0,8. Antes de rodar: por que segurar o pêndulo parado em 1 rad exigiria 0,84, e por que voltar ao zero não exige?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Para segurar em 1 rad, o motor precisa empatar com a gravidade: $\operatorname{sen}1=0{,}84$. Isso passa de 0,8.
+
+Para voltar, a gravidade ajuda, porque puxa para o zero. O motor só acrescenta. Na simulação ele fica no limite por quatro comandos, e em 0,5 s o ângulo está em 0,84 em vez de 0,73. Demora mais, mas chega.
+
+</details>
+
 ### Um truque para conferir melhor
 
 A conferência acima parou em 10⁻⁹, e diminuir o passo não ajuda. A diferença central subtrai dois números quase iguais, e os últimos algarismos, que são justamente a resposta, se perdem no arredondamento.

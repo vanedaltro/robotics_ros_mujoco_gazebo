@@ -95,6 +95,16 @@ O RMSE caiu pela metade e o desvio não se mexeu. Subtrair uma constante arrasta
 
 **Experimente:** dobre o ruído para 0,16. Antes de rodar, preveja: o viés estimado muda muito? E o RMSE depois da correção?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+O viés quase não se mexe: 0,163 contra 0,156, com 300 leituras para tirar a média. O RMSE corrigido dobra, de 0,084 para 0,168.
+
+Calibrar tira o erro que se repete. O ruído fica.
+
+</details>
+
 ## Quando o erro também está na escala
 
 Até aqui o sensor errava uma quantidade fixa. Outro defeito comum é errar uma porcentagem: ele multiplica o valor por uma **escala** $s$ que deveria ser 1.

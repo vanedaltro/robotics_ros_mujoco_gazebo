@@ -225,6 +225,14 @@ Solte os dois braços e compare a energia:
 
 **Mude e preveja:** comece com $b$ = 0 e $a$ = 0,87. O cotovelo continua reto enquanto o braço cai? Aposte antes.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Não continua. Em 0,1 s ele já dobrou 2°, e em 0,4 s chega a 21°. Ninguém tocou no cotovelo: foi o movimento do primeiro elo que torceu o segundo.
+
+</details>
+
 ## Perto do repouso, tudo fica linear
 
 Para projetar controle, interessa o comportamento em torno de uma pose. No braço pendurado, com ângulos pequenos, os termos quadráticos somem e o seno vira o próprio ângulo:

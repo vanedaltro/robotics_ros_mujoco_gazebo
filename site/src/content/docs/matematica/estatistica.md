@@ -353,6 +353,16 @@ E a estatística só fala do que foi testado. Mil ensaios no tapete não dizem n
 
 No último programa, troque o passo da espiada de 10 para 5 empurrões. O alarme falso sobe ou desce? Chute antes. Depois espie só duas vezes, no empurrão 100 e no 200.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Sobe: com passo 5, o alarme falso vai de 22,8% para 25,6%. Cada espiada é mais uma chance de a sorte enganar você.
+
+Espiando só no 100 e no 200, cai para 8,3%. Ainda passa dos 5% combinados, e foram só duas olhadas.
+
+</details>
+
 ## Treino rápido
 
 1. Robô que cai com $p=0{,}1$. Chance de nenhuma queda em 10 empurrões?

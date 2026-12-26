@@ -235,6 +235,16 @@ Escolha o preço e assista à corrida:
 
 **Experimente:** ponha peso 1 na velocidade, `np.diag([1.0, 1.0])`. A chegada fica mais rápida ou mais lenta?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Mais lenta. Com R = 0,01, ela demorava 0,92 s para entrar em 5 cm e passa a demorar 3,08 s.
+
+Agora correr também custa, e o LQR prefere chegar devagar. Você pediu, ele obedeceu.
+
+</details>
+
 ## No robô que cai
 
 No [R180](/r180/conheca-o-r180/), o estado tem quatro números: posição, velocidade, inclinação e taxa de inclinação. Junte este trecho ao código anterior, que tem `discretizar` e `lqr`. As massas e medidas vêm do projeto do robô e o resultado é de simulação. As linhas até `B_r` montam o modelo; de onde elas saem está em [O modelo: por que ele cai](/r180/modelo/). Por ora, trate-as como dado de entrada: o que interessa são `aceitavel`, `Q` e `R`.

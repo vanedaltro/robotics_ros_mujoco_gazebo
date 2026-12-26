@@ -250,6 +250,16 @@ Esticado, ele cede quase nove vezes mais para baixo. A conta ignora a flexão do
 
 **Experimente:** no código da Etapa 2, tire o limite de passo e conte as iterações. Depois tire também o freio.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Sem o limite de passo, cai de 17 para 7 iterações. Sem o freio também, para 6.
+
+Então para que servem? Aqui o braço está longe da singularidade, e o robô é só uma conta. Num braço de verdade, um passo sem limite é um tranco. E perto da singularidade, sem freio, o tranco é enorme.
+
+</details>
+
 ## Onde isso falha
 
 A cinemática inversa por iterações acha **uma** solução, a mais próxima do chute inicial. Pode ser a que atravessa a mesa. Ela também não conhece limites de junta nem obstáculos, a menos que você os inclua, como em [Restrições e programação quadrática](/controle/programacao-quadratica/).

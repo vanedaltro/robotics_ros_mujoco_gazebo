@@ -105,6 +105,14 @@ os dois motores juntos dão      50 mN·m
 
 **Mude e preveja:** troque o raio da roda para 45 mm. O empurrão no chão sobe ou desce? Faça a conta antes de rodar.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Desce, de 1,67 para 1,11 N. A roda maior é uma alavanca maior: o mesmo torque vira menos força. Em troca, cada volta anda mais.
+
+</details>
+
 ## O caminho: cada capítulo conserta o defeito do anterior
 
 Este é o mapa. Repare que nunca aparece uma técnica "porque está na moda": ela entra quando o robô faz alguma besteira que a anterior não resolve.

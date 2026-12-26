@@ -221,6 +221,16 @@ ganho 4: energia após 3,2 s = 0.009 J
 
 **Experimento.** Troque o ganho para −1 e preveja o que acontece com a energia. Depois, no código da foto, mude 0,2 s para 5 s: a velocidade inicial ainda importa?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Com ganho −1, o motor empurra a favor do movimento. A energia sai de 5 J e chega a 22,3 J em 3,2 s.
+
+Depois de 5 s, os dois começos dão −1,7 mm e +0,2 mm. A velocidade inicial quase não aparece mais: o amortecimento apagou a lembrança.
+
+</details>
+
 ## Onde isso falha
 
 O estado depende do modelo. Se o motor tem uma corrente lenta, ou o comando chega com atraso, posição e velocidade não bastam mais, e o que ficou de fora aparece como "comportamento estranho". A forma com $A$ e $B$ só vale para sistemas lineares; em geral temos $\dot x=f(x,u)$ e usamos matrizes perto de um ponto. E o estado raramente é medido inteiro: estimar o que falta é trabalho para a Parte 6.

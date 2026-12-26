@@ -144,6 +144,14 @@ Você faz isso todo dia: fica em pé com os joelhos retos para descansar os mús
 
 **Mude e preveja:** na perna de 30 cm, troque a força vertical por uma horizontal de 100 N. O torque do joelho sobe ou desce? Olhe a altura do pé em relação ao joelho antes de rodar.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Desce: de 26,3 para 14,4 N·m. O que conta é a distância entre o joelho e a linha da força. Para uma força horizontal, essa distância é a diferença de altura entre o pé e o joelho, que nesta postura é menor.
+
+</details>
+
 ## Onde isso falha
 
 $J^TF$ é só a parte da força na ponta. O motor também sustenta o peso dos elos, vence atrito e acelera massas. Essas parcelas chegam em [Dinâmica do braço de dois elos](/bracos/dinamica-de-dois-elos/). Outro tropeço: força e Jacobiano precisam estar nos **mesmos eixos** e no **mesmo ponto**. Um sensor de força na garra mede nos eixos da garra; gire o vetor antes de multiplicar.

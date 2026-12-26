@@ -331,6 +331,18 @@ E se a câmera estiver no punho do robô, andando junto? Aí o que fica fixo é 
 
 No programa da mesa, incline a câmera para 80°, quase olhando reto para baixo. Preveja antes: quanto vale um pixel no alto e embaixo da imagem? E o erro da tampa do copo, muda? (Pense no raio, não na foto.) Depois traga o copo para 20 cm do robô e compare. Por fim, tente 15° e veja a mensagem de erro aparecer.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+A 80°, um pixel vale 0,9 mm embaixo e 1,2 mm no alto. Quase igual, contra 1,1 e 4,5 mm com a câmera a 45°.
+
+O erro da tampa não muda: continua em 5,5 cm. O raio sai da mesma câmera e passa pela mesma tampa, não importa para onde ela olha. Com o copo a 20 cm, o erro cai para 1,8 cm, porque o raio desce mais em pé.
+
+A 15°, o alto da foto olha acima do horizonte. O raio nunca encontra a mesa, e o programa avisa.
+
+</details>
+
 ## Treino rápido
 
 Use $f=600$ e centro (320, 240).

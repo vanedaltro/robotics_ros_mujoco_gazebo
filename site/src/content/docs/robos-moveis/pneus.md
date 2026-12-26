@@ -142,6 +142,18 @@ Com a traseira mole, a 30 m/s a parte real ficou positiva: o carro sai rodando s
 
 **Mude e preveja:** passe 200 kg de bagagem para o porta-malas, ou seja, diminua $b$ e aumente $a$ mantendo a soma. O carro fica mais preguiçoso ou mais nervoso?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Depende de quanto você muda. Testei $a=1{,}3$, $b=1{,}2$ e 1400 kg.
+
+O carro de frente mole deixou de ser preguiçoso: o ganho a 30 m/s foi de 5,7 para 12, igual ao da geometria pura. O de traseira mole piorou de vez. Antes ele só perdia o controle a 30 m/s; agora já perde a 25.
+
+Peso atrás deixa o carro nervoso. É por isso que porta-malas cheio pede calma na estrada.
+
+</details>
+
 ## Frear e virar ao mesmo tempo
 
 O chão tem um orçamento só. A força para a frente e a força para o lado cabem juntas em um círculo:

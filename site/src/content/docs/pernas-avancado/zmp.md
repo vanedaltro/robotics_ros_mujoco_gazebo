@@ -186,6 +186,14 @@ Escolha o tamanho do erro e veja a diferença entre parar, tombar e caminhar.
 
 **Experimente:** repita com $h=0{,}4$ m. Robô baixo pisa mais perto ou mais longe? E tem mais ou menos tempo para corrigir?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Mais perto: o ponto de captura vai de 0,25 para 0,19 m. E tem menos tempo. O erro dobrava a cada 0,20 s e agora dobra a cada 0,14 s. Se errar o passo em 5 cm, em 1,5 s ele já estaria a mais de 40 m no papel, contra uns 5 m.
+
+</details>
+
 ## Onde isso falha
 
 O ZMP dentro do apoio é **necessário** para o contato pensado, mas não basta. Ainda é preciso que o atrito aguente e que os motores tenham torque. O ponto de captura supõe altura fixa, corpo sem giro e um pé que chega lá na hora: atraso, perna curta e roda que continua rolando quebram a conta. Em terreno inclinado ou com mãos apoiadas, a fórmula do piso plano também não serve. Aí se procuram forças de contato viáveis, como em [Impedância e corpo inteiro](/pernas-avancado/impedancia/).

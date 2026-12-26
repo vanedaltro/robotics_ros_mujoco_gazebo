@@ -201,6 +201,14 @@ A altura voltou, o equilíbrio também, mas o robô ainda está a 3,6 cm de onde
 
 **Experimente:** no nível 1, reduza μ até a margem ficar negativa. O modelo continua equilibrado mesmo assim. Por quê?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Porque o modelo não sabe escorregar. Ele supõe que a roda rola sem deslizar e, por fora, calcula se o chão aguentaria. Margem negativa quer dizer: "no robô de verdade, essa conta não vale mais".
+
+</details>
+
 ## Onde isso falha
 
 O modelo plano não conhece rolagem, assimetria nem perda de contato. Ele calcula a margem de atrito, mas não escorrega quando ela acaba. E provar que o modelo linear é estável não prova nada sobre o robô em 3D. No R180, os mesmos temas voltam com pernas articuladas em [Pernas articuladas e quatro barras](/r180/pernas/), e com uma política treinada em [Uma rede para rodas e pernas](/rl/rede-unica/).

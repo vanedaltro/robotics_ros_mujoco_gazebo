@@ -149,6 +149,16 @@ Agora os ganhos são seus. Dá para derrubar o robô de pelo menos três jeitos 
 
 **Mude e preveja:** troque wn de 36 para 28. O tempo para entrar em ±1° sobe ou desce? E o atraso de 12 ms, ainda balança?
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Sobe: de 56 para 77 ms, partindo de −3°. Mas o atraso de 12 ms já não balança; o robô assenta. O problema só aparece com 16 ms.
+
+Mais lento e mais tolerante. Robô de verdade tem atraso, então essa troca costuma valer.
+
+</details>
+
 ## Por que alguns milissegundos derrubam tudo?
 
 Um atraso faz o controle responder ao passado. O corpo já voltou ao meio e o motor ainda empurra como se estivesse torto: em vez de frear, dá mais um chute.

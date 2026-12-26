@@ -110,6 +110,14 @@ O caso do meio, estável mas mentiroso, aparece aqui com $\dot x=-x$ e $h=1{,}5$
 
 **Experimento.** Preveja o que acontece com `euler(-3, 2/3, 5)`. Depois rode.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Sai 1, −1, 1, −1… A bola pula de um lado para o outro para sempre, sem sumir nem crescer. É a fronteira: um passo um pouquinho maior e a conta explode.
+
+</details>
+
 ## RK4: espie antes de pular
 
 Euler olha só para o início do passo. O **Runge-Kutta de quarta ordem** (RK4) espia quatro vezes: no começo, duas vezes no meio e no fim. Depois faz uma média, com peso maior para o meio. Para $\dot x=f(x)$:
