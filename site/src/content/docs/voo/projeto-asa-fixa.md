@@ -151,11 +151,43 @@ norte final 3563 m, rolagem máx. 10 graus
 
 De 34 metros de excesso para 1. Não mexemos em ganho nenhum. O vento, o suspeito mais óbvio, era inocente: com a versão de 50 m, o máximo foi de 214 m sem vento e 215 m com 5 m/s.
 
+Escolha o aviso e veja a curva encaixar. Os voos são do JSBSim.
+
+<cena-3d nome="avise-antes-da-curva"></cena-3d>
+
 **Experimento.** Aumente a velocidade de partida para 110 nós. Quanto cresce o raio? Os 250 m ainda bastam?
+
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+A velocidade verdadeira vai de 51,1 para 59,1 m/s. O raio cresce com o quadrado: 34% a mais, com a mesma inclinação. Os 250 m já não bastam, e o avião passa 6 m da rota em vez de 1. Com 400 m de aviso, volta a passar só 1. Aviso em metros precisa crescer com a velocidade.
+
+</details>
 
 ## Onde isso falha
 
 O piloto lê o estado perfeito do simulador e o voo já começa no ar. Decolagem, pouso e estimação ficam de fora. A subtração de cursos também não trata a passagem por ±180°: esta rota segue sempre para o norte, então não aparece. Numa rota qualquer, envolva o erro com `arctan2`.
+
+## Treino rápido
+
+1. O avião passou da rota, sem vento forte e sem comando no limite. De quem é a culpa?
+2. O dobro da velocidade, com a mesma inclinação. Quanto cresce o raio da curva?
+3. O avião está lento e baixo. O piloto automático sobe ou abaixa o nariz?
+4. Velocidade calibrada e verdadeira são iguais a 900 m de altura?
+5. O que o `do_trim` procura?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. De quem avisou tarde. A curva precisa começar antes do ponto.
+2. Quatro vezes.
+3. As duas correções brigam. A da velocidade abaixa o nariz, porque sem velocidade não há asa.
+4. Não. Com o ar mais fino, a verdadeira é maior: 51,07 contra 48,87 m/s.
+5. A posição dos comandos em que o avião voa nivelado sem ninguém mexer.
+
+</details>
 
 ## Exercícios
 

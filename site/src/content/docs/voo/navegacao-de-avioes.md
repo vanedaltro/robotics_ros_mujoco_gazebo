@@ -86,11 +86,23 @@ desvio   30 m: aos 20 s -0.0000 m, rolagem máx.  55.3 graus, perdeu 8.28 m de a
 
 Os três casos chegam à linha. Mas compare a rolagem: o regulador pensa em linha reta, e trinta vezes mais desvio pede quase trinta vezes mais inclinação. A 55° de asa, a sustentação aponta para o lado e o avião afunda 8 metros. O modelo linear não avisou.
 
+Compare 10 m com 30 m. Depois limite o quanto o piloto enxerga.
+
+<cena-3d nome="voltar-para-a-rota"></cena-3d>
+
 ![O avião começa um metro a leste e corrige o desvio com aileron e leme.](/midia/p57.png)
 
 [Vídeo 2D · Voltar à linha de referência](/midia/p57.mp4) · bloco 57 do pacote, com a numeração de uma edição anterior.
 
 **Experimento.** Aumente o peso do desvio de 0,02 para 0,5. Com 10 m de erro, a rolagem sobe ou desce? E não se assuste no caso de 30 m: o programa para com a mensagem "Fora do modelo de voo". A pressa derrubou o avião para fora da faixa em que o modelo vale.
+
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+Sobe, e muito: de 20,3° para 51,6°. A perda de altura vai de 0,92 para 7,24 m. O avião até passa um metro do outro lado antes de assentar. Você pagou caro por uma pressa que nem encurtou a viagem.
+
+</details>
 
 ## Mirar um ponto à frente
 
@@ -145,6 +157,26 @@ Corrida, rotação, subida, cruzeiro, aproximação e arredondamento são modos 
 ## Onde isso falha
 
 Os ganhos são deste avião didático, nesta velocidade. O controle dos ailerons depende da pressão do ar, que cresce com $V^2$: a 10 m/s, os mesmos ganhos agem com metade da força que têm a 14.
+
+## Treino rápido
+
+1. O nariz aponta para o norte e o avião está 1 m à direita da rota. Segurar o rumo resolve?
+2. Por que o avião perde altura em uma curva muito inclinada?
+3. Qual a diferença entre rumo e curso?
+4. Longe da rota, quanto o arco tangente deixa o avião virar?
+5. No TECS, quem cuida da energia total? E da divisão?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Não. Ele segue paralelo à rota, 1 m ao lado, para sempre.
+2. Porque a sustentação tomba para o lado e sobra menos para segurar o peso.
+3. Rumo é para onde aponta o nariz. Curso é para onde o avião anda no chão.
+4. No máximo 90°.
+5. O motor cuida do total, e o nariz da divisão entre altura e velocidade.
+
+</details>
 
 ## Exercícios
 

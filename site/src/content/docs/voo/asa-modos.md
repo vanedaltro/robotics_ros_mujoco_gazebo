@@ -109,6 +109,10 @@ Agora dá para dar nome aos bois.
 
 **Espiral** (última linha). Inclinação e guinada lentas. Aqui o avião nivela sozinho, em uns 15 s. Em muitos aviões de verdade essa raiz é positiva: solte os controles e a curva vai apertando devagar.
 
+Escolha um movimento por vez e repare no relógio: o filme do período curto é em câmera lenta, e o da fugoide, acelerado.
+
+<cena-3d nome="ritmos-do-aviao"></cena-3d>
+
 Os dois gráficos abaixo saem do modelo completo, não do linear:
 
 ![À esquerda, 1,5 m/s a mais de velocidade excitam a fugoide: velocidade e altitude oscilam em oposição. À direita, uma derrapagem de 5° excita o Dutch roll; quando ele some, resta uma pequena rolagem que a espiral desfaz devagar.](/midia/modos-r2xf3.png)
@@ -131,6 +135,26 @@ O período curto vai para −6,34 ± 4,65j. A surpresa é a fugoide, que passa a
 Esses números são do avião didático a 14 m/s. Outra velocidade, outro centro de massa, outros modos. E um ensaio curto engana: em 2 s, a fugoide e a espiral mal começaram, e você pode jurar que o avião voa em linha reta. Para ir mais fundo, o MIT tem [aulas abertas de estabilidade e controle de aeronaves](https://ocw.mit.edu/courses/16-333-aircraft-stability-and-control-fall-2004/pages/lecture-notes/).
 
 **Para baixar:** [Modelagem.zip](/midia/modelagem.zip).
+
+## Treino rápido
+
+1. O que a parte real de um autovalor diz? E a imaginária?
+2. O avião sobe e desce devagar, trocando altura por velocidade. Que modo é esse?
+3. O nariz balança de um lado para o outro e as asas vão junto. E esse?
+4. Você voou 2 s, e o gráfico ficou reto. O avião está estável?
+5. Raiz espiral positiva. O avião cai na hora?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. A real diz se some e em quanto tempo. A imaginária, se balança e com que ritmo.
+2. A fugoide.
+3. O *Dutch roll*.
+4. Não dá para saber. A fugoide e a espiral mal começaram em 2 s.
+5. Não. A curva vai apertando aos poucos, e dá tempo de corrigir se alguém estiver olhando.
+
+</details>
 
 ## Exercícios
 

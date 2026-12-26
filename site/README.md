@@ -16,6 +16,7 @@ python scripts/gravar_base_mujoco.py > src/cenas/r180/_base-mujoco.js   # regrav
 python scripts/gravar_projetos_mujoco.py > src/cenas/projetos/_gravado.js   # o mesmo para as cenas do 10.3 e do 10.6
 python scripts/gravar_pernas_mujoco.py > src/cenas/extras/_ensaios-pernas.js     # o mesmo para a cena do P4
 python scripts/gravar_drone_estimado.py > src/cenas/voo/_voos-estimados.js      # voos da cena do V7
+python scripts/gravar_cessna.py > src/cenas/voo/_voos-cessna.js                # voos da cena do V15; precisa do jsbsim
 ```
 
 ## Onde fica cada coisa

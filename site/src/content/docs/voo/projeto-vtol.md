@@ -60,7 +60,9 @@ $$
 
 $\omega$ junta as três taxas de giro, em rad/s, e $J$ junta as três inércias: 0,18, 0,32 e 0,43 kg·m². O termo do meio, com o produto vetorial, vem do [corpo rígido](/bracos/corpo-rigido/). Ele diz que, girando em dois eixos ao mesmo tempo, o terceiro começa a girar sozinho.
 
-O arquivo `aviao.py` vai guardar as três peças. Esta é a primeira:
+Crie uma pasta nova para este projeto. O arquivo daqui também se chama `aviao.py`, mas é outro avião: se você salvar por cima do que fez no [V10](/voo/asa-comandos/), os programas do V11 ao V13 param de rodar.
+
+Ele vai guardar as três peças. Esta é a primeira:
 
 ```python
 """O avião: corpo, motores e ar. Eixos norte, leste e baixo; unidades SI."""

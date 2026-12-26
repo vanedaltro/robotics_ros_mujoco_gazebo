@@ -232,6 +232,34 @@ A missão é uma linha reta sobre um terreno plano infinito. Não há vento cruz
 
 Troque a última regra de `trocar` para `if no_chao: return "frenagem"`, sem olhar a fase, e coloque-a em primeiro lugar. O que o avião faz no instante zero? Preveja o diário inteiro antes de rodar.
 
+<details>
+
+<summary>O que aconteceu aqui</summary>
+
+O diário tem duas linhas. No instante zero as rodas estão no chão, então ele entra em frenagem: motor zerado, freio puxado. No mesmo instante está parado, com 0 m de pista. O avião cumpriu a regra à risca e nunca saiu do lugar.
+
+</details>
+
+## Treino rápido
+
+1. As rodas estão no chão. O avião deve frear?
+2. Por que levantar o nariz na corrida de decolagem?
+3. Tocar o chão três vezes mais rápido na vertical dá quanto mais trabalho ao trem de pouso?
+4. O simulador diz que a altura é 1,33 m. O avião está voando?
+5. Puxou o nariz, sem potência. O que acontece?
+
+<details>
+
+<summary>Respostas do treino</summary>
+
+1. Depende da fase. Na decolagem, não.
+2. Com mais ângulo a asa sustenta o peso a uma velocidade menor, e sobra pista.
+3. Nove vezes. A energia vai com o quadrado.
+4. Talvez não. Essa é a altura do centro de massa com ele parado. Pergunte às rodas.
+5. Ele sobe um pouco, pago com velocidade, até a velocidade acabar.
+
+</details>
+
 ## Exercícios
 
 **1.** O peso sobe 21%. Quanto sobe $V_\star$?
