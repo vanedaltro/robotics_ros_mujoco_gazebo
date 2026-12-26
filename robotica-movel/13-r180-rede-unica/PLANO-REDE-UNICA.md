@@ -18,7 +18,7 @@ Os caminhos `sim/` e os arquivos `.json` citados aqui ficam em [`robotica-movel/
 
 O MPC é mais preciso que ela em algumas cenas, mas cai mais em todas.
 
-**No robô realista**, com atrito, bateria, atraso e motores desiguais, a melhor rede é `../r180/politicas/corpo_imu_mestre_ppo_1.zip`. Na validação, as três sementes caem menos que LQR, PID e MPC no total, e o LQR não ganha dela em nada. Falta a prova final, e o MPC ajustado para precisão ainda é mais preciso na cena lateral e em 50% além. As tabelas estão na seção 5, em "O PPO passa o LQR nas três sementes".
+**No robô realista**, com atrito, bateria, atraso e motores desiguais, a melhor rede é `../r180/politicas/corpo_imu_mestre_ppo_1.zip`. **Na prova final, ela passou só contra o PID.** Contra o LQR, é mais precisa nas sete cenas e cai menos em meia rampa, lateral e plano, mas **cai mais no degrau**: 112 contra 85, em 1.800 robôs. As tabelas estão na seção 5, em "Etapa 5 · Prova final".
 
 ### O PPO fez só uma parte do trabalho
 
@@ -385,7 +385,7 @@ A imitação foi refeita com ele e com o mesmo sorteio variado. As redes são `c
 
 Os resultados de cada robô estão em `../r180/politicas/validacao_mestre.json`.
 
-### O PPO passa o LQR nas três sementes
+### O PPO passa o LQR na validação
 
 O PPO com âncora partiu dessas três redes: `corpo_imu_mestre_ppo_0`, `_1` e `_2`. O PID e o MPC também foram reajustados para o robô realista, em 60 robôs por cena, a partir de 1.011.000, os mesmos usados no ajuste do LQR. O PID estava preso a 0,025 N·m e passou a usar o pico de 0,035, como os outros. O MPC tem dois ajustes: o de melhor nota e o de menos quedas. Quedas em 100 robôs novos por cena:
 
@@ -414,7 +414,7 @@ Pelo critério da seção 6, rede com PPO contra cada clássico, no total das se
 - **Contra o LQR, nenhuma cena tem diferença clara a favor dele**, nem em quedas nem em posição, nas três sementes. É a primeira vez no robô realista.
 - **O MPC preciso ainda ganha em posição** na lateral (de 2 a 5 mm) e em 50% além (de 8 a 10 mm), só entre os robôs que ficaram de pé com os dois. Ele cai mais que o dobro.
 - **Quase todo o ganho veio do professor.** O PPO melhorou a posição em 0,5 ± 0,4, 1,5 ± 0,5 e 0,2 ± 0,5 mm, com menos quedas em cada semente, mas a diferença em quedas cabe no acaso (36,3 × 38,7, p = 0,32).
-- **É validação, não a prova final.** Nas cenas separadas, a vantagem em quedas só é clara na meia rampa.
+- **É validação.** A prova final, com mais robôs, não confirmou o degrau e a rampa (Etapa 5). Nas cenas separadas, a vantagem em quedas só é clara na meia rampa.
 
 A versão de cada semente foi escolhida em outros robôs, os de 1.009.000. Os resultados de cada robô estão em `../r180/politicas/validacao_mestre_ppo.json`. Refazer: `python -m sim.real_exam 1016000 100 "imu giro+soma 0.03 0.0035 0.03" "imu mpc+soma 0.025 0.005 0.06" "imu mpc+soma 0.04 0.005 0.03" "imu pid 36 1.2 4 6" corpo_imu_mestre_ppo_0 corpo_imu_mestre_ppo_1 corpo_imu_mestre_ppo_2`.
 
@@ -428,8 +428,8 @@ Um teste por vez, em três sementes, partindo das redes da etapa 3. São **hipó
 | 1b | **testada, não passou (tabelas acima)**: treinar melhor o crítico, sem mudar mais nada | ele explicava 15% do resultado; agora explica 31%, e as quedas não diminuíram |
 | 1c | **testada, ajudou só nos robôs extremos (tabela acima)**: mais robôs muito diferentes, na imitação | eles eram cerca de 3% do treino |
 | 1d | **testada, funcionou (tabelas acima)**: um professor que não caia mais que o LQR | o antigo caía três vezes mais no degrau e na lateral, e a rede copiava |
-| 1e | **testada, passou o LQR (tabelas acima)**: o PPO a partir da imitação do professor novo | o PPO tinha reduzido as quedas da imitação anterior em 11% |
-| 1f | **próxima**: a prova final, com a semente 1 como candidata | ela tem a melhor nota na validação |
+| 1e | **testada, passou o LQR na validação, mas não na prova final**: o PPO a partir da imitação do professor novo | o PPO tinha reduzido as quedas da imitação anterior em 11% |
+| 1f | **próxima**: mais degraus e rampas grandes na imitação e no PPO | o professor cai 50 vezes no degrau em 1.800, e a imitação, 133; o degrau grande é 0,2% do treino |
 | 2 | começar parte dos ensaios 0,5 a 1 s antes de uma queda gravada | quedas são raras, e o PPO vê poucas por atualização |
 | 3 | um limite de quedas separado da nota, em vez de um preço fixo | com um preço só, a rede troca quedas por milímetros |
 | 4 | centenas de robôs ao mesmo tempo, em GPU | hoje são 24, e a nota varia muito com o sorteio |
@@ -444,6 +444,54 @@ A 4 exige portar o ambiente, então vem por último.
 - **1.800 robôs** nas cenas em dúvida e 600 nas outras. Com 600, uma piora de 15% nas quedas passou despercebida.
 - Rede escolhida **antes** da prova, só com a validação.
 - **As três sementes** precisam passar, e não só a escolhida. É mais exigente que a regra de hoje e vale daqui para a frente.
+
+**A prova do robô realista**, escrita antes de rodar (`python -m sim.real_exam prova`):
+
+- Candidata: `corpo_imu_mestre_ppo_1`, a de melhor nota na validação. As sementes 0 e 2 vão junto.
+- Rivais: LQR, MPC preciso, MPC seguro e PID, com os ajustes da validação.
+- Robôs a partir de 9.000.000: 1.800 em rampa, degrau, lateral e 50% além, e 600 em lombada, meia rampa e plano.
+- "Passa" contra um rival: nas três sementes, nenhuma diferença a favor dele em nenhuma cena, e pelo menos uma a favor da rede.
+
+**Resultado, em 26/12/2026: a rede passou só contra o PID.** Quedas por cena:
+
+| Cena | Robôs | LQR | MPC preciso | MPC seguro | PID | Rede 0 | **Rede 1** | Rede 2 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| rampa | 1.800 | 51 | 104 | **37** | 395 | 70 | 60 | 66 |
+| lombada | 600 | 81 | 99 | 92 | 199 | 74 | **71** | 85 |
+| degrau | 1.800 | **85** | 100 | 88 | 397 | 132 | 112 | 107 |
+| meia rampa | 600 | 45 | 67 | 57 | 249 | **10** | 11 | 11 |
+| lateral | 1.800 | 118 | 118 | 110 | 281 | 113 | **98** | 109 |
+| plano | 600 | 7 | 14 | 6 | 85 | 2 | **0** | **0** |
+| 50% além | 1.800 | 392 | 739 | 466 | 1.258 | 357 | 382 | **344** |
+
+As cenas têm números diferentes de robôs. Com o mesmo peso para cada uma, seriam em 700 ensaios: LQR 58, MPC preciso 89, MPC seguro 65, PID 218 e redes 52, 50 e 51.
+
+A candidata, `corpo_imu_mestre_ppo_1`, contra cada rival:
+
+| Contra | Ela ganha com clareza | Ela perde com clareza | Passou? |
+|---|---|---|---|
+| LQR | quedas em meia rampa, lateral e plano; posição nas sete cenas | **quedas no degrau** (112 × 85, p = 0,017) | não |
+| MPC seguro | quedas em lombada, meia rampa, plano e 50% além; posição nas sete cenas | **quedas na rampa** (60 × 37, p = 0,0003) e **no degrau** (112 × 88, p = 0,04) | não |
+| MPC preciso | quedas em todas, menos no degrau, onde empata; posição em rampa, lombada e meia rampa | **posição** em degrau, lateral, plano e 50% além, de 1 a 8 mm | não |
+| PID | tudo | nada | **sim**, nas três sementes |
+
+- **O degrau reprovou a rede contra o LQR.** A semente 0 também perde nele (132 × 85, p = 0,0002) e na rampa (70 × 51, p = 0,01). A semente 2 não tem nenhuma derrota clara para o LQR, mas fica no limite nas duas cenas (p = 0,07 e 0,05), e não era a candidata.
+- **A validação não mostrava isso.** Com 100 robôs por cena, a rede tinha 5 quedas no degrau contra 8 do LQR. Com 1.800, o sinal se inverteu. As próximas validações precisam de mais robôs em rampa e degrau.
+- **O ganho é real no resto.** Contra o LQR, a candidata cai quatro vezes menos na meia rampa e fica 7,2 ± 0,3 mm mais perto do alvo no conjunto.
+
+Os resultados de cada robô estão em `../r180/politicas/prova_real.json`.
+
+**De onde vêm essas quedas?** Repeti o degrau e a rampa com o professor e com a imitação, nos mesmos 1.800 robôs, que já estavam gastos:
+
+| Quedas em 1.800 | LQR | Professor | Imitação 1, sem PPO | Rede 1, com PPO |
+|---|---:|---:|---:|---:|
+| degrau | 85 | **50** | 133 | 112 |
+| rampa | 51 | **46** | 72 | 60 |
+
+- **O professor já não é o limite, a cópia é.** Ele cai menos que o LQR no degrau (p = 0,0006), e a imitação cai quase três vezes mais que ele.
+- **O PPO ajudou a semente 1** nas duas cenas (p = 0,03 e 0,02), mas não recuperou tudo. Na semente 0, não houve diferença clara.
+- **No degrau, a distância é maior com motor fraco.** No quarto dos robôs com menos força, são 18 quedas do professor contra 36 da rede. O professor conhece a força do motor, e a rede precisa percebê-la pelos sensores. Olhei isso depois de ver os resultados, então é só uma pista.
+- **O degrau quase não aparece no treino.** Em 6.000 sorteios, ele é 2,0% dos ensaios, e só 0,2% tem 90% ou mais do tamanho da prova. A rampa é 15,8%, com 6,0% perto do máximo. É a causa mais provável, mas não a única possível: a meia rampa também é rara (3,8%, com 0,4% perto do máximo), e nela a rede vai bem.
 
 ### Etapa 6 · O robô de verdade
 
@@ -528,7 +576,7 @@ Para repetir: `python -m sim.quantize` mostra o erro das ações em segundos. Co
 
 | Uso | Gastas | Próxima livre |
 |---|---|---|
-| Prova final | 2.000.000 a 8.000.000, uma por milhão | **9.000.000** |
+| Prova final | 2.000.000 a 8.000.000, uma por milhão, e 9.000.000 a 9.001.799 | **9.100.000**, porque a partir de 10.000.000 são robôs de treino |
 | Validação | 1.000.000 a 1.005.679, 1.006.000 a 1.006.059 e 1.009.000 a 1.009.059 para escolher o PPO da âncora, 1.007.000 a 1.007.099, 1.008.000 a 1.008.139, 1.010.000 a 1.010.099, 1.011.000 a 1.011.059, 1.012.000 a 1.012.099, 1.013.000 a 1.013.099, 1.014.000 a 1.014.099, 1.015.000 a 1.015.099 e 1.016.000 a 1.016.099 | **1.017.000** |
 | Treino, em blocos de 10 milhões | blocos até 152 e de 160 a 162 | **bloco 163** |
 
