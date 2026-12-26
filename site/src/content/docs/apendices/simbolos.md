@@ -5,7 +5,7 @@ description: "Você encontrou um K. É ganho do LQR ou ganho do Kalman? E esse T
 
 Você encontrou um $K$. É ganho do LQR ou ganho do Kalman? E esse $T$, é tempo, energia, empuxo ou uma transformação?
 
-O alfabeto tem poucas letras e a robótica junta várias áreas, cada uma com seus costumes. Trocar tudo por símbolos inéditos deixaria este livro sozinho no mundo. A saída foi fixar o que dá, listar o que se repete e dizer como desempatar. Quando um capítulo define uma letra de outro jeito, vale a definição dele.
+O alfabeto tem poucas letras e a robótica junta várias áreas, cada uma com seus costumes. Trocar tudo por símbolos inéditos deixaria este livro sozinho no mundo. A saída foi fixar o que dá, listar o que se repete e dizer como desempatar. Quando um capítulo define uma letra de outro jeito, vale a definição dele. Travou em uma **palavra** ou em uma sigla? Ela está no [glossário](/apendices/glossario/).
 
 ## Como desempatar em dez segundos
 
@@ -247,4 +247,4 @@ Algumas igualdades que ajudam a conferir: N = kg·m/s²; J = N·m; W = J/s = V·
 
 Em código, escreva o nome: `theta`, `omega`, `tau_motor`. Melhor ainda com a unidade junto, como em `omega_rad_s`.
 
-**Próximo:** [Z3 · Caderno de verificação](/apendices/verificacao/)
+**Próximo:** [Glossário: as siglas e as palavras](/apendices/glossario/)

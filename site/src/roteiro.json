@@ -236,7 +236,8 @@
    "robo-real/mensagem-inteira",
    "robo-real/can",
    "robo-real/yolo-no-esp32",
-   "robo-real/identificar-e-validar",
+   "robo-real/bateria-e-seguranca",
+  "robo-real/identificar-e-validar",
    "robo-real/falhas",
    "robo-real/robo-real"
   ],
@@ -251,7 +252,8 @@
    "projetos/projeto-equilibrio",
    "projetos/projeto-duas-pernas",
    "projetos/projeto-integrado",
-   "projetos/projeto-motor-de-fisica"
+   "projetos/projeto-motor-de-fisica",
+  "projetos/projeto-robo-de-verdade"
   ],
   "pergunta": "Consigo montar um do começo ao fim?"
  },
@@ -338,6 +340,7 @@
    "apendices/experimentos-python",
    "apendices/derivacoes-sympy",
    "apendices/simbolos",
+  "apendices/glossario",
    "apendices/verificacao",
    "apendices/atlas",
    "apendices/atlas/atlas-1",

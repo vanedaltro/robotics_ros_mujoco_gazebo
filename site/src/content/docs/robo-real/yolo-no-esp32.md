@@ -361,4 +361,4 @@ Não. É conta com inteiros: ou é idêntica, ou há um defeito. Pode ser um est
 
 </details>
 
-**Próximo:** [9.22 · Da simulação à bancada](/robo-real/identificar-e-validar/)
+**Próximo:** [9.22 · Bateria, fusível e botão: ligar sem medo](/robo-real/bateria-e-seguranca/)

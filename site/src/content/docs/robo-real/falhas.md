@@ -1,5 +1,5 @@
 ---
-title: "9.23 · Falhas de sensores e atuadores"
+title: "9.24 · Falhas de sensores e atuadores"
 description: "Um drone de oito rotores está parado no ar. Um rotor morre. Primeira ideia: os outros sete dividem o peso. A soma das forças fica perfeita, e o drone capota assim mesmo."
 ---
 
@@ -263,4 +263,4 @@ Da falha à sexta leitura passam 25 ms: $5{,}6\times0{,}025=0{,}14$ rad/s, uns 8
 
 </details>
 
-**Próximo:** [9.24 · A simulação funcionou. E agora?](/robo-real/robo-real/)
+**Próximo:** [9.25 · A simulação funcionou. E agora?](/robo-real/robo-real/)
