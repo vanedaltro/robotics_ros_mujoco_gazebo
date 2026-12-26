@@ -1,6 +1,6 @@
 """PPO no robô com defeitos (sim/real_env.py), preso por uma âncora à rede de onde parte.
 
-python -m sim.real_ppo 0      # o número é a semente; parte de corpo_imu_mestre_0
+python -m sim.real_ppo 0      # o número é a semente; parte de corpo_imu_degrau_0
 
 Nos cadernos 23 e 24, a primeira versão do PPO já era pior que a rede inicial em cinco de seis treinos. A âncora cobra
 por se afastar dela, e o preço cai ao longo do treino: primeiro a rede não estraga o que sabe, depois pode mudar.
@@ -27,7 +27,7 @@ from .real_train import varied
 from .rl_train import FOLDER, learn
 from .single_train import warm_up
 
-NAME = "corpo_imu_mestre_ppo_{}"
+NAME = "corpo_imu_degrau_ppo_{}"
 FALL_COST = 200.0  # além de perder o resto do ensaio, que vale até 200 com gamma 0,995
 ANCHOR = 0.05  # preço de cada unidade de afastamento no começo; termina em um décimo
 STEPS, EVERY, WORKERS, EACH, ROLLOUT = 6_000_000, 1_000_000, 3, 8, 4096

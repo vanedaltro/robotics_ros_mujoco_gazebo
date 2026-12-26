@@ -5,6 +5,7 @@ import numpy as np
 
 from sim.body_bench import controller
 from sim.body_env import LIMIT, Body, BodyEnv, draw_body
+from sim.body_terrain import HARDEST
 from sim.drive import MOTOR
 from sim.imu_exam import toughest
 from sim.imu_gaps import COUNT
@@ -182,6 +183,13 @@ class RealTest(unittest.TestCase):
         env = RealSafeEnv()  # o PPO treina com o mesmo sorteio
         same = draws(env.draw)
         self.assertEqual([terrain for terrain, _ in same], [terrain for terrain, _ in scenes])
+
+    def test_training_often_has_steps_and_ramps_as_large_as_the_exam(self):
+        scenes = [varied(np.random.default_rng(seed), 8.0) for seed in range(800)]
+        for kind in ("queda", "rampa"):
+            large = [terrain and options["scene"].kind == kind and abs(options["scene"].size) >= 0.9 * HARDEST[kind]
+                     for terrain, options in scenes]
+            self.assertGreater(np.mean(large), 0.05, kind)
 
 
 if __name__ == "__main__":

@@ -6,7 +6,8 @@ O professor conhece os defeitos de cada robô e responde o torque comum. Giro e 
 sabia fazer isso: assim ela não esquece as aulas dos cadernos 25 e 26.
 
 Um quarto dos ensaios tem robôs muito diferentes do normal. Sem isso eles eram cerca de 3% do treino, e era neles que a
-rede caía mais que o LQR.
+rede caía mais que o LQR. Metade tem terreno grande: na prova final a rede perdeu do LQR no degrau, e um degrau perto do
+tamanho da prova era 0,2% do treino.
 """
 
 import sys
@@ -25,8 +26,9 @@ from .legs import length_for
 from .real_env import RealEnv, RealTerrainEnv
 from .rl_train import FOLDER
 
-NAME, BLOCK = "corpo_imu_mestre_{}", 160
-STRONG = 0.5, ("rampa", "lombada", "lombada", "lateral")
+NAME, BLOCK = "corpo_imu_degrau_{}", 163
+# parte dos ensaios com terreno grande, e quais
+STRONG = 0.75, ("rampa", "rampa", "lombada", "lombada", "queda", "queda", "meia rampa", "lateral")
 DIFFERENT, RANGE = 0.25, (1.2, 1.7)  # parte dos ensaios com robôs muito diferentes, e quanto (1 é o normal)
 
 
