@@ -519,8 +519,8 @@ Modelos, testes e fontes em [Projetos-71-76.zip](/midia/projetos-71-76.zip).
 - [X9 · Tração, frenagem e direção integradas](/aprofundamentos/controle-integrado/) · [2D: velocidade e referência](/midia/p72.mp4) · [3D: veículo seguindo um arco](/midia/t72.mp4)
 - [V16 · Decolagem, aproximação e pouso](/voo/pouso/) · [2D: altura do Cessna, da partida à parada](/midia/p73.mp4) · [3D: a trajetória no JSBSim](/midia/t73.mp4)
 - [6.12 · Sensores imperfeitos e perda de posição](/estimacao/sensores-imperfeitos/) · [2D: erro com e sem rejeição da medida](/midia/p74.mp4) · [3D: posição estimada e verdadeira](/midia/t74.mp4)
-- [9.23 · Falhas de sensores e atuadores](/robo-real/falhas/) · [2D: altura com e sem redistribuição](/midia/p75.mp4) · [3D: forças após a falha de um rotor](/midia/t75.mp4)
-- [9.22 · Da simulação à bancada](/robo-real/identificar-e-validar/) · [2D: velocidade na bancada virtual e previsão](/midia/p76.mp4) · [3D: fases dos eixos](/midia/t76.mp4)
+- [9.24 · Falhas de sensores e atuadores](/robo-real/falhas/) · [2D: altura com e sem redistribuição](/midia/p75.mp4) · [3D: forças após a falha de um rotor](/midia/t75.mp4)
+- [9.23 · Da simulação à bancada](/robo-real/identificar-e-validar/) · [2D: velocidade na bancada virtual e previsão](/midia/p76.mp4) · [3D: fases dos eixos](/midia/t76.mp4)
 
 ## CFD, aprendizagem e navegação
 
@@ -531,7 +531,7 @@ Modelos, testes e fontes em [Projetos-77-82.zip](/midia/projetos-77-82.zip). Par
 - [8.4 · Aprender sem modelo: Monte Carlo, TD e Q-learning](/rl/q-learning/) · [2D: a roda em dois níveis de atrito](/midia/p79.mp4) · [3D: rotação no MuJoCo e torque da política](/midia/t79.mp4)
 - [6.11 · SLAM visual-inercial em 3D](/estimacao/slam-3d/) · [2D: erro inercial e após o ajuste visual](/midia/p80.mp4) · [3D: marcos e trajetórias](/midia/t80.mp4)
 - [9.14 · Controle em microcontrolador: PWM, prazos e watchdog](/robo-real/microcontrolador/) · [2D: pulsos e atraso do ciclo](/midia/p81.mp4) · [3D: fase do encoder e PWM](/midia/t81.mp4)
-- [9.22 · Da simulação à bancada](/robo-real/identificar-e-validar/) · [2D: erros antes e depois da calibração](/midia/p82.mp4) · [3D: quadrado com duas geometrias](/midia/t82.mp4)
+- [9.23 · Da simulação à bancada](/robo-real/identificar-e-validar/) · [2D: erros antes e depois da calibração](/midia/p82.mp4) · [3D: quadrado com duas geometrias](/midia/t82.mp4)
 
 As seis cenas mais recentes, sobre CFD, PPO, fechamento de ciclo, degraus, prazos e frenagem, estão na tabela de vídeos do [Z3 · Caderno de verificação](/apendices/verificacao/).
 
