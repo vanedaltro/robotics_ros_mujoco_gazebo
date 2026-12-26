@@ -4,31 +4,63 @@ python -m sim.real_train 0     # o número é a semente; parte de corpo_imu_pern
 
 O professor conhece os defeitos de cada robô e responde o torque comum. Giro e pernas são os da rede anterior, que já
 sabia fazer isso: assim ela não esquece as aulas dos cadernos 25 e 26.
+
+Um quarto dos ensaios tem robôs muito diferentes do normal. Sem isso eles eram cerca de 3% do treino, e era neles que a
+rede caía mais que o LQR.
 """
 
 import sys
+from math import cos
 
 import numpy as np
 import torch
 from stable_baselines3 import PPO
 
-from .body_env import LIMIT
+from .body_env import LIMIT, Schedule, draw_body, draw_plan
 from .drive import MOTOR, SOFT
-from .imu_lateral import LEGS, MORE_RAMPS, rehearse, winnable
-from .imu_teacher import Teacher
+from .imu_lateral import LEGS, MORE_RAMPS, lesson, rehearse, winnable
+from .imu_teacher import KnowingMPC, Teacher
 from .imu_train import WORKERS, new_model, teach
+from .legs import length_for
 from .real_env import RealEnv, RealTerrainEnv
 from .rl_train import FOLDER
 
-NAME, BLOCK = "corpo_imu_forte_{}", 140  # "forte": já com os picos de torque de sim/real_env.py
+NAME, BLOCK = "corpo_imu_mestre_{}", 160
 STRONG = 0.5, ("rampa", "lombada", "lombada", "lateral")
+DIFFERENT, RANGE = 0.25, (1.2, 1.7)  # parte dos ensaios com robôs muito diferentes, e quanto (1 é o normal)
+
+
+def varied(rng, duration, kinds=MORE_RAMPS, strong=STRONG):
+    """O sorteio de lesson, com uma parte dos ensaios no plano e robôs muito diferentes do normal."""
+    if rng.random() >= DIFFERENT:
+        return lesson(rng, duration, kinds, strong)
+    return False, dict(robot=draw_body(rng, rng.uniform(*RANGE)), plan=draw_plan(rng, duration))
+
+
+class KnowingLQR(KnowingMPC):
+    """LQR com o estado verdadeiro, previsto para quando o torque chega às rodas.
+
+    O MPC do caderno 22 era mais preciso, mas caía três vezes mais que o LQR no degrau e na lateral.
+    """
+
+    def __init__(self, env, distance=0.02, effort=0.0035, lever=0.03):
+        super().__init__(env, drop=0.0, reach=np.inf)
+        self.schedule, self.lever = Schedule(env.design, distance, effort), lever
+
+    def common(self, env):
+        length = float(np.mean(length_for(env.command)))
+        state = self.now(env)
+        # now traz a velocidade do quadril. O LQR usa o erro da velocidade de um ponto lever metros acima do eixo
+        state[1] -= env.target()[3] * cos(env.error[2]) + (length - self.lever) * state[3]
+        return float(-self.schedule(length)[0] @ state)
 
 
 class RealTeacher(Teacher):
-    """Mais suave que o do caderno 22: firme demais, ele cai na lombada. Soma o que o firmware deixou de compensar."""
+    """O LQR que conhece o robô, mais o que o firmware deixou de compensar."""
 
     def __init__(self, env):
-        super().__init__(env, distance=0.0125, effort=0.005, reach=0.04)
+        super().__init__(env)
+        self.balance = KnowingLQR(env)
 
     def __call__(self, env):
         action, defects = super().__call__(env), env.defects
@@ -53,7 +85,7 @@ class Torque:
 
 
 def show(job):
-    return rehearse(job, RealEnv(), RealTerrainEnv())
+    return rehearse(job, RealEnv(), RealTerrainEnv(), varied)
 
 
 def main():

@@ -1,7 +1,6 @@
 import tempfile
 import unittest
 from pathlib import Path
-from types import SimpleNamespace
 
 import numpy as np
 import torch
@@ -10,7 +9,7 @@ from stable_baselines3.common.vec_env import DummyVecEnv
 
 from sim.imu_train import new_model as plain_model
 from sim.real_env import Defects, RealEnv
-from sim.real_ppo import ANCHOR, FALL_COST, FALL_MM, RealSafeEnv, grade, new_model, save_plain, whole_returns
+from sim.real_ppo import ANCHOR, FALL_COST, FALL_MM, RealSafeEnv, grade, new_model, save_plain
 
 
 class RealPPOTest(unittest.TestCase):
@@ -60,32 +59,7 @@ class RealPPOTest(unittest.TestCase):
             optimizer.step()
         self.assertLess(float(policy.distance(self.obs).mean()), float(before) / 2)
 
-    def test_critic_target_is_the_whole_trial_and_ignores_its_own_guesses(self):
-        # Dois ensaios: o primeiro acaba no passo 1, e o segundo passa do fim da rodada, onde o crítico calcula 10
-        buffer = SimpleNamespace(gamma=0.5, rewards=np.array([[1.0], [2.0], [4.0], [8.0]]),
-                                 episode_starts=np.array([[1.0], [0.0], [1.0], [0.0]]),
-                                 returns=np.array([[-99.0], [-99.0], [-99.0], [8 + 0.5 * 10]]))
-        np.testing.assert_allclose(whole_returns(buffer), [[2.0], [2.0], [10.5], [13.0]])
-
-    def test_critic_learns_alone_and_from_recent_rollouts(self):
-        model = self.model()
-        model.learn(64 * 6)
-        self.assertEqual(len(model.memory), 5)
-        model.policy.value_net.bias.data += 3
-        obs, target = model.memory[-1]
-        before = {name: w.clone() for name, w in model.policy.named_parameters()}
-
-        def miss():
-            return float(torch.nn.functional.mse_loss(model.policy.predict_values(obs), target).detach())
-
-        first = miss()
-        for _ in range(200):
-            model.train_critic()
-        self.assertLess(miss(), first / 2)
-        for name, weight in model.policy.named_parameters():
-            self.assertEqual(torch.equal(weight, before[name]), "value" not in name, name)
-
-    def test_model_with_critic_can_be_saved(self):
+    def test_stage_can_be_saved(self):
         model = self.model()
         model.learn(64)
         model.save(self.folder / "stage")

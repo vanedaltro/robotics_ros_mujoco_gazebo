@@ -122,14 +122,17 @@ def show(job):
     return rehearse(job, StudentEnv(), StudentTerrainEnv())
 
 
-def rehearse(job, flat, rough):
-    """Como em imu_train, mas a resposta é a de uma rede anterior, corrigida só no momento da aula."""
+def rehearse(job, flat, rough, draw=lesson):
+    """Como em imu_train, mas a resposta é a de uma rede anterior, corrigida só no momento da aula.
+
+    draw sorteia a cena de cada ensaio.
+    """
     trials, student, (correction, before, expert, kinds) = job
     torch.set_num_threads(1)
     student, before, expert = (PPO.load(path, device="cpu") for path in (student, before, expert))
     seen, answers, lost = [], [], []
     for seed, noise in trials:
-        terrain, options = lesson(np.random.default_rng(seed), flat.duration, kinds, correction.strong)
+        terrain, options = draw(np.random.default_rng(seed), flat.duration, kinds, correction.strong)
         env, rng = rough if terrain else flat, np.random.default_rng((seed, noise))
         obs, _ = env.reset(seed=seed + noise, options=options)
         correct, done, leads = correction(env, expert), False, rng.choice(LEADS)

@@ -3,14 +3,27 @@ import unittest
 import mujoco as mj
 import numpy as np
 
+from sim.body_bench import controller
 from sim.body_env import LIMIT, Body, BodyEnv, draw_body
 from sim.drive import MOTOR
 from sim.imu_exam import toughest
 from sim.imu_gaps import COUNT
+from sim.imu_teacher import Teacher
 from sim.pilotar import PARK, Drive, Pilot, drive_world
 from sim.placa import silence
-from sim.real_env import PEAK, STEADY, TYPICAL, Defects, RealEnv, RealImuTerrainEnv, RealTerrainEnv, draw_defects
-from sim.real_train import RealTeacher
+from sim.real_env import (
+    PEAK,
+    STEADY,
+    TYPICAL,
+    Defects,
+    RealEnv,
+    RealImuTerrainEnv,
+    RealTerrainEnv,
+    draw_defects,
+    real_world,
+)
+from sim.real_ppo import RealSafeEnv
+from sim.real_train import DIFFERENT, RANGE, RealTeacher, varied
 
 
 def start(defects=Defects(), **robot):
@@ -92,6 +105,21 @@ class RealTest(unittest.TestCase):
         without = RealTeacher(env)(env)[0]
         self.assertAlmostEqual(with_friction - without, 0.003 * np.tanh(0.025 * without / 0.001) / 0.025, places=5)
 
+    def test_teacher_survives_the_steps_where_the_old_one_fell(self):
+        def falls(make):
+            env, fallen = RealTerrainEnv(), []
+            for seed in range(10):
+                env.reset(seed=seed, options=toughest(seed, 1.0, "queda"))
+                teacher, done = make(env), False
+                while not done:
+                    _, _, fell, late, _ = env.step(teacher(env))
+                    done = fell or late
+                fallen.append(fell)
+            return sum(fallen)
+
+        old = falls(lambda env: Teacher(env, distance=0.0125, effort=0.005, reach=0.04))
+        self.assertLess(falls(RealTeacher), old)
+
     def test_short_peaks_are_allowed_and_long_effort_falls_to_the_steady_torque(self):
         env, asked = start(), []
         for _ in range(1500):
@@ -110,6 +138,14 @@ class RealTest(unittest.TestCase):
         for action in ([1.4, 1, 0, 0], [-1.4, 1, 0, 0], [0.9, -1, 0, 0]):
             env._actuate(np.array(action))
             self.assertLessEqual(np.abs(env.applied).max(), env.wheel_limit() + 1e-12)
+
+    def test_every_classic_can_use_the_whole_peak(self):
+        for name in ("imu giro+soma 0.03 0.0035 0.03", "imu mpc+soma", "imu pid 36 1.2 4 6"):
+            env = real_world(name)
+            env.reset(seed=0)
+            env.read[0], env.read[1] = 0.6, 5.0  # muito inclinado e caindo
+            torque = abs(controller(name)(env)(env)[0])
+            self.assertAlmostEqual(torque, env.PEAK, places=2, msg=name)  # o motor já esquentou um pouco
 
     def test_only_the_realistic_robot_has_peaks(self):
         self.assertEqual(BodyEnv().action_space.high[0], 1)
@@ -133,6 +169,19 @@ class RealTest(unittest.TestCase):
         drive = Drive(Quiet(), fast=True, real=True)
         self.addCleanup(drive.panel.line.close)
         self.assertIs(drive.world, drive_world(PARK, True))
+
+    def test_a_quarter_of_the_training_has_very_different_robots(self):
+        def draws(draw):
+            return [draw(np.random.default_rng(seed)) for seed in range(800)]
+
+        scenes = draws(lambda rng: varied(rng, 8.0))
+        far = [not terrain and options["robot"].noise >= RANGE[0] for terrain, options in scenes]
+        self.assertGreaterEqual(np.mean(far), DIFFERENT - 0.04)
+        self.assertLessEqual(np.mean(far), DIFFERENT + 0.15)  # o sorteio de sempre também traz alguns
+        self.assertTrue(any(terrain for terrain, _ in scenes))
+        env = RealSafeEnv()  # o PPO treina com o mesmo sorteio
+        same = draws(env.draw)
+        self.assertEqual([terrain for terrain, _ in same], [terrain for terrain, _ in scenes])
 
 
 if __name__ == "__main__":
