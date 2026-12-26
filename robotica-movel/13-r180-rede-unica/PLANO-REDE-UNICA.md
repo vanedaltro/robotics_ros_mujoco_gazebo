@@ -18,6 +18,8 @@ Os caminhos `sim/` e os arquivos `.json` citados aqui ficam em [`robotica-movel/
 
 O MPC é mais preciso que ela em algumas cenas, mas cai mais em todas.
 
+**No robô realista**, com atrito, bateria, atraso e motores desiguais, a melhor rede é `../r180/politicas/corpo_imu_mestre_ppo_1.zip`. Na validação, as três sementes caem menos que LQR, PID e MPC no total, e o LQR não ganha dela em nada. Falta a prova final, e o MPC ajustado para precisão ainda é mais preciso na cena lateral e em 50% além. As tabelas estão na seção 5, em "O PPO passa o LQR nas três sementes".
+
 ### O PPO fez só uma parte do trabalho
 
 ```mermaid
@@ -275,11 +277,11 @@ Erro médio de posição, em mm. Antes e depois são a média das três sementes
 - **A escolha enganou de novo:** nos 60 robôs que escolhem a versão, o PPO parecia tirar 5, 7 e 8 quedas.
 - **A `pernas_1` é a mais precisa**, mas nunca treinou com os picos e cai muito na rampa e na lombada.
 
-Refazer: `python -m sim.real_exam 1012000 100 "imu giro+soma 0.03 0.0035 0.03" corpo_imu_pernas_1 corpo_imu_forte_0 corpo_imu_forte_ppo_0`. Os resultados de cada robô estão em `politicas/validacao_forte.json`.
+Refazer: `python -m sim.real_exam 1012000 100 "imu giro+soma 0.03 0.0035 0.03" corpo_imu_pernas_1 corpo_imu_forte_0 corpo_imu_forte_ppo_0`. Os resultados de cada robô estão em `../r180/politicas/validacao_forte.json`.
 
 ### O crítico do PPO era fraco
 
-O crítico é a parte do PPO que julga se uma situação é boa ou ruim. **A causa era o alvo do treino**: o PPO de costume ensina o crítico, em grande parte, com o palpite do próprio crítico. Se ele começa errado, quase não se corrige. O crítico novo aprende à parte, com o resultado do ensaio inteiro e as 5 últimas rodadas (`train_critic`, em `sim/real_ppo.py`). O resto do PPO não mudou.
+O crítico é a parte do PPO que julga se uma situação é boa ou ruim. **A causa era o alvo do treino**: o PPO de costume ensina o crítico, em grande parte, com o palpite do próprio crítico. Se ele começa errado, quase não se corrige. O crítico novo aprendia à parte, com o resultado do ensaio inteiro e as 5 últimas rodadas. O resto do PPO não mudou.
 
 Quanto cada um explica do resultado futuro, em 720 ensaios novos, com 2 milhões de decisões de treino (semente 0):
 
@@ -316,7 +318,105 @@ Testes com as três sementes juntas, em quedas por 700 ensaios:
 - **A diferença para o LQR está em 50% além.** Nas outras seis cenas, juntas, não há diferença clara.
 - **Suspeita:** no treino, só cerca de 3% dos ensaios têm um robô tão diferente quanto os dessa cena. Nela, o atraso também parece pesar mais na rede do que no LQR, mas isso é só exploratório.
 
-Refazer: `python -m sim.real_exam 1013000 100 "imu giro+soma 0.03 0.0035 0.03" corpo_imu_forte_0 corpo_imu_forte_ppo_0 corpo_imu_critico_0`. Os resultados de cada robô estão em `../r180/politicas/validacao_critico.json`. As redes `corpo_imu_forte_ppo_*` foram treinadas com o crítico antigo; o código de hoje treina com o novo.
+Refazer: `python -m sim.real_exam 1013000 100 "imu giro+soma 0.03 0.0035 0.03" corpo_imu_forte_0 corpo_imu_forte_ppo_0 corpo_imu_critico_0`. Os resultados de cada robô estão em `../r180/politicas/validacao_critico.json`. As redes `corpo_imu_forte_ppo_*` foram treinadas com o crítico antigo, e **o código de hoje voltou a ele**, porque é o único com redução de quedas comprovada. O crítico novo está no histórico do Git, no commit `e814fc5`.
+
+### Mais robôs muito diferentes no treino
+
+Um quarto dos ensaios da imitação passou a ter robôs de 1,2 a 1,7 vez a faixa (`varied`, em `sim/real_train.py`). Os de 1,4 vez ou mais foram de 3% para 17% do treino. As redes são `corpo_imu_variado_0`, `_1` e `_2`, ainda **sem PPO**. Quedas em 100 robôs novos por cena, sementes 0, 1 e 2:
+
+| Cena | LQR reajustado | Imitação anterior | Imitação anterior + PPO | Imitação variada |
+|---|---:|---:|---:|---:|
+| rampa | 3 | 1 / 4 / 3 | 1 / 4 / 2 | 6 / 6 / 2 |
+| lombada | 9 | 11 / 12 / 9 | 6 / 6 / 8 | 13 / 9 / 12 |
+| degrau | **5** | 15 / 14 / 11 | 11 / 10 / 13 | 17 / 16 / 12 |
+| meia rampa | 5 | 5 / 6 / 6 | 4 / 5 / 5 | 4 / 3 / 5 |
+| lateral | **4** | 10 / 8 / 7 | 7 / 6 / 7 | 8 / 9 / 9 |
+| plano | 0 | 2 / 2 / 1 | 2 / 2 / 1 | 1 / 0 / 0 |
+| 50% além | 31 | 34 / 42 / 29 | 27 / 41 / 30 | 32 / 31 / 31 |
+| **total** | **57** | 78 / 88 / 66 | 58 / 74 / 66 | 81 / 74 / 71 |
+| 100% além, fora do treino e do total | 68 | 72 / 77 / 70 | 70 / 76 / 69 | 71 / 67 / 69 |
+
+- **Ajudou só nos robôs extremos.** Em 50% e 100% além, juntas, a média foi de 108 para 100 quedas (p = 0,02), perto das 99 do LQR. Juntei as duas cenas depois de ver os resultados. No total, a diferença cabe no acaso (p = 0,69).
+- **O PPO funciona, com efeito pequeno.** Nas três validações, ele leva a média da imitação anterior de 257 para 229 quedas em 2.100 ensaios (p = 0,0001). O LQR cai 189.
+- **O professor é o limite no degrau e na lateral.** Em 200 robôs por cena:
+
+| Quedas em 200 | LQR | Professor | Imitação anterior 0 | Imitação variada 1 |
+|---|---:|---:|---:|---:|
+| degrau | **6** | 19 | 24 | 32 |
+| lateral | **7** | 19 | 17 | 20 |
+
+O professor conhece todos os defeitos e mesmo assim cai cerca de três vezes mais que o LQR nessas cenas. A rede copia esse erro.
+
+Os resultados de cada robô estão em `../r180/politicas/validacao_variado.json`.
+
+### Um professor melhor
+
+O problema era o torque do professor, um MPC. Reajustá-lo não resolveu. O professor novo é um **LQR que conhece o robô sorteado** (`KnowingLQR`, em `sim/real_train.py`): usa o estado verdadeiro, prevê onde o robô estará quando o torque chegar às rodas e compensa o que o firmware não compensa. Quedas em 100 robôs por cena, sementes a partir de 83.000.000:
+
+| Cena | LQR reajustado | Professor antigo | Professor novo |
+|---|---:|---:|---:|
+| rampa | 1 | 3 | 2 |
+| lombada | 10 | 16 | 10 |
+| degrau | 4 | 12 | 5 |
+| meia rampa | 7 | 9 | **1** |
+| lateral | 1 | 3 | 3 |
+| plano | 0 | 0 | 0 |
+| 50% além | 19 | 21 | **12** |
+| **total** | **42** | 64 | **33** |
+| 100% além, fora do total | 69 | 52 | 56 |
+
+A imitação foi refeita com ele e com o mesmo sorteio variado. As redes são `corpo_imu_mestre_0`, `_1` e `_2`, ainda **sem PPO**. Quedas em 100 robôs novos por cena:
+
+| Cena | LQR reajustado | Melhor PPO até então | Imitação do professor novo |
+|---|---:|---:|---:|
+| rampa | 2 | 1 / 1 / 1 | 2 / 2 / 1 |
+| lombada | 8 | 8 / 5 / 4 | 11 / 8 / 10 |
+| degrau | 6 | 9 / 7 / 8 | 6 / 10 / 11 |
+| meia rampa | 10 | 5 / 6 / 10 | **4 / 1 / 1** |
+| lateral | 3 | 3 / 5 / 7 | 3 / 2 / 2 |
+| plano | 0 | 1 / 2 / 1 | 0 / 0 / 0 |
+| 50% além | 19 | 22 / 25 / 22 | **14 / 14 / 14** |
+| **total** | **48** | 49 / 51 / 53 | **40 / 37 / 39** |
+| 100% além, fora do total | 68 | 67 / 67 / 63 | 64 / 65 / 63 |
+
+- **É a primeira imitação que cai menos que o LQR nas três sementes.** Com as três juntas, são 38,7 quedas contra 48, mas isso ainda cabe no acaso (p = 0,10). Contra o melhor PPO anterior, a diferença é mais clara (38,7 × 51, p = 0,03).
+- **Na meia rampa, a vantagem sobre o LQR é clara** (2 × 10, p = 0,004). No degrau e na lombada, a rede ainda cai um pouco mais, sem diferença clara (p = 0,42 e 0,50).
+- **A posição melhora nas três sementes**: 5,6 ± 1,0, 5,9 ± 1,0 e 5,6 ± 1,0 mm mais perto do alvo que o LQR.
+
+Os resultados de cada robô estão em `../r180/politicas/validacao_mestre.json`.
+
+### O PPO passa o LQR nas três sementes
+
+O PPO com âncora partiu dessas três redes: `corpo_imu_mestre_ppo_0`, `_1` e `_2`. O PID e o MPC também foram reajustados para o robô realista, em 60 robôs por cena, a partir de 1.011.000, os mesmos usados no ajuste do LQR. O PID estava preso a 0,025 N·m e passou a usar o pico de 0,035, como os outros. O MPC tem dois ajustes: o de melhor nota e o de menos quedas. Quedas em 100 robôs novos por cena:
+
+| Cena | LQR | MPC preciso | MPC seguro | PID | Imitação, sem PPO | **Com PPO** |
+|---|---:|---:|---:|---:|---:|---:|
+| rampa | 4 | 5 | 3 | 23 | 4 / 5 / 3 | 4 / 4 / 2 |
+| lombada | 11 | 14 | 11 | 32 | 8 / 6 / 6 | **7 / 5 / 7** |
+| degrau | 8 | 10 | 6 | 21 | 8 / 6 / 5 | 6 / 5 / 5 |
+| meia rampa | 12 | 16 | 9 | 49 | 3 / 2 / 2 | **2 / 3 / 3** |
+| lateral | 5 | 5 | 4 | 14 | 3 / 4 / 5 | 4 / 4 / 3 |
+| plano | 1 | 1 | 1 | 10 | 0 / 0 / 0 | 1 / 0 / 0 |
+| 50% além | 18 | 35 | 19 | 67 | 16 / 16 / 14 | **15 / 15 / 14** |
+| **total** | **59** | 86 | 53 | 216 | 42 / 39 / 35 | **39 / 36 / 34** |
+
+Os ajustes são `imu giro+soma 0.03 0.0035 0.03`, `imu mpc+soma 0.025 0.005 0.06`, `imu mpc+soma 0.04 0.005 0.03` e `imu pid 36 1.2 4 6`. Em 100% além, fora do total, a rede e o LQR empatam: 64 / 66 / 65 contra 65.
+
+Pelo critério da seção 6, rede com PPO contra cada clássico, no total das sete cenas:
+
+| Contra | Quedas, p por semente | Posição, em mm, por semente |
+|---|---|---|
+| LQR | **ganha**: 0,006 / 0,0003 / 0,0002 | **ganha**: −6,8 ± 1,2 / −8,4 ± 1,1 / −6,7 ± 1,2 |
+| MPC seguro | **ganha**: 0,04 / 0,006 / 0,003 | **ganha**: −6,5 ± 1,3 / −8,0 ± 1,2 / −6,1 ± 1,2 |
+| PID | **ganha**: p < 0,0001 nas três | **ganha**: cerca de −26 ± 2 nas três |
+| MPC preciso | **ganha**: p < 0,0001 nas três | **perde ou empata**: +2,1 ± 1,0 / +0,4 ± 1,0 / +2,1 ± 1,0 |
+
+- **Contra o LQR, nenhuma cena tem diferença clara a favor dele**, nem em quedas nem em posição, nas três sementes. É a primeira vez no robô realista.
+- **O MPC preciso ainda ganha em posição** na lateral (de 2 a 5 mm) e em 50% além (de 8 a 10 mm), só entre os robôs que ficaram de pé com os dois. Ele cai mais que o dobro.
+- **Quase todo o ganho veio do professor.** O PPO melhorou a posição em 0,5 ± 0,4, 1,5 ± 0,5 e 0,2 ± 0,5 mm, com menos quedas em cada semente, mas a diferença em quedas cabe no acaso (36,3 × 38,7, p = 0,32).
+- **É validação, não a prova final.** Nas cenas separadas, a vantagem em quedas só é clara na meia rampa.
+
+A versão de cada semente foi escolhida em outros robôs, os de 1.009.000. Os resultados de cada robô estão em `../r180/politicas/validacao_mestre_ppo.json`. Refazer: `python -m sim.real_exam 1016000 100 "imu giro+soma 0.03 0.0035 0.03" "imu mpc+soma 0.025 0.005 0.06" "imu mpc+soma 0.04 0.005 0.03" "imu pid 36 1.2 4 6" corpo_imu_mestre_ppo_0 corpo_imu_mestre_ppo_1 corpo_imu_mestre_ppo_2`.
 
 ### Etapa 4 · Fazer o PPO funcionar
 
@@ -326,7 +426,10 @@ Um teste por vez, em três sementes, partindo das redes da etapa 3. São **hipó
 |---|---|---|
 | 1 | **testada duas vezes, não passou (tabelas acima)**: punir a rede por se afastar da rede inicial, com um peso que diminui | em cinco dos seis treinos, a primeira versão avaliada já era pior que a inicial |
 | 1b | **testada, não passou (tabelas acima)**: treinar melhor o crítico, sem mudar mais nada | ele explicava 15% do resultado; agora explica 31%, e as quedas não diminuíram |
-| 1c | **próxima**: mais robôs muito diferentes, na imitação e no PPO | eles são cerca de 3% do treino, e é neles que a rede perde para o LQR |
+| 1c | **testada, ajudou só nos robôs extremos (tabela acima)**: mais robôs muito diferentes, na imitação | eles eram cerca de 3% do treino |
+| 1d | **testada, funcionou (tabelas acima)**: um professor que não caia mais que o LQR | o antigo caía três vezes mais no degrau e na lateral, e a rede copiava |
+| 1e | **testada, passou o LQR (tabelas acima)**: o PPO a partir da imitação do professor novo | o PPO tinha reduzido as quedas da imitação anterior em 11% |
+| 1f | **próxima**: a prova final, com a semente 1 como candidata | ela tem a melhor nota na validação |
 | 2 | começar parte dos ensaios 0,5 a 1 s antes de uma queda gravada | quedas são raras, e o PPO vê poucas por atualização |
 | 3 | um limite de quedas separado da nota, em vez de um preço fixo | com um preço só, a rede troca quedas por milímetros |
 | 4 | centenas de robôs ao mesmo tempo, em GPU | hoje são 24, e a nota varia muito com o sorteio |
@@ -411,7 +514,7 @@ O controlador inteiro já roda no ESP32, em C: ele recebe as leituras dos sensor
 
 **O que falta:** medir no S3, que tem instruções vetoriais e deve ser mais rápido, e com a IMU e os encoders ligados. Também não testei a rede quantizada com os defeitos da seção 4.
 
-Para repetir: `python -m sim.quantize` mostra o erro das ações em segundos. Com `quedas` leva uns 7 minutos e com `confirma`, uns 4. Os dois só rodam o que falta em `politicas/quantizacao*.json`.
+Para repetir: `python -m sim.quantize` mostra o erro das ações em segundos. Com `quedas` leva uns 7 minutos e com `confirma`, uns 4. Os dois só rodam o que falta em `../r180/politicas/quantizacao*.json`.
 
 ## 6 · Regras do jogo
 
@@ -426,8 +529,8 @@ Para repetir: `python -m sim.quantize` mostra o erro das ações em segundos. Co
 | Uso | Gastas | Próxima livre |
 |---|---|---|
 | Prova final | 2.000.000 a 8.000.000, uma por milhão | **9.000.000** |
-| Validação | 1.000.000 a 1.005.679, 1.006.000 a 1.006.059 e 1.009.000 a 1.009.059 para escolher o PPO da âncora, 1.007.000 a 1.007.099, 1.008.000 a 1.008.139, 1.010.000 a 1.010.099, 1.011.000 a 1.011.059, 1.012.000 a 1.012.099 e 1.013.000 a 1.013.099 | **1.014.000** |
-| Treino, em blocos de 10 milhões | blocos até 142 | **bloco 150** |
+| Validação | 1.000.000 a 1.005.679, 1.006.000 a 1.006.059 e 1.009.000 a 1.009.059 para escolher o PPO da âncora, 1.007.000 a 1.007.099, 1.008.000 a 1.008.139, 1.010.000 a 1.010.099, 1.011.000 a 1.011.059, 1.012.000 a 1.012.099, 1.013.000 a 1.013.099, 1.014.000 a 1.014.099, 1.015.000 a 1.015.099 e 1.016.000 a 1.016.099 | **1.017.000** |
+| Treino, em blocos de 10 milhões | blocos até 152 e de 160 a 162 | **bloco 163** |
 
 ## 7 · Repetir a rede atual
 

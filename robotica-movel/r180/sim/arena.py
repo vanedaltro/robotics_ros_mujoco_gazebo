@@ -30,7 +30,8 @@ class Cascade(Classic):
         drift = (fall[0] * push[1] + push[0] * fall[1]) * stiff / (push[1] * stiff - fall[1])
         self.position = position
         self.loop = Balance(dict(cfg, pitch_kp_Nm_rad=stiff, pitch_kd_Nm_s_rad=damping, pitch_offset_limit_deg=lean,
-                                 speed_kp_rad_s_m=1.8 * speed_rate / drift, speed_ki_rad_m=speed_rate**2 / drift), 0.0, "PI")
+                                 speed_kp_rad_s_m=1.8 * speed_rate / drift, speed_ki_rad_m=speed_rate**2 / drift,
+                                 wheel_torque_limit_Nm=LIMIT * env.PEAK), 0.0, "PI")
         self.every, self.count = round(cfg["speed_period_s"] / period), 0
 
     def common(self, env):
